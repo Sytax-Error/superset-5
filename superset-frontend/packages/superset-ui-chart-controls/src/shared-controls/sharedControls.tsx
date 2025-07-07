@@ -381,6 +381,56 @@ const sort_by_metric: SharedControlConfig<'CheckboxControl'> = {
   ),
 };
 
+// custom code
+const YEAR_RANGE_OPTIONS = [
+  ['last_5_years', 'Latest 5 Years'],
+  ['last_10_years', 'Latest 10 Years'],
+  ['all_years', 'All Years'],
+];
+
+
+const year_range_selector: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  label: t('Year Range'),
+  freeForm: true,
+  clearable: true,
+  default: 'all_years',
+  choices: YEAR_RANGE_OPTIONS,
+  description: t('Select how many recent years to show.'),
+  hidden: true,
+  // renderTrigger: true,
+  mapStateToProps: (state: any, value: any) => {
+    const latestYear = parseInt('0000'); // Fallback if missing
+    const selectedRange =
+      state.controls?.year_range_selector?.value || 'last_5_years';
+    let numYearsToShow = 5;
+    if (selectedRange === 'last_10_years') {
+      numYearsToShow = 10;
+    } else if (selectedRange === 'all_years') {
+      numYearsToShow = latestYear - 2000 + 1; // all years from 2000 to latestYear
+    }
+    const yearOptions = Array.from({ length: numYearsToShow }, (_, i) => {
+      const year = latestYear - i;
+      return { label: `${year}`, value: `${year}` };
+    });
+    if (state.controls?.final_year) {
+      state.controls.final_year.choices = yearOptions;
+    }
+    return state;
+  },
+};
+
+const show_finyear: SharedControlConfig<'CheckboxControl'> = {
+  type: 'CheckboxControl',
+  freeForm: true,
+  label: t('Show Finyear'),
+  clearable: false,
+  default: false,
+  description: t('A checkbox to make indicator visibale'),
+  hidden: true,
+  // renderTrigger: true,
+};
+
 export default {
   metrics: dndAdhocMetricsControl,
   metric: dndAdhocMetricControl,
@@ -421,4 +471,6 @@ export default {
   temporal_columns_lookup,
   currency_format,
   sort_by_metric,
+  year_range_selector,
+  show_finyear
 };

@@ -152,6 +152,7 @@
     "immer": "^10.1.1",
     "interweave": "^13.1.0",
     "intro.js": "^7.2.0",
+    "jotai": "^2.12.5",
     "jquery": "^3.7.1",
     "js-levenshtein": "^1.1.6",
     "js-yaml-loader": "^1.2.2",

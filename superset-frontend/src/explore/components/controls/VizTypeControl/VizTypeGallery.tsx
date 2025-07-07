@@ -66,6 +66,8 @@ enum Sections {
   Featured = 'FEATURED',
   Category = 'CATEGORY',
   Tags = 'TAGS',
+  CustomPlugins = 'CUSTOM_PLUGINS',
+
 }
 
 const THUMBNAIL_GRID_UNITS = 24;
@@ -77,6 +79,7 @@ const OTHER_CATEGORY = t('Other');
 const ALL_CHARTS = t('All charts');
 
 const FEATURED = t('Featured');
+const CUSTOM_PLUGINS = t('Custom Plugins');
 
 const RECOMMENDED_TAGS = [FEATURED, t('ECharts'), t('Advanced-Analytics')];
 
@@ -640,6 +643,13 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
       return chartsByTags[FEATURED];
     }
     if (
+      activeSelector === CUSTOM_PLUGINS &&
+      activeSection === Sections.CustomPlugins &&
+      chartsByTags[CUSTOM_PLUGINS]
+    ) {
+      return chartsByTags[CUSTOM_PLUGINS];
+    }
+    if (
       activeSection === Sections.Category &&
       chartsByCategory[activeSelector]
     ) {
@@ -675,6 +685,24 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
           }
           onClick={clickSelector}
         />
+         <Selector
+          css={({ gridUnit }) =>
+            // adjust style for not being inside a collapse
+            css`
+              margin: ${gridUnit * 2}px;
+              margin-bottom: 0;
+            `
+          }
+          sectionId={Sections.CustomPlugins}
+          selector={CUSTOM_PLUGINS}
+          icon={<Icons.FireOutlined iconSize="m" />}
+          isSelected={
+            !isActivelySearching &&
+            CUSTOM_PLUGINS === activeSelector &&
+            Sections.CustomPlugins === activeSection
+          }
+          onClick={clickSelector}
+        />
         <Selector
           css={({ gridUnit }) =>
             // adjust style for not being inside a collapse
@@ -693,6 +721,7 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
           }
           onClick={clickSelector}
         />
+        
         <AntdCollapse
           expandIconPosition="right"
           ghost
