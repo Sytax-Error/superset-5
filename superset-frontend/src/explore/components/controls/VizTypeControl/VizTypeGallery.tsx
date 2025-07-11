@@ -67,7 +67,6 @@ enum Sections {
   Category = 'CATEGORY',
   Tags = 'TAGS',
   CustomPlugins = 'CUSTOM_PLUGINS',
-
 }
 
 const THUMBNAIL_GRID_UNITS = 24;
@@ -516,13 +515,13 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
       chartMetadata.sort((a, b) => a.value.name.localeCompare(b.value.name)),
     [chartMetadata],
   );
-
+  // default set the Custom Plugins option on chart types
   const [activeSelector, setActiveSelector] = useState<string>(
-    () => selectedVizMetadata?.category || FEATURED,
+    () => selectedVizMetadata?.category || CUSTOM_PLUGINS,
   );
 
   const [activeSection, setActiveSection] = useState<string>(() =>
-    selectedVizMetadata?.category ? Sections.Category : Sections.Featured,
+    selectedVizMetadata?.category ? Sections.Category : Sections.CustomPlugins,
   );
 
   // get a fuse instance for fuzzy search
@@ -685,7 +684,7 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
           }
           onClick={clickSelector}
         />
-         <Selector
+        <Selector
           css={({ gridUnit }) =>
             // adjust style for not being inside a collapse
             css`
@@ -721,7 +720,7 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
           }
           onClick={clickSelector}
         />
-        
+
         <AntdCollapse
           expandIconPosition="right"
           ghost
