@@ -48,18 +48,38 @@ const d3Formatted: [string, string][] = [
   ',.3f',
   '+,',
   '$,.2f',
+  '$,d',
 ].map(fmt => [fmt, `${fmt} (${getNumberFormatter(fmt).preview()})`]);
 
 // input choices & options
 export const D3_FORMAT_OPTIONS: [string, string][] = [
-  [NumberFormats.SMART_NUMBER, t('Adaptive formatting')],
+  [NumberFormats.SMART_NUMBER, t('Indian(Thous,Lakh,Crore)')],
+  [NumberFormats.smartNo, t('Indian(Th,L,Cr)')],
+  [NumberFormats.SMART_NUMBER_CR, t('Indian(Cr)')],
+  [NumberFormats.SMART_NUMBER_L, t('Indian(L)')],
+  [NumberFormats.INRunits, t('₹,Indian(Th,L,Cr)')],
   ['~g', t('Original value')],
-  ...d3Formatted,
+  [',d', 'Numeric'],
+  // ['.1s', '.1s (12345.432 => 10k)'],
+  // ['.3s', '.3s (12345.432 => 12.3k)'],
+  // [',.1%', ',.1% (12345.432 => 1,234,543.2%)'],
+  ['.2%', '%(100*Percentage)'],
+  [NumberFormats.percentageNo, t('Percentage%')],
+  // ['.3%', '.3% (12345.432 => 1234543.200%)'],
+  // ['.4r', '.4r (12345.432 => 12350)'],
+  // [',.1f', ',.1f (12345.432 => 12,345.4)'],
+  [',.2f', 'Decimal'],
+  // [',.3f', ',.3f (12345.432 => 12,345.432)'],
+  // ['+,', '+, (12345.432 => +12,345.432)'],
+  ['$,.2f', 'Currency decimal'],
+
+  ['CURRENCY_INDIA', 'Currency(₹)'],
+  ['CURRENCY_INDIA_INR', 'Currency(Rs.)'],
+  ['AtPercentage', '% Symbol'],
+  ['Rounding_Number', '% Rounding'],
+
   ['DURATION', t('Duration in ms (66000 => 1m 6s)')],
   ['DURATION_SUB', t('Duration in ms (1.40008 => 1ms 400µs 80ns)')],
-  ['DURATION_COL', t('Duration in ms (10500 => 0:10.5)')],
-  ['MEMORY_DECIMAL', t('Memory in bytes - decimal (1024B => 1.024kB)')],
-  ['MEMORY_BINARY', t('Memory in bytes - binary (1024B => 1KiB)')],
 ];
 
 export const D3_TIME_FORMAT_DOCS = t(
