@@ -52,6 +52,7 @@ import {
 } from 'src/explore/constants';
 import { ExplorePageState } from 'src/explore/types';
 import useResizeButton from './useResizeButton';
+import { columnTypes } from '../../../../../../superset-frontend/plugins/helpingMethoads/methods';
 
 const StyledSelect = styled(Select)`
   .metric-option {
@@ -132,9 +133,20 @@ const ColumnSelectPopover = ({
 
   const sqlEditorRef = useRef(null);
 
+  const [columnFilteredOptions, setColumnFilteredOptions] = useState<any>([]);
+
+  // filter the column values in popover box
+
+  useEffect(() => {
+    const columnValues = columns.filter((col: any) =>
+      columnTypes.includes(col.type),
+    );
+    setColumnFilteredOptions(columnValues);
+  }, [columns]);
+
   const [calculatedColumns, simpleColumns] = useMemo(
     () =>
-      columns?.reduce(
+      columnFilteredOptions?.reduce(
         (acc: [ColumnMeta[], ColumnMeta[]], column: ColumnMeta) => {
           if (column.expression) {
             acc[0].push(column);
@@ -145,7 +157,7 @@ const ColumnSelectPopover = ({
         },
         [[], []],
       ),
-    [columns],
+    [columnFilteredOptions],
   );
 
   const onSqlExpressionChange = useCallback(
