@@ -654,6 +654,10 @@ export default function SupersetPluginDrillDownChart(
   };
 
   const barComponent = (keyValue: any) => {
+    const columnConfig = formData.columnConfig?.[keyValue];
+    const numberFormat = columnConfig?.d3NumberFormat || '';
+    const abc = getNumberFormatter(numberFormat);
+
     return (
       <Bar
         dataKey={keyValue}
@@ -665,7 +669,8 @@ export default function SupersetPluginDrillDownChart(
                   position: isLabelVertical ? 'right' : 'top',
                   fill: '#000',
                   fontSize: 12,
-                  formatter: (value: number) => `${numberFormatter(value)}`,
+                  formatter: (value: number) =>
+                    `${numberFormat ? abc(value) : numberFormatter(value)}`,
                 }
             : false
         }

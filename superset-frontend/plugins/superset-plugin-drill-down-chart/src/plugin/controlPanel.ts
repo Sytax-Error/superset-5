@@ -3,7 +3,10 @@ import {
   ControlPanelConfig,
   sharedControls,
 } from '@superset-ui/chart-controls';
-import { customControls } from '../../../helpingMethoads/customControls';
+import {
+  customControls,
+  drillDownControls,
+} from '../../../helpingMethoads/customControls';
 
 const config: ControlPanelConfig = {
   controlPanelSections: [
@@ -32,7 +35,7 @@ const config: ControlPanelConfig = {
         ],
 
         ['adhoc_filters'],
-        [...Object.values(customControls).flat()],
+        [...Object.values(drillDownControls).flat()],
       ],
     },
     {

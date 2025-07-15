@@ -12,7 +12,6 @@ export default function transformProps(chartProps: ChartProps) {
     yAxisFormat,
     currencyFormat,
     metric = 'value',
-    column_config: columnConfig = {},
   } = formData;
   const { data = [] } = queriesData[0];
 
