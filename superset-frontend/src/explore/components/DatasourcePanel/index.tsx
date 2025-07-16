@@ -48,6 +48,7 @@ import DatasourcePanelItem, {
 import { DndItemType } from '../DndItemType';
 import { DndItemValue } from './types';
 import { DropzoneContext } from '../ExploreContainer';
+import { columnTypes } from 'plugins/helpingMethoads/methods';
 
 interface DatasourceControl extends Omit<ControlConfig, 'hidden'> {
   datasource?: IDatasource;
@@ -183,8 +184,12 @@ export default function DataSourcePanel({
   const [showAllMetrics, setShowAllMetrics] = useState(false);
   const [showAllColumns, setShowAllColumns] = useState(false);
   const [collapseMetrics, setCollapseMetrics] = useState(false);
+
   const [collapseColumns, setCollapseColumns] = useState(false);
   const searchKeyword = useDebounceValue(inputValue, FAST_DEBOUNCE);
+
+  const [showAllNewMetrics, setShowAllNewMetrics] = useState(false);
+  const [collapseNewMetrics, setCollapseNewMetrics] = useState(false);
 
   const filteredColumns = useMemo(() => {
     if (!searchKeyword) {
@@ -244,6 +249,22 @@ export default function DataSourcePanel({
     });
   }, [allowedMetrics, searchKeyword]);
 
+  const newColumns = filteredColumns.filter(
+    (col: any) => col && columnTypes.includes(col.type),
+  );
+
+  const newMetrics = filteredColumns.filter(
+    (col: any) => col && !columnTypes.includes(col.type),
+  );
+
+  const newMetricSlice = useMemo(
+    () =>
+      showAllNewMetrics
+        ? newMetrics
+        : newMetrics?.slice?.(0, DEFAULT_MAX_METRICS_LENGTH),
+    [newMetrics, showAllNewMetrics],
+  );
+
   const metricSlice = useMemo(
     () =>
       showAllMetrics
@@ -255,11 +276,11 @@ export default function DataSourcePanel({
   const columnSlice = useMemo(
     () =>
       showAllColumns
-        ? sortCertifiedFirst(filteredColumns)
+        ? sortCertifiedFirst(newColumns)
         : sortCertifiedFirst(
-            filteredColumns?.slice?.(0, DEFAULT_MAX_COLUMNS_LENGTH),
+            newColumns?.slice?.(0, DEFAULT_MAX_COLUMNS_LENGTH),
           ),
-    [filteredColumns, showAllColumns],
+    [newColumns, showAllColumns],
   );
 
   const showInfoboxCheck = () => {
@@ -331,28 +352,35 @@ export default function DataSourcePanel({
                 itemCount={
                   (collapseMetrics ? 0 : metricSlice?.length) +
                   (collapseColumns ? 0 : columnSlice.length) +
-                  2 + // Each section header row
+                  (collapseNewMetrics ? 0 : newMetricSlice.length) +
+                  3 + // Three section headers
                   (collapseMetrics ? 0 : 2) +
-                  (collapseColumns ? 0 : 2)
+                  (collapseColumns ? 0 : 2) +
+                  (collapseNewMetrics ? 0 : 2)
                 }
                 itemData={{
                   metricSlice,
                   columnSlice,
+                  newMetricSlice,
                   width,
                   totalMetrics: filteredMetrics.length,
-                  totalColumns: filteredColumns.length,
+                  totalColumns: columnSlice.length,
+                  totalNewMetrics: newMetrics.length,
                   showAllMetrics,
                   onShowAllMetricsChange: setShowAllMetrics,
                   showAllColumns,
                   onShowAllColumnsChange: setShowAllColumns,
+                  showAllNewMetrics,
+                  onShowAllNewMetricsChange: setShowAllNewMetrics,
                   collapseMetrics,
                   onCollapseMetricsChange: setCollapseMetrics,
                   collapseColumns,
                   onCollapseColumnsChange: setCollapseColumns,
+                  collapseNewMetrics,
+                  onCollapseNewMetricsChange: setCollapseNewMetrics,
                   hiddenMetricCount,
                   hiddenColumnCount,
                 }}
-                overscanCount={5}
               >
                 {DatasourcePanelItem}
               </List>

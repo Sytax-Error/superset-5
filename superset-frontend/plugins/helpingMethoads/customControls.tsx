@@ -1,0 +1,172 @@
+import { t, GenericDataType } from '@superset-ui/core';
+import { isEmpty } from 'lodash';
+import { sharedControls } from '@superset-ui/chart-controls';
+
+const generateComparisonColumns = (colname: string) => [
+  `${t('Main')} ${colname}`,
+  `# ${colname}`,
+  `△ ${colname}`,
+  `% ${colname}`,
+];
+const generateComparisonColumnTypes = (count: number) =>
+  Array(count).fill(GenericDataType.Numeric);
+
+const drillDownControls = {
+  customizeColumns: [
+    {
+      name: 'column_config',
+      config: {
+        type: 'ColumnConfigControl',
+        label: t('Customize columns'),
+        description: t('Further customize how to display each column'),
+        width: 400,
+        height: 500,
+        renderTrigger: true,
+        shouldMapStateToProps() {
+          return true;
+        },
+        mapStateToProps(explore: any, _: any, chart: any) {
+          const timeComparisonStatus = !isEmpty(
+            explore?.controls?.time_compare?.value,
+          );
+          console.log('explore value: ', explore);
+
+          const { colnames: _colnames, coltypes: _coltypes } =
+            chart?.queriesResponse?.[0] ?? {};
+          let colnames: string[] = _colnames || [];
+          let coltypes: GenericDataType[] = _coltypes || [];
+
+          if (timeComparisonStatus) {
+            const updatedColnames: string[] = [];
+            const updatedColtypes: GenericDataType[] = [];
+            colnames.forEach((colname, index) => {
+              if (coltypes[index] === GenericDataType.Numeric) {
+                updatedColnames.push(...generateComparisonColumns(colname));
+                updatedColtypes.push(...generateComparisonColumnTypes(4));
+              } else {
+                updatedColnames.push(colname);
+                updatedColtypes.push(coltypes[index]);
+              }
+            });
+
+            colnames = updatedColnames;
+            coltypes = updatedColtypes;
+          }
+          return {
+            columnsPropsObject: { colnames, coltypes },
+          };
+        },
+      },
+    },
+  ],
+  drillDownUpTo: [
+    {
+      name: 'drill_down_upto',
+      config: sharedControls.drill_down_upto,
+    },
+  ],
+  combinedColumn: [
+    {
+      name: 'combined_column',
+      config: sharedControls.combined_column,
+    },
+  ],
+  metricsDropdownControlPanelConfig: [
+    {
+      name: 'showChartFilter',
+      config: {
+        type: 'CheckboxControl',
+        label: t('show metrics dropdown'),
+        default: false,
+        renderTrigger: true,
+        description: t('Show metrics dropdown on chart'),
+        hidden: true,
+      },
+    },
+  ],
+  showValues: [
+    {
+      name: 'show_values',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Show values'),
+        renderTrigger: true,
+        default: false,
+        description: t('Show values on bars'),
+      },
+    },
+  ],
+  valuesVerticalAlign: [
+    {
+      name: 'dataLabels_verticalAlign',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Data labels vertical align'),
+        renderTrigger: true,
+        default: false,
+        description: t('Change the alignment of data labels'),
+      },
+    },
+  ],
+  currentQuarter: [
+    {
+      name: 'current_quarter',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Current Quarter'),
+        renderTrigger: false,
+        default: false,
+        description: t('Show values on bars'),
+        hidden: true,
+      },
+    },
+  ],
+  finalYear: [
+    {
+      name: 'final_year',
+      config: {
+        type: 'CheckboxControl',
+        label: t('final year'),
+        renderTrigger: true,
+        default: false,
+        description: t('Show years'),
+        hidden: true,
+      },
+    },
+  ],
+  drillDownHeader: [
+    {
+      name: 'show_drilldown_header',
+      config: {
+        type: 'CheckboxControl',
+        label: t('drill down header'),
+        renderTrigger: true,
+        default: false,
+        description: t('To Drill Down Header'),
+      },
+    },
+  ],
+};
+
+const tableControls = {
+  colorScaleType: [
+    {
+      name: 'color_scale_type',
+      config: sharedControls.Color_Options,
+    },
+  ],
+  showPagination: [
+    {
+      name: 'show_pagination',
+      config: {
+        type: 'CheckboxControl',
+        label: t('show pagination'),
+        renderTrigger: true,
+        default: false,
+        description: t('Show pagination on table.'),
+      },
+    },
+  ],
+};
+
+export { drillDownControls, tableControls };
