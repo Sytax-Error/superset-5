@@ -73,10 +73,7 @@ const FilterControls: FC<FilterControlsProps> = ({
   onFilterSelectionChange,
 }) => {
   const filterBarOrientation = useSelector<RootState, FilterBarOrientation>(
-    ({ dashboardInfo }) =>
-      isFeatureEnabled(FeatureFlag.HorizontalFilterBar)
-        ? dashboardInfo.filterBarOrientation
-        : FilterBarOrientation.Vertical,
+    ({ dashboardInfo }) => FilterBarOrientation.Horizontal,
   );
 
   const { outlinedFilterId, lastUpdated } = useFilterOutlined();
@@ -146,7 +143,7 @@ const FilterControls: FC<FilterControlsProps> = ({
     () => (
       <>
         {filtersInScope.map(renderer)}
-        {showCollapsePanel && (
+        {showCollapsePanel && !filtersOutOfScope && (
           <FiltersOutOfScopeCollapsible
             filtersOutOfScope={filtersOutOfScope}
             forceRender={hasRequiredFirst}
@@ -263,7 +260,9 @@ const FilterControls: FC<FilterControlsProps> = ({
           dropdownContent={
             overflowedFiltersInScope.length ||
             overflowedCrossFilters.length ||
-            (filtersOutOfScope.length && showCollapsePanel)
+            (filtersOutOfScope.length &&
+              !filtersOutOfScope &&
+              showCollapsePanel)
               ? () => (
                   <FiltersDropdownContent
                     overflowedCrossFilters={overflowedCrossFilters}

@@ -52,7 +52,6 @@ import {
   onFiltersRefreshSuccess,
   setDirectPathToChild,
 } from 'src/dashboard/actions/dashboardState';
-import { RESPONSIVE_WIDTH } from 'src/filters/components/common';
 import { FAST_DEBOUNCE } from 'src/constants';
 import ErrorAlert from 'src/components/ErrorMessage/ErrorAlert';
 import { dispatchHoverAction, dispatchFocusAction } from './utils';
@@ -61,13 +60,11 @@ import { getFormData } from '../../utils';
 import { useFilterDependencies } from './state';
 import { useFilterOutlined } from '../useFilterOutlined';
 
-const HEIGHT = 32;
-
 // Overrides superset-ui height with min-height
 const StyledDiv = styled.div`
   & > div {
     height: auto !important;
-    min-height: ${HEIGHT}px;
+    min-height: auto !important;
   }
 `;
 
@@ -94,8 +91,8 @@ const FilterValue: FC<FilterControlProps> = ({
   showOverflow,
   parentRef,
   setFilterActive,
-  orientation = FilterBarOrientation.Vertical,
-  overflow = false,
+  orientation = FilterBarOrientation.Horizontal,
+  overflow = true,
   validateStatus,
 }) => {
   const { id, targets, filterType, adhoc_filters, time_range } = filter;
@@ -325,8 +322,8 @@ const FilterValue: FC<FilterControlProps> = ({
         <Loading position="inline-centered" />
       ) : (
         <SuperChart
-          height={HEIGHT}
-          width={RESPONSIVE_WIDTH}
+          height="auto"
+          width="100%"
           showOverflow={showOverflow}
           formData={formData}
           displaySettings={displaySettings}
