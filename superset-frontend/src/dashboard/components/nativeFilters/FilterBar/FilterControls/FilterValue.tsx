@@ -40,6 +40,7 @@ import {
   t,
   ClientErrorObject,
   getClientErrorObject,
+  css,
 } from '@superset-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
 import { isEqual, isEqualWith } from 'lodash';
@@ -59,6 +60,12 @@ import { FilterControlProps } from './types';
 import { getFormData } from '../../utils';
 import { useFilterDependencies } from './state';
 import { useFilterOutlined } from '../useFilterOutlined';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { dashboardFilterSelected, onSelectionIsActiv } from 'src/views/atoms';
+import { updateDataMask } from 'src/dataMask/actions';
+import { filtersQuarterSorting } from 'plugins/helpingMethoads/methods';
+import { Input } from 'src/components/Input';
+import { useToasts } from 'src/components/MessageToasts/withToasts';
 
 // Overrides superset-ui height with min-height
 const StyledDiv = styled.div`
@@ -67,6 +74,13 @@ const StyledDiv = styled.div`
     min-height: auto !important;
   }
 `;
+
+const FilterCardStyle = styled.div<FilterCardStyleProps>`
+  display: ${({ Display }: any) => Display};
+`;
+export interface FilterCardStyleProps {
+  Display: any;
+}
 
 const queriesDataPlaceholder = [{ data: [{}] }];
 const behaviors = [Behavior.NativeFilter];
@@ -96,6 +110,7 @@ const FilterValue: FC<FilterControlProps> = ({
   validateStatus,
 }) => {
   const { id, targets, filterType, adhoc_filters, time_range } = filter;
+  const onSelection = useAtomValue(onSelectionIsActiv);
   const metadata = getChartMetadataRegistry().get(filterType);
   const dependencies = useFilterDependencies(id, dataMaskSelected);
   const shouldRefresh = useShouldFilterRefresh();
@@ -103,7 +118,9 @@ const FilterValue: FC<FilterControlProps> = ({
   const dashboardId = useSelector<RootState, number>(
     state => state.dashboardInfo.id,
   );
-
+  const [stateDataCopy, setStateDataCopy] = useState<ChartDataResponseResult[]>(
+    [],
+  );
   const [error, setError] = useState<ClientErrorObject>();
   const [formData, setFormData] = useState<Partial<QueryFormData>>({
     inView: false,
@@ -123,6 +140,13 @@ const FilterValue: FC<FilterControlProps> = ({
   const dispatch = useDispatch();
 
   const { outlinedFilterId, lastUpdated } = useFilterOutlined();
+
+  // Nicsi code
+  const { addWarningToast } = useToasts();
+  const [dataLength, setDataLength] = useState<any>(0);
+  const [userInput, setUserInput] = useState<any>();
+  const [isSortEnable, setIsSortEnable] = useState('relative');
+  //
 
   const handleFilterLoadFinish = useCallback(() => {
     setIsRefreshing(false);
@@ -202,6 +226,8 @@ const FilterValue: FC<FilterControlProps> = ({
             }
           } else {
             setState(json.result);
+            setStateDataCopy(json.result);
+            setDataLength(json.result[0]?.data.length);
             setError(undefined);
             handleFilterLoadFinish();
           }
@@ -219,7 +245,7 @@ const FilterValue: FC<FilterControlProps> = ({
     datasetId,
     groupby,
     handleFilterLoadFinish,
-    filter,
+    JSON.stringify(filter),
     hasDataSource,
     isRefreshing,
     shouldRefresh,
@@ -316,29 +342,130 @@ const FilterValue: FC<FilterControlProps> = ({
     );
   }
 
+  // Retrieve the sortAscending value from sessionStorage and convert it back to a boolean nicsi_custom_code
+  const isQuarterOnTab = localStorage.getItem('quarterOnTab');
+  const setDashboardFilterSelected = useSetAtom(dashboardFilterSelected);
+
+  if (isQuarterOnTab) {
+    if (
+      isQuarterOnTab &&
+      filterState?.value !== null &&
+      filterState?.value !== undefined
+    ) {
+      if (isQuarterOnTab === 'true') {
+        setDashboardFilterSelected(true);
+      } else {
+        setDashboardFilterSelected(false);
+      }
+    }
+    if (!isQuarterOnTab) {
+      setDashboardFilterSelected(false);
+    }
+  }
+
+  if (isQuarterOnTab === 'false' || isQuarterOnTab === null) {
+    if (filterState?.value !== null && filterState?.value !== undefined) {
+      setDashboardFilterSelected(true);
+    } else {
+      setDashboardFilterSelected(false);
+    }
+  }
+
+  // sorting the filter values for quarter years
+  const isQuarterSelected = state[0]?.colnames[0]?.includes('quarter');
+  if (isQuarterSelected) {
+    filtersQuarterSorting(state[0]?.data);
+  }
+  const [updatedFilterState, setUpdatedFilterState] = useState<any>({
+    value: [],
+    label: '',
+    validateStatus: undefined,
+  });
+
+  const handleInputChange = (e: any) => {
+    setUserInput(e.target.value);
+  };
+  const handleStateData = () => {
+    if (userInput) {
+      if (userInput <= dataLength) {
+        const result = state[0]?.data.slice(0, userInput);
+        const columnsName = state[0]?.colnames[0];
+        const result1 = {
+          value: result.map(item => item[columnsName]),
+          label: result.map(item => item[columnsName]).join(', '),
+          validateStatus: undefined,
+        };
+        setUpdatedFilterState(result1);
+        setState(prevData =>
+          prevData.map(item => ({
+            ...item,
+            data: result,
+          })),
+        );
+      } else {
+        addWarningToast(t(`you have only  ${dataLength} results.`));
+        setUserInput(null);
+      }
+    } else {
+      setState(stateDataCopy);
+      setUpdatedFilterState(filterState);
+    }
+  };
+
+  useEffect(() => {
+    if (formData?.sortAscending !== undefined) {
+      setIsSortEnable('none');
+    } else {
+      setUserInput(null);
+      setIsSortEnable('relative');
+    }
+  }, [formData]);
+
   return (
     <StyledDiv data-test="form-item-value">
       {isLoading ? (
         <Loading position="inline-centered" />
       ) : (
-        <SuperChart
-          height="auto"
-          width="100%"
-          showOverflow={showOverflow}
-          formData={formData}
-          displaySettings={displaySettings}
-          parentRef={parentRef}
-          inputRef={inputRef}
-          // For charts that don't have datasource we need workaround for empty placeholder
-          queriesData={hasDataSource ? state : queriesDataPlaceholder}
-          chartType={filterType}
-          behaviors={behaviors}
-          filterState={filterState}
-          ownState={filter.dataMask?.ownState}
-          enableNoResults={metadata?.enableNoResults}
-          isRefreshing={isRefreshing}
-          hooks={hooks}
-        />
+        <>
+          {/* // nicsi_custom_code starts taking input from the user nth values they want to see on the chart. */}
+          {formData?.sortMetric !== undefined &&
+            formData?.sortMetric !== null && (
+              <Input
+                onChange={e => handleInputChange(e)}
+                onBlur={handleStateData}
+                placeholder={t('Enter nth no.')}
+                value={userInput}
+                allowClear
+                css={css`
+                  width: auto;
+                  max-width: 100%;
+                  box-shadow: none;
+                  margin-bottom: 4px;
+                `}
+              />
+            )}
+          {/* // nicsi_custom_code ends */}
+          <FilterCardStyle Display={isSortEnable}>
+            <SuperChart
+              height="auto"
+              width="100%"
+              showOverflow={showOverflow}
+              formData={formData}
+              displaySettings={displaySettings}
+              parentRef={parentRef}
+              inputRef={inputRef}
+              // For charts that don't have datasource we need workaround for empty placeholder
+              queriesData={hasDataSource ? state : queriesDataPlaceholder}
+              chartType={filterType}
+              behaviors={behaviors}
+              filterState={updatedFilterState}
+              ownState={filter.dataMask?.ownState}
+              enableNoResults={metadata?.enableNoResults}
+              isRefreshing={isRefreshing}
+              hooks={hooks}
+            />
+          </FilterCardStyle>
+        </>
       )}
     </StyledDiv>
   );

@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { memo, useContext, useMemo, useState } from 'react';
+import { memo, useContext, useEffect, useMemo, useState } from 'react';
 import {
   createHtmlPortalNode,
   InPortal,
@@ -232,6 +232,7 @@ const FilterControl = ({
 }: FilterControlProps) => {
   const portalNode = useMemo(() => createHtmlPortalNode(), []);
   const [isFilterActive, setIsFilterActive] = useState(false);
+  const [ascendingSort, setAscendingSort] = useState('');
 
   const { name = '<undefined>' } = filter;
 
@@ -248,6 +249,17 @@ const FilterControl = ({
     FilterControlTitleBox,
     FilterControlTitle,
   } = useFilterControlDisplay(orientation, overflow);
+  useEffect(() => {
+    if (filter?.controlValues?.sortAscending !== undefined) {
+      if (filter?.controlValues?.sortAscending) {
+        setAscendingSort('Top');
+      } else {
+        setAscendingSort('Bottom');
+      }
+    } else {
+      setAscendingSort('');
+    }
+  }, [filter.controlValues.sortAscending]);
 
   const label = useMemo(
     () => (
@@ -256,7 +268,7 @@ const FilterControl = ({
           id={`filter-name-${filter.id}`}
           data-test="filter-control-name"
         >
-          {name}
+          {ascendingSort} {name}
         </FilterControlTitle>
         {isRequired && <RequiredFieldIndicator />}
         {filter.description?.trim() && (
@@ -272,6 +284,7 @@ const FilterControl = ({
       isRequired,
       filter.description,
       icon,
+      ascendingSort,
     ],
   );
 
