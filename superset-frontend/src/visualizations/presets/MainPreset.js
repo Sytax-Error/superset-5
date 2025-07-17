@@ -81,6 +81,8 @@ import { HandlebarsChartPlugin } from '@superset-ui/plugin-chart-handlebars';
 import { FilterPlugins } from 'src/constants';
 import TimeTableChartPlugin from '../TimeTable';
 import { SupersetPluginChartBignumberLine } from 'plugins/superset-plugin-chart-bignumber-line/src';
+import { SupersetPluginDrillDownChart } from 'plugins/superset-plugin-drill-down-chart/src';
+import { SupersetPluginHierarchyTable } from 'plugins/superset-plugin-hierarchy-table/src';
 
 export default class MainPreset extends Preset {
   constructor() {
@@ -174,6 +176,12 @@ export default class MainPreset extends Preset {
         new EchartsBubbleChartPlugin().configure({ key: VizType.Bubble }),
         new SupersetPluginChartBignumberLine().configure({
           key: VizType.BigNumberLine,
+        }),
+        new SupersetPluginDrillDownChart().configure({
+          key: VizType.DrillDown,
+        }),
+        new SupersetPluginHierarchyTable().configure({
+          key: VizType.HierarchyTable,
         }),
         new CartodiagramPlugin({
           defaultLayers: [

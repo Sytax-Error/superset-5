@@ -22,65 +22,58 @@
 {% block body %}
     {% include 'appbuilder/general/confirm.html' %}
     {% include 'appbuilder/general/alert.html' %}
-
-    {% block navbar %}
-  <style>
-    .m_header_left_logo img {
-  height: 50px;
-  }
-  /* .login_head_hide{
-    display: none;
-  } */
-  </style>
-  {% block navbar %}
-   
-  {% block head %}
-  <header>
-    <div class="img-rounded nav-fixed-bottom">
-      <div class="container-fluid">
-        {% include 'superset/pragyan_header.html' %}
+    {% block head %}
+    <style>
+      .m_header_left_logo img {
+    height: 50px;
+    }
+    /* .login_head_hide{
+      display: none;
+    } */
+    </style>
+    <header>
+      <div class="img-rounded nav-fixed-bottom">
+        <div class="container-fluid">
+          {% include 'superset/pragyan_header.html' %}
+        </div>
       </div>
-    </div>
-  </header>
-  
-   
-  {% endblock %}
-  {% include 'appbuilder/navbar.html' %}
-  {% endblock %}
-  
-  {% block uncontained %}{% endblock %}
-  
-  <div class="container">
-    <div class="row">
-      {% block messages %}
-      {% include 'superset/flash_wrapper.html' %}
-      {% endblock %}
-      {% block content %}
-      {% endblock %}
-    </div>
-  </div>
-  <div class="container-fluid"id="app" data-bootstrap="{{ bootstrap_data() }}">
-    {% block content_fluid %}
-    {% endblock %}
-  </div>
-  <!-- <div id="app" data-bootstrap="{{ bootstrap_data() }}">
+    </header>
+    
      
-  
-  </div> -->
-  
-  {% block footer %}
-  <footer style="position: fixed;
-  bottom: 0;
-  width: 100%;
-  background-color: #064c9d; /* Adjust color as needed */
-  padding: 0 20px;
-  z-index: 1000; " >
-    <div class="img-rounded nav-fixed-bottom">
-      <div class="container-fluid">
-        {% include 'appbuilder/footer.html' %}
+    {% endblock %}
+    {% block navbar %}
+      {% include 'appbuilder/navbar.html' %}
+    {% endblock %}
+
+    {% block uncontained %}{% endblock %}
+
+    <div class="container">
+      <div class="row">
+          {% block messages %}
+            {% include 'superset/flash_wrapper.html' %}
+          {% endblock %}
+          {% block content %}
+          {% endblock %}
       </div>
     </div>
-  </footer>
-  {% endblock %}
-  
-  {% endblock %}
+    <div class="container-fluid">
+        {% block content_fluid %}
+        {% endblock %}
+    </div>
+    <div id="app" data-bootstrap="{{ bootstrap_data() }}"></div>
+
+    {% block footer %}
+    <footer style="position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #064c9d; /* Adjust color as needed */
+    padding: 0 20px;
+    z-index: 1000; " >
+      <div class="img-rounded nav-fixed-bottom">
+        <div class="container-fluid">
+          {% include 'appbuilder/footer.html' %}
+        </div>
+      </div>
+    </footer>
+    {% endblock %}
+{% endblock %}
