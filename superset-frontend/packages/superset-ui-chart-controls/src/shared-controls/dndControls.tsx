@@ -78,6 +78,76 @@ export const dndGroupByControl: SharedControlConfig<
     false,
   promptTextCreator: (label: unknown) => label,
   mapStateToProps(state, controlState) {
+    if (
+      controlState.value !== undefined &&
+      controlState.value !== null &&
+      Array.isArray(controlState.value)
+    ) {
+      if (state.controls.final_year !== undefined) {
+        const yearValue = controlState.value.filter((item: any) =>
+          item.toLowerCase().includes('year'),
+        );
+        if (yearValue.length !== 0) {
+          state.controls.final_year.hidden = false;
+        } else {
+          state.controls.final_year.hidden = true;
+        }
+      }
+      const quarterValue = controlState.value.filter((item: any) =>
+        item.toLowerCase().includes('quart'),
+      );
+
+      if (state.controls.year_range_selector !== undefined) {
+        const hasYear = controlState.value.some(
+          (item: any) =>
+            typeof item === 'string' && item.toLowerCase().includes('year'),
+        );
+
+        state.controls.year_range_selector.hidden = !hasYear;
+      }
+      if (state.controls.show_finyear !== undefined) {
+        const hasYear = controlState.value.some(
+          (item: any) =>
+            typeof item === 'string' && item.toLowerCase().includes('year'),
+        );
+
+        state.controls.show_finyear.hidden = !hasYear;
+      }
+
+      if (state.controls.current_quarter !== undefined) {
+        if (quarterValue.length !== 0) {
+          state.controls.current_quarter.hidden = false;
+        } else {
+          state.controls.current_quarter.hidden = true;
+        }
+      }
+      if (state.controls.withQuarters !== undefined) {
+        if (quarterValue.length !== 0) {
+          state.controls.withQuarters.hidden = false;
+        } else {
+          state.controls.withQuarters.hidden = true;
+        }
+      }
+      if (state.controls.drill_down_upto !== undefined) {
+        // console.log('column value selected:', a);
+        if (controlState.value.length !== 0) {
+          state.controls.drill_down_upto.hidden = false;
+          state.controls.drill_down_upto.choices = controlState.value;
+        } else {
+          state.controls.drill_down_upto.hidden = true;
+        }
+      }
+      if (state.controls.combined_column !== undefined) {
+        if (controlState.value.length !== 0) {
+          state.controls.combined_column.hidden = false;
+          const a = ['None'];
+          const b = [...controlState.value, ...a];
+          state.controls.combined_column.choices = b;
+        } else {
+          state.controls.combined_column.hidden = true;
+        }
+      }
+    }
     const newState: ExtraControlProps = {};
     const { datasource } = state;
     if (datasource?.columns[0]?.hasOwnProperty('groupby')) {
@@ -153,12 +223,22 @@ export const dndAdhocMetricsControl: SharedControlConfig<
   multi: true,
   label: t('Metrics'),
   validators: [validateNonEmpty],
-  mapStateToProps: ({ datasource }) => ({
-    columns: datasource?.columns || [],
-    savedMetrics: defineSavedMetrics(datasource),
-    datasource,
-    datasourceType: datasource?.type,
-  }),
+  mapStateToProps: (state: any, controlState: any) => {
+    if (state.controls.showChartFilter) {
+      if (controlState?.value?.length > 1) {
+        state.controls.showChartFilter.hidden = false;
+      } else {
+        state.controls.showChartFilter.hidden = true;
+      }
+    }
+    return {
+      columns: state.datasource?.columns || [],
+      savedMetrics: defineSavedMetrics(state.datasource),
+      datasource: state.datasource,
+      datasourceType: state.datasource?.type,
+    };
+  },
+
   description: t(
     'Select one or many metrics to display. ' +
       'You can use an aggregation function on a column ' +

@@ -91,6 +91,7 @@ export const PRIMARY_COLOR = { r: 0, g: 122, b: 135, a: 1 };
 
 const ROW_LIMIT_OPTIONS = [10, 50, 100, 250, 500, 1000, 5000, 10000, 50000];
 const SERIES_LIMITS = [5, 10, 25, 50, 100, 500];
+const COLOR_TYPE = ['Color Gradient', 'Simple Colors'];
 
 const appContainer = document.getElementById('app');
 const { user } = JSON.parse(
@@ -388,7 +389,6 @@ const YEAR_RANGE_OPTIONS = [
   ['all_years', 'All Years'],
 ];
 
-
 const year_range_selector: SharedControlConfig<'SelectControl'> = {
   type: 'SelectControl',
   label: t('Year Range'),
@@ -431,6 +431,58 @@ const show_finyear: SharedControlConfig<'CheckboxControl'> = {
   // renderTrigger: true,
 };
 
+const drill_down_upto: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  freeForm: true,
+  label: t('Drill Down Up To'),
+  clearable: false,
+  default: 'Default value',
+  description: t('Defined the last drill down value.'),
+  hidden: true,
+};
+
+const combined_column: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  freeForm: true,
+  label: t('Combined Column'),
+  clearable: false,
+  default: 'None',
+  description: t('Combiled the column value with all the level.'),
+  hidden: true,
+  mapStateToProps: (state: any, value: any) => {
+    if (state.controls.combined_column !== undefined) {
+      const hasQuarter = value?.value?.includes('quart');
+      if (hasQuarter) {
+        state.controls.current_quarter.hidden = false;
+      } else {
+        state.controls.current_quarter.hidden = true;
+        state.controls.current_quarter.default = false;
+      }
+    }
+    if (state.controls.final_year !== undefined) {
+      const yearValue = value?.value?.includes('year');
+
+      if (yearValue) {
+        state.controls.final_year.hidden = false;
+      } else {
+        state.controls.final_year.default = false;
+        state.controls.final_year.hidden = true;
+      }
+    }
+    return state;
+  },
+};
+
+const Color_Options: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  freeForm: true,
+  label: t('Scale type'),
+  clearable: false,
+  default: 'Color Gradient',
+  choices: formatSelectOptions(COLOR_TYPE),
+  description: t('Identify the map'),
+};
+
 export default {
   metrics: dndAdhocMetricsControl,
   metric: dndAdhocMetricControl,
@@ -467,10 +519,14 @@ export default {
   legacy_order_by: dndSortByControl,
   truncate_metric,
   x_axis: dndXAxisControl,
+  // custom code
   show_empty_columns,
   temporal_columns_lookup,
   currency_format,
   sort_by_metric,
   year_range_selector,
-  show_finyear
+  show_finyear,
+  drill_down_upto,
+  combined_column,
+  Color_Options,
 };

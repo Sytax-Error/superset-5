@@ -343,7 +343,7 @@ AUTH_TYPE = AUTH_DB
 # AUTH_ROLE_ADMIN = 'Admin'
 
 # Uncomment to setup Public role name, no authentication needed
-AUTH_ROLE_PUBLIC = None
+# AUTH_ROLE_PUBLIC = None
 
 # Will allow user self registration
 # AUTH_USER_REGISTRATION = True

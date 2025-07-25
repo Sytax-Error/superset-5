@@ -165,6 +165,11 @@ const StyledSubMenu = styled(AntdMenu.SubMenu)`
   .antd5-menu-submenu-arrow {
     top: 67%;
   }
+  .antd5-menu-submenu-title:not(:has(.anticon)) .antd5-menu-title-content {
+    color: ${({ theme }) => theme.colors.grayscale.dark1};
+    margin-left: -4px;
+  }
+
   & > .antd5-menu-submenu-title {
     padding: 0 ${({ theme }) => theme.gridUnit * 6}px 0
       ${({ theme }) => theme.gridUnit * 3}px !important;

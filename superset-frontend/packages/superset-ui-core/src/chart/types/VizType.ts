@@ -63,4 +63,6 @@ export enum VizType {
   WordCloud = 'word_cloud',
   WorldMap = 'world_map',
   BigNumberLine = 'bignumber_line',
+  DrillDown = 'drill_down',
+  HierarchyTable = 'hierarchy table',
 }

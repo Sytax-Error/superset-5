@@ -22,6 +22,8 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   addAlpha,
   css,
+  isFeatureEnabled,
+  FeatureFlag,
   JsonObject,
   styled,
   t,
@@ -395,7 +397,10 @@ const DashboardBuilder = () => {
     state => state.dashboardState.fullSizeChartId,
   );
   const filterBarOrientation = useSelector<RootState, FilterBarOrientation>(
-    ({ dashboardInfo }) => FilterBarOrientation.Horizontal,
+    ({ dashboardInfo }) =>
+      isFeatureEnabled(FeatureFlag.HorizontalFilterBar)
+        ? dashboardInfo.filterBarOrientation
+        : FilterBarOrientation.Vertical,
   );
 
   const handleChangeTab = useCallback(
@@ -571,7 +576,9 @@ const DashboardBuilder = () => {
     !dashboardFiltersOpen &&
     !editMode &&
     nativeFiltersEnabled &&
-    theme.gridUnit * 8;
+    filterBarOrientation !== FilterBarOrientation.Horizontal
+      ? 0
+      : theme.gridUnit * 8;
 
   const renderChild = useCallback(
     adjustedWidth => {

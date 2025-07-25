@@ -55,17 +55,16 @@ import {
 } from 'src/dashboard/actions/dashboardState';
 import { FAST_DEBOUNCE } from 'src/constants';
 import ErrorAlert from 'src/components/ErrorMessage/ErrorAlert';
-import { dispatchHoverAction, dispatchFocusAction } from './utils';
-import { FilterControlProps } from './types';
-import { getFormData } from '../../utils';
-import { useFilterDependencies } from './state';
-import { useFilterOutlined } from '../useFilterOutlined';
-import { useAtomValue, useSetAtom } from 'jotai';
-import { dashboardFilterSelected, onSelectionIsActiv } from 'src/views/atoms';
-import { updateDataMask } from 'src/dataMask/actions';
+import { dashboardFilterSelected } from 'src/views/atoms';
 import { filtersQuarterSorting } from 'plugins/helpingMethoads/methods';
 import { Input } from 'src/components/Input';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
+import { useFilterOutlined } from '../useFilterOutlined';
+import { useFilterDependencies } from './state';
+import { getFormData } from '../../utils';
+import { FilterControlProps } from './types';
+import { dispatchHoverAction, dispatchFocusAction } from './utils';
+import { useSetAtom } from 'jotai';
 
 // Overrides superset-ui height with min-height
 const StyledDiv = styled.div`
@@ -106,11 +105,10 @@ const FilterValue: FC<FilterControlProps> = ({
   parentRef,
   setFilterActive,
   orientation = FilterBarOrientation.Horizontal,
-  overflow = true,
+  overflow = false,
   validateStatus,
 }) => {
   const { id, targets, filterType, adhoc_filters, time_range } = filter;
-  const onSelection = useAtomValue(onSelectionIsActiv);
   const metadata = getChartMetadataRegistry().get(filterType);
   const dependencies = useFilterDependencies(id, dataMaskSelected);
   const shouldRefresh = useShouldFilterRefresh();
@@ -138,6 +136,7 @@ const FilterValue: FC<FilterControlProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(hasDataSource);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const dispatch = useDispatch();
+  const [isSortEnable, setIsSortEnable] = useState('relative');
 
   const { outlinedFilterId, lastUpdated } = useFilterOutlined();
 
@@ -145,7 +144,6 @@ const FilterValue: FC<FilterControlProps> = ({
   const { addWarningToast } = useToasts();
   const [dataLength, setDataLength] = useState<any>(0);
   const [userInput, setUserInput] = useState<any>();
-  const [isSortEnable, setIsSortEnable] = useState('relative');
   //
 
   const handleFilterLoadFinish = useCallback(() => {
