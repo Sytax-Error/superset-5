@@ -82,6 +82,8 @@ import { FilterPlugins } from 'src/constants';
 import { SupersetPluginChartBignumberLine } from 'plugins/superset-plugin-chart-bignumber-line/src';
 import { SupersetPluginDrillDownChart } from 'plugins/superset-plugin-drill-down-chart/src';
 import { SupersetPluginHierarchyTable } from 'plugins/superset-plugin-hierarchy-table/src';
+import { SupersetPluginChartPie } from 'plugins/superset-plugin-chart-pie/src';
+
 import TimeTableChartPlugin from '../TimeTable';
 
 export default class MainPreset extends Preset {
@@ -182,6 +184,9 @@ export default class MainPreset extends Preset {
         }),
         new SupersetPluginHierarchyTable().configure({
           key: VizType.HierarchyTable,
+        }),
+        new SupersetPluginChartPie().configure({
+          key: VizType.PieChart,
         }),
         new CartodiagramPlugin({
           defaultLayers: [

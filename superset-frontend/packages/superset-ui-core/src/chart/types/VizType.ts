@@ -64,5 +64,6 @@ export enum VizType {
   WorldMap = 'world_map',
   BigNumberLine = 'bignumber_line',
   DrillDown = 'drill_down',
-  HierarchyTable = 'hierarchy table',
+  HierarchyTable = 'hierarchy_table',
+  PieChart = 'pie_chart',
 }
