@@ -81,6 +81,7 @@ const BulkTagModal: FC<BulkTagModalProps> = ({
         }
         addSuccessToast(t('Tagged %s %ss', tagged.length, resourceName));
       })
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .catch(err => {
         addDangerToast(t('Failed to tag items'));
       });

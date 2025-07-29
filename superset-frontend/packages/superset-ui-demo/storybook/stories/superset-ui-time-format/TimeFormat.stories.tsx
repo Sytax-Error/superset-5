@@ -127,4 +127,5 @@ export default {
   title: 'Core Packages/@superset-ui-time-format',
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const validator = () => <TimeFormatValidator />;

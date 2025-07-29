@@ -61,6 +61,7 @@ const mount = (component: ReactElement) =>
   });
 
 // TODO: rewrite to rtl
+// eslint-disable-next-line jest/no-disabled-tests
 describe.skip('SuperChart', () => {
   const plugins = [
     new DiligentChartPlugin().configure({ key: ChartKeys.DILIGENT }),

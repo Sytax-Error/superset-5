@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -18,7 +19,7 @@
  */
 import { ReactNode } from 'react';
 import { css } from '@emotion/react';
-import { Divider, Filter, SupersetTheme, t } from '@superset-ui/core';
+import { Divider, Filter, SupersetTheme } from '@superset-ui/core';
 import { AntdCollapse } from 'src/components';
 
 export interface FiltersOutOfScopeCollapsibleProps {
@@ -81,7 +82,7 @@ export const FiltersOutOfScopeCollapsible = ({
           `
     }
   >
-    <AntdCollapse.Panel
+    {/* <AntdCollapse.Panel
       forceRender={forceRender}
       header={
         <span
@@ -95,6 +96,6 @@ export const FiltersOutOfScopeCollapsible = ({
       key="1"
     >
       {filtersOutOfScope.map(renderer)}
-    </AntdCollapse.Panel>
+    </AntdCollapse.Panel> */}
   </AntdCollapse>
 );

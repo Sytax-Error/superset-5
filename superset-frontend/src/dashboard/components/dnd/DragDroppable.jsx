@@ -26,12 +26,6 @@ import { css, styled } from '@superset-ui/core';
 
 import { componentShape } from '../../util/propShapes';
 import { dragConfig, dropConfig } from './dragDroppableConfig';
-import {
-  DROP_TOP,
-  DROP_RIGHT,
-  DROP_BOTTOM,
-  DROP_LEFT,
-} from '../../util/getDropPosition';
 
 const propTypes = {
   children: PropTypes.func,
@@ -66,7 +60,6 @@ const defaultProps = {
   style: null,
   parentComponent: null,
   disableDragDrop: false,
-  dropToChild: false,
   children() {},
   onDrop() {},
   onHover() {},
@@ -234,7 +227,7 @@ export class UnwrappedDragDroppable extends PureComponent {
         ? {
             className: cx(
               'drop-indicator',
-              dropIndicator === DROP_FORBIDDEN && 'drop-indicator--forbidden',
+              dropIndicator === 'drop-indicator--forbidden',
             ),
           }
         : null;

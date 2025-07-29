@@ -146,7 +146,7 @@ const FilterControls: FC<FilterControlsProps> = ({
     () => (
       <>
         {filtersInScope.map(renderer)}
-        {showCollapsePanel && (
+        {showCollapsePanel && !filtersOutOfScope && (
           <FiltersOutOfScopeCollapsible
             filtersOutOfScope={filtersOutOfScope}
             forceRender={hasRequiredFirst}
@@ -263,7 +263,9 @@ const FilterControls: FC<FilterControlsProps> = ({
           dropdownContent={
             overflowedFiltersInScope.length ||
             overflowedCrossFilters.length ||
-            (filtersOutOfScope.length && showCollapsePanel)
+            (filtersOutOfScope.length &&
+              !filtersOutOfScope &&
+              showCollapsePanel)
               ? () => (
                   <FiltersDropdownContent
                     overflowedCrossFilters={overflowedCrossFilters}

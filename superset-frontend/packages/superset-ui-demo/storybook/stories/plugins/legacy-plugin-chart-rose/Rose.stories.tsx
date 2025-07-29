@@ -28,6 +28,7 @@ export default {
   title: 'Legacy Chart Plugins/legacy-plugin-chart-rose',
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const basic = () => (
   <SuperChart
     chartType={VizType.Rose}

@@ -357,7 +357,6 @@ const RightMenu = ({
   const handleLogout = () => {
     localStorage.removeItem('redux');
     localStorage.clear();
-
   };
 
   const theme = useTheme();
@@ -526,7 +525,6 @@ const RightMenu = ({
               )}
               <Menu.Item key="logout" onClick={handleLogout}>
                 <a href={navbarRight.user_logout_url}>{t('Logout')}</a>
-                
               </Menu.Item>
             </Menu.ItemGroup>,
           ]}
@@ -628,6 +626,7 @@ const RightMenuWithQueryWrapper: FC<RightMenuProps> = props => {
 // Superset still has multiple entry points, and not all of them have
 // the same setup, and critically, not all of them have the QueryParamProvider.
 // This wrapper ensures the RightMenu renders regardless of the provider being present.
+// eslint-disable-next-line react-prefer-function-component/react-prefer-function-component
 class RightMenuErrorWrapper extends PureComponent<RightMenuProps> {
   state = {
     hasError: false,

@@ -35,9 +35,9 @@ const DatasourceItemContainer = styled.div`
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: ${theme.gridUnit * 6}px;
+    height: ${theme.gridUnit * 7}px;
     padding: 0 ${theme.gridUnit}px;
-
+    border: solid 1px #d6d6d6;
     // hack to make the drag preview image corners rounded
     transform: translate(0, 0);
     background-color: inherit;

@@ -787,15 +787,15 @@ function ChartList(props: ChartListProps) {
 
   return (
     <>
-      <SubMenu name={
-        <div style={{ alignItems:'center',display:'flex'}}>
-          {t('Charts')}
-          <TourGuidedashboard page="ChartList" />
-        </div>
-      } 
-      buttons={subMenuButtons}>
-
-      </SubMenu>
+      <SubMenu
+        name={
+          <div style={{ alignItems: 'center', display: 'flex' }}>
+            {t('Charts')}
+            <TourGuidedashboard page="ChartList" />
+          </div>
+        }
+        buttons={subMenuButtons}
+      />
       {sliceCurrentlyEditing && (
         <PropertiesModal
           onHide={closeChartEditModal}

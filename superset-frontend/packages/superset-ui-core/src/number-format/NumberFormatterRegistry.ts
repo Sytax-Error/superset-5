@@ -21,6 +21,11 @@ import { RegistryWithDefaultKey, OverwritePolicy } from '../models';
 import { DEFAULT_D3_FORMAT } from './D3FormatConfig';
 import createD3NumberFormatter from './factories/createD3NumberFormatter';
 import createSmartNumberFormatter from './factories/createSmartNumberFormatter';
+import createsmartnocrFormatter from './factories/createsmartnocrFormatter';
+import createsmartnolakhFormatter from './factories/createsmartnolakhFormatter';
+import createsmartNoFormatter from './factories/createsmartnoFormatter';
+import percentageNoFormatter from './factories/percentageFromatter';
+import createINRUnits from './factories/createINRUnits';
 import NumberFormats from './NumberFormats';
 import NumberFormatter from './NumberFormatter';
 
@@ -40,6 +45,17 @@ export default class NumberFormatterRegistry extends RegistryWithDefaultKey<
       NumberFormats.SMART_NUMBER,
       createSmartNumberFormatter(),
     );
+    this.registerValue(
+      NumberFormats.SMART_NUMBER_CR,
+      createsmartnocrFormatter(),
+    );
+    this.registerValue(
+      NumberFormats.SMART_NUMBER_L,
+      createsmartnolakhFormatter(),
+    );
+    this.registerValue(NumberFormats.smartNo, createsmartNoFormatter());
+    this.registerValue(NumberFormats.percentageNo, percentageNoFormatter());
+    this.registerValue(NumberFormats.INRunits, createINRUnits());
     this.registerValue(
       NumberFormats.SMART_NUMBER_SIGNED,
       createSmartNumberFormatter({ signed: true }),

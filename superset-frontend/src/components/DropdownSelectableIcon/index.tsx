@@ -146,19 +146,21 @@ export default (props: DropDownSelectableProps) => {
           onSelect={handleMenuSelect}
           selectable
         >
-          {menuItems.map(m =>
-            m.children?.length ? (
-              <SubMenu
-                title={m.label}
-                key={m.key}
-                data-test="dropdown-selectable-icon-submenu"
-              >
-                {m.children.map(s => menuItem(s.label, s.key))}
-              </SubMenu>
-            ) : (
-              menuItem(m.label, m.key, m.divider)
-            ),
-          )}
+          <div style={{ background: '#FFFFFF' }}>
+            {menuItems.map(m =>
+              m.children?.length ? (
+                <SubMenu
+                  title={m.label}
+                  key={m.key}
+                  data-test="dropdown-selectable-icon-submenu"
+                >
+                  {m.children.map(s => menuItem(s.label, s.key))}
+                </SubMenu>
+              ) : (
+                menuItem(m.label, m.key, m.divider)
+              ),
+            )}
+          </div>
         </StyledMenu>
       </>
     ),

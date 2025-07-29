@@ -86,7 +86,7 @@ const GridContent = styled.div`
       margin-top: ${theme.gridUnit * -6}px;
       margin-bottom: ${theme.gridUnit * -6}px;
     }
-      
+
     & > .empty-droptarget:last-child {
       height: ${theme.gridUnit * 24}px;
     }

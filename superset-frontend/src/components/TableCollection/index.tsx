@@ -1,3 +1,4 @@
+/* eslint-disable array-callback-return */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -263,24 +264,25 @@ export default memo(
                   sortIcon = <Icons.SortAsc />;
                 }
                 return column.hidden ? null : (
-                    <th
-                      {...column.getHeaderProps(
-                        column.canSort ? column.getSortByToggleProps() : {},
-                      )}
-                      data-test="sort-header"
-                      className={cx({
-                        [column.size || '']: column.size,
-                      })}
-                    >
-                      <span>
-                        {column.render('Header')}
-                        {column.canSort && sortIcon}
-                      </span>
-                    </th>
+                  <th
+                    {...column.getHeaderProps(
+                      column.canSort ? column.getSortByToggleProps() : {},
+                    )}
+                    data-test="sort-header"
+                    className={cx({
+                      [column.size || '']: column.size,
+                    })}
+                  >
+                    <span>
+                      {column.render('Header')}
+                      {column.canSort && sortIcon}
+                    </span>
+                  </th>
                 );
               })}
             </tr>
-        ))}
+          );
+        })}
       </thead>
       <tbody {...getTableBodyProps()}>
         {loading &&
@@ -319,8 +321,7 @@ export default memo(
               b = a;
             }
 
-            let uniqueArray = [...new Set(apiId)];
-
+            const uniqueArray = [...new Set(apiId)];
             const xyz = uniqueArray.filter(item => item === rowId);
 
             return (
@@ -386,6 +387,7 @@ export default memo(
                       const baseString = originalString.slice(0, index);
                       data.map((item: any) => {
                         if (item.id === rowId) {
+                          // eslint-disable-next-line no-param-reassign
                           item.dashboard_title = baseString;
                           handleId(item.id);
                         }

@@ -29,6 +29,7 @@ import {
   createSmartDateVerboseFormatter,
   createSmartDateDetailedFormatter,
   createMemoryFormatter,
+  createD3NumberFormatter,
 } from '@superset-ui/core';
 import { FormatLocaleDefinition } from 'd3-format';
 import { TimeLocaleDefinition } from 'd3-time-format';
@@ -83,7 +84,55 @@ export default function setupFormatters(
       createDurationFormatter({ colonNotation: true }),
     )
     .registerValue('MEMORY_DECIMAL', createMemoryFormatter({ binary: false }))
-    .registerValue('MEMORY_BINARY', createMemoryFormatter({ binary: true }));
+    .registerValue('MEMORY_BINARY', createMemoryFormatter({ binary: true }))
+    .registerValue(
+      'CURRENCY_INDIA',
+      createD3NumberFormatter({
+        locale: {
+          decimal: '.',
+          thousands: ',',
+          grouping: [3, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+          currency: ['₹', ''],
+        },
+        formatString: '$,d',
+      }),
+    )
+    .registerValue(
+      'CURRENCY_INDIA_INR',
+      createD3NumberFormatter({
+        locale: {
+          decimal: '.',
+          thousands: ',',
+          grouping: [3, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+          currency: ['Rs.', ''],
+        },
+        formatString: '$,d',
+      }),
+    )
+    .registerValue(
+      'Rounding_Number',
+      createD3NumberFormatter({
+        locale: {
+          decimal: '.',
+          thousands: '',
+          grouping: [1],
+          currency: ['', '%'],
+        },
+        formatString: '$,d',
+      }),
+    )
+    .registerValue(
+      'AtPercentage',
+      createD3NumberFormatter({
+        locale: {
+          decimal: '.',
+          thousands: '',
+          grouping: [1],
+          currency: ['', '%'],
+        },
+        formatString: '$,.2f',
+      }),
+    );
 
   const timeFormatterRegistry = getTimeFormatterRegistry();
 

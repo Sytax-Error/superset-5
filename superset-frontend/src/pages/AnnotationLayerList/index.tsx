@@ -289,13 +289,14 @@ function AnnotationLayersList({
   return (
     <>
       <SubMenu
-      name={
-        <div style={{ alignItems:'center',display:'flex'}}>
-          {t('Annotation layers')}
-          <TourGuidedashboard page="AnnotationLayerList" />
-        </div>
-      } 
-      buttons={subMenuButtons} />
+        name={
+          <div style={{ alignItems: 'center', display: 'flex' }}>
+            {t('Annotation layers')}
+            <TourGuidedashboard page="AnnotationLayerList" />
+          </div>
+        }
+        buttons={subMenuButtons}
+      />
       <AnnotationLayerModal
         addDangerToast={addDangerToast}
         layer={currentAnnotationLayer}

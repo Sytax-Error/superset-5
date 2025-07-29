@@ -25,6 +25,7 @@ let renderChart = jest.fn();
 let renderLegend = jest.fn();
 
 // TODO: rewrite to rtl
+// eslint-disable-next-line jest/no-disabled-tests
 describe.skip('WithLegend', () => {
   beforeEach(() => {
     renderChart = jest.fn(() => <div className="chart" />);

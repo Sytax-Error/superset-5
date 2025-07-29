@@ -443,6 +443,7 @@ const SliceHeaderControls = (
           formData={props.formData}
           key={MenuKeys.DrillToDetail}
           setShowModal={setDrillModalIsOpen}
+          chartId={undefined}
         />
       )}
 

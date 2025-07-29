@@ -54,6 +54,12 @@ type Props = {
     onCollapseColumnsChange: (collapse: boolean) => void;
     hiddenMetricCount: number;
     hiddenColumnCount: number;
+    newMetricSlice: DataSourcePanelColumn[];
+    totalNewMetrics: number;
+    collapseNewMetrics: boolean;
+    onCollapseNewMetricsChange: (collapse: boolean) => void;
+    showAllNewMetrics: boolean;
+    onShowAllNewMetricsChange: (showAll: boolean) => void;
   };
 };
 
@@ -150,44 +156,104 @@ const DatasourcePanelItem: FC<Props> = ({ index, style, data }) => {
   const {
     metricSlice: _metricSlice,
     columnSlice,
+    newMetricSlice,
     totalMetrics,
     totalColumns,
+    totalNewMetrics,
     width,
     showAllMetrics,
     onShowAllMetricsChange,
     showAllColumns,
     onShowAllColumnsChange,
+    showAllNewMetrics,
+    onShowAllNewMetricsChange,
     collapseMetrics,
     onCollapseMetricsChange,
     collapseColumns,
     onCollapseColumnsChange,
+    collapseNewMetrics,
+    onCollapseNewMetricsChange,
     hiddenMetricCount,
     hiddenColumnCount,
   } = data;
+
   const metricSlice = collapseMetrics ? [] : _metricSlice;
 
-  const EXTRA_LINES = collapseMetrics ? 1 : 2;
-  const isColumnSection = collapseMetrics
-    ? index >= 1
-    : index > metricSlice.length + EXTRA_LINES;
-  const HEADER_LINE = isColumnSection
-    ? metricSlice.length + EXTRA_LINES + 1
-    : 0;
-  const SUBTITLE_LINE = HEADER_LINE + 1;
-  const BOTTOM_LINE =
-    (isColumnSection ? columnSlice.length : metricSlice.length) +
-    (collapseMetrics ? HEADER_LINE : SUBTITLE_LINE) +
-    1;
-  const collapsed = isColumnSection ? collapseColumns : collapseMetrics;
-  const setCollapse = isColumnSection
-    ? onCollapseColumnsChange
-    : onCollapseMetricsChange;
-  const showAll = isColumnSection ? showAllColumns : showAllMetrics;
-  const setShowAll = isColumnSection
-    ? onShowAllColumnsChange
-    : onShowAllMetricsChange;
+  const metricCount = collapseMetrics ? 0 : metricSlice.length;
+  const columnCount = collapseColumns ? 0 : columnSlice.length;
+  const newMetricCount = collapseNewMetrics ? 0 : newMetricSlice.length;
+
+  // header + subtitle line indices
+  const headerLines = [0, metricCount + 2, metricCount + columnCount + 4];
+  const subtitleLines = [1, metricCount + 3, metricCount + columnCount + 5];
+  const bottomLines = [
+    metricCount + 2,
+    metricCount + columnCount + 4,
+    metricCount + columnCount + newMetricCount + 6,
+  ];
+
+  // Determine current section based on index
+  let currentSection = '';
+  let subtitleLine = 0;
+  let bottomLine = 0;
+
+  if (index < headerLines[1]) {
+    currentSection = 'metric';
+    subtitleLine = subtitleLines[0];
+    bottomLine = bottomLines[0];
+  } else if (index < headerLines[2]) {
+    currentSection = 'column';
+    subtitleLine = subtitleLines[1];
+    bottomLine = bottomLines[1];
+  } else {
+    currentSection = 'newMetric';
+    subtitleLine = subtitleLines[2];
+    bottomLine = bottomLines[2];
+  }
+
+  const items =
+    currentSection === 'metric'
+      ? metricSlice
+      : currentSection === 'column'
+        ? columnSlice
+        : newMetricSlice;
+
+  const totalItems =
+    currentSection === 'metric'
+      ? totalMetrics
+      : currentSection === 'column'
+        ? totalColumns
+        : totalNewMetrics;
+
+  const collapsed =
+    currentSection === 'metric'
+      ? collapseMetrics
+      : currentSection === 'column'
+        ? collapseColumns
+        : collapseNewMetrics;
+
+  const showAll =
+    currentSection === 'metric'
+      ? showAllMetrics
+      : currentSection === 'column'
+        ? showAllColumns
+        : showAllNewMetrics;
+
+  const setShowAll =
+    currentSection === 'metric'
+      ? onShowAllMetricsChange
+      : currentSection === 'column'
+        ? onShowAllColumnsChange
+        : onShowAllNewMetricsChange;
+
+  const hiddenCount =
+    currentSection === 'metric'
+      ? hiddenMetricCount
+      : currentSection === 'column'
+        ? hiddenColumnCount
+        : 0; // For newMetric
+
   const theme = useTheme();
-  const hiddenCount = isColumnSection ? hiddenColumnCount : hiddenMetricCount;
 
   return (
     <div
@@ -196,72 +262,142 @@ const DatasourcePanelItem: FC<Props> = ({ index, style, data }) => {
         padding: 0 ${theme.gridUnit * 4}px;
       `}
     >
-      {index === HEADER_LINE && (
-        <SectionHeaderButton onClick={() => setCollapse(!collapsed)}>
-          <SectionHeader>
-            {isColumnSection ? t('Columns') : t('Metrics')}
-          </SectionHeader>
-          {collapsed ? (
-            <Icons.DownOutlined iconSize="s" />
-          ) : (
-            <Icons.UpOutlined iconSize="s" />
-          )}
-        </SectionHeaderButton>
+      {index === headerLines[0] && (
+        <div
+          style={{
+            backgroundColor: '#ecf4fa',
+            padding: '2px 6px',
+            marginTop: `${theme.gridUnit * 4}px`,
+          }}
+        >
+          <SectionHeaderButton
+            onClick={() => onCollapseMetricsChange(!collapseMetrics)}
+          >
+            <SectionHeader>{t('Metrics')}</SectionHeader>
+            {collapseMetrics ? (
+              <Icons.DownOutlined iconSize="s" />
+            ) : (
+              <Icons.UpOutlined iconSize="s" />
+            )}
+          </SectionHeaderButton>
+        </div>
       )}
-      {index === SUBTITLE_LINE && !collapsed && (
+      {index === headerLines[1] && (
+        <div
+          style={{
+            backgroundColor: '#ecf4fa',
+            padding: '2px 6px',
+            marginTop: `${theme.gridUnit * 4}px`,
+          }}
+        >
+          <SectionHeaderButton
+            onClick={() => onCollapseColumnsChange(!collapseColumns)}
+          >
+            <SectionHeader>{t('Columns')}</SectionHeader>
+            {collapseColumns ? (
+              <Icons.DownOutlined iconSize="s" />
+            ) : (
+              <Icons.UpOutlined iconSize="s" />
+            )}
+          </SectionHeaderButton>
+        </div>
+      )}
+      {index === headerLines[2] && (
+        <div
+          style={{
+            backgroundColor: '#ecf4fa',
+            padding: '2px 6px',
+            marginTop: `${theme.gridUnit * 4}px`,
+          }}
+        >
+          <SectionHeaderButton
+            onClick={() => onCollapseNewMetricsChange(!collapseNewMetrics)}
+          >
+            <SectionHeader>{t('New Metrics')}</SectionHeader>
+            {collapseNewMetrics ? (
+              <Icons.DownOutlined iconSize="s" />
+            ) : (
+              <Icons.UpOutlined iconSize="s" />
+            )}
+          </SectionHeaderButton>
+        </div>
+      )}
+
+      {/* Subtitle line: show item count and hidden count */}
+      {index === subtitleLine && !collapsed && (
         <div
           css={css`
             display: flex;
             gap: ${theme.gridUnit * 2}px;
             justify-content: space-between;
             align-items: baseline;
+            margin-top: ${theme.gridUnit * 3}px;
+            background-color: #ecf4fa;
+            padding: 2px 6px;
           `}
         >
           <div
             className="field-length"
             css={css`
               flex-shrink: 0;
+              color: red;
+              font-size: ${theme.typography.sizes.xs}px !important;
             `}
           >
-            {isColumnSection
-              ? t(`Showing %s of %s`, columnSlice?.length, totalColumns)
-              : t(`Showing %s of %s`, metricSlice?.length, totalMetrics)}
+            {t(`Showing %s of %s`, items?.length ?? 0, totalItems)}
           </div>
           {hiddenCount > 0 && (
             <Box>{t(`%s ineligible item(s) are hidden`, hiddenCount)}</Box>
           )}
         </div>
       )}
-      {index > SUBTITLE_LINE && index < BOTTOM_LINE && (
-        <LabelWrapper
-          key={
-            (isColumnSection
-              ? columnSlice[index - SUBTITLE_LINE - 1].column_name
-              : metricSlice[index - SUBTITLE_LINE - 1].metric_name) +
-            String(width)
-          }
-          className="column"
+
+      {/* List item rendering */}
+      {index > subtitleLine && index < bottomLine && (
+        <div
+          style={{
+            backgroundColor: '#ecf4fa',
+            padding: '2px 6px',
+          }}
         >
-          <DatasourcePanelDragOption
-            value={
-              isColumnSection
-                ? (columnSlice[index - SUBTITLE_LINE - 1] as DndItemValue)
-                : metricSlice[index - SUBTITLE_LINE - 1]
+          <LabelWrapper
+            key={
+              ((currentSection === 'metric'
+                ? metricSlice[index - subtitleLine - 1]?.metric_name
+                : columnSlice[index - subtitleLine - 1]?.column_name) ??
+                'newMetric') + String(width)
             }
-            type={isColumnSection ? DndItemType.Column : DndItemType.Metric}
-          />
-        </LabelWrapper>
+            className="column"
+          >
+            <DatasourcePanelDragOption
+              value={
+                currentSection === 'metric'
+                  ? metricSlice[index - subtitleLine - 1]
+                  : currentSection === 'column'
+                    ? (columnSlice[index - subtitleLine - 1] as DndItemValue)
+                    : (newMetricSlice[index - subtitleLine - 1] as DndItemValue)
+              }
+              type={
+                currentSection === 'metric'
+                  ? DndItemType.Metric
+                  : DndItemType.Column
+              }
+            />
+          </LabelWrapper>
+        </div>
       )}
-      {index === BOTTOM_LINE &&
+
+      {/* Show All / Show Less Button */}
+      {index === bottomLine &&
         !collapsed &&
-        (isColumnSection
-          ? totalColumns > DEFAULT_MAX_COLUMNS_LENGTH
-          : totalMetrics > DEFAULT_MAX_METRICS_LENGTH) && (
-          <ButtonContainer>
-            <Button onClick={() => setShowAll(!showAll)}>
-              {showAll ? t('Show less...') : t('Show all...')}
-            </Button>
-          </ButtonContainer>
+        totalItems > DEFAULT_MAX_METRICS_LENGTH && (
+          <>
+            <ButtonContainer>
+              <Button onClick={() => setShowAll(!showAll)}>
+                {showAll ? t('Show less...') : t('Show all...')}
+              </Button>
+            </ButtonContainer>
+          </>
         )}
     </div>
   );

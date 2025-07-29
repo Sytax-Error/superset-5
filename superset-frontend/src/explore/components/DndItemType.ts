@@ -37,4 +37,5 @@ export enum DndItemType {
 
   // an adhoc filter option
   FilterOption = 'filterOption',
+  DatasetMetric = 'custom metercis',
 }

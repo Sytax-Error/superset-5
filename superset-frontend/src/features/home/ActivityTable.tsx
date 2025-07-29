@@ -18,7 +18,7 @@
  */
 import { useEffect, useState } from 'react';
 import { extendedDayjs } from 'src/utils/dates';
-import { styled, t , SupersetClient} from '@superset-ui/core';
+import { styled, t, SupersetClient } from '@superset-ui/core';
 import { setItem, LocalStorageKeys } from 'src/utils/localStorageHelpers';
 import { Link } from 'react-router-dom';
 import ListViewCard from 'src/components/ListViewCard';
@@ -31,6 +31,7 @@ import {
 } from 'src/views/CRUD/utils';
 import { Chart } from 'src/types/Chart';
 import Icons from 'src/components/Icons';
+import LOADING_GIF from 'src/assets/images/loading.gif';
 import SubMenu from './SubMenu';
 import EmptyState from './EmptyState';
 import { WelcomeTable } from './types';
@@ -42,7 +43,6 @@ import Dashboardimage from '../../assets/images/dashboard.png'; // import the im
 import Publicimage from '../../assets/images/publicicon.png'; // import the image
 import draftimage from '../../assets/images/draft.png'; // import the image
 import 'bootstrap/dist/css/bootstrap.css';
-import LOADING_GIF from 'src/assets/images/loading.gif';
 
 /**
  * Return result from /api/v1/log/recent_activity/
@@ -98,7 +98,7 @@ interface ActivityProps {
   };
   activeChild: string;
   setActiveChild: (arg0: string) => void;
-  activityData: ActivityData| any;
+  activityData: ActivityData | any;
   isFetchingActivityData: boolean;
   headerTitle: any;
   count: any;
@@ -186,7 +186,6 @@ export default function ActivityTable({
   user,
   isFetchingActivityData,
   headerTitle,
-  count,
 }: ActivityProps) {
   const [editedCards, setEditedCards] = useState<ActivityData[]>();
   const [isFetchingEditedCards, setIsFetchingEditedCards] = useState(false);
@@ -225,9 +224,9 @@ export default function ActivityTable({
     results.forEach((item: { status: any }) => {
       const status = item?.status;
       if (status === 'published') {
-        published++;
+        published += 1;
       } else if (status === 'draft') {
-        draft++;
+        draft += 1;
       }
     });
     setPublishedCount(published);
@@ -343,7 +342,7 @@ export default function ActivityTable({
         settotalKpiCount(totalKpiCount);
         setSchemeLoading(false);
       })
-      .catch(error => {
+      .catch(() => {
         settotalKpiCount(0);
         settotalSchemeCount(0);
       });
@@ -396,8 +395,8 @@ export default function ActivityTable({
   }
   const renderActivity = () => {
     const activities =
-    (activeChild === TableTab.Edited
-      ? editedCards
+      (activeChild === TableTab.Edited
+        ? editedCards
         : activityData[activeChild as keyof ActivityData]) ?? [];
     return activities.map((entity: ActivityObject) => {
       const url = getEntityUrl(entity);
@@ -475,23 +474,19 @@ export default function ActivityTable({
     fontWeight: 'bold', // base border style without color
   };
 
-  const renderLoader = () => {
-    return (
-      <StyledLoader>
-        <img width="20px" alt={ALT_LOADING} src={LOADING_GIF} />
-        <div style={{ fontSize: '12px' }}>{LOADING}</div>
-      </StyledLoader>
-    );
-  };
+  const renderLoader = () => (
+    <StyledLoader>
+      <img width="20px" alt={ALT_LOADING} src={LOADING_GIF} />
+      <div style={{ fontSize: '12px' }}>{LOADING}</div>
+    </StyledLoader>
+  );
 
-  const renderSmLoader = () => {
-    return (
-      <StyledLoader>
-        <img width="18px" alt={ALT_LOADING} src={LOADING_GIF} />
-        <div style={{ fontSize: '10px' }}>{LOADING}</div>
-      </StyledLoader>
-    );
-  };
+  const renderSmLoader = () => (
+    <StyledLoader>
+      <img width="18px" alt={ALT_LOADING} src={LOADING_GIF} />
+      <div style={{ fontSize: '10px' }}>{LOADING}</div>
+    </StyledLoader>
+  );
 
   return (
     <Styles>
@@ -517,7 +512,7 @@ export default function ActivityTable({
                       backgroundImage: `url(${Sectorimage})`, // replace with your image path
                       // Adjust to center vertically without cutting
                     }}
-                  ></div>
+                  />
 
                   <div
                     style={{
@@ -557,7 +552,7 @@ export default function ActivityTable({
                       backgroundImage: `url(${Ministryimage})`, // replace with your image path
                       ...customiconStyle,
                     }}
-                  ></div>
+                  />
 
                   <div
                     style={{
@@ -570,7 +565,7 @@ export default function ActivityTable({
                       renderSmLoader()
                     ) : (
                       <h4 style={{ ...customtextStyle, color: '#faa106' }}>
-                        {MinistryCount+DepartmentCount}
+                        {MinistryCount + DepartmentCount}
                       </h4>
                     )}
                     <p
@@ -597,7 +592,7 @@ export default function ActivityTable({
                       ...customiconStyle,
                       // Adjust to center vertically without cutting
                     }}
-                  ></div>
+                  />
 
                   <div
                     style={{
@@ -637,7 +632,7 @@ export default function ActivityTable({
                       ...customiconStyle,
                       // Adjust to center vertically without cutting
                     }}
-                  ></div>
+                  />
 
                   <div
                     style={{
@@ -708,7 +703,7 @@ export default function ActivityTable({
                       height: '70px', // Height for full display without cutting
                       opacity: 0.6,
                     }}
-                  ></div>
+                  />
                 </CardStyles>
 
                 <CardStyles
@@ -744,7 +739,7 @@ export default function ActivityTable({
                       opacity: 0.6,
                       // Adjust to center vertically without cutting
                     }}
-                  ></div>
+                  />
                 </CardStyles>
                 <CardStyles
                   className="draftDashboardsCard"
@@ -780,7 +775,7 @@ export default function ActivityTable({
                       opacity: 0.6,
                       // Adjust to center vertically without cutting
                     }}
-                  ></div>
+                  />
                 </CardStyles>
                 <CardStyles
                   className="totalChartsCard"
@@ -814,7 +809,7 @@ export default function ActivityTable({
                       height: '70px', // Height for full display without cutting
                       opacity: 0.6,
                     }}
-                  ></div>
+                  />
                 </CardStyles>
               </CardContainer>
             </>
@@ -836,6 +831,7 @@ export default function ActivityTable({
                     href="http://localhost:8088/users/list/"
                     target="_blank"
                     style={{ color: '#318cd5', fontWeight: 'bolder' }}
+                    rel="noreferrer"
                   >
                     1. Total Users
                   </a>
@@ -859,7 +855,7 @@ export default function ActivityTable({
                         fill-rule="evenodd"
                         d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1 1 0 0 0 0-1.42"
                         clip-rule="evenodd"
-                      ></path>
+                      />
                     </svg>
                   </SVGSpan>
 
@@ -882,13 +878,13 @@ export default function ActivityTable({
                         fill-rule="evenodd"
                         d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10A10 10 0 0 0 12 2"
                         clip-rule="evenodd"
-                      ></path>
+                      />
                       <path
                         fill="#fff"
                         fill-rule="evenodd"
                         d="m14.72 8.79-4.29 4.3-1.65-1.65a1 1 0 1 0-1.41 1.41l2.35 2.36a1 1 0 0 0 1.41 0l5-5a1 1 0 1 0-1.41-1.42"
                         clip-rule="evenodd"
-                      ></path>
+                      />
                     </svg>
                   </SVGSpan1>
                 </CardStyles>
@@ -904,6 +900,7 @@ export default function ActivityTable({
                     href="http://localhost:8088/tablemodelview/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc"
                     target="_blank"
                     style={{ color: '#096177', fontWeight: 'bolder' }}
+                    rel="noreferrer"
                   >
                     2. Connect your data
                   </a>
@@ -920,6 +917,7 @@ export default function ActivityTable({
                     href="http://localhost:8088/chart/add"
                     target="_blank"
                     style={{ color: '#096177', fontWeight: 'bolder' }}
+                    rel="noreferrer"
                   >
                     3. Create a chart
                   </a>
@@ -936,6 +934,7 @@ export default function ActivityTable({
                     href="http://localhost:8088/superset/dashboard/19/?edit=true"
                     target="_blank"
                     style={{ color: '#096177', fontWeight: 'bolder' }}
+                    rel="noreferrer"
                   >
                     4. Create a dashboard
                   </a>
@@ -952,6 +951,7 @@ export default function ActivityTable({
                     href="http://localhost:8088/profile/"
                     target="_blank"
                     style={{ color: '#096177', fontWeight: 'bolder' }}
+                    rel="noreferrer"
                   >
                     5. User Profile
                   </a>
@@ -964,14 +964,15 @@ export default function ActivityTable({
         ) : (
           <>
             <SubMenu activeChild={activeChild} tabs={tabs} />
-            {Number(activityData[activeChild as keyof ActivityData]?.length) > 0 ||
-      (activeChild === TableTab.Edited && editedCards?.length) ? (
-        <CardContainer className="recentCards">
-          {renderActivity()}
-        </CardContainer>
-      ) : (
-        <EmptyState tableName={WelcomeTable.Recents} tab={activeChild} />
-      )}
+            {Number(activityData[activeChild as keyof ActivityData]?.length) >
+              0 ||
+            (activeChild === TableTab.Edited && editedCards?.length) ? (
+              <CardContainer className="recentCards">
+                {renderActivity()}
+              </CardContainer>
+            ) : (
+              <EmptyState tableName={WelcomeTable.Recents} tab={activeChild} />
+            )}
           </>
         )
       }

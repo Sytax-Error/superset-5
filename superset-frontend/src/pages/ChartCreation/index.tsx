@@ -186,6 +186,7 @@ const StyledStepDescription = styled.div`
   `}
 `;
 
+// eslint-disable-next-line react-prefer-function-component/react-prefer-function-component
 export class ChartCreation extends PureComponent<
   ChartCreationProps,
   ChartCreationState

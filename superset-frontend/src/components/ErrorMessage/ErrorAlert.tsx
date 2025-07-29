@@ -49,7 +49,6 @@ const ErrorAlert: React.FC<ErrorAlertProps> = ({
   compact = false,
   children,
   closable = true,
-  showIcon = true,
   className,
 }) => {
   const [isDescriptionVisible, setIsDescriptionVisible] = useState(

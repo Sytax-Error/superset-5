@@ -128,7 +128,13 @@ test('calls the getEdited batch call when edited tab is clicked', async () => {
   expect(editedButton).toBeInTheDocument();
   userEvent.click(editedButton);
   expect(mockSetActiveChild).toHaveBeenCalledWith(TableTab.Edited);
-  rerender(<ActivityTable {...activityEditedTabProps} />);
+  rerender(
+    <ActivityTable
+      headerTitle={undefined}
+      count={undefined}
+      {...activityEditedTabProps}
+    />,
+  );
   // simulate the render after getEditedObjects has been called
   await waitFor(() => {
     expect(screen.getByText(/chartychart/i)).toBeInTheDocument();

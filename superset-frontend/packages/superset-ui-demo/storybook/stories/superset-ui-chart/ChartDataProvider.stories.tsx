@@ -59,6 +59,7 @@ export default {
   decorators: [],
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const dataProvider = ({
   host,
   visType,

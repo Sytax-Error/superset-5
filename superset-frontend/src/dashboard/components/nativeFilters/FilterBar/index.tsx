@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -159,7 +160,7 @@ const FilterBar: FC<FiltersBarProps> = ({
     RootState,
     UserWithPermissionsAndRoles
   >(state => state.user);
-
+  const [onselectionfilter, setOnselectionfilter] = useState<boolean>();
   const [filtersInScope] = useSelectFiltersInScope(nativeFilterValues);
 
   const dataMaskSelectedRef = useRef(dataMaskSelected);
@@ -197,6 +198,10 @@ const FilterBar: FC<FiltersBarProps> = ({
         if (!previousFilter) {
           return;
         }
+        const isOnselectionfilterSelected =
+          currentFilter.controlValues?.onselectionfilter;
+        setOnselectionfilter(isOnselectionfilterSelected);
+
         const currentType = currentFilter.filterType;
         const currentTargets = currentFilter.targets;
         const currentDataMask = currentFilter.defaultDataMask;
@@ -276,17 +281,21 @@ const FilterBar: FC<FiltersBarProps> = ({
   const isInitialized = useInitialization();
 
   const actions = useMemo(
-    () => (
-      <ActionButtons
-        filterBarOrientation={orientation}
-        width={verticalConfig?.width}
-        onApply={handleApply}
-        onClearAll={handleClearAll}
-        dataMaskSelected={dataMaskSelected}
-        dataMaskApplied={dataMaskApplied}
-        isApplyDisabled={isApplyDisabled}
-      />
-    ),
+    () =>
+      // for filter onselect functionality on dashboard filter
+      onselectionfilter ? (
+        <>{handleApply()}</>
+      ) : (
+        <ActionButtons
+          filterBarOrientation={orientation}
+          width={verticalConfig?.width}
+          onApply={handleApply}
+          onClearAll={handleClearAll}
+          dataMaskSelected={dataMaskSelected}
+          dataMaskApplied={dataMaskApplied}
+          isApplyDisabled={isApplyDisabled}
+        />
+      ),
     [
       orientation,
       verticalConfig?.width,
@@ -295,20 +304,23 @@ const FilterBar: FC<FiltersBarProps> = ({
       dataMaskSelected,
       dataMaskAppliedText,
       isApplyDisabled,
+      onselectionfilter,
     ],
   );
 
   const filterBarComponent =
     orientation === FilterBarOrientation.Horizontal ? (
-      <Horizontal
-        actions={actions}
-        canEdit={canEdit}
-        dashboardId={dashboardId}
-        dataMaskSelected={dataMaskSelected}
-        filterValues={filterValues}
-        isInitialized={isInitialized}
-        onSelectionChange={handleFilterSelectionChange}
-      />
+      <>
+        <Horizontal
+          actions={actions}
+          canEdit={canEdit}
+          dashboardId={dashboardId}
+          dataMaskSelected={dataMaskSelected}
+          filterValues={filterValues}
+          isInitialized={isInitialized}
+          onSelectionChange={handleFilterSelectionChange}
+        />
+      </>
     ) : verticalConfig ? (
       <Vertical
         actions={actions}

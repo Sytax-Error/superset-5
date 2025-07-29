@@ -328,7 +328,6 @@ export const LayerConfigsPopoverContent: FC<
         });
         setGeoStylerData(gsData);
       } catch {
-        console.warn('Could not read geostyler data');
         setGeoStylerData(undefined);
       }
     };

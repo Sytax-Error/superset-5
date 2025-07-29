@@ -1104,12 +1104,16 @@ const FiltersConfigForm = (
                         'sortAscending',
                       ]}
                       initialValue={sort}
-                      label={<StyledLabel>{t('Sort type')}</StyledLabel>}
+                      label={
+                        <StyledLabel>
+                          {t('Sort type (nth number controls)')}
+                        </StyledLabel>
+                      }
                     >
                       <Radio.GroupWrapper
                         options={[
-                          { value: true, label: t('Sort ascending') },
-                          { value: false, label: t('Sort descending') },
+                          { value: true, label: t('Top nth sorting') },
+                          { value: false, label: t('Bottom nth sorting') },
                         ]}
                         onChange={value => {
                           onSortChanged(value.target.value);

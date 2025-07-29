@@ -108,7 +108,7 @@ const DeckMulti = (props: DeckMultiProps) => {
   }, []);
 
   const loadLayers = useCallback(
-    (formData: QueryFormData, payload: JsonObject, viewport?: Viewport) => {
+    (formData: QueryFormData, payload: JsonObject) => {
       setViewport(getAdjustedViewport());
       setSubSlicesLayers({});
       payload.data.slices.forEach(

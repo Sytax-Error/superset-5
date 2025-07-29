@@ -17,7 +17,7 @@
  * under the License.
  */
 import { useEffect, useMemo, useState } from 'react';
-import {styled, t } from '@superset-ui/core';
+import { styled, t } from '@superset-ui/core';
 import { filter } from 'lodash';
 import {
   useChartEditModal,
@@ -34,11 +34,7 @@ import { useHistory } from 'react-router-dom';
 import { Filter, TableTab } from 'src/views/CRUD/types';
 import PropertiesModal from 'src/explore/components/PropertiesModal';
 import { User } from 'src/types/bootstrapTypes';
-import {
-  CardContainer,
-  getFilterValues,
-  PAGE_SIZE,
-} from 'src/views/CRUD/utils';
+import { getFilterValues, PAGE_SIZE } from 'src/views/CRUD/utils';
 import { LoadingCards } from 'src/pages/Home';
 import ChartCard from 'src/features/charts/ChartCard';
 import Chart from 'src/types/Chart';
@@ -227,26 +223,24 @@ function ChartTable({
         {charts?.length ? (
           // <CardContainer showThumbnails={showThumbnails}>
           <div className="recentCards">
-            {charts.map(e => {
-              return (
-                <ChartCard
-                  key={`${e.id}`}
-                  openChartEditModal={openChartEditModal}
-                  chartFilter={activeTab}
-                  chart={e}
-                  userId={user?.userId}
-                  hasPerm={hasPerm}
-                  showThumbnails={showThumbnails}
-                  bulkSelectEnabled={bulkSelectEnabled}
-                  refreshData={refreshData}
-                  addDangerToast={addDangerToast}
-                  addSuccessToast={addSuccessToast}
-                  favoriteStatus={favoriteStatus[e.id]}
-                  saveFavoriteStatus={saveFavoriteStatus}
-                  handleBulkChartExport={handleBulkChartExport}
-                />
-              );
-            })}
+            {charts.map(e => (
+              <ChartCard
+                key={`${e.id}`}
+                openChartEditModal={openChartEditModal}
+                chartFilter={activeTab}
+                chart={e}
+                userId={user?.userId}
+                hasPerm={hasPerm}
+                showThumbnails={showThumbnails}
+                bulkSelectEnabled={bulkSelectEnabled}
+                refreshData={refreshData}
+                addDangerToast={addDangerToast}
+                addSuccessToast={addSuccessToast}
+                favoriteStatus={favoriteStatus[e.id]}
+                saveFavoriteStatus={saveFavoriteStatus}
+                handleBulkChartExport={handleBulkChartExport}
+              />
+            ))}
           </div>
         ) : (
           // </CardContainer>

@@ -89,20 +89,11 @@ export const groupByLocationGenericX = (
         const labelMap: string[] = queryData.label_map?.[k];
 
         if (!labelMap) {
-          console.log(
-            'Cannot extract location from queryData. label_map not defined',
-          );
           return;
         }
 
         const geojsonCols = getGeojsonColumns(labelMap);
 
-        if (geojsonCols.length > 1) {
-          // TODO what should we do, if there is more than one geom column?
-          console.log(
-            'More than one geometry column detected. Using first found.',
-          );
-        }
         const location = labelMap[geojsonCols[0]];
         const filter = geojsonCols.length ? [geojsonCols[0]] : [];
         const leftOverKey = createColumnName(labelMap, filter);

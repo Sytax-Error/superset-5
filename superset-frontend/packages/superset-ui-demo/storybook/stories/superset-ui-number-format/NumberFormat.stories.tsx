@@ -135,4 +135,5 @@ export default {
   title: 'Core Packages/@superset-ui-number-format',
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const validator = () => <NumberFormatValidator />;

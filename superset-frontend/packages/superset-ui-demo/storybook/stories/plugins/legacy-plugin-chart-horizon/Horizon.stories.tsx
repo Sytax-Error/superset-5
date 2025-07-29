@@ -27,6 +27,7 @@ export default {
   title: 'Legacy Chart Plugins/legacy-plugin-chart-horizon',
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const basic = () => (
   <SuperChart
     chartType={VizType.Horizon}

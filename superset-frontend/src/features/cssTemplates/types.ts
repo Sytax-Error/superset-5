@@ -20,8 +20,8 @@ export type TemplateObject = {
   id?: number;
   changed_on_delta_humanized?: string;
   created_on?: string;
-  changed_by?: Owner;
-  created_by?: Owner;
+  changed_by?: any;
+  created_by?: any;
   css?: string;
   template_name: string;
 };

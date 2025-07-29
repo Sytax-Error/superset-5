@@ -71,6 +71,10 @@
     "./plugins/*/src/**/*",
     "./plugins/*/types/**/*",
     "./packages/*/test/**/*",
-    "./plugins/*/test/**/*"
+    "./plugins/*/test/**/*",
+    "customComponents/**/*",
+    "plugins/helpingMethoads/**/*",
+    "plugins/**/*"
+
   ]
 }

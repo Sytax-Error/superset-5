@@ -50,6 +50,7 @@ import {
   StyledColumnOption,
 } from 'src/explore/components/optionRenderers';
 import { getColumnKeywords } from 'src/explore/controlUtils/getColumnKeywords';
+import { marticsTypes } from '../../../../../../plugins/helpingMethoads/methods';
 
 const propTypes = {
   onChange: PropTypes.func.isRequired,
@@ -307,6 +308,10 @@ export default class AdhocMetricEditPopover extends PureComponent {
     const { adhocMetric, savedMetric } = this.state;
     const keywords = sqlKeywords.concat(getColumnKeywords(columns));
 
+    const metricsValues = columns.filter(col =>
+      marticsTypes.includes(col.type),
+    );
+
     const columnValue =
       (adhocMetric.column && adhocMetric.column.column_name) ||
       adhocMetric.inferSqlExpressionColumn();
@@ -314,7 +319,7 @@ export default class AdhocMetricEditPopover extends PureComponent {
     // autofocus on column if there's no value in column; otherwise autofocus on aggregate
     const columnSelectProps = {
       ariaLabel: t('Select column'),
-      placeholder: t('%s column(s)', columns.length),
+      placeholder: t('%s column(s)', metricsValues.length),
       value: columnValue,
       onChange: this.onColumnChange,
       allowClear: true,
@@ -439,7 +444,7 @@ export default class AdhocMetricEditPopover extends PureComponent {
           >
             <FormItem label={t('column')}>
               <Select
-                options={columns.map(column => ({
+                options={metricsValues.map(column => ({
                   value: column.column_name,
                   label: column.verbose_name || column.column_name,
                   key: column.id,

@@ -181,11 +181,11 @@ export const OlChartMap = (props: OlChartMapProps) => {
       // stay on top, though.
       const createdLayersPromises = configs.map(createLayer);
       const createdLayers = await Promise.allSettled(createdLayersPromises);
-      createdLayers.forEach((createdLayer, idx) => {
+      createdLayers.forEach(createdLayer => {
         if (createdLayer.status === 'fulfilled' && createdLayer.value) {
           olMap.getLayers().insertAt(0, createdLayer.value);
         } else {
-          console.warn(`Layer could not be created: ${configs[idx]}`);
+          /* empty */
         }
       });
     };

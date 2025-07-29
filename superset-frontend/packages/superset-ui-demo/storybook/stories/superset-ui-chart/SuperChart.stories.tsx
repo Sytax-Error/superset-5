@@ -1,3 +1,5 @@
+/* eslint-disable storybook/no-redundant-story-name */
+/* eslint-disable storybook/prefer-pascal-case */
 /*
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file

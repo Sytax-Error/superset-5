@@ -20,7 +20,12 @@ import {
   columns,
   metrics,
 } from 'src/explore/components/DatasourcePanel/fixtures';
-import { fireEvent, render, within } from 'spec/helpers/testing-library';
+import {
+  fireEvent,
+  Matcher,
+  render,
+  within,
+} from 'spec/helpers/testing-library';
 import DatasourcePanelItem from './DatasourcePanelItem';
 
 const mockData = {
@@ -39,7 +44,7 @@ const mockData = {
   onCollapseColumnsChange: jest.fn(),
   hiddenMetricCount: 0,
   hiddenColumnCount: 0,
-};
+} as any;
 
 test('renders each item accordingly', () => {
   const { getByText, getByTestId, rerender, container } = render(
@@ -54,21 +59,23 @@ test('renders each item accordingly', () => {
       `Showing ${mockData.metricSlice.length} of ${mockData.totalMetrics}`,
     ),
   ).toBeInTheDocument();
-  mockData.metricSlice.forEach((metric, metricIndex) => {
-    rerender(
-      <DatasourcePanelItem
-        index={metricIndex + 2}
-        data={mockData}
-        style={{}}
-      />,
-    );
-    expect(getByTestId('DatasourcePanelDragOption')).toBeInTheDocument();
-    expect(
-      within(getByTestId('DatasourcePanelDragOption')).getByText(
-        metric.metric_name,
-      ),
-    ).toBeInTheDocument();
-  });
+  mockData.metricSlice.forEach(
+    (metric: { metric_name: Matcher }, metricIndex: number) => {
+      rerender(
+        <DatasourcePanelItem
+          index={metricIndex + 2}
+          data={mockData}
+          style={{}}
+        />,
+      );
+      expect(getByTestId('DatasourcePanelDragOption')).toBeInTheDocument();
+      expect(
+        within(getByTestId('DatasourcePanelDragOption')).getByText(
+          metric.metric_name,
+        ),
+      ).toBeInTheDocument();
+    },
+  );
   rerender(
     <DatasourcePanelItem
       index={2 + mockData.metricSlice.length}
@@ -99,21 +106,23 @@ test('renders each item accordingly', () => {
       `Showing ${mockData.columnSlice.length} of ${mockData.totalColumns}`,
     ),
   ).toBeInTheDocument();
-  mockData.columnSlice.forEach((column, columnIndex) => {
-    rerender(
-      <DatasourcePanelItem
-        index={startIndexOfColumnSection + columnIndex + 2}
-        data={mockData}
-        style={{}}
-      />,
-    );
-    expect(getByTestId('DatasourcePanelDragOption')).toBeInTheDocument();
-    expect(
-      within(getByTestId('DatasourcePanelDragOption')).getByText(
-        column.column_name,
-      ),
-    ).toBeInTheDocument();
-  });
+  mockData.columnSlice.forEach(
+    (column: { column_name: Matcher }, columnIndex: any) => {
+      rerender(
+        <DatasourcePanelItem
+          index={startIndexOfColumnSection + columnIndex + 2}
+          data={mockData}
+          style={{}}
+        />,
+      );
+      expect(getByTestId('DatasourcePanelDragOption')).toBeInTheDocument();
+      expect(
+        within(getByTestId('DatasourcePanelDragOption')).getByText(
+          column.column_name,
+        ),
+      ).toBeInTheDocument();
+    },
+  );
 });
 
 test('can collapse metrics and columns', () => {

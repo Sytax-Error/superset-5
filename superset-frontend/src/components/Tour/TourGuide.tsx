@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+/* eslint-disable no-param-reassign */
+/* eslint-disable react/button-has-type */
+import { useState, useEffect, useCallback, useRef } from 'react';
 import introJs from 'intro.js';
 import 'intro.js/introjs.css';
 import { styled } from '@superset-ui/core';
 import { useSelector } from 'react-redux';
 import { UserWithPermissionsAndRoles } from 'src/types/bootstrapTypes';
-import getBootstrapData from 'src/utils/getBootstrapData';
-import { Modal, Button } from "antd"; // Using Ant Design for modal
 
 interface Chart {
   chartId: string; // or any other appropriate type instead of 'any'
@@ -26,9 +26,8 @@ interface TourGuideProps {
   page: string; // 'page' is a string that will determine the current page
 }
 
-
 const TourGuideButtonsWrapper = styled.div`
-${({ theme }) => `
+  ${({ theme }) => `
   display: flex;
   gap: ${theme.gridUnit * 2}px;
   flex-wrap: nowrap;
@@ -149,7 +148,7 @@ const TourModalSaveButton = styled.button`
   border-radius: 5px;
   cursor: pointer;
   margin-top: 20px;
-  margin-right:10px;
+  margin-right: 10px;
 `;
 
 const TourModalFooter = styled.div`
@@ -195,13 +194,14 @@ const TextArea = styled.textarea`
   border: 1px solid #ccc;
   border-radius: 5px;
   resize: none; /* Prevent manual resizing */
-  transition: border-color 0.3s ease, min-height 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    min-height 0.3s ease;
   overflow: hidden;
 
   &:focus {
     border-color: #007bff;
     min-height: 200px; /* Expand when focused */
-
   }
 `;
 
@@ -218,8 +218,7 @@ const ChartContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
-  align-items:center;
-
+  align-items: center;
 `;
 
 // Styled component for the main container of the dashboard description
@@ -229,13 +228,8 @@ const DashboardDescriptionWrapper = styled.div`
   align-items: flex-start;
   flex-direction: column;
 `;
-const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
-  // const TOUR_STORAGE_KEY = `tour_completed_${page}`;
-  // // const TOUR_DETAILS_KEY = `tour_details_${page}`;
-
-  const [isTourCompleted, setIsTourCompleted] = useState<boolean>(
-    false,
-  );
+const TourGuide: React.FC<TourGuideProps> = () => {
+  const [isTourCompleted, setIsTourCompleted] = useState<boolean>(false);
   const [dynamicTourSteps, setDynamicTourSteps] = useState<any[]>([]);
   const [tourDetails, setTourDetails] = useState<any>({
     chartData: [],
@@ -243,7 +237,8 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
 
   const [dashboardDesc, setDashboardDesc] = useState<string>('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isDashboardInfoModalOpen, setIsDashboardInfoModalOpen] = useState(false); // New state for dashboard info modal
+  const [isDashboardInfoModalOpen, setIsDashboardInfoModalOpen] =
+    useState(false); // New state for dashboard info modal
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const user: UserWithPermissionsAndRoles = useSelector<
@@ -258,15 +253,13 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
   const dashboardName = useSelector<any>(
     ({ dashboardInfo }: any) => `${dashboardInfo?.dashboard_title}`,
   );
-  // const editMode = useSelector<any>(
-  //   state => state.dashboardState.editMode,
-  // );
+
   const canEdit = useSelector<any>(
     ({ dashboardInfo }: any) => dashboardInfo.dash_edit_perm,
   );
 
-  const waitForChartElements = (): Promise<NodeList> => {
-    return new Promise(resolve => {
+  const waitForChartElements = (): Promise<NodeList> =>
+    new Promise(resolve => {
       const checkElements = () => {
         const chartElements = document.querySelectorAll(
           '[data-test="dashboard-component-chart-holder"]',
@@ -279,57 +272,47 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
       };
       checkElements();
     });
-  };
 
   const fetchTourData = async (): Promise<void> => {
     setIsLoading(true); // Set loading to true when starting to fetch data
-    // // const bootstrapData = JSON.parse(bootstrapDataString);
-    // const bootstrapData = getBootstrapData();
-    // const hasSeenTour = bootstrapData.user;
-
     setIsLoading(false); // Set loading to false after fetching is complete
 
     let apiData: DashboardData | null = null;
     try {
-      const response = await fetch(`http://10.23.124.233:9696/viewTooltipRecord?username=${user?.username}&dashboardId=${dashboardId}`); // Replace with your actual API endpoint
-      // console.log('response', response)
+      const response = await fetch(
+        `http://10.23.124.233:9696/viewTooltipRecord?username=${user?.username}&dashboardId=${dashboardId}`,
+      );
       if (!response.ok) {
         throw new Error(
-          `Failed to fetch API data. Status: ${response.status}, Message: ${response.statusText}`
+          `Failed to fetch API data. Status: ${response.status}, Message: ${response.statusText}`,
         );
       }
 
       apiData = await response.json();
-
-      console.log('API Data fetched successfully:', apiData);
     } catch (apiError) {
-      console.log('Error fetching API data:', apiError);
+      /* empty */
     }
     if (!apiData) {
-      console.log('Using fallback data as API fetch failed.');
       setTourDetails({ dashboardName: '', dashboardId: '', chartData: [] }); // Reset tour details
       setDashboardDesc(''); // Reset the description
 
       return; // Exit early if API fetch fails
     }
-    // console.log('API Datassssss:', apiData,dashboardId, apiData.dashboardId);
 
     if (
       dashboardName === apiData.dashboardName &&
       dashboardId === apiData.dashboardId
     ) {
-      // console.log('Dashboard name and ID match with dummy data!');
       setDashboardDesc(apiData.dashboardDesc);
       const chartElements = await waitForChartElements();
 
       const updatedCharts = Array.from(chartElements).map(
         (chart: any, index) => {
-          const chartIdMatch = chart.className.match(/dashboard-chart-id-(\d+)/);
+          const chartIdMatch = chart.className.match(
+            /dashboard-chart-id-(\d+)/,
+          );
           const chartId = chartIdMatch ? chartIdMatch[1] : `chart_${index}`;
-
-          // const chartId = chart.id || `chart_${index}`;
-
-          const matchingChart = apiData.chartData.find(
+          const matchingChart = apiData?.chartData?.find(
             dummyChart => dummyChart.chartId === chartId,
           );
           const chartTitleElement = chart.querySelector(
@@ -340,13 +323,10 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
           return {
             chartId,
             chartName: chartTitle,
-            descTooltip:
-              matchingChart?.descTooltip,
+            descTooltip: matchingChart?.descTooltip,
           };
         },
       );
-
-      // console.log('Updated Charts:', updatedCharts);
 
       // Update tour details with the matching charts and descriptions
       setTourDetails({
@@ -354,8 +334,6 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
         chartData: updatedCharts,
       });
     } else {
-      console.log('Dashboard name or ID does not match with dummy data.');
-      // setTourDetails(dummyData);
       setDashboardDesc(''); // Reset description or leave it unchanged based on your logic
     }
     // setTourDetails(dummyData);
@@ -373,26 +351,10 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
           steps.push({
             element: chart,
             intro: tourDetails.chartData[index]?.descTooltip,
-            position: 'right'
-
+            position: 'right',
           });
         }
       });
-    }
-
-    // Fallback to default steps if no custom tour data exists
-    if (steps.length === 0) {
-      // chartElements.forEach((chart, index) => {
-      //   const chartTitleElement = chart.querySelector(
-      //     '[data-test="editable-title-input"]',
-      //   ) as HTMLElement;
-      //   const chartTitle = chartTitleElement?.innerText || `Chart ${index + 1}`;
-      //   steps.push({
-      //     element: chart,
-      //     intro: `This is the default description for ${chartTitle}.`,
-      //     position:'right'
-      //   });
-      // });
     }
 
     setDynamicTourSteps(steps);
@@ -402,6 +364,7 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
     rebuildTourSteps();
 
     if (dynamicTourSteps.length === 0) {
+      // eslint-disable-next-line no-alert
       alert('No steps available for the tour!');
       return;
     }
@@ -420,19 +383,7 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
     tour.start();
   };
 
-  // const handleRestartTour = () => {
-  //   localStorage.removeItem(TOUR_STORAGE_KEY);
-  //   setIsTourCompleted(false);
-  //   startTour();
-  // };
-
   const handleDetailChange = (index: number, value: string) => {
-    // const updatedDetails = { ...tourDetails, [index]: { ...tourDetails[index], desc: value } };
-    // setTourDetails(updatedDetails);
-    // const updatedCharts = [...tourDetails.chartData];
-    // if (updatedCharts[index]) {
-    //   updatedCharts[index].desc = value; // Update the description for the specific chart
-    // }
     const updatedChartData: any[] = [...tourDetails.chartData];
     updatedChartData[index] = {
       ...updatedChartData[index],
@@ -447,39 +398,36 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const minHeight = 100; // Default height when not focused
   const maxHeight = 500; // Max height before scroll
-  const [isExpanded, setIsExpanded] = useState(false);
   const chartRefs = useRef<(HTMLTextAreaElement | null)[]>([]); // Store refs for charts
 
-
   const handleFocus = (textArea: HTMLTextAreaElement | null) => {
-    setIsExpanded(true);
     if (textArea) {
       textArea.style.height = `${maxHeight}px`;
-      textArea.style.width = "100%"; // Expand width to match modal
-      textArea.style.transition = "width 0.3s ease-in-out, height 0.3s ease-in-out";
-      textArea.scrollIntoView({ behavior: "smooth", block: "center" });
+      textArea.style.width = '100%'; // Expand width to match modal
+      textArea.style.transition =
+        'width 0.3s ease-in-out, height 0.3s ease-in-out';
+      textArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    };
+  };
 
   const handleInput = (textArea: HTMLTextAreaElement | null) => {
     if (textArea) {
       const newHeight = textArea.scrollHeight;
       if (newHeight > maxHeight) {
         textArea.style.height = `${maxHeight}px`;
-        textArea.style.overflowY = "auto";
+        textArea.style.overflowY = 'auto';
       } else {
         textArea.style.height = `${newHeight}px`;
-        textArea.style.overflowY = "hidden";
+        textArea.style.overflowY = 'hidden';
       }
     }
   };
 
   const handleBlur = (textArea: HTMLTextAreaElement | null) => {
-    setIsExpanded(false);
     if (textArea) {
       textArea.style.height = `${minHeight}px`;
-      textArea.style.width = "80%"; // Adjust width when unfocused
-      textArea.style.overflowY = "hidden";
+      textArea.style.width = '80%'; // Adjust width when unfocused
+      textArea.style.overflowY = 'hidden';
     }
   };
 
@@ -488,32 +436,24 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
       '[data-test="dashboard-component-chart-holder"]',
     );
 
-
     return (
       <>
         <DashboardDescriptionWrapper>
           <Label>Dashboard:</Label>
           <TextArea
-
-            ref={textAreaRef} 
-
+            ref={textAreaRef}
             value={dashboardDesc}
-            onChange={e => {setDashboardDesc(e.target.value);
+            onChange={e => {
+              setDashboardDesc(e.target.value);
               handleInput(textAreaRef.current);
-
             }}
             onFocus={() => handleFocus(textAreaRef.current)}
             onBlur={() => handleBlur(textAreaRef.current)}
-
             placeholder="Add dashboard description here..."
           />
         </DashboardDescriptionWrapper>
         <ChartContainer>
           {Array.from(chartElements).map((_, index) => {
-            // const chartTitle =
-            //   document.querySelectorAll('[data-test="dashboard-component-chart-holder"]')[index].querySelector(
-            //     '[data-test="editable-title-input"]'
-            //   )?.innerText || `Chart ${index + 1}`;
             const chartTitleElement = chartElements[index].querySelector(
               '[data-test="editable-title-input"]',
             ) as HTMLElement;
@@ -523,11 +463,14 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
               <ChartWrapper key={index}>
                 <Label>{chartTitle}:</Label>
                 <TextArea
+                  // eslint-disable-next-line no-return-assign
                   ref={el => (chartRefs.current[index] = el)}
                   onFocus={() => handleFocus(chartRefs.current[index])}
                   onBlur={() => handleBlur(chartRefs.current[index])}
                   value={tourDetails.chartData[index]?.descTooltip || ''}
-                  onChange={e =>{ handleDetailChange(index, e.target.value),  handleInput(chartRefs.current[index]);
+                  onChange={e => {
+                    handleDetailChange(index, e.target.value);
+                    handleInput(chartRefs.current[index]);
                   }}
                   placeholder={`Add description for ${chartTitle}`}
                 />
@@ -554,23 +497,19 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
   };
 
   const saveTourDetails = async () => {
-    // if (!dashboardDesc.trim() || Object.values(tourDetails).some((detail) => !detail.DESC.trim())) {
-    //   alert('Please fill in all descriptions or use the default tour.');
-    //   return;
-    // }
-
-    const chartElements = document.querySelectorAll('[data-test="dashboard-component-chart-holder"]',);
+    const chartElements = document.querySelectorAll(
+      '[data-test="dashboard-component-chart-holder"]',
+    );
     const chartDetails = Array.from(chartElements).map((chart, index) => {
       const chartTitleElement = chart.querySelector(
         '[data-test="editable-title-input"]',
       ) as HTMLElement;
-      console.log('chartTitleElement', chartTitleElement)
       const chartTitle = chartTitleElement?.innerText || `Chart ${index + 1}`;
       // const chartId = chart.id || `chart_${index}`;
       const chartIdMatch = chart.className.match(/dashboard-chart-id-(\d+)/);
       const chartId = chartIdMatch ? chartIdMatch[1] : `chart_${index}`;
       return {
-        chartId: chartId,
+        chartId,
         chartName: chartTitle,
         descTooltip: tourDetails.chartData[index]?.descTooltip || '',
       };
@@ -585,18 +524,7 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
       email: user?.email,
     };
 
-    // console.log('paylaod', JSON.stringify(payload));
-    // SupersetClient.post({
-    //   endpoint: `/api/v1/dataset/duplicate`,
-    //   jsonPayload: {
-    //     base_model_id: datasetCurrentlyDuplicating?.id,
-    //     table_name: newDatasetName,
-    //   },
-    // const response = await SupersetClient.get({ endpoint }); // Await the SupersetClient call
-
     try {
-      console.log('API request sent');
-
       const response = await fetch('http://10.23.124.233:9696/pragyanTooltip', {
         method: 'POST',
         headers: {
@@ -605,27 +533,22 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
         body: JSON.stringify(payload),
       });
 
-      console.log('Response status:', response);
-
       // Parse response
       if (response.ok) {
         const rawResponse = await response.text();
-        console.log('Raw API Response:', rawResponse);
 
         if (rawResponse === 'Success') {
           // console.log('Tour details saved successfully!');
           showSuccessModal();
           setIsModalOpen(false);
-          fetchTourData()
+          fetchTourData();
         } else {
-          console.error('Unexpected response:', rawResponse);
           showErrorModal('Unexpected response from the server.');
         }
       } else {
         showErrorModal(`API request failed with status: ${response.status}`);
       }
     } catch (error) {
-      console.error('Error occurred inside try block:', error);
       showErrorModal('Error occurred while saving tour details.');
     }
   };
@@ -645,26 +568,27 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
           <div>Loading tour data...</div>
           {isTourCompleted && <p>Tour is completed!</p>}
         </>
-
       ) : (
         <>
           <TourGuideButtonsWrapper>
-            <button onClick={() => 
-              {
-              if (!dashboardDesc) {
-              alert('No steps available for the tour!');
-              return;
-              }
-              setIsDashboardInfoModalOpen(true)             
-              }}>
+            <button
+              onClick={() => {
+                if (!dashboardDesc) {
+                  // eslint-disable-next-line no-alert
+                  alert('No steps available for the tour!');
+                  return;
+                }
+                setIsDashboardInfoModalOpen(true);
+              }}
+            >
               Dashboard Info
             </button>
             <button onClick={startTour}>Start Tour</button>
-            {canEdit &&
+            {canEdit && (
               <button onClick={() => setIsModalOpen(true)}>
                 Edit Tour Details
               </button>
-            }
+            )}
             {/* If any button is hidden, replace it with ellipsis */}
             <span className="ellipsis">...</span>
           </TourGuideButtonsWrapper>
@@ -688,21 +612,22 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
               <ModalContent>
                 <CloseButton
                   onClick={() => {
-                    setIsModalOpen(false), fetchTourData();
+                    setIsModalOpen(false);
+                    fetchTourData();
                   }}
                 >
                   &times;
                 </CloseButton>
                 <ModalHeader>Tour Details</ModalHeader>
-                <ModalContent1>
-
-                {renderTourInputs()}
-                </ModalContent1>
+                <ModalContent1>{renderTourInputs()}</ModalContent1>
 
                 <TourModalFooter>
-                  <TourModalSaveButton  onClick={() => {
-                    setIsModalOpen(false), fetchTourData();
-                  }}>
+                  <TourModalSaveButton
+                    onClick={() => {
+                      setIsModalOpen(false);
+                      fetchTourData();
+                    }}
+                  >
                     Cancel Tour Details
                   </TourModalSaveButton>
                   <TourModalSaveButton onClick={saveTourDetails}>
@@ -712,7 +637,7 @@ const TourGuide: React.FC<TourGuideProps> = ({ page }) => {
               </ModalContent>
             </ModalOverlay>
           )}
-          
+
           {/* Success Modal */}
           {isSuccessModalOpen && (
             <ModalError>

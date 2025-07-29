@@ -30,6 +30,7 @@ const {
   defaultToFirstItem,
   searchAllOptions,
   sortAscending,
+  onselectionFilter,
 } = DEFAULT_FORM_DATA;
 
 const config: ControlPanelConfig = {
@@ -73,6 +74,19 @@ const config: ControlPanelConfig = {
               type: 'CheckboxControl',
               label: t('Can select multiple values'),
               default: multiSelect,
+              resetConfig: true,
+              affectsDataMask: true,
+              renderTrigger: true,
+            },
+          },
+        ],
+        [
+          {
+            name: 'onselectionfilter',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Onselection filter values'),
+              default: onselectionFilter,
               resetConfig: true,
               affectsDataMask: true,
               renderTrigger: true,
