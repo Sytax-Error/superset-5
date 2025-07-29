@@ -113,6 +113,7 @@ const SqlEditorLeftBar = ({
     'schema',
   ]);
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_emptyResultsWithSearch, setEmptyResultsWithSearch] = useState(false);
   const [userSelectedDb, setUserSelected] = useState<DatabaseObject | null>(
     null,

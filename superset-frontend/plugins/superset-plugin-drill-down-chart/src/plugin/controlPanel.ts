@@ -3,10 +3,7 @@ import {
   ControlPanelConfig,
   sharedControls,
 } from '@superset-ui/chart-controls';
-import {
-  customControls,
-  drillDownControls,
-} from '../../../helpingMethoads/customControls';
+import { drillDownControls } from '../../../helpingMethoads/customControls';
 
 const config: ControlPanelConfig = {
   controlPanelSections: [

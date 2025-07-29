@@ -50,7 +50,7 @@ import {
   StyledColumnOption,
 } from 'src/explore/components/optionRenderers';
 import { getColumnKeywords } from 'src/explore/controlUtils/getColumnKeywords';
-import { marticsTypes } from '../../../../../../../superset-frontend/plugins/helpingMethoads/methods';
+import { marticsTypes } from '../../../../../../plugins/helpingMethoads/methods';
 
 const propTypes = {
   onChange: PropTypes.func.isRequired,

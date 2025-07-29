@@ -50,7 +50,7 @@ const StyledHeader = styled.div`
     right: 0;
     ul.antd5-menu-root {
       padding: 0px;
-    }  
+    }
     li[role='menuitem'] {
       border: 0;
       border-bottom: none;
@@ -159,8 +159,8 @@ const StyledHeader = styled.div`
     }
   }
   .antd5-menu-submenu-title > span {
-      color: ${({ theme }) => theme.colors.primary.base};
-  }   
+    color: ${({ theme }) => theme.colors.primary.base};
+  }
   .btn-link {
     padding: 10px 0;
   }
@@ -182,7 +182,8 @@ const StyledHeader = styled.div`
     }
   }
   .dropdown-menu-links > div.antd5-menu-submenu-title,
-  .antd5-menu-submenu-open.antd5-menu-submenu-active > div.antd5-menu-submenu-title {
+  .antd5-menu-submenu-open.antd5-menu-submenu-active
+    > div.antd5-menu-submenu-title {
     color: #000;
   }
 `;
@@ -191,10 +192,9 @@ const styledDisabled = (theme: SupersetTheme) => css`
   color: ${theme.colors.grayscale.light1};
   cursor: not-allowed;
 
-
   .antd5-menu-item-active {
     color: ${theme.colors.grayscale.light1};
-    cursor: default; 
+    cursor: default;
   }
   &:hover {
     color: ${theme.colors.grayscale.light1};
@@ -286,7 +286,11 @@ const SubMenuComponent: FunctionComponent<SubMenuProps> = props => {
     <StyledHeader>
       <Row className="menu" role="navigation">
         {props.name && <div className="header">{props.name}</div>}
-        <Menu mode={showMenu} disabledOverflow style={{ backgroundColor: 'transparent' }} >
+        <Menu
+          mode={showMenu}
+          disabledOverflow
+          style={{ backgroundColor: 'transparent' }}
+        >
           {props.tabs?.map(tab => {
             if ((props.usesRouter || hasHistory) && !!tab.usesRouter) {
               return (

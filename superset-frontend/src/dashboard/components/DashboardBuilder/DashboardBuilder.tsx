@@ -282,7 +282,7 @@ const StyledDashboardContent = styled.div<{
   editMode: boolean;
   marginLeft: number;
 }>`
-  ${({ theme, editMode, marginLeft }) => css`
+  ${({ theme, editMode }) => css`
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;

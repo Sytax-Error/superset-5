@@ -1,3 +1,4 @@
+/* eslint-disable no-param-reassign */
 /* eslint-disable camelcase */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
@@ -399,8 +400,8 @@ const year_range_selector: SharedControlConfig<'SelectControl'> = {
   description: t('Select how many recent years to show.'),
   hidden: true,
   // renderTrigger: true,
-  mapStateToProps: (state: any, value: any) => {
-    const latestYear = parseInt('0000'); // Fallback if missing
+  mapStateToProps: (state: any) => {
+    const latestYear = parseInt('0000', 10); // Fallback if missing
     const selectedRange =
       state.controls?.year_range_selector?.value || 'last_5_years';
     let numYearsToShow = 5;
@@ -414,6 +415,7 @@ const year_range_selector: SharedControlConfig<'SelectControl'> = {
       return { label: `${year}`, value: `${year}` };
     });
     if (state.controls?.final_year) {
+      // eslint-disable-next-line no-param-reassign
       state.controls.final_year.choices = yearOptions;
     }
     return state;

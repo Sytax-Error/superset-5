@@ -1,3 +1,4 @@
+/* eslint-disable testing-library/no-debugging-utils */
 /* eslint-disable @typescript-eslint/no-var-requires */
 /* eslint-disable global-require */
 /**

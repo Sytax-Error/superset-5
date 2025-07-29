@@ -1,42 +1,36 @@
-import React, { useEffect, useState, useRef } from 'react';
+/* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+// eslint-disable-next-line no-restricted-syntax
+import React, { useEffect, useRef, useState } from 'react';
 import {
   styled,
   CategoricalColorNamespace,
   t,
   getNumberFormatter,
 } from '@superset-ui/core';
-import {
-  SupersetPluginDrillDownChartProps,
-  SupersetPluginDrillDownChartStylesProps,
-} from './types';
-import {
-  getMaxScaleValue,
-  removeUnderscor,
-  convertStringFormate,
-  removeParenthesesFromString,
-  quarterAndYear,
-} from '../../helpingMethoads/methods';
-// import ChartDataLabels from 'chartjs-plugin-datalabels';
-import backIcon from '../src/images/back_icon.png';
-
 import MetricsDropdown from 'plugins/helpingMethoads/metricsDropdownNew';
-import horizontalBarIcon from '../src/images/horizontal_bar.png';
-import verticalBarIcon from '../src/images/vertical_bar.png';
-import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
 import LOADING_GIF from 'src/assets/images/loading.gif';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
+
 import {
   BarChart,
   Bar,
-  Rectangle,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell,
 } from 'recharts';
+import { SupersetPluginDrillDownChartProps } from './types';
+import {
+  removeUnderscor,
+  convertStringFormate,
+} from '../../helpingMethoads/methods';
+import backIcon from './images/back_icon.png';
+import horizontalBarIcon from './images/horizontal_bar.png';
+import verticalBarIcon from './images/vertical_bar.png';
+import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
 
 export const ALT_LOADING = t('Loading');
 export const REFRESHING = t('Updating Chart');
@@ -82,96 +76,95 @@ const StyledLoader = styled.div`
   `}
 `;
 
-const Styles = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const Styles = styled.div<{ height: number; width: number }>`
   height: ${({ height }: any) => height}px;
   width: ${({ width }: any) => width}px;
   position: absolute;
   top: 0px;
-  // overflow-y: ${({ overflow }: any) => overflow};
 `;
 
-const Container = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const Container = styled.div`
   display: flex;
   justify-content: center;
   align-items: 'center';
 `;
 
-const Header = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const Header = styled.div`
   display: flex;
   justify-content: space-between;
   margin-bottom: 8px;
   margin-left: 10px;
 `;
 
-const LeftContainer = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const LeftContainer = styled.div<{ showBorder: string }>`
   border: ${({ showBorder }: any) => (showBorder ? 'solid 1px' : 'none')};
   border-radius: 4px;
   padding: 0px 5px;
 `;
 
-const ValueDiv = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const ValueDiv = styled.div`
   align-items: center;
   margin-top: 6px;
 `;
 
-const SelectedValueText = styled.text<SupersetPluginDrillDownChartStylesProps>`
+const SelectedValueText = styled.text`
   align-items: center;
   display: flex;
   font-size: 13px;
   color: #000;
 `;
 
-const ValueText = styled.text<SupersetPluginDrillDownChartStylesProps>`
+const ValueText = styled.text`
   color: #000;
   font-weight: 500;
   font-size: 12px;
   align-self: center;
 `;
-const ValueText1 = styled.text<SupersetPluginDrillDownChartStylesProps>`
+const ValueText1 = styled.text`
   color: #000;
   font-weight: 500;
   font-size: 12px;
   align-self: center;
 `;
 
-const HeaderText = styled.text<SupersetPluginDrillDownChartStylesProps>`
+const HeaderText = styled.text`
   font-size: 14px;
   font-weight: bold;
 `;
-const YearText = styled.text<SupersetPluginDrillDownChartStylesProps>`
+const YearText = styled.text`
   font-size: 14px;
   font-weight: bold;
 `;
 
-const RightIcon = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const RightIcon = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
   margin-right: 16px;
 `;
 
-const Button = styled.button<SupersetPluginDrillDownChartStylesProps>`
+const Button = styled.button`
   margin-right: 10px;
   outline: none;
   border: none;
 `;
-const OuterHeaderDiv = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const OuterHeaderDiv = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
 `;
 
-const InnerHeaderDiv = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const InnerHeaderDiv = styled.div`
   display: flex;
   justify-content: center;
   flex-direction: column;
 `;
-const Line = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const Line = styled.div`
   border: solid 1px;
   opacity: 0.5;
 `;
 
-const WaringContainer = styled.div<SupersetPluginDrillDownChartStylesProps>`
+const WaringContainer = styled.div`
   justify-content: center;
   display: flex;
   align-items: center;
@@ -179,12 +172,12 @@ const WaringContainer = styled.div<SupersetPluginDrillDownChartStylesProps>`
   width: auto;
   height: inherit;
 `;
-const WaringTextValues = styled.text<SupersetPluginDrillDownChartStylesProps>`
+const WaringTextValues = styled.text`
   font-size: 15px;
   font-weight: 600;
 `;
 
-const WaringText = styled.text<SupersetPluginDrillDownChartStylesProps>`
+const WaringText = styled.text`
   font-size: 12px;
 `;
 
@@ -224,8 +217,8 @@ export default function SupersetPluginDrillDownChart(
 
   let newFormData = { ...rawFormData, cols: [columns[0]] };
 
-  const processItems = (selectedItems: any, dataValue: any) => {
-    return dataValue
+  const processItems = (selectedItems: any, dataValue: any) =>
+    dataValue
       .filter((item: any) =>
         selectedItems.every(({ key, value }: any) => item[key] === value),
       )
@@ -236,7 +229,6 @@ export default function SupersetPluginDrillDownChart(
         });
         return newItem;
       });
-  };
 
   const getLatestQuarter = (data: any[], quarterKey: string) => {
     // Sort quarters by year descending, quarter descending
@@ -274,7 +266,7 @@ export default function SupersetPluginDrillDownChart(
       );
 
       if (isQuarterAvailable) {
-        let quarterToFilter =
+        const quarterToFilter =
           currentQuarter === true
             ? getLatestQuarter(a, quarterKey)
             : currentQuarter;
@@ -307,7 +299,40 @@ export default function SupersetPluginDrillDownChart(
     }
     return a;
   };
+  const handleMetrics = (childData: any) => {
+    // eslint-disable-next-line array-callback-return
+    const isMetricMatched = rawFormData?.metrics.filter((item: any) => {
+      if (!showChartFilter) return false;
 
+      if (item.label !== undefined) {
+        return item.label === childData;
+      }
+
+      return item === childData;
+    });
+
+    if (showChartFilter) {
+      if (childData !== 'All Indicators') {
+        newFormData.metrics = isMetricMatched;
+      } else {
+        newFormData = { ...rawFormData, cols: [columns[0]] };
+      }
+    }
+    if (combinedColumn) {
+      const quarterColumn = combinedColumn;
+      const isDuplicate = newFormData.cols.some(
+        (col: any) =>
+          (typeof col === 'string' && col === quarterColumn) ||
+          (typeof col === 'object' &&
+            col?.column_name === quarterColumn?.column_name) ||
+          (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
+      );
+      if (!isDuplicate) {
+        newFormData.cols = [...newFormData.cols, quarterColumn];
+      }
+    }
+    return newFormData;
+  };
   const handleApiCalling = (
     newFormData: any,
     selectedItems: any,
@@ -364,10 +389,9 @@ export default function SupersetPluginDrillDownChart(
           }
         })
         .catch((error: Response) => {
-          addWarningToast(error);
+          addWarningToast(JSON.stringify(error));
         })
         .finally(() => {
-          console.log('api calling value final block');
           setIsLoading(false);
         });
     }
@@ -401,7 +425,7 @@ export default function SupersetPluginDrillDownChart(
   const columnsValue = columns;
 
   const elementClicked = (key: any, value: any) => {
-    let atLevel = columnsValue.indexOf(key);
+    const atLevel = columnsValue.indexOf(key);
     const newArr = columnsValue.slice(0, atLevel + 2);
     setColumnValue(newArr);
     newFormData.cols = newArr;
@@ -480,42 +504,6 @@ export default function SupersetPluginDrillDownChart(
     }
   };
 
-  const handleMetrics = (childData: any) => {
-    const isMetricMatched = rawFormData?.metrics.filter((item: any) => {
-      if (showChartFilter) {
-        if (item.label !== undefined) {
-          if (item.label === childData) {
-            return item;
-          }
-        } else if (item === childData) {
-          return item;
-        }
-      }
-    });
-
-    if (showChartFilter) {
-      if (childData !== 'All Indicators') {
-        newFormData.metrics = isMetricMatched;
-      } else {
-        newFormData = { ...rawFormData, cols: [columns[0]] };
-      }
-    }
-    if (combinedColumn) {
-      const quarterColumn = combinedColumn;
-      const isDuplicate = newFormData.cols.some(
-        (col: any) =>
-          (typeof col === 'string' && col === quarterColumn) ||
-          (typeof col === 'object' &&
-            col?.column_name === quarterColumn?.column_name) ||
-          (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
-      );
-      if (!isDuplicate) {
-        newFormData.cols = [...newFormData.cols, quarterColumn];
-      }
-    }
-    return newFormData;
-  };
-
   const getSelectedMatricValue = (childData: any) => {
     setSelectedMetric(childData);
   };
@@ -549,10 +537,8 @@ export default function SupersetPluginDrillDownChart(
     if (columns[columns.length - 1] === lastStatFound) {
       isBarClickable = true;
     }
-  } else {
-    if (drillDownUpto === lastStatFound) {
-      isBarClickable = true;
-    }
+  } else if (drillDownUpto === lastStatFound) {
+    isBarClickable = true;
   }
 
   const selectedItemLastIndex = selectedItems.length;
@@ -588,7 +574,7 @@ export default function SupersetPluginDrillDownChart(
   const uniqueYears = [...new Set(years?.filter((year: any) => year !== null))];
 
   const handleBarClick = (e: any) => {
-    if (e && e.activeLabel) {
+    if (e?.activeLabel) {
       elementClicked(lastColumnValue, e.activeLabel);
     }
   };
@@ -687,8 +673,8 @@ export default function SupersetPluginDrillDownChart(
     );
   };
 
-  const renderMetricsBars = () => {
-    return handleMetrics(selectedMetric)?.metrics?.map((item: any) => {
+  const renderMetricsBars = () =>
+    handleMetrics(selectedMetric)?.metrics?.map((item: any) => {
       let keyValue;
       if (typeof item === 'string') {
         keyValue = item;
@@ -697,165 +683,145 @@ export default function SupersetPluginDrillDownChart(
       }
       return barComponent(keyValue);
     });
-  };
 
-  const renderHeader = () => {
-    return (
-      <Header>
-        <LeftContainer showBorder={showDrilldownHeader}>
-          {finalYear ? (
-            <YearText>
-              {uniqueYears?.map((year, index) => (
-                <span style={{ marginRight: 4 }} key={index}>
-                  {year}
-                </span>
-              ))}
-            </YearText>
-          ) : null}
+  const renderHeader = () => (
+    <Header>
+      <LeftContainer showBorder={showDrilldownHeader}>
+        {finalYear ? (
+          <YearText>
+            {uniqueYears?.map((year, index) => (
+              <span style={{ marginRight: 4 }} key={index}>
+                {year}
+              </span>
+            ))}
+          </YearText>
+        ) : null}
 
-          {showDrilldownHeader ? (
-            <>
-              {selectedItems.length > 0 ? (
-                <ValueDiv>
-                  <SelectedValueText>
-                    {selectedItems.map((item: any, i: any) => {
-                      const underscorRemove = removeUnderscor(item.key);
-                      const fomatedText = convertStringFormate(underscorRemove);
-                      return (
-                        <OuterHeaderDiv>
-                          <InnerHeaderDiv>
-                            <ValueText1>{item.value}</ValueText1>
-                            <Line
-                              style={{ border: 'solid 1px', opacity: 0.5 }}
-                            ></Line>
-                            <ValueText key={i}>{fomatedText}</ValueText>
-                          </InnerHeaderDiv>
-                          <ValueText1
-                            style={{
-                              margin:
-                                selectedItems.length - 1 !== i ? '10px' : 0,
-                            }}
-                          >
-                            {selectedItems.length - 1 !== i ? ' > ' : null}
-                          </ValueText1>
-                        </OuterHeaderDiv>
-                      );
-                    })}
-                    <ValueText1 style={{ margin: '0 10px' }}>{'>'}</ValueText1>
-                    <ValueText1 style={{ fontWeight: 'bold' }}>
-                      {lastColumnstringFomation}
-                      {combinedColumn && (
-                        <>
-                          {' with '}
-                          {removeUnderscor(
-                            convertStringFormate(combinedColumn),
-                          )}
-                        </>
-                      )}
-                    </ValueText1>
-                  </SelectedValueText>
-                </ValueDiv>
-              ) : (
-                <ValueText style={{ fontWeight: 'bold' }}>
-                  {lastColumnstringFomation}
-                  {combinedColumn && (
-                    <>
-                      {' with '}
-                      {removeUnderscor(convertStringFormate(combinedColumn))}
-                    </>
-                  )}
-                </ValueText>
-              )}
-            </>
-          ) : (
-            <ValueText style={{ fontWeight: 'bold' }}>
-              {lastColumnstringFomation}
-              {combinedColumn && (
-                <>
-                  {' with '}
-                  {removeUnderscor(convertStringFormate(combinedColumn))}
-                </>
-              )}
-            </ValueText>
-          )}
-        </LeftContainer>
-
-        <RightIcon>
-          <Button onClick={handleAxisToggle}>
-            {isLabelVertical ? (
-              <img
-                height="26px"
-                width="36px"
-                src={verticalBarIcon}
-                alt="down"
-              />
+        {showDrilldownHeader ? (
+          <>
+            {selectedItems.length > 0 ? (
+              <ValueDiv>
+                <SelectedValueText>
+                  {selectedItems.map((item: any, i: any) => {
+                    const underscorRemove = removeUnderscor(item.key);
+                    const fomatedText = convertStringFormate(underscorRemove);
+                    return (
+                      <OuterHeaderDiv>
+                        <InnerHeaderDiv>
+                          <ValueText1>{item.value}</ValueText1>
+                          <Line style={{ border: 'solid 1px', opacity: 0.5 }} />
+                          <ValueText key={i}>{fomatedText}</ValueText>
+                        </InnerHeaderDiv>
+                        <ValueText1
+                          style={{
+                            margin: selectedItems.length - 1 !== i ? '10px' : 0,
+                          }}
+                        >
+                          {selectedItems.length - 1 !== i ? ' > ' : null}
+                        </ValueText1>
+                      </OuterHeaderDiv>
+                    );
+                  })}
+                  <ValueText1 style={{ margin: '0 10px' }}>{'>'}</ValueText1>
+                  <ValueText1 style={{ fontWeight: 'bold' }}>
+                    {lastColumnstringFomation}
+                    {combinedColumn && (
+                      <>
+                        {' with '}
+                        {removeUnderscor(convertStringFormate(combinedColumn))}
+                      </>
+                    )}
+                  </ValueText1>
+                </SelectedValueText>
+              </ValueDiv>
             ) : (
-              <img
-                height="26px"
-                width="36px"
-                src={horizontalBarIcon}
-                alt="down"
-              />
+              <ValueText style={{ fontWeight: 'bold' }}>
+                {lastColumnstringFomation}
+                {combinedColumn && (
+                  <>
+                    {' with '}
+                    {removeUnderscor(convertStringFormate(combinedColumn))}
+                  </>
+                )}
+              </ValueText>
             )}
-          </Button>
-          {selectedItems.length !== 0 ? (
-            <div className="pointer" onClick={() => handleBack()}>
-              <img height="36px" width="36px" src={backIcon} alt="down" />
-            </div>
-          ) : null}
-        </RightIcon>
-      </Header>
-    );
-  };
+          </>
+        ) : (
+          <ValueText style={{ fontWeight: 'bold' }}>
+            {lastColumnstringFomation}
+            {combinedColumn && (
+              <>
+                {' with '}
+                {removeUnderscor(convertStringFormate(combinedColumn))}
+              </>
+            )}
+          </ValueText>
+        )}
+      </LeftContainer>
 
-  const renderChart = () => {
-    return (
-      <ResponsiveContainer>
-        <BarChart
-          layout={axisLabel.toLowerCase()}
-          data={convertedData}
-          onClick={e => !isBarClickable && handleBarClick(e)}
-          maxBarSize={BAR_MAX_WIDTH}
-          barSize={barThickness}
-          barCategoryGap={30}
-        >
-          <CartesianGrid
-            strokeDasharray="3 3"
-            vertical={isLabelVertical}
-            horizontal={!isLabelVertical}
-          />
+      <RightIcon>
+        <Button onClick={handleAxisToggle}>
+          {isLabelVertical ? (
+            <img height="26px" width="36px" src={verticalBarIcon} alt="down" />
+          ) : (
+            <img
+              height="26px"
+              width="36px"
+              src={horizontalBarIcon}
+              alt="down"
+            />
+          )}
+        </Button>
+        {selectedItems.length !== 0 ? (
+          <div className="pointer" onClick={() => handleBack()}>
+            <img height="36px" width="36px" src={backIcon} alt="down" />
+          </div>
+        ) : null}
+      </RightIcon>
+    </Header>
+  );
 
-          <XAxis
-            tick={{ fill: '#333', fontSize: 12 }}
-            type={!isLabelVertical ? 'category' : 'number'}
-            dataKey={!isLabelVertical && lastColumnValue}
-            domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
-            allowDecimals={false}
-            tickCount={5}
-          />
-          <YAxis
-            type={isLabelVertical ? 'category' : 'number'}
-            dataKey={isLabelVertical && lastColumnValue}
-            width={100}
-            tick={{ fill: '#333', fontSize: 12 }}
-            domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
-          />
-          <Tooltip content={<CustomTooltip />} cursor={false} />
+  const renderChart = () => (
+    <ResponsiveContainer>
+      <BarChart
+        layout={axisLabel.toLowerCase() as 'horizontal' | 'vertical'}
+        data={convertedData}
+        onClick={e => !isBarClickable && handleBarClick(e)}
+        maxBarSize={BAR_MAX_WIDTH}
+        barSize={barThickness}
+        barCategoryGap={30}
+      >
+        <CartesianGrid
+          strokeDasharray="3 3"
+          vertical={isLabelVertical}
+          horizontal={!isLabelVertical}
+        />
 
-          {renderMetricsBars()}
-          {combinedColumn && barComponent(combinedColumn)}
-        </BarChart>
-      </ResponsiveContainer>
-    );
-  };
+        <XAxis
+          tick={{ fill: '#333', fontSize: 12 }}
+          type={!isLabelVertical ? 'category' : 'number'}
+          dataKey={!isLabelVertical && lastColumnValue}
+          domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
+          allowDecimals={false}
+          tickCount={5}
+        />
+        <YAxis
+          type={isLabelVertical ? 'category' : 'number'}
+          dataKey={isLabelVertical && lastColumnValue}
+          width={100}
+          tick={{ fill: '#333', fontSize: 12 }}
+          domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
+        />
+        <Tooltip content={<CustomTooltip />} cursor={false} />
+
+        {renderMetricsBars()}
+        {combinedColumn && barComponent(combinedColumn)}
+      </BarChart>
+    </ResponsiveContainer>
+  );
 
   return (
-    <Styles
-      ref={containerRef}
-      boldText={props.boldText}
-      height={height}
-      width={width}
-    >
+    <Styles ref={containerRef} height={height} width={width}>
       <Container>
         <HeaderText>{props.headerText}</HeaderText>
       </Container>
@@ -874,7 +840,7 @@ export default function SupersetPluginDrillDownChart(
       )}
       <div
         style={{
-          width: width,
+          width,
           height: height - 100,
           overflowY: isLabelVertical ? 'inherit' : 'hidden',
           overflowX: !isLabelVertical ? 'inherit' : 'hidden',
@@ -903,7 +869,7 @@ export default function SupersetPluginDrillDownChart(
                   There is no data for selected{' '}
                   <WaringTextValues>
                     {/* {lastColumnstringFomation}:{' '} */}
-                    {/*{selectedItems[selectedItems.length - 1].value} */}
+                    {/* {selectedItems[selectedItems.length - 1].value} */}
                   </WaringTextValues>
                 </WaringText>
               </WaringContainer>

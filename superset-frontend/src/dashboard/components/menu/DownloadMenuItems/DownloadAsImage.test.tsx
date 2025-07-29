@@ -27,6 +27,7 @@ const mockAddDangerToast = jest.fn();
 
 jest.mock('src/utils/downloadAsImage', () => ({
   __esModule: true,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   default: jest.fn(() => (_e: SyntheticEvent) => {}),
 }));
 

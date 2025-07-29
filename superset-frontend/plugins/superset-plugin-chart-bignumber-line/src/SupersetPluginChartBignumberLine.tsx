@@ -1,23 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+/* eslint-disable no-restricted-syntax */
+/* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable prefer-destructuring */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React, { useEffect, useRef } from 'react';
 import { styled, CategoricalColorNamespace } from '@superset-ui/core';
-import {
-  SupersetPluginChartBignumberLineProps,
-  SupersetPluginChartBignumberLineStylesProps,
-} from './types';
 import { useAtomValue } from 'jotai';
 import { dashboardFilterSelected } from 'src/views/atoms';
 import { Bar, Line } from 'react-chartjs-2';
 
-import { ErrorMsgCard } from '../../customComponents/errorMsgCard';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
-import {
-  handleBarWidth,
-  state_data,
-  district_data,
-  quarterNames,
-  getMaxScaleValue,
-} from '../../helpingMethoads/methods';
-
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -29,7 +20,21 @@ import {
   Filler,
   BarElement,
   Legend,
+  ChartOptions,
 } from 'chart.js';
+import { ErrorMsgCard } from '../../customComponents/errorMsgCard';
+import {
+  handleBarWidth,
+  state_data,
+  district_data,
+  quarterNames,
+  getMaxScaleValue,
+} from '../../helpingMethoads/methods';
+
+import {
+  SupersetPluginChartBignumberLineProps,
+  SupersetPluginChartBignumberLineStylesProps,
+} from './types';
 
 ChartJS.register(
   CategoryScale,
@@ -41,9 +46,8 @@ ChartJS.register(
   Filler,
   Legend,
   BarElement,
-  ChartDataLabels
+  ChartDataLabels,
 );
-
 
 const Styles = styled.div<SupersetPluginChartBignumberLineStylesProps>`
   padding: ${({ theme }: any) => theme.gridUnit * 4}px;
@@ -66,7 +70,7 @@ const Styles = styled.div<SupersetPluginChartBignumberLineStylesProps>`
       height - theme.gridUnit * 12 - theme.typography.sizes[headerFontSize]}px;
   }
 `;
-const TitleDiv = styled.div`
+const TitleDiv = styled.div<{ large: string; small: string }>`
   display: flex;
   flex-direction: column;
 
@@ -97,7 +101,7 @@ const TitleDiv = styled.div`
     // font-size: ${({ small }: any) => small};
   }
 `;
-const TitleDiv1 = styled.div`
+const TitleDiv1 = styled.div<{ large: string; small: string }>`
   display: flex;
   flex-direction: column;
 
@@ -154,10 +158,6 @@ export default function SupersetPluginChartBignumberLine(
   } = props;
 
   const chartRef = useRef();
-  useEffect(() => {
-    if (chartRef.current) {
-    }
-  }, []);
 
   const { r, g, b } = colorPicker;
   const mainColor = `rgba(${r}, ${g}, ${b}, 1)`;
@@ -245,10 +245,10 @@ export default function SupersetPluginChartBignumberLine(
     });
   } else {
     sortedData = [...data]?.sort((a, b) => {
-      const yearA = a?.quarter_year?.split(' ')[1];
-      const yearB = b?.quarter_year?.split(' ')[1];
-      const quarterA = a?.quarter_year?.split('Q')[1].split('(')[0];
-      const quarterB = b?.quarter_year?.split('Q')[1].split('(')[0];
+      const yearA = (a?.quarter_year as string).split(' ')[1];
+      const yearB = (b?.quarter_year as string).split(' ')[1];
+      const quarterA = (a.quarter_year as string).split('Q')[1].split('(')[0];
+      const quarterB = (b?.quarter_year as string).split('Q')[1].split('(')[0];
       if (yearA && yearB) {
         if (yearA === yearB) {
           return quarterB.localeCompare(quarterA);
@@ -259,7 +259,7 @@ export default function SupersetPluginChartBignumberLine(
     });
   }
 
-  let dataValue;
+  let dataValue: any[] = [];
 
   if (isFilterSelectedOnDashboard) {
     dataValue = sortedData;
@@ -271,19 +271,17 @@ export default function SupersetPluginChartBignumberLine(
     String(a[columns[0]] || '')?.localeCompare(String(b[columns[0]] || '')),
   );
 
-  const getColValues = (data: any, key: any) => {
-    return data.map((item: any) => item[key]);
-  };
+  const getColValues = (data: any, key: any) =>
+    data.map((item: any) => item[key]);
 
-  const getMetricsValues = (data: any, key: any) => {
-    return data.map((item: any) => item[key]);
-  };
+  const getMetricsValues = (data: any, key: any) =>
+    data.map((item: any) => item[key]);
 
-  let metricsData;
+  let metricsData: any;
 
   // Check if metrics[0] exists
 
-  if (typeof metrics[0] === 'string' && metrics[0] == 'count') {
+  if (typeof metrics[0] === 'string' && metrics[0] === 'count') {
     // Convert the string to uppercase
     metricsData = metrics[0];
   } else if (typeof metrics[0] === 'object' && metrics[0].label) {
@@ -303,7 +301,8 @@ export default function SupersetPluginChartBignumberLine(
     const matchingMetric = custommetrics?.find((metric: any) => {
       if (typeof metrics[0] === 'string' && metric.metric_name === metrics[0]) {
         return true; // Match found for string
-      } else if (
+      }
+      if (
         typeof metrics[0] === 'object' &&
         metric.metric_name === metrics[0].label
       ) {
@@ -315,7 +314,6 @@ export default function SupersetPluginChartBignumberLine(
     // Set metricsData1 if a matching custommetric is found
     if (matchingMetric) {
       metricsData1 = matchingMetric.expression;
-    } else {
     }
   } else if (typeof metrics[0] === 'object') {
     if (metrics[0].label && metrics[0].sqlExpression) {
@@ -335,8 +333,8 @@ export default function SupersetPluginChartBignumberLine(
       if (Object.hasOwnProperty.call(newObj, key)) {
         const value = newObj[key];
         if (value !== null) {
-          if (typeof value === 'object' && value?.c) {
-            newObj[key] = value?.c[0];
+          if (typeof value === 'object' && value !== null && 'c' in value) {
+            newObj[key] = (value as { c: any[] }).c[0];
           }
         }
         if (value === null) {
@@ -372,11 +370,11 @@ export default function SupersetPluginChartBignumberLine(
     const getFilteredLatestData = (data: any[]) => {
       const limit = rangeMap[yearRangeSelector];
 
-      let sortedData = [...data];
+      const sortedData = [...data];
 
       sortedData?.sort((a, b) => {
-        const yearA = parseInt(a.finyear?.split('-')[0]);
-        const yearB = parseInt(b.finyear?.split('-')[0]);
+        const yearA = parseInt(a.finyear?.split('-')[0], 10);
+        const yearB = parseInt(b.finyear?.split('-')[0], 10);
         return yearA - yearB;
       });
 
@@ -399,18 +397,19 @@ export default function SupersetPluginChartBignumberLine(
   }
 
   const getDataValue = (data: any) => {
-    const values = dynamicKeys.map((key, index) => {
-      return data?.map((item: any) => {
+    const values = dynamicKeys.map((key, index) =>
+      data?.map((item: any) => {
         const a = Object.keys(item);
         let b;
+        // eslint-disable-next-line array-callback-return
         a?.map(item1 => {
           if (item1 === key) {
             b = item[key];
           }
         });
         return b;
-      });
-    });
+      }),
+    );
     return values;
   };
   const lastcol = colValues[colValues?.length - 1];
@@ -425,7 +424,7 @@ export default function SupersetPluginChartBignumberLine(
   );
   const dynamicXPadding = Math.min(maxFormattedLength * 4, 100);
 
-  const options = {
+  const options: ChartOptions<'bar' | 'line'> = {
     responsive: true,
     layout: {
       padding: {
@@ -450,25 +449,23 @@ export default function SupersetPluginChartBignumberLine(
         font: {
           size: 12,
         },
-        formatter: (value: any, context: any) => {
-          return ` ${show_values ? numberFormatter(value) : ''}`;
-        },
+        formatter: (value: any, context: any) =>
+          ` ${show_values ? numberFormatter(value) : ''}`,
       },
       tooltip: {
         callbacks: {
-          label: function (tooltipItem: any) {
+          label(tooltipItem: any) {
             if (tooltipItem.formattedValue !== 'NaN') {
-              let numberWithoutCommas = tooltipItem.formattedValue.replace(
+              const numberWithoutCommas = tooltipItem.formattedValue.replace(
                 /,/g,
                 '',
                 10,
               );
               const text = numberFormatter(numberWithoutCommas);
               return text;
-            } else {
-              const text = tooltipItem.raw;
-              return text;
             }
+            const text = tooltipItem.raw;
+            return text;
           },
         },
       },
@@ -480,22 +477,23 @@ export default function SupersetPluginChartBignumberLine(
     },
     scales: {
       y: {
-        max: maxSalValue,
+        max: maxSalValue || 1,
         beginAtZero: true, // Start Y-axis from zero
         ticks: {
           padding: 10, // <-- Add padding to create gap from axis
-          callback: function (value: any) {
+          callback(value: any) {
             const text = numberFormatter(value);
             return text;
           },
-          display: show_yaxislabels ? true : false, // Hide Y-axis labels
+          display: !!show_yaxislabels, // Hide Y-axis labels
         },
         grid: {
-          display: show_yaxisgrid ? true : false, // Optional: show grid lines
+          display: !!show_yaxisgrid, // Optional: show grid lines
           drawOnChartArea: true, // Ensure grid lines are drawn
           color: '#e0e0e0', // Grid line color (lighter)
           lineWidth: 1, // Grid line thickness
           drawTicks: false, // Hide ticks for better alignment
+          // @ts-ignore
           borderColor: '#000000', // Y-Axis border color
           borderWidth: 2, // Y-Axis border width
         },
@@ -504,7 +502,7 @@ export default function SupersetPluginChartBignumberLine(
         beginAtZero: true, // Start Y-axis from zero
         ticks: {
           padding: 10, // <-- Add padding to create gap from axis
-          display: show_labels ? true : false, // Hide Y-axis labels
+          display: !!show_labels, // Hide Y-axis labels
         },
         grid: {
           display: false, // Optional: hide grid lines if you want a cleaner look
@@ -517,23 +515,20 @@ export default function SupersetPluginChartBignumberLine(
     const fixedRandomColors = colorScale.colors;
     if (count <= fixedRandomColors.length) {
       return fixedRandomColors.slice(0, count);
-    } else {
-      const additionalColors: string[] = [];
-      for (let i = 0; i < count; i++) {
-        additionalColors?.push(fixedRandomColors[i % fixedRandomColors.length]);
-      }
-      return additionalColors;
     }
+    const additionalColors: string[] = [];
+    for (let i = 0; i < count; i += 1) {
+      additionalColors?.push(fixedRandomColors[i % fixedRandomColors.length]);
+    }
+    return additionalColors;
   };
   const borderColour = getRandomColors(metricsValues.length + 2);
-
-  let isGreater = false;
 
   const data1 = dataValue;
 
   function findMaxValue(obj: any) {
     let maxValue = -Infinity;
-    for (let key in obj) {
+    for (const key in obj) {
       if (typeof obj[key] === 'number' && obj[key] > maxValue) {
         maxValue = obj[key];
       }
@@ -541,13 +536,12 @@ export default function SupersetPluginChartBignumberLine(
     return maxValue;
   }
 
-  let maxValue = findMaxValue(data1[0]);
+  const maxValue = findMaxValue(data1[0]);
 
-  for (let i = 1; i < 2; i++) {
+  for (let i = 1; i < 2; i += 1) {
     const obj = data1[i];
     const objMaxValue = findMaxValue(obj);
     if (objMaxValue > maxValue) {
-      isGreater = true;
       // maxValue = objMaxValue; // Update maxValue
     }
   }
@@ -576,7 +570,7 @@ export default function SupersetPluginChartBignumberLine(
       const value = item[metricsData];
 
       // Skip if value is null, undefined, or NaN
-      if (value == null || isNaN(value)) {
+      if (value == null || Number.isNaN(value)) {
         return;
       }
 
@@ -637,15 +631,14 @@ export default function SupersetPluginChartBignumberLine(
                   {showOrignalValue && (
                     <text className="resultText">
                       {' ('}
-                      {Number(total).toFixed(2)}
-                      {')'}
+                      {Number(total).toFixed(2)})
                     </text>
                   )}
                 </div>
                 <text
                   style={{
-                    fontSize: fontSize,
-                    fontWeight: boldText == true ? 'bold' : 'normal',
+                    fontSize,
+                    fontWeight: boldText === true ? 'bold' : 'normal',
                   }}
                   className="subheaderText"
                 >
@@ -662,8 +655,8 @@ export default function SupersetPluginChartBignumberLine(
                 </div>
                 <text
                   style={{
-                    fontSize: fontSize,
-                    fontWeight: boldText == true ? 'bold' : 'normal',
+                    fontSize,
+                    fontWeight: boldText === true ? 'bold' : 'normal',
                   }}
                   className="subheaderText"
                 >
@@ -697,7 +690,7 @@ export default function SupersetPluginChartBignumberLine(
                             data: metricsValues,
                             borderColor: mainColor,
                             backgroundColor: (context: any) => {
-                              const ctx = context.chart.ctx;
+                              const { ctx } = context.chart;
                               const gradient = ctx.createLinearGradient(
                                 0,
                                 0,

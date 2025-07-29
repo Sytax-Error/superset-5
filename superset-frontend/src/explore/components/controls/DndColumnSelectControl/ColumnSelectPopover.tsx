@@ -52,7 +52,7 @@ import {
 } from 'src/explore/constants';
 import { ExplorePageState } from 'src/explore/types';
 import useResizeButton from './useResizeButton';
-import { columnTypes } from '../../../../../../superset-frontend/plugins/helpingMethoads/methods';
+import { columnTypes } from '../../../../../plugins/helpingMethoads/methods';
 
 const StyledSelect = styled(Select)`
   .metric-option {
@@ -172,7 +172,7 @@ const ColumnSelectPopover = ({
   const onCalculatedColumnChange = useCallback(
     selectedColumnName => {
       const selectedColumn = calculatedColumns.find(
-        col => col.column_name === selectedColumnName,
+        (col: { column_name: any }) => col.column_name === selectedColumnName,
       );
       setSelectedCalculatedColumn(selectedColumn);
       setSelectedSimpleColumn(undefined);
@@ -187,7 +187,7 @@ const ColumnSelectPopover = ({
   const onSimpleColumnChange = useCallback(
     selectedColumnName => {
       const selectedColumn = simpleColumns.find(
-        col => col.column_name === selectedColumnName,
+        (col: { column_name: any }) => col.column_name === selectedColumnName,
       );
       setSelectedCalculatedColumn(undefined);
       setSelectedSimpleColumn(selectedColumn);
@@ -333,16 +333,18 @@ const ColumnSelectPopover = ({
                 allowClear
                 autoFocus={!selectedCalculatedColumn}
                 placeholder={t('%s column(s)', calculatedColumns.length)}
-                options={calculatedColumns.map(calculatedColumn => ({
-                  value: calculatedColumn.column_name,
-                  label:
-                    calculatedColumn.verbose_name ||
-                    calculatedColumn.column_name,
-                  customLabel: (
-                    <StyledColumnOption column={calculatedColumn} showType />
-                  ),
-                  key: calculatedColumn.column_name,
-                }))}
+                options={calculatedColumns.map(
+                  (calculatedColumn: ColumnMeta) => ({
+                    value: calculatedColumn.column_name,
+                    label:
+                      calculatedColumn.verbose_name ||
+                      calculatedColumn.column_name,
+                    customLabel: (
+                      <StyledColumnOption column={calculatedColumn} showType />
+                    ),
+                    key: calculatedColumn.column_name,
+                  }),
+                )}
               />
             </FormItem>
           ) : datasourceType === DatasourceType.Table ? (
@@ -437,7 +439,7 @@ const ColumnSelectPopover = ({
                 allowClear
                 autoFocus={!selectedSimpleColumn}
                 placeholder={t('%s column(s)', simpleColumns.length)}
-                options={simpleColumns.map(simpleColumn => ({
+                options={simpleColumns.map((simpleColumn: ColumnMeta) => ({
                   value: simpleColumn.column_name,
                   label: simpleColumn.verbose_name || simpleColumn.column_name,
                   customLabel: (

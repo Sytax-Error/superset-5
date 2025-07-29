@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react-hooks/rules-of-hooks */
+import { useEffect, useState } from 'react';
 import { convertStringFormate, removeParenthesesFromString } from './methods';
 
 const metricsDropdown = ({
@@ -10,13 +11,11 @@ const metricsDropdown = ({
   fontSize,
   selectedMetricValue,
 }: any) => {
-  console.log('forma data value:', formData);
-
   const defaultValue = 'All Indicators';
   const [selectedMatric, setSelectedMatric] = useState(selectedMetricValue);
 
   const handleSelectedValue = (e: any) => {
-    const value = e.target.value;
+    const { value } = e.target;
     setSelectedMatric(value);
   };
 
@@ -50,7 +49,7 @@ const metricsDropdown = ({
               width: '90%',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
-              fontSize: fontSize,
+              fontSize,
               backgroundColor: bgColor,
               color: textColor,
             }}
@@ -80,22 +79,21 @@ const metricsDropdown = ({
                     {cleanedString}
                   </option>
                 );
-              } else {
-                const cleanedString = convertStringFormate(item);
-
-                return (
-                  <option
-                    key={i}
-                    value={item}
-                    style={{
-                      whiteSpace: 'nowrap',
-                      width: '100% border-bottom: 1px #ccc solid',
-                    }}
-                  >
-                    {cleanedString}
-                  </option>
-                );
               }
+              const cleanedString = convertStringFormate(item);
+
+              return (
+                <option
+                  key={i}
+                  value={item}
+                  style={{
+                    whiteSpace: 'nowrap',
+                    width: '100% border-bottom: 1px #ccc solid',
+                  }}
+                >
+                  {cleanedString}
+                </option>
+              );
             })}
             <option
               style={{

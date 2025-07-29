@@ -28,6 +28,7 @@ export default {
   title: 'Legacy Chart Plugins/legacy-plugin-chart-world-map',
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const basic = () => (
   <SuperChart
     chartType="world-map"

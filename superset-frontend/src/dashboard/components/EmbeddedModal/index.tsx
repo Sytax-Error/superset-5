@@ -79,8 +79,7 @@ export const DashboardEmbedControls = ({ dashboardId, onHide }: Props) => {
           setAllowedDomains(result.allowed_domains.join(', '));
           addInfoToast(t('Changes saved.'));
         },
-        err => {
-          console.error(err);
+        () => {
           addDangerToast(
             t(
               t('Sorry, something went wrong. The changes could not be saved.'),
@@ -108,8 +107,7 @@ export const DashboardEmbedControls = ({ dashboardId, onHide }: Props) => {
               addInfoToast(t('Embedding deactivated.'));
               onHide();
             },
-            err => {
-              console.error(err);
+            () => {
               addDangerToast(
                 t(
                   'Sorry, something went wrong. Embedding could not be deactivated.',

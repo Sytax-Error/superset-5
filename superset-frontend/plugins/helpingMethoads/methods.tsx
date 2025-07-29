@@ -8,8 +8,8 @@ export const url = {
 };
 
 export const getMapedColors = (linearColorScale: any, matricsValues: any) => {
-  let z = [];
-  for (let i: any = 0; i < matricsValues.length; i++) {
+  const z = [];
+  for (let i: any = 0; i < matricsValues.length; i += 1) {
     let a;
     let b;
     a = matricsValues[i];
@@ -37,9 +37,9 @@ export const getUniqueValues = (firstData: any, secondCriteria: any) => {
   // Iterate through the first dataset
   firstData.forEach((item: any) => {
     // Check if the item matches the criteria from the second dataset
-    const matchesCriteria = secondCriteria.every((criteria: any) => {
-      return item.cols.includes(criteria);
-    });
+    const matchesCriteria = secondCriteria.every((criteria: any) =>
+      item.cols.includes(criteria),
+    );
     // If it matches, extract the unique values
     if (matchesCriteria) {
       secondCriteria.forEach((criteria: any) => {
@@ -52,8 +52,8 @@ export const getUniqueValues = (firstData: any, secondCriteria: any) => {
   return uniqueValues; // Return an object with separate variables as arrays for each unique value
 };
 
-export const removeDataByCols = (data: any, colsToRemove: any) => {
-  return data.map((item: any) => {
+export const removeDataByCols = (data: any, colsToRemove: any) =>
+  data.map((item: any) => {
     const newItem = { ...item };
     colsToRemove.forEach((col: any) => {
       delete newItem[col];
@@ -62,7 +62,6 @@ export const removeDataByCols = (data: any, colsToRemove: any) => {
     delete newItem.cols;
     return newItem;
   });
-};
 
 export const handleFilterData = (data: any, cols: any, label = []) => {
   let mData: any = [];
@@ -87,39 +86,35 @@ export const handleFilterData = (data: any, cols: any, label = []) => {
 };
 
 export const removeParenthesesFromString = (value: any) => {
-  if (value !== undefined && value != 'COUNT(*)') {
-    // "SUM('%_of Sanction_and_Completion_of_targeted_houses_from_permanent)"
-    let stringWithoutParentheses = value
-      .replace(/(SUM|AVG|COUNT|MIN|MAX)\('%|'\)/g, '') // Generalize for SUM, AVG, etc.
-      .replace(/(SUM|AVG|COUNT|MIN|MAX)\(|\)/g, '') // Generalize for SUM, AVG, etc.
-      .replace(/_/g, ' ') // Replace underscores with spaces
-      .replace(/^'/, '') // Remove the leading single quote
-      .trim(); // Trim any leading/trailing spaces\
-    // .replace(/\b\w/g, (char: any) => char.toUpperCase());
+  let stringWithoutParentheses = value;
 
-    if (stringWithoutParentheses !== null) return stringWithoutParentheses;
-  } else {
-    let stringWithoutParentheses = value
-      // .replace(/(SUM|AVG|COUNT|MIN|MAX)\('%|'\)/g, '') // Generalize for SUM, AVG, etc.
-      // .replace(/(SUM|AVG|COUNT|MIN|MAX)\(|\)/g, '') // Generalize for SUM, AVG, etc.
-      .replace(/_/g, ' ') // Replace underscores with spaces
-      .replace(/^'/, '') // Remove the leading single quote
-      .trim(); // Trim any leading/trailing spaces\
-    // .replace(/\b\w/g, (char: any) => char.toUpperCase());
+  if (value !== undefined && value !== 'COUNT(*)') {
+    stringWithoutParentheses = value
+      .replace(/(SUM|AVG|COUNT|MIN|MAX)\('%|'\)/g, '')
+      .replace(/(SUM|AVG|COUNT|MIN|MAX)\(|\)/g, '')
+      .replace(/_/g, ' ')
+      .replace(/^'/, '')
+      .trim();
+  } else if (value !== undefined) {
+    stringWithoutParentheses = value
+      .replace(/_/g, ' ')
+      .replace(/^'/, '')
+      .trim();
 
-    // Additional replacement to change "COUNT(*)" to "count"
     stringWithoutParentheses = stringWithoutParentheses.replace(
       /^COUNT\(\*\)$/i,
       'count',
     );
-    if (stringWithoutParentheses !== null) return stringWithoutParentheses;
   }
+
+  return stringWithoutParentheses ?? '';
 };
 
+// eslint-disable-next-line consistent-return
 export const stringFormationForTableHeader = (value: any) => {
   if (value !== undefined) {
     // "SUM('%_of Sanction_and_Completion_of_targeted_houses_from_permanent)"
-    let stringWithoutParentheses = value
+    const stringWithoutParentheses = value
       .replace(/\('%|'\)/g, ' ') // Generalize for SUM, AVG, etc.
       .replace(/\(|\)/g, ' ') // Generalize for SUM, AVG, etc.
       .replace(/_/g, ' ') // Replace underscores with spaces
@@ -151,7 +146,10 @@ export const handleBarWidth = (value: any) => {
   }
   return barWidth;
 };
-
+export const regexFormats = {
+  quarterYear: /Q(\d) (\d{4})-(\d{2})/,
+  quarterMonthYear: /^Q(\d)\(\w+-\w+\) (\d{4})-(\d{2})$/,
+};
 // Sorting on all data values for quarter
 export const quarterSorting = (dataValue: any) => {
   dataValue.sort((a: any, b: any) => {
@@ -176,9 +174,8 @@ export const quarterSorting = (dataValue: any) => {
       }
       // If years are the same, compare the quarters
       return quarterA.localeCompare(quarterB);
-    } else {
-      return a > b ? 1 : -1;
     }
+    return a > b ? 1 : -1;
   });
 };
 
@@ -210,27 +207,17 @@ export const filtersQuarterSorting = (data: Array<any>) => {
       }
       // If years are the same, compare the quarters
       return quarterB.localeCompare(quarterA);
-    } else {
-      return b > a ? 1 : -1;
     }
+    return b > a ? 1 : -1;
   });
 };
 
-export const regexFormats = {
-  quarterYear: /Q(\d) (\d{4})-(\d{2})/,
-  quarterMonthYear: /^Q(\d)\(\w+-\w+\) (\d{4})-(\d{2})$/,
-};
+export const numbersCount = (value: any) => value.toString().length;
 
-export const numbersCount = (value: any) => {
-  return value.toString().length;
-};
-
-export const powNumbers = (numberCount: any) => {
-  return Math.pow(10, numberCount - 1);
-};
+export const powNumbers = (numberCount: any) => Math.pow(10, numberCount - 1);
 
 export const handleRoundingValues = (minInterval: any) => {
-  const intervalCount = numbersCount(parseInt(minInterval));
+  const intervalCount = numbersCount(parseInt(minInterval, 10));
   const intervalBaseValue = powNumbers(intervalCount);
   return Math.ceil(minInterval / intervalBaseValue) * intervalBaseValue;
 };
@@ -238,7 +225,7 @@ export const handleRoundingValues = (minInterval: any) => {
 const findIntervals = (arr: any) => {
   const intervals = [];
   if (arr.length !== 1) {
-    for (let i = 1; i < arr.length; i++) {
+    for (let i = 1; i < arr.length; i += 1) {
       const interval = arr[i] - arr[i - 1];
       intervals.push(interval);
     }
@@ -256,36 +243,33 @@ const handleMinInterval = (array: any) => {
 };
 
 export const getMaxScaleValue = (a: any, dataLabelsVerticalAlign: any) => {
-  if (a && Array.isArray(a)) {
-    // Flatten the entire array and calculate max
-    const allValues = a.flat(Infinity);
-    const maxDataValue = Math.max(...allValues);
-    const intervals = findIntervals(allValues);
-
-    const minInterval = handleMinInterval(intervals);
-    const roundedIntervalValue = handleRoundingValues(minInterval);
-    const roundedDataValue = handleRoundingValues(
-      maxDataValue === 0 ? 1 : maxDataValue,
-    );
-
-    const totalValue = dataLabelsVerticalAlign
-      ? roundedIntervalValue + roundedDataValue
-      : roundedDataValue;
-    return handleRoundingValues(totalValue);
+  if (!a && !Array.isArray(a)) {
+    return null;
   }
+  // Flatten the entire array and calculate max
+  const allValues = a.flat(Infinity);
+  const maxDataValue = Math.max(...allValues);
+  const intervals = findIntervals(allValues);
+
+  const minInterval = handleMinInterval(intervals);
+  const roundedIntervalValue = handleRoundingValues(minInterval);
+  const roundedDataValue = handleRoundingValues(
+    maxDataValue === 0 ? 1 : maxDataValue,
+  );
+
+  const totalValue = dataLabelsVerticalAlign
+    ? roundedIntervalValue + roundedDataValue
+    : roundedDataValue;
+  return handleRoundingValues(totalValue);
 };
 
-export const removeUnderscor = (str: any) => {
-  return str?.replace(/_/g, ' ');
-};
+export const removeUnderscor = (str: any) => str?.replace(/_/g, ' ');
 
-export const convertStringFormate = (str: any) => {
-  return str?.replace(/\b\w/g, (char: any) => char.toUpperCase());
-};
+export const convertStringFormate = (str: any) =>
+  str?.replace(/\b\w/g, (char: any) => char.toUpperCase());
 
-export const trimmedArrayValue = (array: any) => {
-  return array?.map((item: any) => item.trim());
-};
+export const trimmedArrayValue = (array: any) =>
+  array?.map((item: any) => item.trim());
 
 export const trimmedArrayKeys = (array: any) => {
   const value = array.map((obj: any) => {
@@ -360,18 +344,18 @@ export const handleMonthformat = (months: any, newFormData: any) => {
 
   // Function to extract the month and year from a string
   const extractMonthAndYear = (monthYear: any) => {
-    let [monthName, year] = monthYear.includes(' ')
+    const [monthName, year] = monthYear.includes(' ')
       ? monthYear.split(' ')
       : monthYear.split('-');
     return {
       month: monthName,
-      year: year ? parseInt(year) : undefined,
+      year: year ? parseInt(year, 10) : undefined,
     };
   };
 
   // Function to handle sorting by month and year
-  const sortMonths = (months: any) => {
-    return [...months].sort((a, b) => {
+  const sortMonths = (months: any) =>
+    [...months].sort((a, b) => {
       const { month: monthA, year: yearA } = extractMonthAndYear(a[monthKey]);
       const { month: monthB, year: yearB } = extractMonthAndYear(b[monthKey]);
       // Case 1: When both months have year
@@ -396,16 +380,14 @@ export const handleMonthformat = (months: any, newFormData: any) => {
       }
       return 0;
     });
-  };
   return sortMonths(months);
 };
 
-export const rgbaToHex = (r: number, g: number, b: number): string => {
-  return `#${((1 << 24) | (r << 16) | (g << 8) | b)
+export const rgbaToHex = (r: number, g: number, b: number): string =>
+  `#${((1 << 24) | (r << 16) | (g << 8) | b)
     .toString(16)
     .slice(1)
     .toUpperCase()}`;
-};
 
 export const columnTypes = [
   'CHAR',

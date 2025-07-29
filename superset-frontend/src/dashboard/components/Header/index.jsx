@@ -54,9 +54,9 @@ import setPeriodicRunner, {
   stopPeriodicRender,
 } from 'src/dashboard/util/setPeriodicRunner';
 import { PageHeaderWithActions } from 'src/components/PageHeaderWithActions';
+import { TourGuide } from 'src/components/Tour';
 import DashboardEmbedModal from '../EmbeddedModal';
 import OverwriteConfirm from '../OverwriteConfirm';
-import { TourGuide } from 'src/components/Tour';
 import {
   addDangerToast,
   addSuccessToast,

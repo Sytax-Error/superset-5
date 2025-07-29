@@ -1,30 +1,39 @@
+/* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+// eslint-disable-next-line no-restricted-syntax
 import React, { useEffect, useState } from 'react';
-import { styled, CategoricalColorNamespace, t } from '@superset-ui/core';
+import {
+  styled,
+  CategoricalColorNamespace,
+  t,
+  getNumberFormatter,
+} from '@superset-ui/core';
+import { useToasts } from 'src/components/MessageToasts/withToasts';
+import LOADING_GIF from 'src/assets/images/loading.gif';
 import {
   SupersetPluginHierarchyTableProps,
   SupersetPluginHierarchyTableStylesProps,
 } from './types';
-import { useToasts } from 'src/components/MessageToasts/withToasts';
 import {
   quarterAndYear,
   stringFormationForTableHeader,
 } from '../../helpingMethoads/methods';
-import backIcon from '../src/images/back_icon.png';
-import downIcon from '../src/images/down_icon.png';
-import upIcon from '../src/images/up_icon.png';
-import LOADING_GIF from 'src/assets/images/loading.gif';
-import leftArrow from '../src/images/left-arrow.png';
-import rightArrow from '../src/images/right-arrow.png';
-import leftArrowD from '../src/images/left-arrow-deactivated.png';
-import rightArrowD from '../src/images/right-arrow-deactivated.png';
-import topSort from '../src/images/sort-up.png';
-import downSort from '../src/images/sort-down.png';
-import sortDisable from '../src/images/sort-disable.png';
-import searchLogo from '../src/images/search.png';
-import closeLogo from '../src/images/cross.png';
+import backIcon from './images/back_icon.png';
+import downIcon from './images/down_icon.png';
+import upIcon from './images/up_icon.png';
+import leftArrow from './images/left-arrow.png';
+import rightArrow from './images/right-arrow.png';
+import leftArrowD from './images/left-arrow-deactivated.png';
+import rightArrowD from './images/right-arrow-deactivated.png';
+import topSort from './images/sort-up.png';
+import downSort from './images/sort-down.png';
+import sortDisable from './images/sort-disable.png';
+import searchLogo from './images/search.png';
+import closeLogo from './images/cross.png';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
-import { getNumberFormatter } from '@superset-ui/core';
+
 export const ALT_LOADING = t('Loading');
 export const REFRESHING = t('Updating Chart');
 
@@ -76,7 +85,7 @@ const Table = styled.table`
   border: 2px solid gray;
 `;
 
-const Th = styled.th`
+const Th = styled.th<{ textAlign: string }>`
   padding: 8px;
   border: 1px solid gray;
   position: sticky;
@@ -88,7 +97,11 @@ const Th = styled.th`
     text-align:${textAlign};
 `}
 `;
-const Td = styled.td`
+const Td = styled.td<{
+  textAlign: string;
+  hover?: boolean;
+  background?: string;
+}>`
   ${({ theme, hover, background, textAlign }: any) => `
   border: 1px solid  ${theme.colors.grayscale.light1}; 
   padding: 8px;
@@ -157,12 +170,12 @@ const Styles = styled.div<SupersetPluginHierarchyTableStylesProps>`
   }
 `;
 
-const TableContainer = styled.div<SupersetPluginHierarchyTableStylesProps>`
+const TableContainer = styled.div`
   height: 90%;
   overflow: auto;
 `;
 
-const PaginationContainer = styled.div<SupersetPluginHierarchyTableStylesProps>`
+const PaginationContainer = styled.div`
   height: 10%;
   display: flex;
   justify-content: center;
@@ -173,7 +186,7 @@ const PaginationContainer = styled.div<SupersetPluginHierarchyTableStylesProps>`
   margin-top: 10px;
 `;
 
-const PaginationInnerContainer = styled.div<SupersetPluginHierarchyTableStylesProps>`
+const PaginationInnerContainer = styled.div`
   font-size: 14px;
   border: solid 1px darkgray;
   border-radius: 10px;
@@ -187,12 +200,12 @@ const PaginationInnerContainer = styled.div<SupersetPluginHierarchyTableStylesPr
   overflow: hidden;
 `;
 
-const VerticalLine = styled.div<SupersetPluginHierarchyTableStylesProps>`
+const VerticalLine = styled.div`
   border: solid 1px darkgray;
   height: 50%;
 `;
 
-const SearchBox = styled.div<SupersetPluginHierarchyTableStylesProps>`
+const SearchBox = styled.div`
   padding: 8px;
   border-radius: 8px;
   border: 1px solid #ccc;
@@ -205,7 +218,7 @@ const SearchBox = styled.div<SupersetPluginHierarchyTableStylesProps>`
   margin-bottom: 10px;
 `;
 
-const PaginationText = styled.text<SupersetPluginHierarchyTableStylesProps>`
+const PaginationText = styled.text<{ disable: boolean }>`
   padding: 12px;
   font-size: 14px;
   cursor: ${({ disable }: any) => (disable ? 'default' : 'pointer')};
@@ -215,14 +228,14 @@ const PaginationText = styled.text<SupersetPluginHierarchyTableStylesProps>`
   }
   color: ${({ disable }: any) => (disable ? 'gray' : 'black')};
 `;
-const PaginationText1 = styled.text<SupersetPluginHierarchyTableStylesProps>`
+const PaginationText1 = styled.text<{ disable: boolean }>`
   padding: 10px;
   font-size: 14px;
   cursor: ${({ disable }: any) => (disable ? 'default' : 'pointer')};
   font-weight: 500;
   color: ${({ disable }: any) => (disable ? 'gray' : 'black')};
 `;
-const PaginationValues = styled.text<SupersetPluginHierarchyTableStylesProps>`
+const PaginationValues = styled.text<{ active: boolean }>`
   padding: 10px;
   color: ${({ active }: any) => (active ? ' #0082c8' : 'black')};
   font-size: 14px;
@@ -256,6 +269,12 @@ export default function SupersetPluginHierarchyTable(
   const colorScale = CategoricalColorNamespace.getScale(colorScheme);
   const [isLoading, setIsLoading] = useState(true);
   const [isDownArrowclicked, setIsDownArrowclicked] = useState(false);
+  const [currentPageNumber, setCurrentPageNumber] = useState(1);
+  const [query, setQuery] = useState('');
+  // Pagination code
+  const TOTAL_VALUES_PER_PAGE = 10;
+  const visibalePageNumbers = 5;
+  const { length } = dataValue;
 
   let newFormData = {
     ...formData,
@@ -336,8 +355,8 @@ export default function SupersetPluginHierarchyTable(
             }
           }
         })
-        .catch((error: Response) => {
-          addWarningToast(error);
+        .catch((error: Error) => {
+          addWarningToast(JSON.stringify(error));
         })
         .finally(() => {
           setIsLoading(false);
@@ -362,7 +381,7 @@ export default function SupersetPluginHierarchyTable(
     const b = selectedItems?.length;
     const c = columnsValue?.length - 1;
     if (a && c !== b) {
-      let atLevel = columnsValue.indexOf(key);
+      const atLevel = columnsValue.indexOf(key);
 
       const newArr = columnsValue.slice(0, atLevel + 2);
 
@@ -458,16 +477,10 @@ export default function SupersetPluginHierarchyTable(
     handleApiCalling(newFormData, [], columns[0]);
   };
 
-  // Pagination code
-  const [currentPageNumber, setCurrentPageNumber] = useState(1);
-  const TOTAL_VALUES_PER_PAGE: number = 10;
-  const visibalePageNumbers: number = 5;
-  const length: number = dataValue.length;
-
   const remider: number = length % TOTAL_VALUES_PER_PAGE;
-  let numberOfPages: number = length / TOTAL_VALUES_PER_PAGE;
+  let numberOfPages: any = length / TOTAL_VALUES_PER_PAGE;
   if (remider) {
-    numberOfPages = parseInt(numberOfPages) + 1;
+    numberOfPages = parseInt(numberOfPages, 10) + 1;
   }
 
   const getPageNumbers = (
@@ -479,13 +492,13 @@ export default function SupersetPluginHierarchyTable(
     const halfVisible = Math.floor(visiblePages / 2);
 
     let startPage = Math.max(currentPage - halfVisible, 1);
-    let endPage = Math.min(startPage + visiblePages - 1, totalPages);
+    const endPage = Math.min(startPage + visiblePages - 1, totalPages);
 
     if (endPage - startPage < visiblePages - 1) {
       startPage = Math.max(endPage - visiblePages + 1, 1);
     }
 
-    for (let i = startPage; i <= endPage; i++) {
+    for (let i = startPage; i <= endPage; i += 1) {
       pages.push(i);
     }
 
@@ -531,45 +544,38 @@ export default function SupersetPluginHierarchyTable(
       if (sortAscending) {
         if (typeof a[value] === 'string') {
           return b[value].trim()?.localeCompare(a[value].trim());
-        } else {
-          return b[value] - a[value];
         }
-      } else {
-        if (typeof a[value] === 'string') {
-          return a[value].trim()?.localeCompare(b[value].trim());
-        } else {
-          return a[value] - b[value];
-        }
+        return b[value] - a[value];
       }
+      if (typeof a[value] === 'string') {
+        return a[value].trim()?.localeCompare(b[value].trim());
+      }
+      return a[value] - b[value];
     });
 
     setConvertedData(sortedData);
   };
-
-  const [query, setQuery] = useState('');
 
   const handleSearch = (event: any) => {
     setQuery(event.target.value);
   };
 
   // Filtered data based on query
-  const filteredData = convertedData.filter((row: any) => {
-    return Object.values(row).some(item => {
-      return (
+  const filteredData = convertedData.filter((row: any) =>
+    Object.values(row).some(
+      item =>
         typeof item === 'string' &&
-        item.toLowerCase().includes(query.toLowerCase())
-      );
-    });
-  });
+        item.toLowerCase().includes(query.toLowerCase()),
+    ),
+  );
 
   const getMetricsLabel = (childData: any) => {
     const matchedMetrics = formData.metrics
       .filter((item: any) => {
         if (item.label !== undefined) {
           return item.label === childData;
-        } else {
-          return item === childData; // Handle metrics without a label
         }
+        return item === childData; // Handle metrics without a label
       })
       .map((item: any) => item.label || item); // Return label if it exists, otherwise the entire item
 
@@ -580,9 +586,8 @@ export default function SupersetPluginHierarchyTable(
     const index = formData.metrics.findIndex((item: any) => {
       if (item.label !== undefined) {
         return item.label === childData;
-      } else {
-        return item === childData; // Handle metrics without a label
       }
+      return item === childData; // Handle metrics without a label
     });
 
     return index;
@@ -594,24 +599,28 @@ export default function SupersetPluginHierarchyTable(
     }
   }, [query]);
 
-  // handle colors
-  const getColor = (value: number, maxValue: number, key: any) => {
-    const a = getMetricsIndex(key);
-    const percentage = (value / maxValue) * 100;
-    if (colorScaleType === 'Color Gradient') {
-      return getGradientColor1(value, maxValue, a);
-    } else {
-      // Calculate the percentage of the value relative to the max value
-      // Define color ranges based on the percentage
-      if (percentage <= 30) {
-        return '#ff0001b3'; // Red for 0-25%
-      } else if (percentage <= 70) {
-        return '#ffb500b5'; // Orange for 25-50%
-      } else if (percentage > 70) {
-        return '#58c84ad4'; // Green for 50-75%
-      }
+  // Helper function to convert RGB to HSL hue
+  const rgbToHue = (r: number, g: number, b: number) => {
+    const rNorm = r / 255;
+    const gNorm = g / 255;
+    const bNorm = b / 255;
+
+    const max = Math.max(rNorm, gNorm, bNorm);
+    const min = Math.min(rNorm, gNorm, bNorm);
+    let h = 0;
+
+    if (max !== min) {
+      const d = max - min;
+      h =
+        max === rNorm
+          ? (gNorm - bNorm) / d + (gNorm < bNorm ? 6 : 0)
+          : max === gNorm
+            ? (bNorm - rNorm) / d + 2
+            : (rNorm - gNorm) / d + 4;
+      h *= 60;
     }
-    return '#fff';
+
+    return Math.round(h);
   };
 
   // Function to reverse gradient: darker for higher values, lighter for lower values
@@ -622,7 +631,7 @@ export default function SupersetPluginHierarchyTable(
   ) => {
     const baseColor = colorScale.colors[index]; // Pick the first color from the array
     const percentage = value / maxValue;
-    let a = parseFloat(percentage.toFixed(4));
+    const a = parseFloat(percentage.toFixed(4));
     // Parse the base color and adjust lightness
     const [r, g, b] = baseColor
       .replace('#', '')
@@ -633,30 +642,26 @@ export default function SupersetPluginHierarchyTable(
     return `hsl(${rgbToHue(r, g, b)}, 70%, ${lightness}%)`;
   };
 
-  // Helper function to convert RGB to HSL hue
-  const rgbToHue = (r: number, g: number, b: number) => {
-    r /= 255;
-    g /= 255;
-    b /= 255;
-
-    const max = Math.max(r, g, b),
-      min = Math.min(r, g, b);
-    let h = 0;
-
-    if (max === min) {
-      h = 0; // Achromatic
-    } else {
-      const d = max - min;
-      h =
-        max === r
-          ? (g - b) / d + (g < b ? 6 : 0)
-          : max === g
-            ? (b - r) / d + 2
-            : (r - g) / d + 4;
-      h *= 60;
+  // handle colors
+  const getColor = (value: number, maxValue: number, key: any) => {
+    const a = getMetricsIndex(key);
+    const percentage = (value / maxValue) * 100;
+    if (colorScaleType === 'Color Gradient') {
+      return getGradientColor1(value, maxValue, a);
+    }
+    // Calculate the percentage of the value relative to the max value
+    // Define color ranges based on the percentage
+    if (percentage <= 30) {
+      return '#ff0001b3'; // Red for 0-25%
+    }
+    if (percentage <= 70) {
+      return '#ffb500b5'; // Orange for 25-50%
+    }
+    if (percentage > 70) {
+      return '#58c84ad4'; // Green for 50-75%
     }
 
-    return Math.round(h);
+    return '#fff';
   };
 
   return (
@@ -818,8 +823,8 @@ export default function SupersetPluginHierarchyTable(
                             <Td
                               key={key}
                               onClick={() => elementClicked(key, row[key])}
-                              hover={a}
-                              className={a ? 'pointer' : null}
+                              hover={!!a}
+                              className={a ? 'pointer' : ''}
                               background={backgroundColor}
                               textAlign={textAlign}
                             >
@@ -871,20 +876,18 @@ export default function SupersetPluginHierarchyTable(
                       </>
                     )}
 
-                    {visibalePages?.map((number: any) => {
-                      return (
-                        <>
-                          <PaginationValues
-                            key={number}
-                            onClick={() => handleActivePage(number)}
-                            active={number === currentPageNumber}
-                          >
-                            {number}
-                          </PaginationValues>
-                          {numberOfPages !== number && <VerticalLine />}
-                        </>
-                      );
-                    })}
+                    {visibalePages?.map((number: any) => (
+                      <>
+                        <PaginationValues
+                          key={number}
+                          onClick={() => handleActivePage(number)}
+                          active={number === currentPageNumber}
+                        >
+                          {number}
+                        </PaginationValues>
+                        {numberOfPages !== number && <VerticalLine />}
+                      </>
+                    ))}
 
                     {numberOfPages > 5 && (
                       <>

@@ -194,23 +194,19 @@ const DatasourcePanelItem: FC<Props> = ({ index, style, data }) => {
 
   // Determine current section based on index
   let currentSection = '';
-  let headerLine = 0;
   let subtitleLine = 0;
   let bottomLine = 0;
 
   if (index < headerLines[1]) {
     currentSection = 'metric';
-    headerLine = headerLines[0];
     subtitleLine = subtitleLines[0];
     bottomLine = bottomLines[0];
   } else if (index < headerLines[2]) {
     currentSection = 'column';
-    headerLine = headerLines[1];
     subtitleLine = subtitleLines[1];
     bottomLine = bottomLines[1];
   } else {
     currentSection = 'newMetric';
-    headerLine = headerLines[2];
     subtitleLine = subtitleLines[2];
     bottomLine = bottomLines[2];
   }

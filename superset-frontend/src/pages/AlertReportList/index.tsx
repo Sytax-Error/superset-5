@@ -520,22 +520,18 @@ function AlertList({
 
   const header = HeaderExtension ? (
     <StyledHeaderWithIcon>
-            <div style={{ alignItems:'center',display:'flex'}}>
+      <div style={{ alignItems: 'center', display: 'flex' }}>
         {t('Alerts & reports')}
-        <TourGuidedashboard
-          page="AlertReportList"
-        />
+        <TourGuidedashboard page="AlertReportList" />
       </div>
       {/* <div>{t('Alerts & reports')}</div> */}
       <HeaderExtension />
     </StyledHeaderWithIcon>
   ) : (
-    <div style={{ alignItems:'center',display:'flex'}}>
-    {t('Alerts & reports')}
-    <TourGuidedashboard
-      page="AlertReportList"
-    />
-  </div>
+    <div style={{ alignItems: 'center', display: 'flex' }}>
+      {t('Alerts & reports')}
+      <TourGuidedashboard page="AlertReportList" />
+    </div>
   );
 
   return (

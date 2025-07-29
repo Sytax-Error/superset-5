@@ -189,13 +189,11 @@ function CssTemplatesList({
 
   const menuData: SubMenuProps = {
     name: (
-      <div style={{ alignItems:'center',display:'flex'}}>
+      <div style={{ alignItems: 'center', display: 'flex' }}>
         {t('CSS templates')}
-        <TourGuidedashboard
-          page="Csstemplateslist"
-        />
+        <TourGuidedashboard page="Csstemplateslist" />
       </div>
-    ),  
+    ),
   };
 
   const subMenuButtons: SubMenuProps['buttons'] = [];

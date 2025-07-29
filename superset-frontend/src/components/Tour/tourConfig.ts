@@ -12,8 +12,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
     {
       element:
         '.ant-menu-item.ant-menu-item-only-child a[href="/superset/welcome/"]',
-        intro: 'The "Home" provides a centralized view of your dashboards, charts, and Queries.',
-      },
+      intro:
+        'The "Home" provides a centralized view of your dashboards, charts, and Queries.',
+    },
     {
       element:
         '.ant-menu-item.ant-menu-item-only-child a[href="/dashboard/list/"]',
@@ -33,8 +34,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
     },
 
     {
-      "element": ".ant-menu-submenu.css-1hb74ry",
-      intro: 'Navigate to <strong>"SQL section"</strong> for quick access of SQL Queries.',
+      element: '.ant-menu-submenu.css-1hb74ry',
+      intro:
+        'Navigate to <strong>"SQL section"</strong> for quick access of SQL Queries.',
     },
 
     // {
@@ -44,9 +46,8 @@ export const tourConfigs: Record<string, TourStep[]> = {
     // },
 
     {
-      "element": "[data-test='new-dropdown']",
-      intro:
-        ` Navigate to + for
+      element: "[data-test='new-dropdown']",
+      intro: ` Navigate to + for
       <ul>
       <li><strong>Select Data:</strong> To Create Dataset , Upload flat files i.e CSV, Columnar (Json), Excel</li>
         <li><strong>Select SQL QUERY :</strong>To create and manage SQL queries.</li>
@@ -54,7 +55,7 @@ export const tourConfigs: Record<string, TourStep[]> = {
         <li><strong>Select Dashboard:</strong> To Create New Dashboards</li>
 
       </ul>
-      `
+      `,
     },
 
     {
@@ -70,15 +71,14 @@ export const tourConfigs: Record<string, TourStep[]> = {
     //   intro: 'This label displays the current application version.',
     // },
 
-    //......home page sections
+    // ......home page sections
     // {
     //   element: '.ant-row.menu .header', // Header section containing "Charts"
     //   intro: 'This section contains options related to the charts you are viewing or managing.',
     // },
     {
-      element: '.recentCards', 
+      element: '.recentCards',
       intro: 'Onboarded Section',
-
     },
 
     {
@@ -122,22 +122,26 @@ export const tourConfigs: Record<string, TourStep[]> = {
 
     {
       element: '.collapse-panel-dashboards',
-      intro: 'Navigate  Recent, Edited, Created,Your, Favorite & All Dashboards.Add New Dashboard or Click "View All" to list available Dashboards.',
+      intro:
+        'Navigate  Recent, Edited, Created,Your, Favorite & All Dashboards.Add New Dashboard or Click "View All" to list available Dashboards.',
     },
     {
       element: '.collapse-panel-charts',
-      intro: 'Navigate Favorite Chart, Your Chart & All Charts.Add New Charts or Click "View All" to list available Chart.',
+      intro:
+        'Navigate Favorite Chart, Your Chart & All Charts.Add New Charts or Click "View All" to list available Chart.',
     },
     {
       element: '.collapse-panel-queries',
-      intro: 'Navigate Favorite Queries, Your Queries & All Queries.Add New Queries or Click "View All" to list available Queries.',
+      intro:
+        'Navigate Favorite Queries, Your Queries & All Queries.Add New Queries or Click "View All" to list available Queries.',
     },
   ],
   dashboardList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Dashboards you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Dashboards you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: '.nav-right', // Whole menu container
@@ -149,7 +153,7 @@ export const tourConfigs: Record<string, TourStep[]> = {
         <li><strong>Import:</strong> Import a dashboards from external sources.</li>
         <br><strong>*Note</strong>:This option required bulk import dashboards data source conectivity/passwords</br>
       </ul>
-    `,    
+    `,
     },
 
     // {
@@ -178,33 +182,31 @@ export const tourConfigs: Record<string, TourStep[]> = {
     },
     {
       element: '.toggle-button.active', // List view toggle button (active state)
-      intro:
-        'Click here to Select the dashboard list view.',
+      intro: 'Click here to Select the dashboard list view.',
     },
     {
       element: '.css-1ij993o',
-      intro: "Enter the dashboard name to filter the dashboard list."
+      intro: 'Enter the dashboard name to filter the dashboard list.',
     },
     {
       element: '[aria-label="Owner"]',
-      intro: "Select the dashboard owner's name to filter the dashboard list."
+      intro: "Select the dashboard owner's name to filter the dashboard list.",
     },
     {
       element: '[aria-label="Created by"]',
-      intro: "Select the creator's name to filter the dashboard list."
+      intro: "Select the creator's name to filter the dashboard list.",
     },
     {
       element: '[aria-label="Status"]',
-      intro: "Select the dashboard status to filter the dashboard list."
+      intro: 'Select the dashboard status to filter the dashboard list.',
     },
     {
       element: '[aria-label="Favorite"]',
-      intro:'Filter favorite dashboard by selecting Yes/No.',
+      intro: 'Filter favorite dashboard by selecting Yes/No.',
     },
     {
       element: '[aria-label="Certified"]',
-       intro:'Filter Certified dashboard by selecting Yes/No.',
-
+      intro: 'Filter Certified dashboard by selecting Yes/No.',
     },
     {
       element: '.css-1q5fjjd', // Sidebar menu
@@ -214,8 +216,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
   ChartList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Charts you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Charts you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: '.nav-right', // Whole menu container
@@ -227,8 +230,8 @@ export const tourConfigs: Record<string, TourStep[]> = {
         <li><strong>Import:</strong> Import a dashboards from external sources.</li>
         <br><strong>*Note</strong>:This option required bulk import dashboards data source conectivity/passwords</br>
       </ul>
-    `,    },
-
+    `,
+    },
 
     // {
     //   element: '[data-test="bulk-select"]', // Bulk Select button
@@ -254,41 +257,42 @@ export const tourConfigs: Record<string, TourStep[]> = {
     },
     {
       element: '.toggle-button.active', // List view toggle button (active state)
-      intro:
-      'Click here to Select the chart list view.',
+      intro: 'Click here to Select the chart list view.',
     },
     {
       element: '.css-1ij993o',
-      intro: "Enter chart name to filter the charts list."
+      intro: 'Enter chart name to filter the charts list.',
     },
     {
       element: '[aria-label="Owner"]',
-      intro: "Search for and Select the charts owner's name to filter the charts list."
+      intro:
+        "Search for and Select the charts owner's name to filter the charts list.",
     },
     {
       element: '[aria-label="Created by"]',
-      intro: "Search for and Select the creator's name to filter the charts list."
+      intro:
+        "Search for and Select the creator's name to filter the charts list.",
     },
     {
       element: '[aria-label="Chart type"]',
-      intro: "Search for and select  the charts type to filter the charts list."
+      intro:
+        'Search for and select  the charts type to filter the charts list.',
     },
     {
       element: '[aria-label="Dataset"]',
-      intro: "Search for and select the dataset to filter the charts list."
+      intro: 'Search for and select the dataset to filter the charts list.',
     },
     {
       element: '[aria-label="Dashboards"]',
-      intro: "Search for and select a dashboard to filter the charts list"
+      intro: 'Search for and select a dashboard to filter the charts list',
     },
     {
       element: '[aria-label="Favorite"]',
-      intro:'Filter favorite chart by selecting Yes/No.',
+      intro: 'Filter favorite chart by selecting Yes/No.',
     },
     {
       element: '[aria-label="Certified"]',
-      intro:'Filter Certified chart by selecting Yes/No.',
-
+      intro: 'Filter Certified chart by selecting Yes/No.',
     },
     {
       element: '.css-1q5fjjd', // Sidebar menu
@@ -298,7 +302,8 @@ export const tourConfigs: Record<string, TourStep[]> = {
   DatasetList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Dataset you are viewing or managing.',
+      intro:
+        'This section contains options related to the Dataset you are viewing or managing.',
     },
     {
       element: '.nav-right', // Whole menu container
@@ -310,9 +315,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
         <li><strong>Import:</strong> Import a dashboards from external sources.</li>
         <br><strong>*Note</strong>:This option required bulk import dashboards data source conectivity/passwords</br>
       </ul>
-    `,  
+    `,
     },
-    
+
     // {
     //   element: '[data-test="bulk-select"]', // Bulk Select button
     //   intro:
@@ -335,29 +340,30 @@ export const tourConfigs: Record<string, TourStep[]> = {
 
     {
       element: '.css-1ij993o',
-      intro: "Enter the Dataset name to filter the Dataset list."
+      intro: 'Enter the Dataset name to filter the Dataset list.',
     },
     {
       element: '[aria-label="Owner"]',
-      intro: "Search for and Select the creator's name to filter the dataset list."
+      intro:
+        "Search for and Select the creator's name to filter the dataset list.",
     },
     {
       element: '[aria-label="Database"]',
-      intro: "Search for and Select the database name to filter the dataset list."
+      intro:
+        'Search for and Select the database name to filter the dataset list.',
     },
     {
       element: '[aria-label="Schema"]',
-      intro: "Search for and Select the Schema to filter the dataset list."
+      intro: 'Search for and Select the Schema to filter the dataset list.',
     },
     {
       element: '[aria-label="Type"]',
-      intro: "Search for and Select the Type to filter the dataset list.",
+      intro: 'Search for and Select the Type to filter the dataset list.',
       position: 'right',
     },
     {
       element: '[aria-label="Certified"]',
-      intro:'Filter Certified dataset by selecting Yes/No.',
-
+      intro: 'Filter Certified dataset by selecting Yes/No.',
     },
     {
       element: '.css-1q5fjjd', // Sidebar menu
@@ -367,19 +373,19 @@ export const tourConfigs: Record<string, TourStep[]> = {
   DatabaseList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Database you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Database you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: '.nav-right', // Whole menu container
-      intro:
-        `  Navigate through your database using this menu.
+      intro: `  Navigate through your database using this menu.
       <ul>
       <li><strong>upload file to database:</strong> To Create Dataset , Upload flat files i.e CSV, Columnar (Json), Excel</li>
       <li><strong>+database:</strong> To Create New database</li>
       </ul>
 
-      `  
+      `,
     },
     // {
     //   element: '.dropdown-menu-links .ant-menu-submenu-title', // "Upload file to database" button
@@ -398,17 +404,17 @@ export const tourConfigs: Record<string, TourStep[]> = {
 
     {
       element: '[aria-label="Expose in SQL Lab"]',
-      intro:'Filter Expose in SQL lab dataset by selecting Yes/No.',
+      intro: 'Filter Expose in SQL lab dataset by selecting Yes/No.',
       position: 'right',
     },
     {
       element: '[aria-label="allow_run_async"]',
-      intro:'Filter AQE dataset by selecting Yes/No.',
+      intro: 'Filter AQE dataset by selecting Yes/No.',
       position: 'right',
     },
     {
       element: '.css-1ij993o',
-      intro: "Enter the Databse name to filter the Database list."
+      intro: 'Enter the Databse name to filter the Database list.',
     },
     {
       element: '.css-1q5fjjd', // Sidebar menu
@@ -418,8 +424,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
   Csstemplateslist: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Css Templete you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Css Templete you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: '.nav-right', // Whole menu container
@@ -429,7 +436,7 @@ export const tourConfigs: Record<string, TourStep[]> = {
       <li><strong>Bulk Select:</strong> Use this Option to Enable multiple Css Templete Selection at once for Delete/Export bulk actions.</li>
         <li><strong>+Css Templete:</strong> Use this Option to create a new Css templeate.</li>
       </ul>
-    `,  
+    `,
     },
     // {
     //   element: '.css-1kqtfsn-button', // CSS Template button
@@ -455,11 +462,12 @@ export const tourConfigs: Record<string, TourStep[]> = {
     // },
     {
       element: '[aria-label="Created by"]',
-      intro: "Search for and Select the creator's name to filter the Css templates list."
+      intro:
+        "Search for and Select the creator's name to filter the Css templates list.",
     },
     {
       element: '.css-1ij993o',
-      intro: "Enter the Css templates name to filter the Css templates list.",
+      intro: 'Enter the Css templates name to filter the Css templates list.',
     },
     {
       element: '.css-1q5fjjd', // Sidebar menu
@@ -469,8 +477,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
   AnnotationLayerList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Annotation layers you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Annotation layers you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: '.nav-right', // Whole menu container
@@ -480,7 +489,7 @@ export const tourConfigs: Record<string, TourStep[]> = {
       <li><strong>+Annotation layers:</strong> Use this Option to create a new Annotation layers.</li>
       <li><strong>Bulk Select:</strong> Use this Option to Enable multiple Annotation layers Selection at once for Delete/Export bulk actions.</li>
       </ul>
-    `,  
+    `,
     },
     // {
     //   element: '.css-1kqtfsn-button', // CSS Template button
@@ -507,24 +516,27 @@ export const tourConfigs: Record<string, TourStep[]> = {
 
     {
       element: '[aria-label="Created by"]',
-      intro: "Search for and Select the creator's name to filter the Annotation layers list.",
+      intro:
+        "Search for and Select the creator's name to filter the Annotation layers list.",
       position: 'right',
     },
     {
       element: '.css-1ij993o',
-      intro: "Enter the Annotation layers name to filter the Annotation layers list.",
+      intro:
+        'Enter the Annotation layers name to filter the Annotation layers list.',
       position: 'right',
     },
     {
       element: '.css-1q5fjjd', // Sidebar menu
       intro: ' Display List View details for all Annotation layers.',
     },
-  ], 
+  ],
   AlertReportList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Alerts & reports you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Alerts & reports you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: '[data-test="alert-list"]', // Alerts tab
@@ -544,7 +556,7 @@ export const tourConfigs: Record<string, TourStep[]> = {
       <li><strong>+Alerts:</strong> Use this button to create a new Alert.</li>
       <li><strong>Bulk Select Button:</strong> Use this button to select multiple Alerts & reports at once for bulk actions.</li>
       </ul>
-    `,  
+    `,
     },
     // {
     //   element: '.css-1kqtfsn-button', // CSS Template button
@@ -570,22 +582,26 @@ export const tourConfigs: Record<string, TourStep[]> = {
     // },
     {
       element: '[aria-label="Owner"]',
-      intro: "Search for and Select the creator's name to filter the Alerts & reports list.",
+      intro:
+        "Search for and Select the creator's name to filter the Alerts & reports list.",
       position: 'right',
     },
     {
       element: '[aria-label="Created by"]',
-      intro: "Search for and Select the creator's name to filter the Alerts & reports list.",
+      intro:
+        "Search for and Select the creator's name to filter the Alerts & reports list.",
       position: 'right',
     },
     {
       element: '[aria-label="Status"]',
-      intro: "Search for and Select the creator's name to filter the Alerts & reports list.",
+      intro:
+        "Search for and Select the creator's name to filter the Alerts & reports list.",
       position: 'right',
     },
     {
       element: '.css-1ij993o',
-      intro: "Enter the Alerts & reports name to filter the Alerts & reports list.",
+      intro:
+        'Enter the Alerts & reports name to filter the Alerts & reports list.',
       position: 'right',
     },
     {
@@ -596,8 +612,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
   SavedQueryList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the SQL SavedQuery you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the SQL SavedQuery you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: 'a[href="/savedqueryview/list/"]', // Saved Queries tab
@@ -619,13 +636,13 @@ export const tourConfigs: Record<string, TourStep[]> = {
         <li><strong>Import:</strong> Import a SQLQuery from external sources.</li>
         <br><strong>*Note</strong>:This option required bulk import SQLQuery data source conectivity/passwords</br>
       </ul>
-    `,  
+    `,
     },
     // {
     //   element: '.css-qmgic2-button', // Bulk Select button
     //   intro: 'Use this button to enable bulk selection for managing multiple items efficiently.',
     //   position: 'bottom',
-      
+
     // },
     // {
     //   element: '.css-bcbd3a-button', // CSS Template button
@@ -649,21 +666,23 @@ export const tourConfigs: Record<string, TourStep[]> = {
     //   position: 'top',
     // },
 
-
     {
       element: '[aria-label="Database"]',
-      intro: "Search for and Select the database name to filter the SQL SaveQuery list.",
+      intro:
+        'Search for and Select the database name to filter the SQL SaveQuery list.',
       position: 'right',
     },
     {
       element: '[aria-label="Schema"]',
-      intro: "Search for and Select the Schema name to filter the SQL SaveQuery list.",
+      intro:
+        'Search for and Select the Schema name to filter the SQL SaveQuery list.',
       position: 'right',
     },
 
     {
       element: '.css-1ij993o',
-      intro: "Enter the SQL SaveQuery history name to filter the SQL SaveQuery list.",
+      intro:
+        'Enter the SQL SaveQuery history name to filter the SQL SaveQuery list.',
       position: 'right',
     },
     {
@@ -674,8 +693,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
   QueryHistoryList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Query history you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Query history you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: 'a[href="/savedqueryview/list/"]', // Saved Queries tab
@@ -694,28 +714,31 @@ export const tourConfigs: Record<string, TourStep[]> = {
     // },
     {
       element: '[aria-label="Database"]',
-      intro: "Search for and Select the Database name to filter the SQL Query history list.",
+      intro:
+        'Search for and Select the Database name to filter the SQL Query history list.',
       position: 'right',
     },
     {
       element: '[aria-label="State"]',
-      intro: "Search for and Select the State name to filter the SQL Query history list.",
+      intro:
+        'Search for and Select the State name to filter the SQL Query history list.',
       position: 'right',
     },
     {
       element: '[aria-label="User"]',
-      intro: "Search for and Select the User to filter the SQL Query history list.",
+      intro:
+        'Search for and Select the User to filter the SQL Query history list.',
       position: 'right',
     },
     {
-
       element: '.css-1ij993o',
-      intro: "Search for and Select the Time-Range (Start -End Date) name to filter the SQL Query history list.",
+      intro:
+        'Search for and Select the Time-Range (Start -End Date) name to filter the SQL Query history list.',
       position: 'right',
     },
     {
       element: '.ant-input-affix-wrapper',
-      intro: "Enter the SQL Query name to filter the SQL Query history list.",
+      intro: 'Enter the SQL Query name to filter the SQL Query history list.',
       position: 'right',
     },
 
@@ -727,8 +750,9 @@ export const tourConfigs: Record<string, TourStep[]> = {
   RowLevelSecurityList: [
     {
       element: '.ant-row.menu .header', // Header section containing "Charts"
-      intro: 'This section contains options related to the Row Level Security you are viewing or managing.',
-      position: 'bottom' // You can specify where the tooltip appears
+      intro:
+        'This section contains options related to the Row Level Security you are viewing or managing.',
+      position: 'bottom', // You can specify where the tooltip appears
     },
     {
       element: '.nav-right', // Whole menu container
@@ -738,7 +762,7 @@ export const tourConfigs: Record<string, TourStep[]> = {
       <li><strong>+Rule:</strong>Click to add a new Row Level Security rule to control data access based on user roles.</li>
       <li><strong>Bulk Select:</strong> Use this Option to Enable multiple Dashboards Selection at once for Delete/Export bulk actions.</li>
       </ul>
-    `,  
+    `,
     },
     // {
     //   element: '.css-1kqtfsn-button', // CSS Template button
@@ -765,35 +789,34 @@ export const tourConfigs: Record<string, TourStep[]> = {
     // },
     {
       element: '.ant-input-affix-wrapper.css-1ij993o', // First input field
-      intro: "Enter the SQL Row Level Security name to filter the Row Level Security list.",
+      intro:
+        'Enter the SQL Row Level Security name to filter the Row Level Security list.',
     },
     {
       element: '.ant-select-selector',
-      intro: "Search for and Select the Filter Type to filter the Row Level Securitylist.",
+      intro:
+        'Search for and Select the Filter Type to filter the Row Level Securitylist.',
     },
 
-  
     {
       element: 'input[name="group_key"]', // Group Key input field
-      intro: "Enter the Group Key to filter the Row Level Security list.",
+      intro: 'Enter the Group Key to filter the Row Level Security list.',
     },
- 
 
     {
       element: '.css-1q5fjjd', // Sidebar menu
       intro: ' Display List View details for all Row Level Security list.',
     },
   ],
-  Profile: [  
+  Profile: [
     {
-      "element": ".css-1htg86p",
-      "intro": "View and update your profile information.",
-      "position": "right"
+      element: '.css-1htg86p',
+      intro: 'View and update your profile information.',
+      position: 'right',
     },
     {
-      "element": ".ant-tabs-nav-wrap",  
-      "intro": 
-        `Navigate between different sections such as Favorites, Created Content,Recent Activity and seacutiry & access.
+      element: '.ant-tabs-nav-wrap',
+      intro: `Navigate between different sections such as Favorites, Created Content,Recent Activity and seacutiry & access.
         <ul>
           <li><strong>Favorites:</strong>Select the Favorites tab to view dashboards and charts marked as favorites..</li>
           <li><strong>Created Content:</strong>Select the Created Content tab to view dashboards and charts that you have created</li>
@@ -821,6 +844,5 @@ export const tourConfigs: Record<string, TourStep[]> = {
     //   </ul>`,
     //   "position": "bottom"
     // },
-
-  ]
+  ],
 };

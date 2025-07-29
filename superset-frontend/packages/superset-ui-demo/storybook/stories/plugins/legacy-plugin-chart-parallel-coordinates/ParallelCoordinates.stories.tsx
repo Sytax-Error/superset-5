@@ -29,6 +29,7 @@ export default {
   title: 'Legacy Chart Plugins/legacy-plugin-chart-parallel-coordinates',
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const basic = () => (
   <SuperChart
     chartType="parallel-coordinates"

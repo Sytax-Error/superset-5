@@ -39,6 +39,7 @@ import { FAST_DEBOUNCE } from 'src/constants';
 import { ExploreActions } from 'src/explore/actions/exploreActions';
 import Control from 'src/explore/components/Control';
 import { useDebounceValue } from 'src/hooks/useDebounceValue';
+import { columnTypes } from 'plugins/helpingMethoads/methods';
 import DatasourcePanelItem, {
   ITEM_HEIGHT,
   DataSourcePanelColumn,
@@ -48,7 +49,6 @@ import DatasourcePanelItem, {
 import { DndItemType } from '../DndItemType';
 import { DndItemValue } from './types';
 import { DropzoneContext } from '../ExploreContainer';
-import { columnTypes } from 'plugins/helpingMethoads/methods';
 
 interface DatasourceControl extends Omit<ControlConfig, 'hidden'> {
   datasource?: IDatasource;

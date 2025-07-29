@@ -1,6 +1,6 @@
-import React from 'react';
 import { styled, t } from '@superset-ui/core';
 import LOADING_GIF from 'src/assets/images/loading.gif';
+
 export const ALT_LOADING = t('Loading');
 export const REFRESHING = t('Updating Chart');
 

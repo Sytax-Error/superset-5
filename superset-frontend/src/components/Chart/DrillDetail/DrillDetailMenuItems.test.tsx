@@ -91,6 +91,7 @@ const MockRenderChart = ({
           filters={modalFilters}
           isContextMenu={isContextMenu}
           setShowModal={setShowMenu}
+          chartId={undefined}
         />
       </Menu>
 

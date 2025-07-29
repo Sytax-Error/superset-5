@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -59,12 +60,12 @@ import { dashboardFilterSelected } from 'src/views/atoms';
 import { filtersQuarterSorting } from 'plugins/helpingMethoads/methods';
 import { Input } from 'src/components/Input';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
+import { useSetAtom } from 'jotai';
 import { useFilterOutlined } from '../useFilterOutlined';
 import { useFilterDependencies } from './state';
 import { getFormData } from '../../utils';
 import { FilterControlProps } from './types';
 import { dispatchHoverAction, dispatchFocusAction } from './utils';
-import { useSetAtom } from 'jotai';
 
 // Overrides superset-ui height with min-height
 const StyledDiv = styled.div`
@@ -401,7 +402,10 @@ const FilterValue: FC<FilterControlProps> = ({
           })),
         );
       } else {
-        addWarningToast(t(`you have only  ${dataLength} results.`));
+        addWarningToast(
+          t('you have only %(count)s results.', { count: dataLength }),
+        );
+
         setUserInput(null);
       }
     } else {

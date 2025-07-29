@@ -29,7 +29,6 @@ const drillDownControls = {
           const timeComparisonStatus = !isEmpty(
             explore?.controls?.time_compare?.value,
           );
-          console.log('explore value: ', explore);
 
           const { colnames: _colnames, coltypes: _coltypes } =
             chart?.queriesResponse?.[0] ?? {};

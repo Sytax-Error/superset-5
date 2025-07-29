@@ -6,7 +6,6 @@ import NumberFormats from '../NumberFormats';
 const float2PointFormatter = d3Format(`.2~f`);
 const float4PointFormatter = d3Format(`.4~f`);
 
-
 // function formatValue(value:any) {
 //   return `${float2PointFormatter(value / 10000000)} Cr`; // Always convert to crores
 // }

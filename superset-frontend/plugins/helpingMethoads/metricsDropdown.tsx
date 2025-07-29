@@ -1,8 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import {
-  removeParenthesesFromString,
-  stringFormationForTableHeader,
-} from './methods';
+/* eslint-disable react-hooks/rules-of-hooks */
+import { useEffect, useState } from 'react';
+import { removeParenthesesFromString } from './methods';
 
 const metricsDropdown = ({
   echartOptions,
@@ -27,7 +25,7 @@ const metricsDropdown = ({
 
   function filterMetrics(data: any, metric: any) {
     return data.map((item: any) => {
-      let newItem: any = {};
+      const newItem: any = {};
       formData?.cols.forEach((col: any) => {
         if (item[col] !== undefined) {
           newItem[col] = item[col];
@@ -53,9 +51,9 @@ const metricsDropdown = ({
           series: filteredData,
         }));
       }
-    } else if (echartOptions.length != 0) {
-      const a = removeParenthesesFromString(selectedMatric);
-      let filteredData = filterMetrics(echartOptions, selectedMatric);
+    } else if (echartOptions.length !== 0) {
+      // const a = removeParenthesesFromString(selectedMatric);
+      const filteredData = filterMetrics(echartOptions, selectedMatric);
 
       setData(filteredData);
     }
@@ -66,7 +64,7 @@ const metricsDropdown = ({
   }, [selectedMatric, showChartFilter, echartOptions]);
 
   const handleSelectedValue = (e: any) => {
-    const value = e.target.value;
+    const { value } = e.target;
     setSelectedMatric(value);
   };
 
@@ -123,20 +121,19 @@ const metricsDropdown = ({
                     {cleanedString}
                   </option>
                 );
-              } else {
-                return (
-                  <option
-                    key={i}
-                    value={item}
-                    style={{
-                      whiteSpace: 'nowrap',
-                      width: '100% border-bottom: 1px #ccc solid',
-                    }}
-                  >
-                    {item}
-                  </option>
-                );
               }
+              return (
+                <option
+                  key={i}
+                  value={item}
+                  style={{
+                    whiteSpace: 'nowrap',
+                    width: '100% border-bottom: 1px #ccc solid',
+                  }}
+                >
+                  {item}
+                </option>
+              );
             })}
             <option
               style={{

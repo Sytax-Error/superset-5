@@ -16,12 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import {
-  t,
-  SMART_DATE_ID,
-  NumberFormats,
-  getNumberFormatter,
-} from '@superset-ui/core';
+import { t, SMART_DATE_ID, NumberFormats } from '@superset-ui/core';
 
 // D3 specific formatting config
 export const D3_FORMAT_DOCS = t(
@@ -34,22 +29,6 @@ export const D3_NUMBER_FORMAT_DESCRIPTION_VALUES_TEXT = t(
 export const D3_NUMBER_FORMAT_DESCRIPTION_PERCENTAGE_TEXT = t(
   'Only applies when "Label Type" is not set to a percentage.',
 );
-
-const d3Formatted: [string, string][] = [
-  ',d',
-  '.1s',
-  '.3s',
-  ',.1%',
-  '.2%',
-  '.3%',
-  '.4r',
-  ',.1f',
-  ',.2f',
-  ',.3f',
-  '+,',
-  '$,.2f',
-  '$,d',
-].map(fmt => [fmt, `${fmt} (${getNumberFormatter(fmt).preview()})`]);
 
 // input choices & options
 export const D3_FORMAT_OPTIONS: [string, string][] = [

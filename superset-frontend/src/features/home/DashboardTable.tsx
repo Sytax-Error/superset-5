@@ -17,7 +17,7 @@
  * under the License.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { styled,SupersetClient, t } from '@superset-ui/core';
+import { styled, SupersetClient, t } from '@superset-ui/core';
 import { filter } from 'lodash';
 import { useFavoriteStatus, useListViewResource } from 'src/views/CRUD/hooks';
 import { Dashboard, DashboardTableProps, TableTab } from 'src/views/CRUD/types';
@@ -30,7 +30,6 @@ import {
 } from 'src/utils/localStorageHelpers';
 import { LoadingCards } from 'src/pages/Home';
 import {
-  CardContainer,
   createErrorHandler,
   getFilterValues,
   PAGE_SIZE,
@@ -285,13 +284,13 @@ function DashboardTable({
         />
       )}
       {dashboards.length > 0 && (
-                // <CardContainer showThumbnails={showThumbnails}>
+        // <CardContainer showThumbnails={showThumbnails}>
 
-                <div
-                className="recentCards"
-                // showThumbnails={showThumbnails}
-              >
-        {/* <CardContainer showThumbnails={showThumbnails}> */}
+        <div
+          className="recentCards"
+          // showThumbnails={showThumbnails}
+        >
+          {/* <CardContainer showThumbnails={showThumbnails}> */}
           {dashboards.map(e => (
             <DashboardCard
               key={e.id}
@@ -310,7 +309,7 @@ function DashboardTable({
               onDelete={dashboard => setDashboardToDelete(dashboard)}
             />
           ))}
-        {/* </CardContainer> */}
+          {/* </CardContainer> */}
         </div>
       )}
       {dashboards.length === 0 && (

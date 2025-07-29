@@ -29,6 +29,7 @@ export default {
   decorators: [withResizableChartDemo],
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const basic = ({ width, height }) => (
   <SuperChart
     chartType={VizType.Chord}

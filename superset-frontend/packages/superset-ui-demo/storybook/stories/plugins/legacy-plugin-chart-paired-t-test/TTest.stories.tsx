@@ -28,6 +28,7 @@ export default {
   title: 'Legacy Chart Plugins/legacy-plugin-chart-paired-t-test',
 };
 
+// eslint-disable-next-line storybook/prefer-pascal-case
 export const basic = () => (
   <SuperChart
     chartType="paired-t-test"

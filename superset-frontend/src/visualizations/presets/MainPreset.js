@@ -79,10 +79,10 @@ import {
 import { PivotTableChartPlugin as PivotTableChartPluginV2 } from '@superset-ui/plugin-chart-pivot-table';
 import { HandlebarsChartPlugin } from '@superset-ui/plugin-chart-handlebars';
 import { FilterPlugins } from 'src/constants';
-import TimeTableChartPlugin from '../TimeTable';
 import { SupersetPluginChartBignumberLine } from 'plugins/superset-plugin-chart-bignumber-line/src';
 import { SupersetPluginDrillDownChart } from 'plugins/superset-plugin-drill-down-chart/src';
 import { SupersetPluginHierarchyTable } from 'plugins/superset-plugin-hierarchy-table/src';
+import TimeTableChartPlugin from '../TimeTable';
 
 export default class MainPreset extends Preset {
   constructor() {

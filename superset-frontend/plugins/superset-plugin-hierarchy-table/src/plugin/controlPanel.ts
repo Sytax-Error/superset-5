@@ -1,8 +1,4 @@
-import {
-  t,
-  validateNonEmpty,
-  ChartDataResponseResult,
-} from '@superset-ui/core';
+import { t, validateNonEmpty } from '@superset-ui/core';
 import {
   ControlPanelConfig,
   sharedControls,

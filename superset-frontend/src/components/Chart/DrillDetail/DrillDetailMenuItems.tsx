@@ -106,6 +106,7 @@ export type DrillDetailMenuItemsProps = {
   setShowModal: (show: boolean) => void;
   key?: string;
   forceSubmenuRender?: boolean;
+  chartId: Number | undefined;
 };
 
 const DrillDetailMenuItems = ({

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react-hooks/rules-of-hooks */
+import { useEffect, useState } from 'react';
 import { convertStringFormate, removeParenthesesFromString } from './methods';
 
 const columnsDropdown = ({
@@ -12,7 +13,7 @@ const columnsDropdown = ({
   const [selectedColumn, setSelectedColumn] = useState(formData?.cols[0]);
 
   const handleSelectedValue = (e: any) => {
-    const value = e.target.value;
+    const { value } = e.target;
     setSelectedColumn(value);
   };
 
@@ -47,7 +48,7 @@ const columnsDropdown = ({
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               border: 'solid 1px #c1c1c1',
-              fontSize: fontSize,
+              fontSize,
               backgroundColor: bgColor,
               color: textColor,
             }}

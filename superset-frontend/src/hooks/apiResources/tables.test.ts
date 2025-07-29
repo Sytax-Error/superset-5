@@ -217,13 +217,10 @@ describe('useTables hook', () => {
         }),
       },
     );
-    console.log(
-      'Called URLs:',
-      fetchMock.calls().map(call => call[0]),
-    );
 
     // Add a catch-all mock to see if any unmocked requests are being made
     fetchMock.mock('*', url => {
+      // eslint-disable-next-line no-console
       console.log('Unmocked request to:', url);
       return 404;
     });

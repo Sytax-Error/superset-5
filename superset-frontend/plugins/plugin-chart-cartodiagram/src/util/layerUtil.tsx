@@ -126,7 +126,6 @@ export const createWfsLayer = async (wfsLayerConf: WfsLayerConf) => {
     const olParser = new OlParser();
     writeStyleResult = await olParser.writeStyle(style);
     if (writeStyleResult.errors) {
-      console.warn('Could not create ol-style', writeStyleResult.errors);
       return undefined;
     }
   }
@@ -153,8 +152,6 @@ export const createLayer = async (layerConf: LayerConf) => {
     layer = await createWfsLayer(layerConf);
   } else if (isXyzLayerConf(layerConf)) {
     layer = createXyzLayer(layerConf);
-  } else {
-    console.warn('Provided layerconfig is not recognized');
   }
   return layer;
 };

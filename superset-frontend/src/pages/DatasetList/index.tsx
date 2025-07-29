@@ -279,6 +279,7 @@ const DatasetList: FunctionComponent<DatasetListProps> = ({
       {
         Cell: ({
           row: {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             original: { kind },
           },
         }: any) => null,
@@ -610,13 +611,11 @@ const DatasetList: FunctionComponent<DatasetListProps> = ({
   const menuData: SubMenuProps = {
     activeChild: 'Datasets',
     name: (
-      <div style={{ alignItems:'center',display:'flex'}}>
+      <div style={{ alignItems: 'center', display: 'flex' }}>
         {t('Datasets')}
-        <TourGuidedashboard
-          page="DatasetList"
-        />
+        <TourGuidedashboard page="DatasetList" />
       </div>
-    ),  
+    ),
   };
 
   const buttonArr: Array<ButtonProps> = [];
@@ -753,10 +752,10 @@ const DatasetList: FunctionComponent<DatasetListProps> = ({
                     {datasetCurrentlyDeleting.dashboards.result
                       .slice(0, 10)
                       .map(
-                        (
-                          result: { id: Key | null | undefined; title: string },
-                          index: number,
-                        ) => (
+                        (result: {
+                          id: Key | null | undefined;
+                          title: string;
+                        }) => (
                           <li key={result.id}>
                             <a
                               href={`/superset/dashboard/${result.id}`}
@@ -783,24 +782,23 @@ const DatasetList: FunctionComponent<DatasetListProps> = ({
                 <>
                   <h4>{t('Affected Charts')}</h4>
                   <ul>
-                    {datasetCurrentlyDeleting.charts.result.slice(0, 10).map(
-                      (
-                        result: {
+                    {datasetCurrentlyDeleting.charts.result
+                      .slice(0, 10)
+                      .map(
+                        (result: {
                           id: Key | null | undefined;
                           slice_name: string;
-                        },
-                        index: number,
-                      ) => (
-                        <li key={result.id}>
-                          <a
-                            href={`/explore/?slice_id=${result.id}`}
-                            target="_atRiskItem"
-                          >
-                            {result.slice_name}
-                          </a>
-                        </li>
-                      ),
-                    )}
+                        }) => (
+                          <li key={result.id}>
+                            <a
+                              href={`/explore/?slice_id=${result.id}`}
+                              target="_atRiskItem"
+                            >
+                              {result.slice_name}
+                            </a>
+                          </li>
+                        ),
+                      )}
                     {datasetCurrentlyDeleting.charts.result.length > 10 && (
                       <li>
                         {t(

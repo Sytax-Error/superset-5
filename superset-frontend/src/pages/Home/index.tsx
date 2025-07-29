@@ -54,11 +54,10 @@ import { userHasPermission } from 'src/dashboard/util/permissionUtils';
 import { WelcomePageLastTab } from 'src/features/home/types';
 import ActivityTable from 'src/features/home/ActivityTable';
 import ChartTable from 'src/features/home/ChartTable';
-import SavedQueries from 'src/features/home/SavedQueries';
 import DashboardTable from 'src/features/home/DashboardTable';
+import TourGuidedashboard from 'src/components/Tour/TourGuidedashboard';
 
 const extensionsRegistry = getExtensionsRegistry();
-import TourGuidedashboard from 'src/components/Tour/TourGuidedashboard';
 
 interface WelcomeProps {
   user: User;
@@ -217,7 +216,6 @@ function Welcome({ user, addDangerToast }: WelcomeProps) {
     setItem(LocalStorageKeys.HomepageCollapseState, state);
   };
 
-  const SubmenuExtension = extensionsRegistry.get('home.submenu');
   const WelcomeMessageExtension = extensionsRegistry.get('welcome.message');
   const WelcomeTopExtension = extensionsRegistry.get('welcome.banner');
   const WelcomeMainExtension = extensionsRegistry.get(
@@ -359,16 +357,14 @@ function Welcome({ user, addDangerToast }: WelcomeProps) {
 
   const isRecentActivityLoading =
     !activityData?.[TableTab.Other] && !activityData?.[TableTab.Viewed];
-    const currentUsername = bootstrapData.user?.username;
+  const currentUsername = bootstrapData.user?.username;
 
   const menuData: SubMenuProps = {
     activeChild: 'Home',
     name: (
-      <div style={{ alignItems:'center',display:'flex'}}>
+      <div style={{ alignItems: 'center', display: 'flex' }}>
         {t('Welcome')} {currentUsername}
-        <TourGuidedashboard
-          page="home"
-        />
+        <TourGuidedashboard page="home" />
       </div>
     ),
   };

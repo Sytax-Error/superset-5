@@ -6,27 +6,26 @@ const float3PointFormatter = d3Format(`.3~f`);
 const float2PointFormatter = d3Format(`.2~f`);
 const float4PointFormatter = d3Format(`.4~f`);
 
-
 function formatValue(value: number) {
   if (value === 0) {
     return '0';
   }
-  
+
   const absoluteValue = Math.abs(value);
 
   if (absoluteValue >= 10000000) {
     // Convert to crores (Cr) with 2 decimal points
     return `${float2PointFormatter(value / 10000000)}`;
-  } 
-  else if (absoluteValue >= 100000) {
+  }
+  if (absoluteValue >= 100000) {
     // Convert to lakhs with 2 decimal points
     return `${float2PointFormatter(value / 10000000)}`;
-  } 
-  else if (absoluteValue >= 999 && absoluteValue < 99999) {
+  }
+  if (absoluteValue >= 999 && absoluteValue < 99999) {
     // Convert to lakhs with 3 decimal points
     return `${float3PointFormatter(value / 10000000)}`;
-  } 
-  else if (absoluteValue < 999) {
+  }
+  if (absoluteValue < 999) {
     return `${float4PointFormatter(value)}`;
   }
   return `${float4PointFormatter(value / 10000000)}`;

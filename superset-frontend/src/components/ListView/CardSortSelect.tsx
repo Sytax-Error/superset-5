@@ -35,6 +35,8 @@ interface CardViewSelectSortProps {
   onChange: (value: SortColumn[]) => void;
   options: Array<CardSortSelectOption>;
   initialSort?: SortColumn[];
+  pageIndex: Number;
+  pageSize: Number;
 }
 
 export const CardSortSelect = ({

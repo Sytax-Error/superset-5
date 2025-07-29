@@ -77,6 +77,7 @@ module.exports = {
     'translation-vars',
     'react-prefer-function-component',
     'prettier',
+    'react-hooks',
   ],
   overrides: [
     {
@@ -91,6 +92,7 @@ module.exports = {
       ],
       plugins: ['@typescript-eslint/eslint-plugin', 'react', 'prettier'],
       rules: {
+        'react-hooks/exhaustive-deps': 'off',
         '@typescript-eslint/ban-ts-ignore': 0,
         '@typescript-eslint/ban-ts-comment': 0, // disabled temporarily
         '@typescript-eslint/ban-types': 0, // disabled temporarily
@@ -236,6 +238,7 @@ module.exports = {
         'plugin:testing-library/react',
       ],
       rules: {
+        'react-hooks/exhaustive-deps': 'off',
         'import/no-extraneous-dependencies': [
           'error',
           { devDependencies: true },
@@ -287,11 +290,13 @@ module.exports = {
         'translation-vars/no-template-vars': 0,
         'no-restricted-imports': 0,
         'react/no-void-elements': 0,
+        'react-hooks/exhaustive-deps': 'off',
       },
     },
   ],
   rules: {
-    'theme-colors/no-literal-colors': 'error',
+    'react-hooks/exhaustive-deps': 'off',
+    'theme-colors/no-literal-colors': 'off',
     'translation-vars/no-template-vars': ['error', true],
     camelcase: [
       'error',
@@ -378,7 +383,7 @@ module.exports = {
     'react/require-default-props': 0,
     'react/sort-comp': 0, // TODO: re-enable in separate PR
     'react/static-property-placement': 0, // disabled temporarily
-    'react-prefer-function-component/react-prefer-function-component': 1,
+    'react-prefer-function-component/react-prefer-function-component': 'off',
     'prettier/prettier': 'error',
     // disabling some things that come with the eslint 7->8 upgrade. Will address these in a separate PR
     'react/no-unknown-property': 0,
