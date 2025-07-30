@@ -93,6 +93,7 @@ export const PRIMARY_COLOR = { r: 0, g: 122, b: 135, a: 1 };
 const ROW_LIMIT_OPTIONS = [10, 50, 100, 250, 500, 1000, 5000, 10000, 50000];
 const SERIES_LIMITS = [5, 10, 25, 50, 100, 500];
 const COLOR_TYPE = ['Color Gradient', 'Simple Colors'];
+const MAP_OPTIONS = ['India', 'North East Region'];
 
 const appContainer = document.getElementById('app');
 const { user } = JSON.parse(
@@ -485,6 +486,16 @@ const Color_Options: SharedControlConfig<'SelectControl'> = {
   description: t('Identify the map'),
 };
 
+const Map_Options: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  freeForm: true,
+  label: t('Map to be shown'),
+  clearable: false,
+  default: 'India',
+  choices: formatSelectOptions(MAP_OPTIONS),
+  description: t('Identify the map'),
+};
+
 export default {
   metrics: dndAdhocMetricsControl,
   metric: dndAdhocMetricControl,
@@ -531,4 +542,5 @@ export default {
   drill_down_upto,
   combined_column,
   Color_Options,
+  Map_Options,
 };

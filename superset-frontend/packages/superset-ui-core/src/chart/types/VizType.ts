@@ -66,4 +66,5 @@ export enum VizType {
   DrillDown = 'drill_down',
   HierarchyTable = 'hierarchy_table',
   PieChart = 'pie_chart',
+  CountryMapHierarchy = 'country_map_hierarchy',
 }

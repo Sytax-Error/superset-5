@@ -83,6 +83,7 @@ import { SupersetPluginChartBignumberLine } from 'plugins/superset-plugin-chart-
 import { SupersetPluginDrillDownChart } from 'plugins/superset-plugin-drill-down-chart/src';
 import { SupersetPluginHierarchyTable } from 'plugins/superset-plugin-hierarchy-table/src';
 import { SupersetPluginChartPie } from 'plugins/superset-plugin-chart-pie/src';
+import { SupersetPluginCountryMapHierarchy } from 'plugins/superset-plugin-country-map-hierarchy/src';
 
 import TimeTableChartPlugin from '../TimeTable';
 
@@ -187,6 +188,9 @@ export default class MainPreset extends Preset {
         }),
         new SupersetPluginChartPie().configure({
           key: VizType.PieChart,
+        }),
+        new SupersetPluginCountryMapHierarchy().configure({
+          key: VizType.CountryMapHierarchy,
         }),
         new CartodiagramPlugin({
           defaultLayers: [

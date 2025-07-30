@@ -18,9 +18,7 @@
  */
 import { supersetTheme } from '@superset-ui/core';
 import { Tooltip as AntdTooltip } from 'antd-v5';
-import type { TooltipProps, TooltipPlacement } from 'antd-v5/lib/tooltip';
-// eslint-disable-next-line no-restricted-syntax
-import React from 'react';
+import { TooltipProps, TooltipPlacement } from 'antd-v5/lib/tooltip';
 
 export { TooltipProps, TooltipPlacement };
 
