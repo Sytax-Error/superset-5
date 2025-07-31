@@ -1860,8 +1860,8 @@ ENVIRONMENT_TAG_CONFIG = {
             "text": "flask-debug",
         },
         "development": {
-            "color": "error.base",
-            "text": "Development",
+            "color": "warning.base",
+            "text": "Pragyan 5.0.0",
         },
         "production": {
             "color": "",
