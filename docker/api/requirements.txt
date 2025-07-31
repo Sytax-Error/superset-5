@@ -1,0 +1,9 @@
+Flask
+flask-cors
+flask-session
+requests
+python-dotenv
+psycopg2 
+pillow
+werkzeug
+user-agents
