@@ -105,10 +105,17 @@ const ButtonText = styled.text`
   font-weight: 600;
 `;
 
-const TooltipText = styled.text`
-  color: #000;
-  font-size: 12px;
-  margin-right: 5px;
+const TooltipText = styled.div`
+  display: flex;
+  // justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #444;
+
+  span:first-child {
+    // color: #888;
+    margin-right: 4px;
+  }
 `;
 
 const districtFiles: any = {
@@ -169,6 +176,7 @@ export default function SupersetPluginCountryMapHierarchy(
     showChartFilter,
     mapOptions,
     showValue,
+    numberFormatter,
   } = props;
 
   let firstValue = '';
@@ -217,7 +225,7 @@ export default function SupersetPluginCountryMapHierarchy(
   const handleAllData = (selectedColKey: any) => {
     const filterData = handleFilterData(selectedColKey);
     filterData.sort((a, b) =>
-      a[selectedColKey].localeCompare(b[selectedColKey]),
+      a[selectedColKey]?.localeCompare(b[selectedColKey]),
     );
     setFilteredData(filterData);
   };
@@ -383,7 +391,7 @@ export default function SupersetPluginCountryMapHierarchy(
     showChartFilter,
   ]);
 
-  const DEFAULT_COLOR = '#fff';
+  const DEFAULT_COLOR = '#f8f8f8ff';
 
   // code for maps start from here
   const [tooltipContent, setTooltipContent] = useState<any>();
@@ -472,7 +480,7 @@ export default function SupersetPluginCountryMapHierarchy(
     if (nextColumnKey) {
       const filterData = handleDrillDownFilter(key, value, nextColumnKey);
       filterData.sort((a: any, b: any) =>
-        a[nextColumnKey].localeCompare(b[nextColumnKey]),
+        a[nextColumnKey]?.localeCompare(b[nextColumnKey]),
       );
       setFilteredData(filterData);
     }
@@ -560,7 +568,7 @@ export default function SupersetPluginCountryMapHierarchy(
         currentObjectValue.key,
       );
       filterData.sort((a: any, b: any) =>
-        a[currentObjectValue.key].localeCompare(b[currentObjectValue.key]),
+        a[currentObjectValue.key]?.localeCompare(b[currentObjectValue.key]),
       );
       setFilteredData(filterData);
     } else if (selectedItems.length === 1) {
@@ -756,40 +764,49 @@ export default function SupersetPluginCountryMapHierarchy(
 
           <Tooltip
             id="my-tooltip"
-            style={{ backgroundColor: '#E0DFDE', zIndex: 999 }}
+            style={{
+              backgroundColor: '#ffffff',
+              color: '#333',
+              padding: '10px 14px',
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+              fontSize: '14px',
+              lineHeight: '1.5',
+              zIndex: 999,
+              maxWidth: '280px',
+              pointerEvents: 'none',
+            }}
           >
-            {tooltipContent?.map((item: any) => {
-              // console.log('tool', item);
+            {tooltipContent?.map((item: any, idx: number) => {
               const keys = Object.keys(item);
-              return keys.map(key => {
-                const columnConfig = formData.columnConfig?.[key];
-                const numberFormat = columnConfig?.d3NumberFormat || '';
-                const numberFormatter = numberFormat
-                  ? getNumberFormatter(numberFormat)
-                  : (val: any) => val;
+              return (
+                <div key={idx}>
+                  {keys.map(key => {
+                    const columnConfig = formData.columnConfig?.[key];
+                    const numberFormat = columnConfig?.d3NumberFormat || '';
 
-                const formattedKey = removeUnderscor(key);
-                let formattedValue;
+                    const numberFormatter1 = numberFormat
+                      ? getNumberFormatter(numberFormat)
+                      : (val: any) => numberFormatter(val);
 
-                if (typeof item[key] === 'number') {
-                  formattedValue = numberFormatter(item[key]);
-                } else {
-                  formattedValue = item[key];
-                }
-                return (
-                  <div key={key}>
-                    <TooltipText>
-                      {convertStringFormate(formattedKey)}:
-                    </TooltipText>
-                    <TooltipText>
-                      {' '}
-                      {typeof item[key] === 'number'
-                        ? Number(formattedValue).toFixed(2)
-                        : formattedValue}
-                    </TooltipText>
-                  </div>
-                );
-              });
+                    const formattedKey = convertStringFormate(
+                      removeUnderscor(key),
+                    );
+                    const rawValue = item[key];
+                    const formattedValue =
+                      typeof rawValue === 'number'
+                        ? numberFormatter1(rawValue)
+                        : rawValue;
+
+                    return (
+                      <TooltipText key={key}>
+                        <span>{formattedKey}:</span>
+                        <span>{formattedValue}</span>
+                      </TooltipText>
+                    );
+                  })}
+                </div>
+              );
             })}
           </Tooltip>
           <div
@@ -820,8 +837,6 @@ export default function SupersetPluginCountryMapHierarchy(
                     width: `${legendBoxSize}px`,
                     height: `${legendBoxSize}px`,
                     backgroundColor: color,
-                    // border: '1px solid #ccc',
-                    // boxSizing: 'border-box',
                   }}
                 />
               ))}
@@ -848,6 +863,7 @@ export default function SupersetPluginCountryMapHierarchy(
                   transform: `translate(${translate.x}px, ${translate.y}px) scale(${zoom})`,
                   transformOrigin: '0 0',
                   cursor: isDragging ? 'grabbing' : 'grab',
+                  // backgroundColor: 'red',
                 }}
               >
                 <ComposableMap
@@ -897,7 +913,7 @@ export default function SupersetPluginCountryMapHierarchy(
                               }
                               style={{
                                 default: {
-                                  stroke: '#607D8B',
+                                  stroke: '#577380ff',
                                   strokeWidth: 1,
                                   outline: 'none',
                                 },
