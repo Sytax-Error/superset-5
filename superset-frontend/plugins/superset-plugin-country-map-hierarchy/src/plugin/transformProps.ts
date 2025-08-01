@@ -41,5 +41,6 @@ export default function transformProps(chartProps: ChartProps) {
     currentQuarter: formData?.currentQuarter,
     showChartFilter: formData?.showChartFilter,
     mapOptions: formData?.mapOptions,
+    showValue: formData?.showValues,
   };
 }

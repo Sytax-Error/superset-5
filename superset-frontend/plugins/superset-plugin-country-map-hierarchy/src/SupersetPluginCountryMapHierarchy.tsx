@@ -1,8 +1,10 @@
+/* eslint-disable consistent-return */
+/* eslint-disable react/button-has-type */
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable no-param-reassign */
 /* eslint-disable import/extensions */
 // eslint-disable-next-line no-restricted-syntax
-import React, { useEffect, createRef, useState } from 'react';
+import React, { useEffect, createRef, useState, useRef } from 'react';
 import {
   styled,
   getNumberFormatter,
@@ -166,6 +168,7 @@ export default function SupersetPluginCountryMapHierarchy(
     formData,
     showChartFilter,
     mapOptions,
+    showValue,
   } = props;
 
   let firstValue = '';
@@ -174,18 +177,23 @@ export default function SupersetPluginCountryMapHierarchy(
   } else {
     firstValue = metrics[0];
   }
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const rootElem = createRef<HTMLDivElement>();
+  const mapRef = useRef<HTMLDivElement>(null);
   const [filteredData, setFilteredData] = useState<any>([]);
   const [columnValue, setColumnValue] = useState([columns[0]]);
   const [selectedItems, setSelectedItems] = useState<any>([]);
   const [convertedData, setConvertedData] = useState<any | null>([]);
   const [selectedMetric, setSelectedMetric] = useState(firstValue);
   const [dataValue, setDataValue] = useState<any>([]);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startDrag, setStartDrag] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     rootElem.current as HTMLElement;
   });
+
   const columnsValue = columns.filter(
     (item: any) => !quarterNames.includes(item),
   );
@@ -385,6 +393,8 @@ export default function SupersetPluginCountryMapHierarchy(
     center: [82.5, 22],
     scale: Math.min(width, height) * 1.8,
   });
+  const [zoom, setZoom] = useState(1); // scale multiplier
+  const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
   const handleDefaultMap = () => {
     if (mapOptions === 'India') {
@@ -403,7 +413,7 @@ export default function SupersetPluginCountryMapHierarchy(
   };
 
   useEffect(() => {
-    // handleDefaultMap();
+    handleDefaultMap();
   }, [mapOptions]);
 
   const onMouseEnter = (geo: any) => () => {
@@ -468,7 +478,17 @@ export default function SupersetPluginCountryMapHierarchy(
     }
   };
 
+  const resetMapPosition = () => {
+    setZoom(1);
+    setTranslate({
+      x: 0,
+      y: 0,
+    });
+  };
+
   const handleClick = (geo: any) => {
+    resetMapPosition();
+    const centroid = geoCentroid(geo); // [longitude, latitude]
     const result = geo?.properties?.name?.replace(/\s+/g, '')?.toLowerCase();
     const districtGeoData = districtFiles[result];
     const bounds = d3.geo.bounds(geo); // Get bounding box (bounds) of the state
@@ -477,11 +497,6 @@ export default function SupersetPluginCountryMapHierarchy(
     const width = Math.abs(bounds[1][0] - bounds[0][0]);
     const height = Math.abs(bounds[1][1] - bounds[0][1]);
 
-    // Recalculate the centroid from the bounds (midpoint of the bounding box)
-    const adjustedCentroid: [number, number] = [
-      (bounds[0][0] + bounds[1][0]) / 2,
-      (bounds[0][1] - 0.5 + bounds[1][1]) / 2,
-    ];
     // Manually set different zoom levels for smaller/larger states
     let adjustedScale: number;
     if (width <= 1 && height <= 1) {
@@ -518,10 +533,11 @@ export default function SupersetPluginCountryMapHierarchy(
                 elementClicked(val, item[val]);
                 setGeoData(districtGeoData);
                 setIsStateSelected(true);
-                setProjectionConfig({
-                  center: adjustedCentroid,
-                  scale: adjustedScale,
-                });
+                setProjectionConfig(prev => ({
+                  ...prev,
+                  center: centroid,
+                  scale: adjustedScale, // or any zoom level you want for state
+                }));
               }
             }
           }
@@ -555,6 +571,7 @@ export default function SupersetPluginCountryMapHierarchy(
     }
     setIsStateSelected(false);
     handleDefaultMap();
+    resetMapPosition();
   };
 
   const handleLabelValue = () => {
@@ -575,6 +592,7 @@ export default function SupersetPluginCountryMapHierarchy(
   const values = dataValue.map(
     (d: { [x: string]: any }) => d[handleLabelValue()],
   );
+
   const min = Math.min(...values);
   const max = Math.max(...values);
 
@@ -585,14 +603,10 @@ export default function SupersetPluginCountryMapHierarchy(
   const linearColorScale: any =
     colorSchemeObject?.createLinearScale([min, max]) || {};
 
-  const getContrastColor = (hex: string) => {
-    const rgb = parseInt(hex.slice(1), 16);
-    const r = (rgb >> 16) & 255;
-    const g = (rgb >> 8) & 255;
-    const b = rgb & 255;
-    // Calculate brightness
-    const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-    return brightness > 140 ? '#000' : '#000';
+  const getTextColor = (bgColor: string) => {
+    const rgb = d3.rgb(bgColor);
+    const brightness = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000;
+    return brightness < 125 ? '#ffffff' : '#000000';
   };
 
   const getSelectedMatricValue = (childData: any) => {
@@ -620,6 +634,99 @@ export default function SupersetPluginCountryMapHierarchy(
   const handleDataChange = (childData: any) => {
     setDataValue(childData); // Value comming from it's child
   };
+
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      if (!mapRef.current || !containerRef.current) return;
+      if (!mapRef.current.contains(e.target as Node)) return;
+
+      e.preventDefault();
+
+      const zoomDelta = -e.deltaY * 0.001;
+      const newZoom = Math.min(Math.max(zoom + zoomDelta, 1), 10);
+      if (newZoom === zoom) return;
+
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const offsetX = e.clientX - containerRect.left;
+      const offsetY = e.clientY - containerRect.top;
+
+      const scaleRatio = newZoom / zoom;
+
+      const newTranslateX = offsetX - (offsetX - translate.x) * scaleRatio;
+      const newTranslateY = offsetY - (offsetY - translate.y) * scaleRatio;
+
+      // Clamp translation to keep the map in view
+      const maxTranslateX = 0;
+      const maxTranslateY = 0;
+      const mapWidth = containerRect.width * newZoom;
+      const mapHeight = containerRect.height * newZoom;
+      const minTranslateX = containerRect.width - mapWidth;
+      const minTranslateY = containerRect.height - mapHeight;
+
+      setZoom(newZoom);
+      setTranslate({
+        x: Math.min(maxTranslateX, Math.max(minTranslateX, newTranslateX)),
+        y: Math.min(maxTranslateY, Math.max(minTranslateY, newTranslateY)),
+      });
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, [zoom, translate]);
+
+  useEffect(() => {
+    const mapElement = mapRef.current;
+    if (!mapElement) return;
+
+    const handleMouseDown = (e: MouseEvent) => {
+      setIsDragging(true);
+      setStartDrag({ x: e.clientX, y: e.clientY });
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startDrag.x;
+      const dy = e.clientY - startDrag.y;
+      setStartDrag({ x: e.clientX, y: e.clientY });
+
+      const DRAG_SENSITIVITY_BASE = isStateSelected ? 0.005 : 0.015;
+      const sensitivity = DRAG_SENSITIVITY_BASE / zoom;
+
+      setProjectionConfig(prev => ({
+        ...prev,
+        center: [
+          prev.center[0] - dx * sensitivity,
+          prev.center[1] + dy * sensitivity,
+        ],
+      }));
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+    };
+
+    mapElement.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+
+    return () => {
+      mapElement.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isDragging, startDrag, zoom, isStateSelected]);
+
+  const getResponsiveFontSize = (geo: any, zoom: number, textLength: any) => {
+    const bounds = d3.geo.bounds(geo);
+    const width = bounds[1][0] - bounds[0][0];
+
+    const baseSize = zoom * 1.2; // base scale
+    const maxWidth = width * 0.8; // keep text within 80% of shape width
+    const estimatedFontSize = maxWidth / (textLength || 1); // estimate size per character
+
+    return Math.max(6, Math.min(baseSize, estimatedFontSize, 12)); // clamp between 6-12
+  };
+
   return (
     <Styles
       ref={rootElem}
@@ -647,7 +754,10 @@ export default function SupersetPluginCountryMapHierarchy(
             />
           )}
 
-          <Tooltip id="my-tooltip" style={{ backgroundColor: '#E0DFDE' }}>
+          <Tooltip
+            id="my-tooltip"
+            style={{ backgroundColor: '#E0DFDE', zIndex: 999 }}
+          >
             {tooltipContent?.map((item: any) => {
               // console.log('tool', item);
               const keys = Object.keys(item);
@@ -690,180 +800,169 @@ export default function SupersetPluginCountryMapHierarchy(
               height: '100%',
             }}
           >
-            {/*             
-             <div style={{}}>
-              <div style={{ marginBottom: "2rem" }}>
-                <span style={{ fontSize: "8px" }}>
-                  State Data      </span>
-
-                <ul style={{ listStyle: "none", padding: 0, maxHeight: "300px", overflowY: "auto", fontSize: "14px" }}>
-                  {dataValue?.map((item, index) => {
-                    const value = item[labelKey];
-                    const color = linearColorScale(value);
-                    return (
-                      <li key={index} style={{ display: "flex", alignItems: "center", marginBottom: "6px" }}>
-                        <div
-                          style={{
-                            width: "14px",
-                            height: "14px",
-                            backgroundColor: color,
-                            marginRight: "8px",
-                            border: "1px solid #ccc",
-                          }}
-                        />
-                        <span style={{ fontSize: "8px" }}>
-                          {item[columnValue[0]]}: {value}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>  */}
-
             <div
               style={{
                 fontSize: `${fontSize}px`,
-                alignItems: 'flex-start',
+                display: 'flex',
                 position: 'absolute',
                 bottom: `${legendBottom}px`,
                 right: `${legendRight}px`,
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexDirection: 'column',
               }}
             >
-              <span>low </span>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                {gradientColors.map((color, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      width: `${legendBoxSize}px`,
-                      height: `${legendBoxSize}px`,
-                      backgroundColor: color,
-                      // border: '1px solid #ccc',
-                      // boxSizing: 'border-box',
-                    }}
-                  />
-                ))}
-              </div>
+              <span>Low </span>
+              {gradientColors.map((color, index) => (
+                <div
+                  key={index}
+                  style={{
+                    width: `${legendBoxSize}px`,
+                    height: `${legendBoxSize}px`,
+                    backgroundColor: color,
+                    // border: '1px solid #ccc',
+                    // boxSizing: 'border-box',
+                  }}
+                />
+              ))}
 
-              <span>high</span>
+              <span>High</span>
             </div>
-
-            <ComposableMap
-              projection="geoMercator"
-              projectionConfig={{
-                scale: projectionConfig.scale, // dynamic scale
-                center: projectionConfig.center,
+            <div
+              ref={containerRef}
+              style={{
+                flex: 1,
+                overflow: 'hidden',
+                position: 'relative',
               }}
-              width={width}
-              height={height}
             >
-              {/* <ZoomableGroup
-                center={projectionConfig.center}
-                // center={mapCenter}
-                zoom={zoomLevel}
-                // translateExtent={[[0, 0], [width, height]]} // Bounding box for drag
-                // onMoveEnd={handleMoveEnd}
-                translateExtent={[
-                  [-width * 0.1, -height * 0.1],
-                  [width * 1.1, height * 1.1],
-                ]}
-                // disablePanning // disables drag to pan
-              > */}
-              <Geographies geography={geoData}>
-                {({ geographies }: any) =>
-                  geographies.map((geo: any) => {
-                    const centroid = geoCentroid(geo);
+              <div
+                ref={mapRef}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  userSelect: 'none',
+                  width: '100%',
+                  height: '100%',
+                  transform: `translate(${translate.x}px, ${translate.y}px) scale(${zoom})`,
+                  transformOrigin: '0 0',
+                  cursor: isDragging ? 'grabbing' : 'grab',
+                }}
+              >
+                <ComposableMap
+                  projection="geoMercator"
+                  projectionConfig={{
+                    scale: projectionConfig.scale,
+                    center: projectionConfig.center,
+                  }}
+                  width={width}
+                  height={height}
+                >
+                  <Geographies geography={geoData}>
+                    {({ geographies }: any) =>
+                      geographies.map((geo: any) => {
+                        const centroid = geoCentroid(geo);
 
-                    const current = dataValue?.find((s: any) =>
-                      columnValue?.find((value: any) => {
-                        const abc = s[value];
-                        const b = geo?.properties?.name;
-                        return abc?.toLowerCase() === b?.toLowerCase();
-                      }),
-                    );
-                    const value = current?.[labelKey];
-                    const fillColor = current
-                      ? linearColorScale(value)
-                      : DEFAULT_COLOR;
-                    const contrastColor = getContrastColor(fillColor);
-                    const baseColor = linearColorScale(value);
-                    const transparentColor = baseColor?.replace(')', ', 0.5)');
+                        const current = dataValue?.find((s: any) =>
+                          columnValue?.find((value: any) => {
+                            const abc = s[value];
+                            const b = geo?.properties?.name;
+                            return abc?.toLowerCase() === b?.toLowerCase();
+                          }),
+                        );
 
-                    return (
-                      <React.Fragment key={geo.rsmKey}>
-                        <Geography
-                          data-tooltip-id="my-tooltip"
-                          geography={geo}
-                          fill={fillColor}
-                          onMouseEnter={onMouseEnter(geo)}
-                          onMouseLeave={onMouseLeave}
-                          onClick={() =>
-                            !isStateSelected &&
-                            columns.length > 1 &&
-                            handleClick(geo)
-                          }
-                          style={{
-                            default: {
-                              stroke: '#607D8B',
-                              strokeWidth: 1,
-                              outline: 'none',
-                            },
-                            hover: {
-                              fill: current ? transparentColor : DEFAULT_COLOR,
-                              stroke: '#e18041',
-                              strokeWidth: 2,
-                              outline: 'none',
-                            },
-                            pressed: {
-                              fill: '#FFCCBC',
-                              stroke: '#FF5722',
-                              strokeWidth: 2,
-                              outline: 'none',
-                            },
-                          }}
-                        />
+                        const value = current?.[labelKey];
+                        const fillColor = value
+                          ? linearColorScale(value)
+                          : DEFAULT_COLOR;
+                        const baseColor = linearColorScale(value);
+                        const transparentColor = baseColor?.replace(
+                          ')',
+                          ', 0.5)',
+                        );
 
-                        {current && centroid && (
-                          <Annotation
-                            subject={centroid}
-                            dx={0}
-                            dy={0}
-                            connectorProps={{ stroke: 'none' }}
-                          >
-                            <text
-                              textAnchor="middle"
-                              alignmentBaseline="middle"
-                              fontSize={10}
-                              fill={contrastColor}
-                              style={{
-                                cursor: 'default',
-                                pointerEvents: 'auto',
-                              }}
-                              onMouseEnter={() => onMouseEnter(geo)()} // ← FIXED
+                        return (
+                          <React.Fragment key={geo.rsmKey}>
+                            <Geography
+                              data-tooltip-id="my-tooltip"
+                              geography={geo}
+                              fill={fillColor}
+                              onMouseEnter={onMouseEnter(geo)}
                               onMouseLeave={onMouseLeave}
                               onClick={() =>
                                 !isStateSelected &&
                                 columns.length > 1 &&
                                 handleClick(geo)
                               }
-                            >
-                              <tspan x="0" dy="0">
-                                {geo.properties.name}
-                              </tspan>
-                              <tspan x="0" dy="1.2em">
-                                {Number(value).toFixed(2)}
-                              </tspan>
-                            </text>
-                          </Annotation>
-                        )}
-                      </React.Fragment>
-                    );
-                  })
-                }
-              </Geographies>
-              {/* </ZoomableGroup> */}
-            </ComposableMap>
+                              style={{
+                                default: {
+                                  stroke: '#607D8B',
+                                  strokeWidth: 1,
+                                  outline: 'none',
+                                },
+                                hover: {
+                                  fill: current
+                                    ? transparentColor
+                                    : DEFAULT_COLOR,
+                                  stroke: '#e18041',
+                                  strokeWidth: 2,
+                                  outline: 'none',
+                                  cursor: 'default',
+                                },
+                                pressed: {
+                                  fill: '#FFCCBC',
+                                  stroke: '#FF5722',
+                                  strokeWidth: 2,
+                                  outline: 'none',
+                                },
+                              }}
+                            />
+
+                            {current && centroid && showValue && (
+                              <Annotation
+                                subject={centroid}
+                                dx={0}
+                                dy={0}
+                                connectorProps={{ stroke: 'none' }}
+                              >
+                                <text
+                                  data-tooltip-id="my-tooltip"
+                                  textAnchor="middle"
+                                  alignmentBaseline="middle"
+                                  fill={getTextColor(fillColor)}
+                                  style={{
+                                    cursor: 'default',
+                                    pointerEvents: 'auto',
+                                    // pointerEvents: 'none',
+                                    userSelect: 'none', // ← this is important
+                                    fontSize: `${getResponsiveFontSize(geo, zoom, geo?.properties?.name?.length)}px`,
+                                  }}
+                                  onMouseEnter={() => onMouseEnter(geo)()} // ← FIXED
+                                  onMouseLeave={onMouseLeave}
+                                  onClick={() =>
+                                    !isStateSelected &&
+                                    columns.length > 1 &&
+                                    handleClick(geo)
+                                  }
+                                >
+                                  <tspan x="0" dy="0">
+                                    {geo.properties.name}
+                                  </tspan>
+                                  {/* <tspan x="0" dy="1.2em">
+                                    {Number(value).toFixed(2)}
+                                  </tspan> */}
+                                </text>
+                              </Annotation>
+                            )}
+                          </React.Fragment>
+                        );
+                      })
+                    }
+                  </Geographies>
+                </ComposableMap>
+              </div>
+            </div>
           </div>
         </>
       )}

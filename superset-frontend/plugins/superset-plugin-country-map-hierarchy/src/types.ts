@@ -50,5 +50,6 @@ export type SupersetPluginCountryMapHierarchyProps =
       currentQuarter: any;
       mapOptions: any;
       showChartFilter: any;
+      showValue: boolean;
       // add typing here for the props you pass in from transformProps.ts!
     };

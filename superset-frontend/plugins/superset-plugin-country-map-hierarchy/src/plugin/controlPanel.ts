@@ -53,55 +53,6 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        [
-          {
-            name: 'current_quarter',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Current Quarter'),
-              renderTrigger: true,
-              default: false,
-              description: t('Show values on bars'),
-            },
-          },
-        ],
-        [
-          {
-            name: 'dataLabels_verticalAlign',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Data labels vertical align'),
-              renderTrigger: true,
-              default: false,
-              description: t('Change the alignment of data labels'),
-            },
-          },
-        ],
-        [
-          {
-            name: 'final_year',
-            config: {
-              type: 'CheckboxControl',
-              label: t('final year'),
-              renderTrigger: true,
-              default: false,
-              description: t('Show years'),
-            },
-          },
-        ],
-
-        [
-          {
-            name: 'show_drilldown_header',
-            config: {
-              type: 'CheckboxControl',
-              label: t('drill down header'),
-              renderTrigger: true,
-              default: false,
-              description: t('To Drill Down Header'),
-            },
-          },
-        ],
       ],
     },
     {
@@ -156,7 +107,6 @@ const config: ControlPanelConfig = {
           },
         ],
         drillDownControls.customizeColumns,
-        ['color_scheme'],
         ['linear_color_scheme'],
         ['y_axis_format'],
         [
