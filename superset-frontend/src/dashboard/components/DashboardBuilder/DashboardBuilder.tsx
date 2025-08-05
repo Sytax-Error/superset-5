@@ -17,8 +17,17 @@
  * under the License.
  */
 /* eslint-env browser */
+// eslint-disable-next-line no-restricted-syntax
 import cx from 'classnames';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+// eslint-disable-next-line no-restricted-syntax
+import React, {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   addAlpha,
   css,
