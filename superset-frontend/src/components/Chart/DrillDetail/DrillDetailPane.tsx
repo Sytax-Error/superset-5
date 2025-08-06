@@ -47,9 +47,18 @@ import Table, { ColumnsType, TableSize } from 'src/components/Table';
 import HeaderWithRadioGroup from 'src/components/Table/header-renderers/HeaderWithRadioGroup';
 import { ResourceStatus } from 'src/hooks/apiResources/apiResources';
 import { useDatasetMetadataBar } from 'src/features/datasets/metadataBar/useDatasetMetadataBar';
+import SelectControl from 'src/explore/components/controls/SelectControl';
+import Checkbox from 'src/components/Checkbox';
+import { UserWithPermissionsAndRoles } from 'src/types/bootstrapTypes';
 import TableControls from './DrillDetailTableControls';
 import { getDrillPayload } from './utils';
 import { ResultsPage } from './types';
+
+const apiUrl = 'http://127.0.0.1:8081/api/locations';
+const headers = {
+  'Content-Type': 'application/json',
+};
+const title = t('No rows were returned for this dataset');
 
 const PAGE_SIZE = 50;
 
@@ -90,9 +99,21 @@ export default function DrillDetailPane({
   const [resultsPages, setResultsPages] = useState<Map<number, ResultsPage>>(
     new Map(),
   );
+  const [selectedValue, setSelectedValue] = useState([]);
+  const [coloumValue, setColoumValue] = useState<any>([]);
+  const [selectOption, setSelectOption] = useState<any>([]);
+  const [isChecked, setIsChecked] = useState(true);
+
+  const [convertedData, setConvertedData] = useState<any | null>([]);
+  const [query, setQuery] = useState('');
+
   const [timeFormatting, setTimeFormatting] = useState<
     Record<string, TimeFormatting>
   >({});
+
+  const { roles } = useSelector<any, UserWithPermissionsAndRoles>(
+    state => state.user,
+  );
 
   const SAMPLES_ROW_LIMIT = useSelector(
     (state: { common: { conf: JsonObject } }) =>
@@ -172,6 +193,64 @@ export default function DrillDetailPane({
     [resultsPage?.colNames, resultsPage?.colTypes, timeFormatting],
   );
 
+  const handleCheckbox = () => {
+    setIsChecked(!isChecked);
+  };
+
+  const selectOption1 = mappedColumns.map(item => item.key);
+
+  const normalize = (str: any) => str?.toLowerCase()?.replace(/[^a-z0-9]/g, '');
+
+  const handleReorderd = (priorityLabels: any, columns: any) => {
+    const normalizedPriorityMap = new Map(
+      priorityLabels?.map((label: any) => [normalize(label), label]),
+    );
+    const columnMap = new Map();
+    columns.forEach((col: any) => {
+      columnMap?.set(normalize(col.key), col);
+    });
+    const prioritizedColumns = [];
+    for (const normKey of normalizedPriorityMap.keys()) {
+      const col = columnMap?.get(normKey);
+      if (col) prioritizedColumns.push(col);
+    }
+    const remainingColumns = columns?.filter(
+      (col: any) => !normalizedPriorityMap?.has(normalize(col.key)),
+    );
+    const reorderedColumns = [...prioritizedColumns, ...remainingColumns];
+    return reorderedColumns;
+  };
+
+  const handlePostApi = (payload: any) => {
+    fetch(apiUrl, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload), // Convert payload to JSON string
+    })
+      .then(response => response.json()) // Parse JSON response
+      .then(() => {})
+      .catch(() => {});
+  };
+
+  const onValueChange = (value: any) => {
+    setSelectedValue(value);
+    if (value.length !== 0 && mappedColumns.length !== 0) {
+      const a = handleReorderd(value, mappedColumns);
+      const selectOption = a.map(item => item.key);
+      setSelectOption(selectOption);
+      const selectedSet = new Set(value);
+      const filteredArray = a.filter(item => selectedSet.has(item.key));
+      setColoumValue(filteredArray);
+    } else {
+      setColoumValue([]);
+    }
+
+    const a = {
+      locations: value,
+    };
+    handlePostApi(a);
+  };
+
   const data: DataType[] = useMemo(
     () =>
       resultsPage?.data.map((row, index) =>
@@ -184,6 +263,18 @@ export default function DrillDetailPane({
       ) || [],
     [resultsPage?.colNames, resultsPage?.data],
   );
+  const handleSearch = (event: any) => {
+    const filteredData = data.filter((row: any) =>
+      Object.values(row).some((item: any) =>
+        JSON.stringify(item)
+          .toLowerCase()
+          .includes(event.target.value.toLowerCase()),
+      ),
+    );
+
+    setQuery(event.target.value);
+    setConvertedData(filteredData);
+  };
 
   // Clear cache on reload button click
   const handleReload = useCallback(() => {
@@ -271,62 +362,114 @@ export default function DrillDetailPane({
     metadataBarStatus === ResourceStatus.Loading;
 
   const allowHTML = formData.allow_render_html ?? true;
-
-  let tableContent = null;
-  if (responseError) {
-    // Render error if page download failed
-    tableContent = (
-      <pre
-        css={css`
-          margin-top: ${theme.gridUnit * 4}px;
-        `}
-      >
-        {responseError}
-      </pre>
-    );
-  } else if (bootstrapping) {
-    // Render loading if first page hasn't loaded
-    tableContent = <Loading />;
-  } else if (resultsPage?.total === 0) {
-    // Render empty state if no results are returned for page
-    const title = t('No rows were returned for this dataset');
-    tableContent = <EmptyState image="document.svg" title={title} />;
-  } else {
-    // Render table if at least one page has successfully loaded
-    tableContent = (
-      <Resizable>
-        <Table
-          data={data}
-          columns={mappedColumns}
-          size={TableSize.Small}
-          defaultPageSize={PAGE_SIZE}
-          recordCount={resultsPage?.total}
-          usePagination
-          loading={isLoading}
-          onChange={pagination =>
-            setPageIndex(pagination.current ? pagination.current - 1 : 0)
-          }
-          resizable
-          virtualize
-          allowHTML={allowHTML}
-        />
-      </Resizable>
-    );
-  }
+  const renderTable = (coloumValue: any) => (
+    <Resizable>
+      <Table
+        data={query !== '' ? convertedData : data}
+        columns={coloumValue}
+        size={TableSize.Small}
+        defaultPageSize={PAGE_SIZE}
+        recordCount={resultsPage?.total}
+        usePagination
+        loading={isLoading}
+        onChange={pagination => {
+          setPageIndex(pagination.current ? pagination.current - 1 : 0);
+        }}
+        resizable
+        virtualize
+        allowHTML={allowHTML}
+      />
+    </Resizable>
+  );
 
   return (
     <>
       {!bootstrapping && metadataBar}
-      {!bootstrapping && (
-        <TableControls
-          filters={filters}
-          setFilters={setFilters}
-          totalCount={resultsPage?.total}
-          loading={isLoading}
-          onReload={handleReload}
-        />
+      {roles?.can_edit_drill_by_detail && (
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <div style={{ width: '70%', marginRight: 10, marginBottom: 10 }}>
+            <SelectControl
+              ariaLabel={t('Annotation layer value')}
+              name="annotation-layer-value"
+              choices={selectOption.length === 0 ? selectOption1 : selectOption}
+              value={selectedValue}
+              multi
+              label="Table Columns"
+              clearable
+              disabled={isChecked}
+              onChange={(value: any) => onValueChange(value)}
+            />
+          </div>
+
+          <div style={{ marginTop: 14 }}>
+            <Checkbox checked={isChecked} onChange={() => handleCheckbox()} />
+            <text
+              style={{
+                textTransform: 'uppercase',
+                color: '#064c9d',
+                fontWeight: 'bold',
+                fontSize: '12px',
+                marginLeft: '6px',
+              }}
+            >
+              {isChecked ? 'To make it Enabled' : 'To make it Disabled'}
+            </text>
+          </div>
+        </div>
       )}
-      {tableContent}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <span
+          className="dt-global-filter"
+          style={{
+            width: '70%',
+            marginRight: 10,
+            marginBottom: 10,
+            color: '#064c9d',
+            textTransform: 'uppercase',
+            fontWeight: 'bold',
+            fontSize: '12px',
+          }}
+        >
+          Search
+          <input
+            className="form-control input-sm"
+            placeholder="records..."
+            value={query}
+            onChange={handleSearch}
+          />
+        </span>
+        {!bootstrapping && (
+          <TableControls
+            filters={filters}
+            setFilters={setFilters}
+            totalCount={resultsPage?.total}
+            loading={isLoading}
+            onReload={handleReload}
+          />
+        )}
+      </div>
+
+      {responseError ? (
+        <pre
+          css={css`
+            margin-top: ${theme.gridUnit * 4}px;
+          `}
+        >
+          {responseError}
+        </pre>
+      ) : bootstrapping ? (
+        <Loading />
+      ) : resultsPage?.total === 0 ? (
+        <EmptyState image="document.svg" title={title} />
+      ) : (
+        renderTable(coloumValue.length === 0 ? mappedColumns : coloumValue)
+      )}
     </>
   );
 }
