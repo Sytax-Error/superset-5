@@ -17,16 +17,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2024-07-30 17:32-0600\n"
+"POT-Creation-Date: 2025-08-06 15:37+0530\n"
 "PO-Revision-Date: 2018-11-03 00:11+0100\n"
 "Last-Translator: Ruben Sastre <ruben.sastre@decathlon.com>\n"
 "Language: es\n"
 "Language-Team: Español; Castellano <>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.8.0\n"
 
 msgid ""
 "\n"
@@ -66,7 +66,10 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"            Error: %(text)s\n"
+"            <p>Your report/alert was unable to be generated because of "
+"the following error: %(text)s</p>\n"
+"            <p>Please check your dashboard/chart for errors.</p>\n"
+"            <p><b><a href=\"%(url)s\">%(call_to_action)s</a></b></p>\n"
 "            "
 msgstr ""
 
@@ -86,7 +89,15 @@ msgstr "Guardar Dashboard"
 msgid " a new one"
 msgstr "Cambiado el"
 
+#, python-format
+msgid " at line %(line)d"
+msgstr ""
+
 msgid " expression which needs to adhere to the "
+msgstr ""
+
+#, python-format
+msgid " near '%(highlight)s'"
 msgstr ""
 
 msgid " source code of Superset's sandboxed parser"
@@ -152,10 +163,7 @@ msgstr ""
 "razones de seguridad."
 
 #, python-format
-msgid ""
-"%(message)s\n"
-"This may be triggered by: \n"
-"%(issues)s"
+msgid "%(label)s file"
 msgstr ""
 
 #, python-format
@@ -169,24 +177,6 @@ msgstr ""
 #, python-format
 msgid "%(object)s does not exist in this database."
 msgstr ""
-
-#, python-format
-msgid "%(other)s charts will appear here"
-msgstr ""
-
-#, python-format
-msgid "%(other)s dashboards will appear here"
-msgstr ""
-
-#, python-format
-msgid "%(other)s recents will appear here"
-msgstr ""
-
-#, fuzzy, python-format
-msgid "%(other)s saved queries will appear here"
-msgstr ""
-"Aquí aparecerán los gráficos, los dashboards y las consultas vistas "
-"recientemente"
 
 #, python-format
 msgid "%(prefix)s %(title)s"
@@ -203,13 +193,6 @@ msgstr ""
 msgid "%(rows)d rows returned"
 msgstr "líneas obtenidas"
 
-#, python-format
-msgid ""
-"%(subtitle)s\n"
-"This may be triggered by:\n"
-" %(issue)s"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "%(suggestion)s instead of \"%(undefinedParameter)s?\""
 msgid_plural ""
@@ -217,10 +200,6 @@ msgid_plural ""
 "\"%(undefinedParameter)s\"?"
 msgstr[0] ""
 msgstr[1] ""
-
-#, python-format
-msgid "%(type)s File"
-msgstr ""
 
 #, python-format
 msgid ""
@@ -366,6 +345,10 @@ msgid ""
 "\n"
 msgstr ""
 
+#, python-format
+msgid "... and %s others"
+msgstr ""
+
 msgid "0 Selected"
 msgstr "0 Seleccionados"
 
@@ -433,6 +416,9 @@ msgstr "Frecuencia de actualización"
 #, fuzzy
 msgid "10 minute"
 msgstr "1 minuto"
+
+msgid "10000"
+msgstr ""
 
 #, fuzzy
 msgid "104 weeks"
@@ -617,11 +603,20 @@ msgstr ">= (Mayor o igual)"
 msgid "A Big Number"
 msgstr "Número Grande"
 
-#, fuzzy
-msgid "Select column names from a dropdown list that should be parsed as dates."
+msgid "A checkbox to make a Mixed chart visible. "
 msgstr ""
-"Seleccione en la lista desplegable los nombres de las columnas que deben analizarse como "
-"fechas."
+
+msgid "A checkbox to make a chart visible. "
+msgstr ""
+
+msgid "A checkbox to make indicator visibale"
+msgstr ""
+
+msgid "A checkbox to make indicator visibale "
+msgstr ""
+
+msgid "A checkbox to make the "
+msgstr ""
 
 #, fuzzy
 msgid "A comma-separated list of schemas that files are allowed to upload to."
@@ -635,6 +630,9 @@ msgstr ""
 #, fuzzy
 msgid "A database with the same name already exists."
 msgstr "La fuente de datos %(name)s ya existe"
+
+msgid "A date is required when using custom date shift"
+msgstr ""
 
 msgid ""
 "A dictionary with column names and their data types if you need to change"
@@ -711,11 +709,6 @@ msgstr ""
 msgid ""
 "A set of parameters that become available in the query using Jinja "
 "templating syntax"
-msgstr ""
-
-msgid ""
-"A time series chart that visualizes how a related metric from multiple "
-"groups vary over time. Each group is visualized using a different color."
 msgstr ""
 
 #, fuzzy
@@ -827,23 +820,20 @@ msgstr "Recientes"
 msgid "Add CSS template"
 msgstr "Cargar una plantilla CSS"
 
-msgid "Add Chart"
-msgstr "Añadir Gráfico"
-
-msgid "Add Column"
-msgstr "Añadir Columna"
-
 msgid "Add Dashboard"
 msgstr "Añadir Dashboard"
 
-msgid "Add Database"
-msgstr "Añadir Base de Datos"
+msgid "Add Divider"
+msgstr ""
+
+msgid "Add Filter"
+msgstr ""
+
+msgid "Add Layer"
+msgstr ""
 
 msgid "Add Log"
 msgstr "Agregar Registro"
-
-msgid "Add Metric"
-msgstr "Añadir Métrica"
 
 #, fuzzy
 msgid "Add Report"
@@ -941,9 +931,6 @@ msgid ""
 "displayed in the filter."
 msgstr ""
 
-msgid "Add filters and dividers"
-msgstr ""
-
 msgid "Add item"
 msgstr "Añadir elemento"
 
@@ -957,6 +944,9 @@ msgid "Add new color formatter"
 msgstr ""
 
 msgid "Add new formatter"
+msgstr ""
+
+msgid "Add or edit filters"
 msgstr ""
 
 msgid "Add required control values to preview chart"
@@ -983,12 +973,14 @@ msgstr "Guardar e ir al Dashboard"
 msgid "Add to dashboard"
 msgstr "Añadir a un nuevo Dashboard"
 
-#, fuzzy
-msgid "Add/Edit Filters"
-msgstr "Añadir filtro"
-
 msgid "Added"
 msgstr "Añadido"
+
+#, python-format
+msgid "Added 1 new column to the virtual dataset"
+msgid_plural "Added %s new columns to the virtual dataset"
+msgstr[0] ""
+msgstr[1] ""
 
 #, fuzzy, python-format
 msgid "Added to 1 dashboard"
@@ -1004,10 +996,6 @@ msgid "Additional fields may be required"
 msgstr ""
 
 msgid "Additional information"
-msgstr "Información adicional"
-
-#, fuzzy
-msgid "Additional metadata"
 msgstr "Información adicional"
 
 #, fuzzy
@@ -1083,6 +1071,12 @@ msgstr "Datos cargados en caché"
 #, fuzzy
 msgid "Advanced-Analytics"
 msgstr "Analíticos Avanzadas"
+
+msgid "Affected Charts"
+msgstr ""
+
+msgid "Affected Dashboards"
+msgstr ""
 
 #, fuzzy
 msgid "After"
@@ -1199,6 +1193,10 @@ msgstr ""
 msgid "All"
 msgstr ""
 
+#, python-format
+msgid "All %s hidden columns"
+msgstr ""
+
 msgid "All Text"
 msgstr "Todo el Texto"
 
@@ -1215,26 +1213,14 @@ msgstr "Todos los filtros"
 msgid "All panels"
 msgstr "Aplicar a todos los páneles"
 
-msgid "All panels with this column will be affected by this filter"
-msgstr ""
-
 msgid "Allow CREATE TABLE AS"
 msgstr "Permitir CREATE TABLE AS"
-
-msgid "Allow CREATE TABLE AS option in SQL Lab"
-msgstr "Permitir la opción CREAR TABLA COMO en el laboratorio SQL"
 
 msgid "Allow CREATE VIEW AS"
 msgstr "Permitir CREATE VIEW AS"
 
-msgid "Allow CREATE VIEW AS option in SQL Lab"
-msgstr "Permitie opción CREATE VIEW AS en el laboratorio SQL"
-
-msgid "Allow Csv Upload"
-msgstr "Permitir carga de CSV"
-
-msgid "Allow DML"
-msgstr "Permitir DML"
+msgid "Allow DDL and DML"
+msgstr ""
 
 msgid "Allow changing catalogs"
 msgstr ""
@@ -1265,11 +1251,6 @@ msgstr ""
 msgid "Allow file uploads to database"
 msgstr "Selecciona un archivo de Excel para ser cargado a una base de datos."
 
-msgid ""
-"Allow manipulation of the database using non-SELECT statements such as "
-"UPDATE, DELETE, CREATE, etc."
-msgstr ""
-
 #, fuzzy
 msgid "Allow node selections"
 msgstr "Permitir selección múltiple"
@@ -1277,18 +1258,17 @@ msgstr "Permitir selección múltiple"
 msgid "Allow sending multiple polygons as a filter event"
 msgstr ""
 
+msgid ""
+"Allow the execution of DDL (Data Definition Language: CREATE, DROP, "
+"TRUNCATE, etc.) and DML (Data Modification Language: INSERT, UPDATE, "
+"DELETE, etc)"
+msgstr ""
+
 msgid "Allow this database to be explored"
 msgstr ""
 
 msgid "Allow this database to be queried in SQL Lab"
 msgstr ""
-
-msgid ""
-"Allow users to run non-SELECT statements (UPDATE, DELETE, CREATE, ...) in"
-" SQL Lab"
-msgstr ""
-"Permitir que los usuarios ejecuten instrucciones que no sean SELECT "
-"(UPDATE, DELETE, CREATE, ...) en el laboratorio SQL"
 
 msgid "Allowed Domains (comma separated)"
 msgstr ""
@@ -1332,6 +1312,9 @@ msgstr ""
 msgid "An error has occurred"
 msgstr "Ha ocurrido un error"
 
+msgid "An error has occurred while syncing virtual dataset columns"
+msgstr ""
+
 msgid "An error occurred"
 msgstr "Se produjo un error"
 
@@ -1341,6 +1324,9 @@ msgstr "Se produjo un error al crear el origen de datos"
 #, fuzzy
 msgid "An error occurred when running alert query"
 msgstr "Se produjo un error al limpiar los registros"
+
+msgid "An error occurred while accessing the copy link."
+msgstr ""
 
 #, fuzzy
 msgid "An error occurred while accessing the value."
@@ -1354,6 +1340,9 @@ msgstr ""
 #, fuzzy, python-format
 msgid "An error occurred while creating %ss: %s"
 msgstr "Se produjo un error al obtener conjuntos de datos: %s"
+
+msgid "An error occurred while creating the copy link."
+msgstr ""
 
 msgid "An error occurred while creating the data source"
 msgstr "Se produjo un error al crear el origen de datos"
@@ -1708,12 +1697,6 @@ msgstr "Todos los filtros"
 msgid "Apply metrics on"
 msgstr "Métrica"
 
-msgid "Apply to all panels"
-msgstr "Aplicar a todos los páneles"
-
-msgid "Apply to specific panels"
-msgstr "Aplicar a páneles específicos"
-
 msgid "April"
 msgstr "Abril"
 
@@ -1812,14 +1795,11 @@ msgstr "Los parametros del conjunto de datos son inválidos."
 msgid "Assist"
 msgstr "Básico"
 
-msgid "Associated Charts"
-msgstr "Gráficos asociados"
-
-msgid "Async Execution"
-msgstr "Ejecución Asincrónica"
-
 msgid "Asynchronous query execution"
 msgstr "Ejecución asíncrona de consultas"
+
+msgid "Attribution"
+msgstr ""
 
 msgid "August"
 msgstr "Agosto"
@@ -1845,6 +1825,12 @@ msgid "Autocomplete query predicate"
 msgstr "Autocompletar predicado de consulta"
 
 msgid "Automatic Color"
+msgstr ""
+
+msgid "Autosize Column"
+msgstr ""
+
+msgid "Autosize all columns"
 msgstr ""
 
 msgid "Available sorting modes:"
@@ -1898,6 +1884,9 @@ msgstr ""
 msgid "Backend"
 msgstr "Backend"
 
+msgid "Background Color"
+msgstr ""
+
 #, fuzzy
 msgid "Backward values"
 msgstr "Valores Nulos"
@@ -1914,10 +1903,6 @@ msgstr ""
 
 #, fuzzy
 msgid "Bar Chart"
-msgstr "Compartir gráfico"
-
-#, fuzzy
-msgid "Bar Chart (legacy)"
 msgstr "Compartir gráfico"
 
 #, fuzzy
@@ -1938,8 +1923,20 @@ msgstr "Eliminar anotación"
 msgid "Base"
 msgstr "Base de datos"
 
+msgid "Base exponent"
+msgstr ""
+
+msgid "Base height"
+msgstr ""
+
 #, python-format
 msgid "Base layer map style. See Mapbox documentation: %s"
+msgstr ""
+
+msgid "Base slope"
+msgstr ""
+
+msgid "Base width"
 msgstr ""
 
 #, fuzzy
@@ -1962,9 +1959,6 @@ msgstr "Información Basica"
 msgid "Batch editing %d filters:"
 msgstr "Editando %d filtros simultáneamente:"
 
-msgid "Battery level over time"
-msgstr ""
-
 msgid "Be careful."
 msgstr "Se precavido."
 
@@ -1984,9 +1978,15 @@ msgstr ""
 msgid "Big Number with Trendline"
 msgstr "Número Grande con Línea de Tendencia"
 
+msgid "Bignumber With Line"
+msgstr ""
+
 #, fuzzy
 msgid "Bins"
 msgstr "en"
+
+msgid "Bold Text"
+msgstr ""
 
 #, fuzzy
 msgid "Bottom"
@@ -2000,6 +2000,9 @@ msgid "Bottom left"
 msgstr "dttm"
 
 msgid "Bottom margin, in pixels, allowing for more room for axis labels"
+msgstr ""
+
+msgid "Bottom nth sorting"
 msgstr ""
 
 #, fuzzy
@@ -2101,9 +2104,6 @@ msgstr "Gráfico de Puntos"
 msgid "Business"
 msgstr ""
 
-msgid "Business Data Type"
-msgstr ""
-
 msgid ""
 "By default, each filter loads at most 1000 choices at the initial page "
 "load. Check this box if you have more than 1000 filter values and want to"
@@ -2172,9 +2172,8 @@ msgstr "Plantillas CSS"
 msgid "CSS templates could not be deleted."
 msgstr "El Gráfico no ha podido eliminarse"
 
-#, fuzzy
-msgid "CSV Upload"
-msgstr "Subida de archivos CSV"
+msgid "CSV upload"
+msgstr ""
 
 msgid "CTAS & CVAS SCHEMA"
 msgstr ""
@@ -2185,8 +2184,8 @@ msgid ""
 "last statement. Then, try running your query again."
 msgstr ""
 
-msgid "CTAS Schema"
-msgstr "Esquema CTAS"
+msgid "CUSTOM"
+msgstr ""
 
 msgid ""
 "CVAS (create view as select) can only be run with a query with a single "
@@ -2199,9 +2198,6 @@ msgstr ""
 
 msgid "CVAS (create view as select) query is not a SELECT statement."
 msgstr ""
-
-msgid "Cache Timeout"
-msgstr "Tiempo máximo de memoria caché"
 
 msgid "Cache Timeout (seconds)"
 msgstr "Tiempo de espera de caché (segundos)"
@@ -2250,9 +2246,6 @@ msgstr ""
 msgid "Can select multiple values"
 msgstr "Limitar valores del selector"
 
-msgid "Can't have overlap between Series and Breakdowns"
-msgstr "No puede haber solapamiento entre Series y Distribuciones"
-
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -2266,6 +2259,10 @@ msgstr ""
 msgid "Cannot delete a database that has datasets attached"
 msgstr "No se puede eliminar una base de datos que tiene tablas adjuntas"
 
+#, python-format
+msgid "Cannot find the table (%s) metadata."
+msgstr ""
+
 msgid "Cannot have multiple credentials for the SSH Tunnel"
 msgstr ""
 
@@ -2275,6 +2272,9 @@ msgstr "Filtro de padre"
 
 #, python-format
 msgid "Cannot parse time string [%(human_readable)s]"
+msgstr ""
+
+msgid "Cartodiagram"
 msgstr ""
 
 #, fuzzy
@@ -2364,8 +2364,8 @@ msgstr ""
 msgid "Change order of rows."
 msgstr ""
 
-msgid "Changed By"
-msgstr "Cambiado por"
+msgid "Change the alignment of data labels"
+msgstr ""
 
 #, fuzzy
 msgid "Changed by"
@@ -2421,9 +2421,6 @@ msgstr "Gráfico"
 #, python-format
 msgid "Chart %(id)s not found"
 msgstr "Gráfico %(id)s no encontrado"
-
-msgid "Chart Cache Timeout"
-msgstr ""
 
 #, fuzzy, python-format
 msgid "Chart Data: %s"
@@ -2531,6 +2528,9 @@ msgstr "Los parametros del Gráfico son invalidos"
 msgid "Chart properties updated"
 msgstr "Editar propiedades de gráfico"
 
+msgid "Chart size"
+msgstr ""
+
 #, fuzzy
 msgid "Chart title"
 msgstr "Tipo de dato"
@@ -2580,6 +2580,9 @@ msgstr "La opción de [Radio de Puntos] debe estar presente en [Group By]"
 msgid "Choose File"
 msgstr "Seleccionar archivo"
 
+msgid "Choose a chart for displaying on the map"
+msgstr ""
+
 msgid "Choose a chart or dashboard not both"
 msgstr "Elija un gráfico o un dashboard, no ambos"
 
@@ -2603,10 +2606,6 @@ msgstr "Elige una métrica para el eje derecho"
 
 #, fuzzy
 msgid "Choose a source"
-msgstr "Selecciona una base de datos"
-
-#, fuzzy
-msgid "Choose a source and a target"
 msgstr "Selecciona una base de datos"
 
 #, fuzzy
@@ -2696,9 +2695,6 @@ msgstr ""
 msgid "Circular"
 msgstr ""
 
-msgid "Classic chart that visualizes how metrics change over time."
-msgstr ""
-
 msgid ""
 "Classic row-by-column spreadsheet like view of a dataset. Use tables to "
 "showcase a view into the underlying data or to show aggregated metrics."
@@ -2721,7 +2717,9 @@ msgstr "Todos los gráficos"
 msgid "Clear form"
 msgstr "Formato D3"
 
-msgid "Click on \"+Add/Edit Filters\" button to create new dashboard filters"
+msgid ""
+"Click on \"Add or Edit Filters\" option in Settings to create new "
+"dashboard filters"
 msgstr ""
 
 msgid ""
@@ -2746,6 +2744,9 @@ msgid ""
 msgstr ""
 
 msgid "Click to add a contour"
+msgstr ""
+
+msgid "Click to add new layer"
 msgstr ""
 
 msgid "Click to cancel sorting"
@@ -2881,10 +2882,6 @@ msgid "Column Configuration"
 msgstr "Configuración"
 
 #, fuzzy
-msgid "Column Data Types"
-msgstr "Datos cargados en caché"
-
-#, fuzzy
 msgid "Column Formatting"
 msgstr "Información adicional"
 
@@ -2902,10 +2899,6 @@ msgstr ""
 #, fuzzy
 msgid "Column data types"
 msgstr "Datos cargados en caché"
-
-#, fuzzy
-msgid "Column datatype"
-msgstr "Nombre(s) de columna(s) "
 
 msgid "Column header tooltip"
 msgstr ""
@@ -2937,22 +2930,18 @@ msgid ""
 "label is used."
 msgstr ""
 
-#, fuzzy
-msgid "Columnar Upload"
-msgstr "Columna"
+msgid "Column type"
+msgstr ""
+
+msgid "Columnar upload"
+msgstr ""
 
 msgid "Columns"
 msgstr "Columnas"
 
-#, fuzzy
-msgid "Columns To Be Parsed as Dates"
+#, python-format
+msgid "Columns (%s)"
 msgstr ""
-"Una lista separada por comas de columnas que deben ser parseadas como "
-"fechas."
-
-#, fuzzy
-msgid "Columns To Read"
-msgstr "Mostrar Columna"
 
 #, fuzzy, python-format
 msgid "Columns missing in dataset: %(invalid_columns)s"
@@ -2963,6 +2952,9 @@ msgid "Columns missing in datasource: %(invalid_columns)s"
 msgstr "La fuente de datos no tiene las columnas: %(invalid_columns)s"
 
 msgid "Columns subtotal position"
+msgstr ""
+
+msgid "Columns to be parsed as dates"
 msgstr ""
 
 msgid "Columns to calculate distribution across."
@@ -2982,9 +2974,18 @@ msgstr ""
 msgid "Columns to group by on the rows"
 msgstr ""
 
+msgid "Columns to read"
+msgstr ""
+
+msgid "Combiled the column value with all the level."
+msgstr ""
+
 #, fuzzy
 msgid "Combine metrics"
 msgstr "Métroca de orden"
+
+msgid "Combined Column"
+msgstr ""
 
 msgid ""
 "Comma-separated color picks for the intervals, e.g. 1,2,4. Integers "
@@ -3015,17 +3016,6 @@ msgid ""
 "Compares how a metric changes over time between different groups. Each "
 "group is mapped to a row and change over time is visualized bar lengths "
 "and color."
-msgstr ""
-
-msgid ""
-"Compares metrics from different categories using bars. Bar lengths are "
-"used to indicate the magnitude of each value and color is used to "
-"differentiate groups."
-msgstr ""
-
-msgid ""
-"Compares the lengths of time different activities take in a shared "
-"timeline view."
 msgstr ""
 
 #, fuzzy
@@ -3093,6 +3083,9 @@ msgstr "Configurar ámbito de filtros"
 
 msgid "Configure the basics of your Annotation Layer."
 msgstr "Configurar los elementos básicos de la capa de anotaciones."
+
+msgid "Configure the chart size for each zoom level"
+msgstr ""
 
 msgid "Configure this dashboard to embed it into an external web application."
 msgstr ""
@@ -3187,8 +3180,14 @@ msgstr "Copiar al portapapeles"
 msgid "Copy"
 msgstr ""
 
+msgid "Copy SELECT statement"
+msgstr ""
+
 msgid "Copy SELECT statement to the clipboard"
 msgstr "Copiar instrucción SELECT al portapapeles"
+
+msgid "Copy URL"
+msgstr ""
 
 msgid "Copy and Paste JSON credentials"
 msgstr ""
@@ -3198,9 +3197,6 @@ msgstr ""
 
 msgid "Copy link"
 msgstr "Copiar enlace"
-
-msgid "Copy message"
-msgstr "Mensaje de Aviso"
 
 #, python-format
 msgid "Copy of %s"
@@ -3219,6 +3215,9 @@ msgstr "Copiar URL de la consulta"
 msgid "Copy query link to your clipboard"
 msgstr "Copiar consulta de partición al portapapeles"
 
+msgid "Copy the current data"
+msgstr ""
+
 msgid "Copy the identifier of the account you are trying to connect to."
 msgstr ""
 
@@ -3234,6 +3233,9 @@ msgstr "Copiar al portapapeles"
 
 msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
+
+msgid "Corner Radius"
+msgstr ""
 
 #, fuzzy
 msgid "Correlation"
@@ -3412,6 +3414,9 @@ msgstr ""
 msgid "Current"
 msgstr "Columna"
 
+msgid "Current Quarter"
+msgstr ""
+
 #, fuzzy
 msgid "Current day"
 msgstr "Ejecutar consulta"
@@ -3443,6 +3448,9 @@ msgstr "Personalizar"
 #, fuzzy
 msgid "Custom Conditional Formatting"
 msgstr "Información adicional"
+
+msgid "Custom Pie"
+msgstr ""
 
 msgid "Custom Plugin"
 msgstr "Customizar"
@@ -3498,9 +3506,6 @@ msgstr ""
 
 msgid "Cyclic dependency detected"
 msgstr ""
-
-msgid "D3 Format"
-msgstr "Formato D3"
 
 msgid "D3 format"
 msgstr "Formato D3"
@@ -3561,6 +3566,18 @@ msgstr "El dashboard [{}] ha sido creado y el gráfico [{}] ha sido añadido a �
 msgid "Dashboard [{}] just got created and chart [{}] was added to it"
 msgstr "El dashboard [{}] ha sido creado y el gráfico [{}] ha sido añadido a él"
 
+msgid "Dashboard cannot be copied due to invalid parameters."
+msgstr ""
+
+msgid "Dashboard cannot be favorited."
+msgstr ""
+
+msgid "Dashboard cannot be unfavorited."
+msgstr ""
+
+msgid "Dashboard color configuration could not be updated."
+msgstr ""
+
 msgid "Dashboard could not be deleted."
 msgstr "El Dashboard no pudo ser eliminado."
 
@@ -3573,6 +3590,9 @@ msgstr "El dashboard no existe"
 #, fuzzy
 msgid "Dashboard imported"
 msgstr "Propiedades del Dashboard"
+
+msgid "Dashboard native filters could not be patched."
+msgstr ""
 
 msgid "Dashboard parameters are invalid."
 msgstr "Parámetros de Dashboard inválidos."
@@ -3621,10 +3641,6 @@ msgid "Data"
 msgstr "Datos"
 
 #, fuzzy
-msgid "Data Imported"
-msgstr "Base de datos"
-
-#, fuzzy
 msgid "Data Table"
 msgstr "Esitar Tabla"
 
@@ -3650,6 +3666,12 @@ msgstr ""
 
 #, python-format
 msgid "Data for %s"
+msgstr ""
+
+msgid "Data imported"
+msgstr ""
+
+msgid "Data labels vertical align"
 msgstr ""
 
 msgid "Data preview"
@@ -3827,13 +3849,6 @@ msgid ""
 "database table to the left or "
 msgstr ""
 
-msgid ""
-"Datasets can have a main temporal column (main_dttm_col), but can also "
-"have secondary time columns. When this attribute is true, whenever the "
-"secondary columns are filtered, the same filter is applied to the main "
-"datetime column."
-msgstr ""
-
 #, fuzzy
 msgid "Datasets could not be deleted."
 msgstr "El conjunto de datos no pudo ser eliminado."
@@ -3876,9 +3891,6 @@ msgstr "Formato Fecha/Hora"
 msgid "Date/Time"
 msgstr "Fecha/Hora"
 
-msgid "Datetime Format"
-msgstr "Formato FechaHora"
-
 msgid ""
 "Datetime column not provided as part table configuration and is required "
 "by this type of chart"
@@ -3916,8 +3928,8 @@ msgstr ""
 msgid "Decides which measure to sort the base axis by."
 msgstr ""
 
-msgid "Decimal Character"
-msgstr "Caracter Decimal"
+msgid "Decimal character"
+msgstr ""
 
 msgid "Deck.gl - 3D Grid"
 msgstr ""
@@ -3962,9 +3974,6 @@ msgstr "crear un "
 msgid "Default Catalog"
 msgstr "Valores Nulos"
 
-msgid "Default Endpoint"
-msgstr "Endpoint predeterminado"
-
 #, fuzzy
 msgid "Default Schema"
 msgstr "Selecciona un esquema (%s)"
@@ -3972,7 +3981,10 @@ msgstr "Selecciona un esquema (%s)"
 msgid "Default URL"
 msgstr "Url por defecto"
 
-msgid "Default URL to redirect to when accessing from the dataset list page"
+msgid ""
+"Default URL to redirect to when accessing from the dataset list page.\n"
+"            Accepts relative URLs such as <span style=„white-space: "
+"nowrap;”>/superset/dashboard/{id}/</span>"
 msgstr ""
 
 #, fuzzy
@@ -4037,15 +4049,15 @@ msgstr ""
 msgid "Define the database, SQL query, and triggering conditions for alert."
 msgstr ""
 
+msgid "Defined the last drill down value."
+msgstr ""
+
 msgid ""
 "Defines a rolling window function to apply, works along with the "
 "[Periods] text box"
 msgstr ""
 "Define un una ventana de desplazamiento móvil para aplicar, funciona "
 "junto con el cuadro de texto [Periods]"
-
-msgid "Defines how each series is broken down"
-msgstr ""
 
 msgid "Defines the grid size in pixels"
 msgstr ""
@@ -4203,8 +4215,8 @@ msgid "Deleted: %s"
 msgstr "Eliminado: %s"
 
 msgid ""
-"Deleting a tab will remove all content within it. You may still reverse "
-"this action with the"
+"Deleting a tab will remove all content within it and will deactivate any "
+"related alerts or reports. You may still reverse this action with the"
 msgstr ""
 
 msgid "Delimited long & lat single column"
@@ -4217,9 +4229,6 @@ msgstr "Delimitador"
 msgid "Delivery method"
 msgstr "Agregar método de entrega"
 
-msgid "Demographics"
-msgstr ""
-
 #, fuzzy
 msgid "Density"
 msgstr "Entidad"
@@ -4227,10 +4236,6 @@ msgstr "Entidad"
 #, fuzzy
 msgid "Dependent on"
 msgstr "Orden descendente"
-
-#, fuzzy
-msgid "Deprecated"
-msgstr "Creado"
 
 msgid "Description"
 msgstr "Descripción"
@@ -4386,9 +4391,6 @@ msgstr "Estimar costo"
 msgid "Distribution"
 msgstr "Contribución"
 
-msgid "Distribution - Bar Chart"
-msgstr "Distribución - Gráfico de Barra"
-
 msgid "Divider"
 msgstr "División"
 
@@ -4421,7 +4423,16 @@ msgstr "Descargar como imagen"
 msgid "Download as image"
 msgstr "Descargar como imagen"
 
+msgid "Download is on the way"
+msgstr ""
+
 msgid "Download to CSV"
+msgstr ""
+
+#, python-format
+msgid ""
+"Downloading %(rows)s rows based on the LIMIT configuration. If you want "
+"the entire result set, you need to adjust the LIMIT."
 msgstr ""
 
 msgid "Draft"
@@ -4446,6 +4457,9 @@ msgid "Draw split lines for minor axis ticks"
 msgstr ""
 
 msgid "Draw split lines for minor y-axis ticks"
+msgstr ""
+
+msgid "Drill Down Up To"
 msgstr ""
 
 msgid "Drill by"
@@ -4533,26 +4547,9 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Duration (in seconds) of the caching timeout for charts of this database."
-" A timeout of 0 indicates that the cache never expires. Note this "
-"defaults to the global timeout if undefined."
-msgstr ""
-
-msgid ""
-"Duration (in seconds) of the caching timeout for this chart. Note this "
-"defaults to the datasource/table timeout if undefined."
-msgstr ""
-
-msgid ""
 "Duration (in seconds) of the caching timeout for this chart. Set to -1 to"
 " bypass the cache. Note this defaults to the dataset's timeout if "
 "undefined."
-msgstr ""
-
-msgid ""
-"Duration (in seconds) of the caching timeout for this table. A timeout of"
-" 0 indicates that the cache never expires. Note this defaults to the "
-"database timeout if undefined."
 msgstr ""
 
 msgid ""
@@ -4626,30 +4623,18 @@ msgstr "Editar CSS"
 msgid "Edit CSS template properties"
 msgstr "Editar propiedades de plantilla CSS"
 
-msgid "Edit Chart"
-msgstr "Editar Gráfico"
-
 #, fuzzy
 msgid "Edit Chart Properties"
 msgstr "Editar propiedades de gráfico"
 
-msgid "Edit Column"
-msgstr "Editar Columna"
-
 msgid "Edit Dashboard"
 msgstr "Editar Dashboard"
-
-msgid "Edit Database"
-msgstr "Editar Base de Datos"
 
 msgid "Edit Dataset "
 msgstr "Editar Base de Datos"
 
 msgid "Edit Log"
 msgstr "Editar Registro"
-
-msgid "Edit Metric"
-msgstr "Editar Métrica"
 
 msgid "Edit Plugin"
 msgstr "Editar Columna"
@@ -4661,13 +4646,6 @@ msgstr "informe"
 #, fuzzy
 msgid "Edit Rule"
 msgstr "Nombre de la consulta"
-
-msgid "Edit Table"
-msgstr "Esitar Tabla"
-
-#, fuzzy
-msgid "Edit Tag"
-msgstr "Editar Registro"
 
 msgid "Edit annotation"
 msgstr "Editar anotación"
@@ -4707,6 +4685,9 @@ msgstr "Editar propiedades"
 
 msgid "Edit query"
 msgstr "ditar consulta"
+
+msgid "Edit tag"
+msgstr ""
 
 msgid "Edit template"
 msgstr "Cargar una plantilla"
@@ -4764,6 +4745,9 @@ msgstr ""
 msgid "Embed dashboard"
 msgstr "Guardar Dashboard"
 
+msgid "Embedded dashboard could not be deleted."
+msgstr ""
+
 msgid "Embedding deactivated."
 msgstr ""
 
@@ -4772,9 +4756,6 @@ msgid "Emit Filter Events"
 msgstr "Es filtrable"
 
 msgid "Emphasis"
-msgstr ""
-
-msgid "Employment and education"
 msgstr ""
 
 msgid "Empty circle"
@@ -4800,9 +4781,6 @@ msgstr ""
 
 msgid "Enable 'Allow file uploads to database' in any database's settings"
 msgstr ""
-
-msgid "Enable Filter Select"
-msgstr "Habilitar selección de filtro"
 
 msgid "Enable cross-filtering"
 msgstr ""
@@ -4907,6 +4885,9 @@ msgstr "Tiempo en segundos"
 msgid "Enter fullscreen"
 msgstr "Alternar pantalla completa"
 
+msgid "Enter nth no."
+msgstr ""
+
 #, fuzzy
 msgid "Enter report name"
 msgstr "Nombre de informe"
@@ -4915,11 +4896,10 @@ msgstr "Nombre de informe"
 msgid "Enter the required %(dbModelName)s credentials"
 msgstr ""
 
-msgid "Entity"
-msgstr "Entidad"
+msgid "Enter the unique project id for your database."
+msgstr ""
 
-#, fuzzy
-msgid "Entity ID"
+msgid "Entity"
 msgstr "Entidad"
 
 msgid "Equal Date Sizes"
@@ -4937,6 +4917,9 @@ msgid "Error Fetching Tagged Objects"
 msgstr ""
 "Lo sentimos, hubo un error al obtener la información de la base de datos:"
 " %s"
+
+msgid "Error faving chart"
+msgstr ""
 
 #, python-format
 msgid "Error in jinja expression in HAVING clause: %(msg)s"
@@ -4960,6 +4943,9 @@ msgstr ""
 msgid "Error message"
 msgstr "Mensaje de error"
 
+msgid "Error parsing"
+msgstr ""
+
 #, fuzzy
 msgid "Error reading CSV file"
 msgstr "Se produjo un error al crear el origen de datos"
@@ -4975,6 +4961,9 @@ msgstr "Subir Excel"
 #, fuzzy
 msgid "Error saving dataset"
 msgstr "Se produjo un error al crear el origen de datos"
+
+msgid "Error unfaving chart"
+msgstr ""
 
 #, fuzzy
 msgid "Error while fetching charts"
@@ -5013,17 +5002,6 @@ msgstr "Estimar el costo antes de ejecutar una consulta"
 msgid "Event"
 msgstr "Recientes"
 
-#, fuzzy
-msgid "Event Flow"
-msgstr "Flujo de Eventos"
-
-#, fuzzy
-msgid "Event Names"
-msgstr "Nombre de Hoja"
-
-msgid "Event definition"
-msgstr ""
-
 msgid "Event flow"
 msgstr "Flujo de Eventos"
 
@@ -5048,11 +5026,10 @@ msgstr "Ver ejemplos"
 msgid "Examples"
 msgstr "Ver ejemplos"
 
-#, fuzzy
-msgid "Excel Upload"
-msgstr "Subida de archivos CSV"
-
 msgid "Excel file format cannot be determined"
+msgstr ""
+
+msgid "Excel upload"
 msgstr ""
 
 #, fuzzy
@@ -5155,12 +5132,6 @@ msgstr "Exportar a YAML"
 msgid "Export to Pivoted .CSV"
 msgstr "Exportar a YAML"
 
-msgid "Export to YAML"
-msgstr "Exportar a YAML"
-
-msgid "Export to YAML?"
-msgstr "¿Exportar a YAML?"
-
 msgid "Export to full .CSV"
 msgstr ""
 
@@ -5180,11 +5151,8 @@ msgstr ""
 msgid "Expose in SQL Lab"
 msgstr "Mostrar en el laboratorio SQL"
 
-msgid "Expose this DB in SQL Lab"
-msgstr "Mostrar esta base de datos en el laboratorio SQL"
-
-msgid "Expression"
-msgstr "Expresión"
+msgid "Extent"
+msgstr ""
 
 msgid "Extra"
 msgstr "Extra"
@@ -5206,10 +5174,6 @@ msgid ""
 "\"warning_markdown\": \"This is a warning.\" }`."
 msgstr ""
 
-#, python-format
-msgid "Extra field cannot be decoded by JSON. %(msg)s"
-msgstr "El campo adicional no se puede decodificar por JSON. %(msg)s"
-
 msgid "Extra parameters for use in jinja templated queries"
 msgstr "Parámetros extra para usar en consultas con plantillas jinja"
 
@@ -5230,6 +5194,9 @@ msgstr "caja de texto"
 msgid "FEB"
 msgstr "FEB"
 
+msgid "FIT DATA"
+msgstr ""
+
 msgid "FRI"
 msgstr "VIE"
 
@@ -5245,10 +5212,6 @@ msgstr "Falló"
 
 msgid "Failed at retrieving results"
 msgstr "Falla al recuperar los resultados"
-
-#, python-format
-msgid "Failed at stopping query. %s"
-msgstr ""
 
 msgid "Failed to create report"
 msgstr ""
@@ -5280,6 +5243,9 @@ msgstr "Filtro de padre"
 msgid "Failed to start remote query on a worker."
 msgstr ""
 
+msgid "Failed to stop query."
+msgstr ""
+
 #, fuzzy
 msgid "Failed to tag items"
 msgstr "¿Realmente quieres borrar todo?"
@@ -5303,9 +5269,6 @@ msgstr ""
 
 msgid "February"
 msgstr "Febrero"
-
-msgid "Fetch Values Predicate"
-msgstr "Predicado Obtención de Valores"
 
 msgid "Fetch data preview"
 msgstr "Obtener previsualización de datos"
@@ -5332,14 +5295,10 @@ msgstr "El campo es obligatorio"
 msgid "File"
 msgstr "Archivo"
 
-#, fuzzy
-msgid "File Settings"
-msgstr "Configurar ámbito de filtros"
-
 msgid "File extension is not allowed."
 msgstr ""
 
-msgid "File size exceeds the maximum allowed size."
+msgid "File settings"
 msgstr ""
 
 #, fuzzy
@@ -5417,9 +5376,6 @@ msgstr ""
 msgid "Filter your charts"
 msgstr "Filtrar tus Gráficos"
 
-msgid "Filterable"
-msgstr "Filtrable"
-
 msgid "Filters"
 msgstr "Filtros"
 
@@ -5430,10 +5386,6 @@ msgid "Filters by metrics"
 msgstr "Filtrar por estado"
 
 msgid "Filters for comparison must have a value"
-msgstr ""
-
-#, python-format
-msgid "Filters out of scope (%d)"
 msgstr ""
 
 msgid ""
@@ -5481,6 +5433,9 @@ msgid "Fixed point radius"
 msgstr ""
 
 msgid "Flow"
+msgstr ""
+
+msgid "Font Size"
 msgstr ""
 
 msgid "Font size"
@@ -5673,6 +5628,9 @@ msgstr "Configuracion"
 msgid "Geohash"
 msgstr ""
 
+msgid "Geometry Column"
+msgstr ""
+
 msgid "Get the last date by the date unit."
 msgstr ""
 
@@ -5737,9 +5695,6 @@ msgstr "Agrupar por"
 msgid "Group by"
 msgstr "Agrupar por"
 
-msgid "Groupable"
-msgstr "Agrupable"
-
 msgid "Guest user cannot modify chart payload"
 msgstr ""
 
@@ -5758,11 +5713,6 @@ msgstr "Eliminar plantilla"
 msgid "Hard value bounds applied for color coding."
 msgstr ""
 
-msgid ""
-"Hard value bounds applied for color coding. Is only relevant and applied "
-"when the normalization is applied against the whole heatmap."
-msgstr ""
-
 #, fuzzy
 msgid "Has created by"
 msgstr "fue creada"
@@ -5770,8 +5720,8 @@ msgstr "fue creada"
 msgid "Header"
 msgstr "Encabezado"
 
-msgid "Header Row"
-msgstr "Fila de Encabezado"
+msgid "Header Text"
+msgstr ""
 
 #, fuzzy
 msgid "Header row"
@@ -5780,17 +5730,16 @@ msgstr "Fila de Encabezado"
 msgid "Heatmap"
 msgstr "Mapa de Calor"
 
-#, fuzzy
-msgid "Heatmap (legacy)"
-msgstr "Compartir gráfico"
-
-msgid "Heatmap Options"
-msgstr ""
-
 msgid "Height"
 msgstr "Altura"
 
 msgid "Height of the sparkline"
+msgstr ""
+
+msgid "Hello Controls!"
+msgstr ""
+
+msgid "Hide Column"
 msgstr ""
 
 #, fuzzy
@@ -5819,12 +5768,11 @@ msgstr "Métrica con la cual ordenar los resultados."
 msgid "Hierarchy"
 msgstr "Buscar"
 
+msgid "Hierarchy Table"
+msgstr ""
+
 msgid "Histogram"
 msgstr "Histograma"
-
-#, fuzzy
-msgid "Histogram (legacy)"
-msgstr "Compartir gráfico"
 
 msgid "Home"
 msgstr "Inicio"
@@ -5899,6 +5847,9 @@ msgstr "id:"
 msgid "Id of root node of the tree."
 msgstr ""
 
+msgid "Identify the map"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "If Presto or Trino, all the queries in SQL Lab are going to be executed "
@@ -5913,19 +5864,12 @@ msgstr ""
 "como cuenta de servicio, pero suplantará al usuario conectado actualmente"
 " vía la propiedad de usuario de hive.server2.proxy."
 
-msgid ""
-"If Presto, all the queries in SQL Lab are going to be executed as the "
-"currently logged on user who must have permission to run them.<br/>If "
-"Hive and hive.server2.enable.doAs is enabled, will run the queries as "
-"service account, but impersonate the currently logged on user via "
-"hive.server2.proxy.user property."
+msgid "If a metric is specified, sorting will be done based on the metric value"
 msgstr ""
 
-#, fuzzy
-msgid "If Table Already Exists"
-msgstr "La fuente de datos %(name)s ya existe"
-
-msgid "If a metric is specified, sorting will be done based on the metric value"
+msgid ""
+"If changes are made to your SQL query, columns in your dataset will be "
+"synced when saving the dataset."
 msgstr ""
 
 msgid ""
@@ -5933,10 +5877,8 @@ msgid ""
 "it sorts the results ascending."
 msgstr ""
 
-msgid "If selected, please set the schemas allowed for csv upload in Extra."
+msgid "If table already exists"
 msgstr ""
-"Si se selecciona, por favor, establezca los esquemas permitidos en "
-"Adicional"
 
 #, fuzzy
 msgid "Ignore cache when generating report"
@@ -5960,9 +5902,6 @@ msgstr ""
 msgid "Impersonate logged in user (Presto, Trino, Drill, Hive, and GSheets)"
 msgstr "Suplantar Usuario Conectado (Presto, Trino, Drill & Hive)"
 
-msgid "Impersonate the logged on user"
-msgstr "Suplantar el usuario conectado"
-
 msgid "Import"
 msgstr "Import"
 
@@ -5972,9 +5911,6 @@ msgstr "Importar %s"
 
 msgid "Import Dashboard(s)"
 msgstr "Importar Dashboard(s)"
-
-msgid "Import a table definition"
-msgstr "Importar definición de tabla"
 
 msgid "Import chart failed for an unknown reason"
 msgstr "Importar el gráfico falló por una razón desconocida"
@@ -6011,11 +5947,6 @@ msgstr "¿Consulta vacía?"
 msgid "Import saved query failed for an unknown reason."
 msgstr "Importar el gráfico falló por una razón desconocida"
 
-msgid ""
-"Important! Select this if the table is not already sorted by entity id, "
-"else there is no guarantee that all events for each entity are returned."
-msgstr ""
-
 #, fuzzy
 msgid "In"
 msgstr "en"
@@ -6045,16 +5976,31 @@ msgstr "crear un "
 msgid "Index"
 msgstr "Desconectado"
 
-msgid "Index Column"
-msgstr "Columna de Índice"
-
-#, fuzzy
-msgid "Index Label"
-msgstr "Ocultar capa"
+msgid "Index column"
+msgstr ""
 
 #, fuzzy
 msgid "Index label"
 msgstr "Ocultar capa"
+
+#, python-format
+msgid "Indexes (%s)"
+msgstr ""
+
+msgid "India Map Hierarchy"
+msgstr ""
+
+msgid "Indian(Cr)"
+msgstr ""
+
+msgid "Indian(L)"
+msgstr ""
+
+msgid "Indian(Th,L,Cr)"
+msgstr ""
+
+msgid "Indian(Thous,Lakh,Crore)"
+msgstr ""
 
 msgid "Info"
 msgstr "Información"
@@ -6072,6 +6018,12 @@ msgid "Input custom width in pixels"
 msgstr ""
 
 msgid "Input field supports custom rotation. e.g. 30 for 30°"
+msgstr ""
+
+msgid "Insert Layer URL"
+msgstr ""
+
+msgid "Insert Layer title"
 msgstr ""
 
 #, fuzzy
@@ -6112,10 +6064,6 @@ msgstr "Filtrar por estado"
 msgid "Intervals"
 msgstr "Intérvalo de actualización"
 
-#, fuzzy
-msgid "Intesity"
-msgstr "Entidad"
-
 msgid ""
 "Invalid Connection String: Expecting String of the form "
 "'ocient://user:pass@host:port/database'."
@@ -6155,6 +6103,9 @@ msgstr ""
 
 msgid "Invalid date/timestamp format"
 msgstr "Formato de fecha/hora inválido"
+
+msgid "Invalid executor type"
+msgstr ""
 
 #, python-format
 msgid "Invalid filter operation type: %(op)s"
@@ -6417,12 +6368,6 @@ msgstr "Compartir"
 msgid "Last"
 msgstr "en"
 
-msgid "Last Changed"
-msgstr "Último cambio"
-
-msgid "Last Modified"
-msgstr "Última modificación"
-
 #, python-format
 msgid "Last Updated %s"
 msgstr "Última actualización %s"
@@ -6461,14 +6406,35 @@ msgstr "Semana anterior"
 msgid "Last year"
 msgstr "Cluster"
 
+msgid "Lat"
+msgstr ""
+
 msgid "Latitude"
 msgstr ""
 
 msgid "Latitude of default viewport"
 msgstr ""
 
+msgid "Layer"
+msgstr ""
+
+msgid "Layer Name"
+msgstr ""
+
+msgid "Layer URL"
+msgstr ""
+
 msgid "Layer configuration"
 msgstr "Configuración"
+
+msgid "Layer title"
+msgstr ""
+
+msgid "Layer type"
+msgstr ""
+
+msgid "Layers"
+msgstr ""
 
 msgid "Layout"
 msgstr ""
@@ -6480,11 +6446,6 @@ msgid "Layout type of graph"
 msgstr ""
 
 msgid "Layout type of tree"
-msgstr ""
-
-msgid ""
-"Leaf nodes that represent fewer than this number of events will be "
-"initially hidden in the visualization"
 msgstr ""
 
 #, fuzzy
@@ -6562,11 +6523,6 @@ msgstr "Valor del filtro (sensible a mayúsculas/minúsculas)"
 msgid "Limit type"
 msgstr "Tipo"
 
-msgid ""
-"Limiting rows may result in incomplete data and misleading charts. "
-"Consider filtering or grouping source/target names instead."
-msgstr ""
-
 msgid "Limits the number of cells that get retrieved."
 msgstr ""
 
@@ -6609,6 +6565,9 @@ msgstr ""
 "regulares. El gráfico de linea es un tipo de gráfico que muestra "
 "información de una serie de puntos de datos conectados por segmentos de "
 "lineas rectas. Es un tipo básico de gráfico en la estadística."
+
+msgid "Line charts on a map"
+msgstr ""
 
 msgid "Line interpolation as defined by d3.js"
 msgstr ""
@@ -6727,6 +6686,9 @@ msgstr "Salir"
 msgid "Logs"
 msgstr "Registros"
 
+msgid "Lon"
+msgstr ""
+
 msgid "Long dashed"
 msgstr ""
 
@@ -6770,9 +6732,6 @@ msgstr "LUN"
 msgid "Main"
 msgstr "en"
 
-msgid "Main Datetime Column"
-msgstr "Columna principal de fecha y hora"
-
 msgid ""
 "Make sure that the controls are configured properly and the datasource "
 "contains data for the selected time range"
@@ -6810,9 +6769,15 @@ msgstr "Usar escala logarítimica para el Eje Y"
 msgid "Map"
 msgstr "Mapa de Árbol"
 
+msgid "Map Options"
+msgstr ""
+
 #, fuzzy
 msgid "Map Style"
 msgstr "Tipo de Markup"
+
+msgid "Map to be shown"
+msgstr ""
 
 msgid "MapBox"
 msgstr ""
@@ -6855,6 +6820,9 @@ msgstr "alertas"
 msgid "Markup type"
 msgstr "Tipo de Markup"
 
+msgid "Match time shift color with original series"
+msgstr ""
+
 msgid "Max"
 msgstr "Máx"
 
@@ -6862,7 +6830,7 @@ msgstr "Máx"
 msgid "Max Bubble Size"
 msgstr "Tamaño burbuja"
 
-msgid "Max Events"
+msgid "Max. features"
 msgstr ""
 
 msgid "Maximum"
@@ -6872,6 +6840,9 @@ msgid "Maximum Font Size"
 msgstr ""
 
 msgid "Maximum Radius"
+msgstr ""
+
+msgid "Maximum number of features to fetch from service"
 msgstr ""
 
 msgid ""
@@ -7016,11 +6987,6 @@ msgid ""
 "appropriate)."
 msgstr ""
 
-msgid ""
-"Metric used to order the limit if a series limit is present. If undefined"
-" reverts to the first metric (where appropriate)."
-msgstr ""
-
 msgid "Metrics"
 msgstr "Métricas"
 
@@ -7063,9 +7029,6 @@ msgid "Minimum Font Size"
 msgstr ""
 
 msgid "Minimum Radius"
-msgstr ""
-
-msgid "Minimum leaf node event count"
 msgstr ""
 
 msgid ""
@@ -7124,16 +7087,18 @@ msgstr "Modificado"
 msgid "Modified %s"
 msgstr "Última modificación en %s"
 
+#, python-format
+msgid "Modified 1 column in the virtual dataset"
+msgid_plural "Modified %s columns in the virtual dataset"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Modified by"
 msgstr "Modificado por"
 
 #, fuzzy, python-format
 msgid "Modified by: %s"
 msgstr "Última modificación por %s"
-
-#, python-format
-msgid "Modified columns: %s"
-msgstr "Columnas modificadas: %s"
 
 msgid "Monday"
 msgstr "Lunes"
@@ -7202,9 +7167,6 @@ msgstr "Elija un gráfico o un dashboard, no ambos"
 msgid "Must have a [Group By] column to have 'count' as the [Label]"
 msgstr "Debe tener una columna [Group By] para tener 'count' como [Etiqueta]"
 
-msgid "Must have at least one numeric column specified"
-msgstr "Debe especificarse al menos una columna numérica"
-
 msgid "Must provide credentials for the SSH Tunnel"
 msgstr ""
 
@@ -7230,9 +7192,6 @@ msgstr "Uno o varios controles para agrupar por"
 
 msgid "NOV"
 msgstr "NOV"
-
-msgid "NOW"
-msgstr ""
 
 #, fuzzy
 msgid "NUMERIC"
@@ -7261,9 +7220,6 @@ msgstr "Columna de Tiempo"
 msgid "Name of the source nodes"
 msgstr ""
 
-msgid "Name of the table that exists in the source database"
-msgstr "Nombre de la tabla que existe en la fuente de datos."
-
 #, fuzzy
 msgid "Name of the target nodes"
 msgstr "Propietarios del dataset"
@@ -7282,19 +7238,24 @@ msgstr ""
 msgid "Need help? Learn more about"
 msgstr ""
 
+msgid "Network Error"
+msgstr ""
+
 #, fuzzy
 msgid "Network error"
 msgstr "Error de red."
 
+msgid "Network error while attempting to fetch resource"
+msgstr ""
+
 msgid "Network error."
 msgstr "Error de red."
 
+msgid "New Metrics"
+msgstr ""
+
 msgid "New chart"
 msgstr "Nuevo gráfico"
-
-#, python-format
-msgid "New columns added: %s"
-msgstr "Nuevas columnas añadidas: %s"
 
 #, fuzzy
 msgid "New dataset"
@@ -7351,6 +7312,9 @@ msgstr "Recientes"
 msgid "No Tags created"
 msgstr "fue creada"
 
+msgid "No actions"
+msgstr ""
+
 #, fuzzy
 msgid "No annotation layers"
 msgstr "Capas de Anotación"
@@ -7373,10 +7337,6 @@ msgid "No charts"
 msgstr "No hay gráficos"
 
 #, fuzzy
-msgid "No charts yet"
-msgstr "No hay gráficos"
-
-#, fuzzy
 msgid "No columns found"
 msgstr "Filtros Incompatibles (%d)"
 
@@ -7396,10 +7356,6 @@ msgstr "Filtros Incompatibles (%d)"
 msgid "No compatible schema found"
 msgstr "Filtros Incompatibles (%d)"
 
-#, fuzzy
-msgid "No dashboards yet"
-msgstr "No hay dashboards"
-
 msgid "No data"
 msgstr "No hay datos"
 
@@ -7408,6 +7364,9 @@ msgstr ""
 
 msgid "No data in file"
 msgstr "No hay datos en el archivo"
+
+msgid "No databases available"
+msgstr ""
 
 msgid "No databases match your search"
 msgstr ""
@@ -7444,14 +7403,6 @@ msgstr ""
 msgid "No matching records found"
 msgstr "No se encontraron registros"
 
-#, fuzzy
-msgid "No of Bins"
-msgstr "Copia de %s"
-
-#, fuzzy
-msgid "No recents yet"
-msgstr "Recientes"
-
 msgid "No records found"
 msgstr "No se encontraron registros"
 
@@ -7487,10 +7438,6 @@ msgstr "Expresión SQL"
 #, fuzzy
 msgid "No saved metrics found"
 msgstr "%s métrica(s) guardada(s)"
-
-#, fuzzy
-msgid "No saved queries yet"
-msgstr "Consultas Guardadas"
 
 msgid "No stored results found, you need to re-run your query"
 msgstr ""
@@ -7599,6 +7546,9 @@ msgid "Not triggered"
 msgstr "Nada disparado"
 
 msgid "Not up to date"
+msgstr ""
+
+msgid "Nothing here yet"
 msgstr ""
 
 msgid "Nothing triggered"
@@ -7710,9 +7660,6 @@ msgstr "Octubre"
 msgid "Offline"
 msgstr "Desconectado"
 
-msgid "Offset"
-msgstr "Desplazamiento"
-
 msgid "On Grace"
 msgstr ""
 
@@ -7736,6 +7683,9 @@ msgstr "Uno o varios controles para pivotar como columnas"
 
 msgid "One or many metrics to display"
 msgstr "Una o varias métricas para mostrar"
+
+msgid "One or more annotation layers failed loading."
+msgstr ""
 
 msgid "One or more columns already exist"
 msgstr "Una o más columnas ya existen"
@@ -7767,13 +7717,6 @@ msgstr "Issue 1006 - Faltan uno o más parámetros especificados en la consulta.
 msgid "One or more parameters specified in the query are missing."
 msgstr "Issue 1006 - Faltan uno o más parámetros especificados en la consulta."
 
-msgid "One ore more annotation layers failed loading."
-msgstr "Una o más capas de anotación fallaron al cargar."
-
-#, fuzzy
-msgid "Only SELECT statements are allowed against this database."
-msgstr "Solo las consultas `SELECT` están permitidas en esta base de datos"
-
 msgid "Only Total"
 msgstr ""
 
@@ -7786,9 +7729,6 @@ msgstr ""
 msgid "Only applies when \"Label Type\" is set to show values."
 msgstr ""
 
-msgid "Only selected panels will be affected by this filter"
-msgstr ""
-
 msgid ""
 "Only show the total value on the stacked chart, and not show on the "
 "selected category"
@@ -7796,6 +7736,9 @@ msgstr ""
 
 msgid "Only single queries supported"
 msgstr "Solo consultas sencillas están soportadas"
+
+msgid "Onselection filter values"
+msgstr ""
 
 #, fuzzy
 msgid "Oops! An error occurred!"
@@ -7871,15 +7814,19 @@ msgstr "%s opción(es)"
 msgid "Or choose from a list of other databases we support:"
 msgstr ""
 
-msgid "Order by entity id"
-msgstr ""
-
 msgid "Order results by selected columns"
 msgstr ""
 
 #, fuzzy
 msgid "Ordering"
 msgstr "Orden descendente"
+
+msgid ""
+"Orders the query result that generates the source data for this chart. If"
+" a series or row limit is reached, this determines what data are "
+"truncated. If undefined, defaults to the first metric (where "
+"appropriate)."
+msgstr ""
 
 #, fuzzy
 msgid "Orientation"
@@ -8012,6 +7959,9 @@ msgid ""
 " or username."
 msgstr ""
 
+msgid "PDF download failed, please refresh and try again."
+msgstr ""
+
 msgid "Page length"
 msgstr ""
 
@@ -8119,6 +8069,9 @@ msgstr "Métroca de orden"
 msgid "Percentage threshold"
 msgstr ""
 
+msgid "Percentage%"
+msgstr ""
+
 #, fuzzy
 msgid "Percentages"
 msgstr "Recientes"
@@ -8151,9 +8104,6 @@ msgstr "Tabla física"
 msgid "Physical (table or view)"
 msgstr "Tabla física"
 
-msgid "Physical dataset"
-msgstr "Conjunto de datos físico"
-
 msgid "Pick a dimension from which categorical colors are defined"
 msgstr ""
 
@@ -8175,14 +8125,8 @@ msgstr ""
 msgid "Pick a title for you annotation."
 msgstr ""
 
-msgid "Pick at least one field for [Series]"
-msgstr "Elige al menos un campo para [Series]"
-
 msgid "Pick at least one metric"
 msgstr "Elige al menos una métrica"
-
-msgid "Pick exactly 2 columns as [Source / Target]"
-msgstr "Elige exactamente 2 columnas como [Origen / Destino]"
 
 msgid ""
 "Pick one or more columns that should be shown in the annotation. If you "
@@ -8196,9 +8140,8 @@ msgstr "Elige tu idioma favorito de markup"
 msgid "Pie Chart"
 msgstr "Nuevo gráfico"
 
-#, fuzzy
-msgid "Pie Chart (legacy)"
-msgstr "Compartir gráfico"
+msgid "Pie charts on a map"
+msgstr ""
 
 #, fuzzy
 msgid "Pie shape"
@@ -8210,6 +8153,12 @@ msgstr ""
 #, fuzzy
 msgid "Pin"
 msgstr "en"
+
+msgid "Pin Left"
+msgstr ""
+
+msgid "Pin Right"
+msgstr ""
 
 msgid "Pivot Table"
 msgstr "Tabla Dinámica"
@@ -8287,9 +8236,6 @@ msgid "Please reach out to the Chart Owner for assistance."
 msgid_plural "Please reach out to the Chart Owners for assistance."
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Please save the query to enable sharing"
-msgstr "Por favor, guarda la consulta para habilitar el compartir"
 
 msgid "Please save your chart first, then try creating a new email report."
 msgstr ""
@@ -8369,9 +8315,6 @@ msgstr ""
 msgid "Populate \"Default value\" to enable this control"
 msgstr ""
 
-msgid "Population age data"
-msgstr ""
-
 #, fuzzy
 msgid "Port"
 msgstr "informe"
@@ -8412,16 +8355,6 @@ msgstr ""
 msgid "Pre-filter is required"
 msgstr "El tipo es obligatorio"
 
-msgid ""
-"Predicate applied when fetching distinct value to populate the filter "
-"control component. Supports jinja template syntax. Applies only when "
-"`Enable Filter Select` is on."
-msgstr ""
-"El predicado aplicado al obtener un valor distinto para rellenar el "
-"componente de control de filtro. Soporta la sintaxis de la plantilla "
-"jinja. Se aplica solo cuando `Habilitar selección de filtro` está "
-"activado."
-
 #, fuzzy
 msgid "Predictive"
 msgstr "Activo"
@@ -8442,10 +8375,6 @@ msgstr "Previsualizar"
 #, fuzzy
 msgid "Preview uploaded file"
 msgstr "Subir Excel"
-
-#, python-format
-msgid "Preview: `%s`"
-msgstr "Previsualizar: `%s`"
 
 msgid "Previous"
 msgstr "Anterior"
@@ -8498,7 +8427,7 @@ msgstr ""
 msgid "Progressive"
 msgstr ""
 
-msgid "Propagate"
+msgid "Project Id"
 msgstr ""
 
 msgid "Proportional"
@@ -8528,9 +8457,6 @@ msgid "Put some positive value greater than 0"
 msgstr "`row_offset` debe ser mayor o igual a 0"
 
 msgid "Put the labels outside of the pie?"
-msgstr ""
-
-msgid "Put the labels outside the pie?"
 msgstr ""
 
 msgid "Put your code here"
@@ -8649,10 +8575,6 @@ msgstr "Parámetros"
 msgid "Radius in miles"
 msgstr ""
 
-#, fuzzy, python-format
-msgid "Ran %s"
-msgstr "Duración: %s"
-
 #, fuzzy
 msgid "Range"
 msgstr "Administrar"
@@ -8685,27 +8607,12 @@ msgstr "Duración"
 msgid "Raw records"
 msgstr ""
 
-msgid "Recently created charts, dashboards, and saved queries will appear here"
+msgid "Recent"
 msgstr ""
-"Aquí aparecerán los gráficos, los dashboards y las consultas guardadas "
-"recientemente"
-
-msgid "Recently edited charts, dashboards, and saved queries will appear here"
-msgstr ""
-"Aquí aparecerán los gráficos, los dashboards y las consultas editadas "
-"recientemente"
 
 #, fuzzy
 msgid "Recently modified"
 msgstr "Última modificación"
-
-msgid "Recently viewed charts, dashboards, and saved queries will appear here"
-msgstr ""
-"Aquí aparecerán los gráficos, los dashboards y las consultas vistas "
-"recientemente"
-
-msgid "Recents"
-msgstr "Recientes"
 
 msgid "Recipients are separated by \",\" or \";\""
 msgstr "Los destinatarios están separados por \",\" o \";\""
@@ -8721,9 +8628,6 @@ msgstr ""
 
 msgid "Red for increase, green for decrease"
 msgstr ""
-
-msgid "Redirects to this endpoint when clicking on the table from the table list"
-msgstr "Redirige a este punto al hacer clic en la tabla de la lista de tablas"
 
 msgid "Redo the action"
 msgstr ""
@@ -8763,6 +8667,9 @@ msgstr "Intérvalo de actualización"
 #, fuzzy
 msgid "Refresh interval saved"
 msgstr "Intérvalo de actualización"
+
+msgid "Refresh table schema"
+msgstr ""
 
 msgid "Refresh the default values"
 msgstr ""
@@ -8824,8 +8731,10 @@ msgid "Remove table preview"
 msgstr "Eliminar vista previa de la tabla"
 
 #, python-format
-msgid "Removed columns: %s"
-msgstr "Columnas eliminadas: %s"
+msgid "Removed 1 column from the virtual dataset"
+msgid_plural "Removed %s columns from the virtual dataset"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Rename tab"
 msgstr "Renombrar pestaña"
@@ -8836,12 +8745,10 @@ msgstr ""
 msgid "Render columns in HTML format"
 msgstr ""
 
-msgid "Render data in HTML format if applicable."
+msgid ""
+"Renders table cells as HTML when applicable. For example, HTML <a> tags "
+"will be rendered as hyperlinks."
 msgstr ""
-
-#, fuzzy
-msgid "Rendering"
-msgstr "Orden Descendente"
 
 msgid "Replace"
 msgstr "Remplazar"
@@ -8958,6 +8865,9 @@ msgstr "Expresión"
 msgid "Repulsion strength between nodes"
 msgstr ""
 
+msgid "Request Access"
+msgstr ""
+
 #, python-format
 msgid "Request is incorrect: %(error)s"
 msgstr "Petición incorrecta: %(error)s"
@@ -8994,6 +8904,9 @@ msgstr "La operación de pivote requiere al menos un índice"
 msgid "Reset"
 msgstr "Recientes"
 
+msgid "Reset columns"
+msgstr ""
+
 msgid "Reset state"
 msgstr "Restablecer estado"
 
@@ -9019,6 +8932,9 @@ msgid "Results backend is not configured."
 msgstr ""
 
 msgid "Results backend needed for asynchronous queries is not configured."
+msgstr ""
+
+msgid "Retry fetching results"
 msgstr ""
 
 msgid "Return to specific datetime."
@@ -9141,9 +9057,6 @@ msgstr ""
 msgid "Rows subtotal position"
 msgstr ""
 
-msgid "Rows to Read"
-msgstr "Filas a Leer"
-
 #, fuzzy
 msgid "Rows to read"
 msgstr "Filas a Leer"
@@ -9214,14 +9127,11 @@ msgstr "SQL"
 msgid "SQL Copied!"
 msgstr "Copiado!"
 
-msgid "SQL Expression"
-msgstr "Expresión SQL"
-
 msgid "SQL Lab"
 msgstr "Laboratorio SQL"
 
-msgid "SQL Lab View"
-msgstr "Vista de Laboratorio SQL"
+msgid "SQL Lab queries"
+msgstr ""
 
 #, python-format
 msgid ""
@@ -9316,19 +9226,9 @@ msgstr "El conjunto de datos no pudo ser creado."
 msgid "Samples for datasource could not be retrieved."
 msgstr "El conjunto de datos no pudo ser creado."
 
-msgid "Sankey"
-msgstr ""
-
 #, fuzzy
 msgid "Sankey Chart"
 msgstr "Guardar gráfico"
-
-#, fuzzy
-msgid "Sankey Diagram (legacy)"
-msgstr "Compartir gráfico"
-
-msgid "Sankey Diagram with Loops"
-msgstr ""
 
 #, fuzzy
 msgid "Satellite"
@@ -9396,10 +9296,6 @@ msgstr ""
 msgid "Save query"
 msgstr "Guardar Consulta"
 
-#, fuzzy
-msgid "Save the query to enable this feature"
-msgstr "Por favor, guarda la consulta para habilitar el compartir"
-
 msgid "Save this query as a virtual dataset to continue exploring"
 msgstr ""
 
@@ -9433,6 +9329,9 @@ msgid "Scale and Move"
 msgstr ""
 
 msgid "Scale only"
+msgstr ""
+
+msgid "Scale type"
 msgstr ""
 
 msgid "Scatter"
@@ -9489,11 +9388,6 @@ msgstr "Esquema"
 #, fuzzy
 msgid "Schema cache timeout"
 msgstr "Tiempo de espera de caché"
-
-msgid "Schema, as used only in some databases like Postgres, Redshift and DB2"
-msgstr ""
-"Esquema, tal como se utiliza solo en algunas bases de datos como "
-"Postgres, Redshift y DB2"
 
 #, fuzzy
 msgid "Schemas allowed for File upload"
@@ -9586,9 +9480,6 @@ msgstr "30 segundos"
 #, fuzzy
 msgid "Seconds value"
 msgstr "30 segundos"
-
-msgid "Secure Extra"
-msgstr ""
 
 msgid "Secure extra"
 msgstr "Seguridad"
@@ -9695,6 +9586,9 @@ msgstr "Especifica un esquema (si el sistema de base de datos lo soporta)."
 msgid "Select a sheet name from the uploaded file"
 msgstr ""
 
+msgid "Select a tab"
+msgstr ""
+
 msgid ""
 "Select a time grain for the visualization. The grain is the time interval"
 " represented by a single point on the chart."
@@ -9714,9 +9608,6 @@ msgstr "¿Realmente quieres borrar todo?"
 #, fuzzy
 msgid "Select all items"
 msgstr "¿Realmente quieres borrar todo?"
-
-msgid "Select any columns for metadata inspection"
-msgstr ""
 
 #, fuzzy
 msgid "Select catalog or type to search catalogs"
@@ -9745,6 +9636,12 @@ msgstr "Esquema de Color Lineal"
 #, fuzzy
 msgid "Select column"
 msgstr "Columna de Tiempo"
+
+#, fuzzy
+msgid "Select column names from a dropdown list that should be parsed as dates."
+msgstr ""
+"Seleccione en la lista desplegable los nombres de las columnas que deben "
+"analizarse como fechas."
 
 msgid ""
 "Select columns that will be displayed in the table. You can multiselect "
@@ -9807,6 +9704,9 @@ msgstr ""
 msgid "Select format"
 msgstr "Formato de correo electrónico"
 
+msgid "Select how many recent years to show."
+msgstr ""
+
 msgid ""
 "Select one or many metrics to display, that will be displayed in the "
 "percentages of total. Percentage metrics will be calculated only from "
@@ -9843,6 +9743,9 @@ msgstr "Selecciona tabla o introduce su nombre"
 msgid "Select owners"
 msgstr "Probar Conexión"
 
+msgid "Select page size"
+msgstr ""
+
 #, fuzzy
 msgid "Select saved metrics"
 msgstr "%s métrica(s) guardada(s)"
@@ -9859,7 +9762,16 @@ msgstr "Selecciona tabla o introduce su nombre"
 msgid "Select scheme"
 msgstr "Selecciona un esquema (%s)"
 
+msgid ""
+"Select shape for computing values. \"FIXED\" sets all zoom levels to the "
+"same size. \"LINEAR\" increases sizes linearly based on specified slope. "
+"\"EXP\" increases sizes exponentially based on specified exponent"
+msgstr ""
+
 msgid "Select subject"
+msgstr ""
+
+msgid "Select tab"
 msgstr ""
 
 #, fuzzy
@@ -9889,12 +9801,6 @@ msgstr ""
 msgid "Select the geojson column"
 msgstr "¿Realmente quieres borrar todo?"
 
-msgid "Select the number of bins for the histogram"
-msgstr ""
-
-msgid "Select the numeric columns to draw the histogram"
-msgstr ""
-
 #, python-format
 msgid ""
 "Select values in highlighted field(s) in the control panel. Then run the "
@@ -9917,9 +9823,6 @@ msgstr ""
 msgid "Send as text"
 msgstr ""
 
-msgid "Send range filter events to other charts"
-msgstr ""
-
 msgid "September"
 msgstr "Septiembre"
 
@@ -9932,14 +9835,6 @@ msgstr "Series"
 #, fuzzy
 msgid "Series Height"
 msgstr "Límite de Serie"
-
-#, fuzzy
-msgid "Series Limit Sort By"
-msgstr "Límite de Serie"
-
-#, fuzzy
-msgid "Series Limit Sort Descending"
-msgstr "Orden descendente"
 
 #, fuzzy
 msgid "Series Order"
@@ -9972,6 +9867,9 @@ msgstr ""
 msgid "Service Account"
 msgstr ""
 
+msgid "Service version"
+msgstr ""
+
 msgid "Set auto-refresh interval"
 msgstr "Configurar intervalo de actualización automática"
 
@@ -9998,6 +9896,9 @@ msgid "Settings"
 msgstr "Configuración"
 
 msgid "Settings for time series"
+msgstr ""
+
+msgid "Shape"
 msgstr ""
 
 msgid "Share"
@@ -10054,6 +9955,9 @@ msgstr ""
 msgid "Show %s entries"
 msgstr "Mostrar Métrica"
 
+msgid "Show Bar Chart"
+msgstr ""
+
 #, fuzzy
 msgid "Show Bubbles"
 msgstr "Mostrar Tabla"
@@ -10068,14 +9972,14 @@ msgstr "Todos los gráficos"
 msgid "Show Chart"
 msgstr "Mostrar Gráfico"
 
-msgid "Show Column"
-msgstr "Mostrar Columna"
-
 msgid "Show Dashboard"
 msgstr "Mostrar Dashboard"
 
-msgid "Show Database"
-msgstr "Mostrar Base de Datos"
+msgid "Show Finyear"
+msgstr ""
+
+msgid "Show Indicator"
+msgstr ""
 
 #, fuzzy
 msgid "Show Labels"
@@ -10087,19 +9991,16 @@ msgstr "Mostrar Registro"
 msgid "Show Markers"
 msgstr ""
 
-msgid "Show Metric"
-msgstr "Mostrar Métrica"
-
 #, fuzzy
 msgid "Show Metric Names"
 msgstr "Mostrar Métrica"
 
+msgid "Show Orignal Value"
+msgstr ""
+
 #, fuzzy
 msgid "Show Range Filter"
 msgstr "Filtro de Fecha"
-
-msgid "Show Table"
-msgstr "Mostrar Tabla"
 
 msgid "Show Timestamp"
 msgstr ""
@@ -10126,6 +10027,9 @@ msgstr "Mostrar Tabla"
 msgid "Show Values"
 msgstr "Mostrar Tabla"
 
+msgid "Show X-axis Labels"
+msgstr ""
+
 msgid "Show Y-axis"
 msgstr ""
 
@@ -10142,6 +10046,9 @@ msgid "Show all..."
 msgstr ""
 
 msgid "Show axis line ticks"
+msgstr ""
+
+msgid "Show bar Values Format"
 msgstr ""
 
 msgid "Show cell bars"
@@ -10166,6 +10073,9 @@ msgstr ""
 msgid "Show empty columns"
 msgstr "Mostrar columna de tiempo SQL"
 
+msgid "Show entries per page"
+msgstr ""
+
 msgid ""
 "Show hierarchical relationships of data, with the value represented by "
 "area, showing proportion and contribution to the whole."
@@ -10184,11 +10094,17 @@ msgstr ""
 msgid "Show legend"
 msgstr ""
 
+msgid "Show legend on pie"
+msgstr ""
+
 #, fuzzy
 msgid "Show less columns"
 msgstr "Mostrar columna de tiempo SQL"
 
 msgid "Show less..."
+msgstr ""
+
+msgid "Show metrics dropdown on chart"
 msgstr ""
 
 msgid "Show minor ticks on axes."
@@ -10231,9 +10147,30 @@ msgstr "Mostrar Gráfico"
 msgid "Show the value on top of the bar"
 msgstr ""
 
+msgid "Show total"
+msgstr ""
+
 msgid ""
 "Show total aggregations of selected metrics. Note that row limit does not"
 " apply to the result."
+msgstr ""
+
+msgid "Show values"
+msgstr ""
+
+msgid "Show values on bars"
+msgstr ""
+
+msgid "Show values on big number chart"
+msgstr ""
+
+msgid "Show y-axis Grid"
+msgstr ""
+
+msgid "Show y-axis Labels"
+msgstr ""
+
+msgid "Show years"
 msgstr ""
 
 msgid ""
@@ -10302,17 +10239,14 @@ msgstr "Valores Nulos"
 msgid "Single value type"
 msgstr ""
 
+msgid "Size in pixels"
+msgstr ""
+
 msgid "Size of edge symbols"
 msgstr ""
 
 msgid "Size of marker. Also applies to forecast observations."
 msgstr ""
-
-msgid "Sizes of vehicles"
-msgstr ""
-
-msgid "Skip Rows"
-msgstr "Omitir Filas"
 
 #, fuzzy
 msgid "Skip blank lines rather than interpreting them as Not A Number values"
@@ -10391,9 +10325,6 @@ msgstr ""
 msgid "Sorry, something went wrong. Try again later."
 msgstr ""
 
-msgid "Sorry, there appears to be no data"
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Sorry, there was an error saving this %s: %s"
 msgstr ""
@@ -10415,10 +10346,6 @@ msgstr "Lo sentimos, tu navegador no admite la copia. Utiliza Ctrl/Cmd + C!"
 #, fuzzy
 msgid "Sort"
 msgstr "informe"
-
-#, fuzzy
-msgid "Sort Bars"
-msgstr "Ordenar por"
 
 #, fuzzy
 msgid "Sort Descending"
@@ -10444,9 +10371,6 @@ msgstr ""
 
 msgid "Sort ascending"
 msgstr "Orden Descendente"
-
-msgid "Sort bars by x labels."
-msgstr ""
 
 msgid "Sort by"
 msgstr "Ordenar por"
@@ -10476,6 +10400,9 @@ msgstr "Es filtrable"
 msgid "Sort metric"
 msgstr "Métroca de orden"
 
+msgid "Sort query by"
+msgstr ""
+
 #, fuzzy
 msgid "Sort rows by"
 msgstr "Ordenar por"
@@ -10483,16 +10410,11 @@ msgstr "Ordenar por"
 msgid "Sort series in ascending order"
 msgstr ""
 
-#, fuzzy
-msgid "Sort type"
-msgstr "Tipo de dato"
+msgid "Sort type (nth number controls)"
+msgstr ""
 
 msgid "Source"
 msgstr "Fuente"
-
-#, fuzzy
-msgid "Source / Target"
-msgstr "Nombre de la Fuente de Datos"
 
 msgid "Source SQL"
 msgstr "Fuente SQL"
@@ -10541,9 +10463,6 @@ msgstr "Series"
 msgid "Stack"
 msgstr "Backend"
 
-msgid "Stack Trace:"
-msgstr ""
-
 msgid "Stack series"
 msgstr ""
 
@@ -10558,9 +10477,6 @@ msgid "Stacked Bars"
 msgstr ""
 
 msgid "Stacked Style"
-msgstr ""
-
-msgid "Stacked style"
 msgstr ""
 
 msgid "Standard time series"
@@ -10675,10 +10591,6 @@ msgid "Strength to pull the graph toward center"
 msgstr ""
 
 #, fuzzy
-msgid "Stretched style"
-msgstr "Obtenido %s"
-
-#, fuzzy
 msgid "Stroke Color"
 msgstr "Color fijo"
 
@@ -10697,6 +10609,9 @@ msgid "Style"
 msgstr "Estilo"
 
 msgid "Style the ends of the progress bar with a round cap"
+msgstr ""
+
+msgid "SubHeader Text"
 msgstr ""
 
 msgid "Subdomain"
@@ -10765,6 +10680,9 @@ msgstr "Gráfico Superset"
 msgid "Superset Embedded SDK documentation."
 msgstr ""
 
+msgid "Superset Plugin Drill Down Chart"
+msgstr ""
+
 msgid "Superset chart"
 msgstr "Gráfico Superset"
 
@@ -10783,9 +10701,6 @@ msgstr "Error inesperado del informe programado"
 msgid "Supported databases"
 msgstr "Eliminar base de datos"
 
-msgid "Survey Responses"
-msgstr ""
-
 #, fuzzy
 msgid "Swap dataset"
 msgstr "Conjunto de datos físico"
@@ -10797,6 +10712,12 @@ msgid ""
 "Swiss army knife for visualizing data. Choose between step, line, "
 "scatter, and bar charts. This viz type has many customization options as "
 "well."
+msgstr ""
+
+msgid "Switch to the next tab"
+msgstr ""
+
+msgid "Switch to the previous tab"
 msgstr ""
 
 #, fuzzy
@@ -10822,10 +10743,6 @@ msgstr ""
 
 msgid "TABLES"
 msgstr "TABLAS"
-
-#, fuzzy
-msgid "TEMPORAL X-AXIS"
-msgstr "Es temporal"
 
 #, fuzzy
 msgid "TEMPORAL_RANGE"
@@ -10863,6 +10780,9 @@ msgid ""
 "connection, schema, and table name"
 msgstr ""
 
+msgid "Table actions"
+msgstr ""
+
 msgid ""
 "Table already exists. You can change your 'if table already exists' "
 "strategy to append or replace or provide a different Table Name to use."
@@ -10875,6 +10795,9 @@ msgstr "Tiempo de espera de caché"
 #, fuzzy
 msgid "Table columns"
 msgstr "Columna de Tiempo"
+
+msgid "Table name"
+msgstr ""
 
 msgid "Table name undefined"
 msgstr "Nombre de tabla indefinido"
@@ -10947,11 +10870,6 @@ msgstr "El conjunto de datos no pudo ser eliminado."
 msgid "Tags"
 msgstr "Estado"
 
-msgid ""
-"Take your data points, and group them into \"bins\" to see where the "
-"densest areas of information lie"
-msgstr ""
-
 #, fuzzy
 msgid "Target"
 msgstr "Iniciar"
@@ -10978,6 +10896,9 @@ msgstr "Parametros de plantilla"
 msgid ""
 "Templated link, it's possible to include {{ metric }} or other values "
 "coming from the controls."
+msgstr ""
+
+msgid "Temporal X-Axis"
 msgstr ""
 
 msgid ""
@@ -11027,9 +10948,6 @@ msgid ""
 "interactive polygons, lines and points (circles, icons and/or texts)."
 msgstr ""
 
-msgid "The SQL is invalid and cannot be parsed."
-msgstr ""
-
 msgid ""
 "The Sankey chart visually tracks the movement and transformation of "
 "values across\n"
@@ -11060,6 +10978,9 @@ msgstr "El dashboard ha sido guardado"
 #, fuzzy
 msgid "The annotation has been updated"
 msgstr "El Gráfico no ha podido guardarse"
+
+msgid "The background color of the charts."
+msgstr ""
 
 msgid ""
 "The category of source nodes used to assign colors. If a node is "
@@ -11107,6 +11028,12 @@ msgid ""
 "        Edit the color scheme in the dashboard properties."
 msgstr ""
 
+msgid ""
+"The colors of this chart might be overridden by custom label colors of "
+"the related dashboard.\n"
+"    Check the JSON metadata in the Advanced settings."
+msgstr ""
+
 #, fuzzy
 msgid "The column header label"
 msgstr "Ordenar columnas alfabéticamente"
@@ -11121,6 +11048,12 @@ msgstr ""
 msgid "The column was deleted or renamed in the database."
 msgstr "Issue 1004 - La columna fue eliminada o renombrada en la base de datos."
 
+msgid "The configuration for the map layers"
+msgstr ""
+
+msgid "The corner radius of the chart background"
+msgstr ""
+
 msgid ""
 "The country code standard that Superset should expect to find in the "
 "[country] column"
@@ -11132,25 +11065,8 @@ msgstr "El dashboard ha sido guardado"
 msgid "The data source seems to have been deleted"
 msgstr "La fuente de datos parece haber sido eliminada"
 
-msgid ""
-"The data type that was inferred by the database. It may be necessary to "
-"input a type manually for expression-defined columns in some cases. In "
-"most case users should not need to alter this."
+msgid "The database"
 msgstr ""
-"El tipo de datos que fue inferido por la base de datos. Puede ser "
-"necesario ingresar un tipo manualmente para columnas definidas por "
-"expresión. En la mayoría de los casos, los usuarios no deberían necesitar"
-" alterar esto."
-
-#, fuzzy, python-format
-msgid ""
-"The database %s is linked to %s charts that appear on %s dashboards and "
-"users have %s SQL Lab tabs using this database open. Are you sure you "
-"want to continue? Deleting the database will break those objects."
-msgstr ""
-"La base de datos %s está vinculada a %s gráficos que aparecen en %s "
-"dashboards. ¿Estás seguro de que quieres continuar? Eliminar la base de "
-"datos dejará inutilizables esos objetos."
 
 msgid "The database columns that contains lines information"
 msgstr ""
@@ -11187,15 +11103,8 @@ msgstr "La base de datos no han podido ser eliminada."
 msgid "The database was not found."
 msgstr "La base de datos no existe"
 
-#, python-format
-msgid ""
-"The dataset %s is linked to %s charts that appear on %s dashboards. Are "
-"you sure you want to continue? Deleting the dataset will break those "
-"objects."
+msgid "The dataset"
 msgstr ""
-"El conjunto de datos %s está vinculado a %s gráficos que aparecen en %s "
-"tableros. ¿Está seguro de que desea continuar? Eliminar el conjunto de "
-"datos romperá esos objetos."
 
 msgid "The dataset associated with this chart no longer exists"
 msgstr ""
@@ -11260,6 +11169,15 @@ msgstr ""
 "sqlalchemy.create_engine, mientras que el objeto metadata_params se "
 "descompone en la llamada a sqlalchemy.MetaData."
 
+msgid "The exponent to compute all sizes from. \"EXP\" only"
+msgstr ""
+
+msgid ""
+"The extent of the map on application start. FIT DATA automatically sets "
+"the extent so that all data points are included in the viewport. CUSTOM "
+"allows users to define the extent manually."
+msgstr ""
+
 #, python-format
 msgid ""
 "The following entries in `series_columns` are missing in `columns`: "
@@ -11275,6 +11193,9 @@ msgid ""
 msgstr ""
 
 msgid "The function to use when aggregating points into groups"
+msgstr ""
+
+msgid "The height of the current zoom level to compute all heights from"
 msgstr ""
 
 msgid ""
@@ -11309,18 +11230,10 @@ msgstr ""
 msgid "The id of the active chart"
 msgstr "El id del gráfico activo"
 
-msgid ""
-"The list of charts associated with this table. By altering this "
-"datasource, you may change how these associated charts behave. Also note "
-"that charts need to point to a datasource, so this form will fail at "
-"saving if removing charts from a datasource. If you want to change the "
-"datasource for a chart, overwrite the chart from the 'explore view'"
+msgid "The layer attribution"
 msgstr ""
 
 msgid "The lower limit of the threshold range of the Isoband"
-msgstr ""
-
-msgid "The maximum number of events to return, equivalent to the number of rows"
 msgstr ""
 
 msgid ""
@@ -11359,6 +11272,17 @@ msgstr ""
 " que quieras que tu \"Período mínimo\" sea 7, de modo que todos los "
 "puntos de datos mostrados sean el total de 7 períodos. Esto ocultará el "
 "\"incremento\" que tendrá lugar durante los primeros 7 períodos."
+
+msgid ""
+"The minimum value of metrics. It is an optional configuration. If not "
+"set, it will be the minimum value of the data"
+msgstr ""
+
+msgid "The name of the geometry column"
+msgstr ""
+
+msgid "The name of the layer as described in GetCapabilities"
+msgstr ""
 
 #, fuzzy
 msgid "The name of the rule must be unique"
@@ -11570,6 +11494,9 @@ msgid ""
 "function)."
 msgstr ""
 
+msgid "The result size exceeds the allowed limit."
+msgstr ""
+
 msgid "The results backend no longer has the data from the query."
 msgstr ""
 
@@ -11608,16 +11535,25 @@ msgstr "Issue 1004 - La columna fue eliminada o renombrada en la base de datos."
 msgid "The screenshot could not be downloaded. Please, try again later."
 msgstr ""
 
+msgid "The screenshot has been downloaded."
+msgstr ""
+
 msgid "The screenshot is being generated. Please, do not leave the page."
 msgstr ""
 
-msgid "The screenshot is now being downloaded."
+msgid "The service url of the layer"
 msgstr ""
 
 msgid "The size of each cell in meters"
 msgstr ""
 
 msgid "The size of the square cell, in pixels"
+msgstr ""
+
+msgid "The size of your header font"
+msgstr ""
+
+msgid "The slope to compute all sizes from. \"LINEAR\" only"
 msgstr ""
 
 msgid "The submitted payload failed validation."
@@ -11641,14 +11577,12 @@ msgid ""
 "to run this query."
 msgstr ""
 
-msgid ""
-"The table was created. As part of this two-phase configuration process, "
-"you should now click the edit button by the new table to configure it."
-msgstr ""
-
 #, fuzzy
 msgid "The table was deleted or renamed in the database."
 msgstr "Issue 1005 - La tabla fue eliminada o renombrada en la base de datos."
+
+msgid "The text you want to see in the header"
+msgstr ""
 
 msgid ""
 "The time column for the visualization. Note that you can define arbitrary"
@@ -11702,6 +11636,9 @@ msgstr ""
 msgid "The time unit used for the grouping of blocks"
 msgstr ""
 
+msgid "The type of the layer"
+msgstr ""
+
 msgid "The type of visualization to display"
 msgstr "El tipo de visualización a mostrar."
 
@@ -11724,12 +11661,21 @@ msgstr "La métrica '%(metric)s' no existe"
 msgid "The username provided when connecting to a database is not valid."
 msgstr ""
 
+msgid "The version of the service"
+msgstr ""
+
+msgid "The visible title of the layer"
+msgstr ""
+
 msgid "The way the ticks are laid out on the X-axis"
 msgstr ""
 
 #, fuzzy
 msgid "The width of the Isoline in pixels"
 msgstr "El id del gráfico activo"
+
+msgid "The width of the current zoom level to compute all widths from"
+msgstr ""
 
 #, fuzzy
 msgid "The width of the lines"
@@ -11749,9 +11695,6 @@ msgstr "No hay filtros en este dashboard"
 msgid "There are no components added to this tab"
 msgstr ""
 
-msgid "There are no databases available"
-msgstr ""
-
 msgid "There are no filters in this dashboard."
 msgstr "No hay filtros en este dashboard"
 
@@ -11762,6 +11705,9 @@ msgstr "Tienes cambios no guardados."
 msgid ""
 "There is a syntax error in the SQL query. Perhaps there was a misspelling"
 " or a typo."
+msgstr ""
+
+msgid "There is currently no information to display."
 msgstr ""
 
 msgid ""
@@ -11794,6 +11740,9 @@ msgstr "Hubo un problema al eliminar las plantillas seleccionadas: %s"
 msgid "There was an error fetching the filtered charts and dashboards:"
 msgstr "Hubo un problema al eliminar las plantillas seleccionadas: %s"
 
+msgid "There was an error generating the permalink."
+msgstr ""
+
 #, fuzzy
 msgid "There was an error loading the catalogs"
 msgstr "Hubo un error con tu solicitud"
@@ -11813,6 +11762,9 @@ msgstr "Hubo un error con tu solicitud"
 #, fuzzy
 msgid "There was an error loading the tables"
 msgstr "Hubo un error con tu solicitud"
+
+msgid "There was an error retrieving dashboard tabs."
+msgstr ""
 
 #, fuzzy, python-format
 msgid "There was an error saving the favorite status: %s"
@@ -11906,27 +11858,9 @@ msgstr "Ocurrió un problema al previsualizar la consulta seleccionada %s"
 msgid "There was an issue previewing the selected query. %s"
 msgstr "Hubo un problema al previsualizar la consulta seleccionada. %s"
 
-msgid ""
-"There's a loop in your Sankey, please provide a tree. Here's a faulty "
-"link: {}"
-msgstr ""
-"Hay un bucle en tu Sankey, por favor proporciona un árbol. Aquí hay un "
-"enlace defectuoso: {}"
-
 #, fuzzy
 msgid "These are the datasets this filter will be applied to."
 msgstr "Estas son las tablas a las que se aplicará este filtro."
-
-msgid ""
-"These parameters are generated dynamically when clicking the save or "
-"overwrite button in the explore view. This JSON object is exposed here "
-"for reference and for power users who may want to alter specific "
-"parameters."
-msgstr ""
-"Estos parámetros se generan dinámicamente al hacer clic en el botón "
-"Guardar o sobrescribir en la vista de exploración. Este objeto JSON se "
-"expone aquí como referencia y para usuarios avanzados que quieran "
-"modificar parámetros específicos."
 
 msgid ""
 "This JSON object is generated dynamically when clicking the save or "
@@ -11973,11 +11907,6 @@ msgstr ""
 msgid ""
 "This chart type is not supported when using an unsaved query as a chart "
 "source. "
-msgstr ""
-
-msgid ""
-"This color scheme is being overridden by custom label colors.\n"
-"    Check the JSON metadata in the Advanced settings"
 msgstr ""
 
 msgid "This column might be incompatible with current dataset"
@@ -12051,6 +11980,12 @@ msgstr ""
 msgid "This dashboard was saved successfully."
 msgstr "Este Dashboard se guardó con éxito."
 
+msgid ""
+"This database does not allow for DDL/DML, and the query could not be "
+"parsed to confirm it is a read-only query. Please contact your "
+"administrator for more assistance."
+msgstr ""
+
 msgid "This database is managed externally, and can't be edited in Superset"
 msgstr ""
 
@@ -12077,13 +12012,6 @@ msgid ""
 "This field is used as a unique identifier to attach the metric to charts."
 " It is also used as the alias in the SQL query."
 msgstr ""
-
-msgid ""
-"This fields acts a Superset view, meaning that Superset will run a query "
-"against this string as a subquery."
-msgstr ""
-"Este campo actúa como una vista de Superset, lo que significa que "
-"Superset ejecutará una consulta en esta cadena como una subconsulta."
 
 msgid "This filter might be incompatible with current dataset"
 msgstr ""
@@ -12116,12 +12044,6 @@ msgid "This markdown component has an error. Please revert your recent changes."
 msgstr ""
 
 msgid "This may be triggered by:"
-msgstr ""
-
-msgid ""
-"This metric is used to define row selection criteria (how the rows are "
-"sorted) if a series or row limit is present. If not defined, it reverts "
-"to the first metric (where appropriate)."
 msgstr ""
 
 msgid "This metric might be incompatible with current dataset"
@@ -12249,9 +12171,6 @@ msgstr "Granularidad Temporal"
 msgid "Time Series"
 msgstr "Columna de Tiempo"
 
-msgid "Time Series - Bar Chart"
-msgstr "Serie Temporal - Gráfico de Barras"
-
 msgid "Time Series - Line Chart"
 msgstr "Serie Temporal - Gráfico de Líneas"
 
@@ -12266,9 +12185,6 @@ msgstr "Serie Temporal - Cambio Porcentual"
 
 msgid "Time Series - Period Pivot"
 msgstr "Serie Temporal - Pivote de periodo"
-
-msgid "Time Series - Stacked"
-msgstr "Serie Temporal - Apiladas"
 
 #, fuzzy
 msgid "Time Series Options"
@@ -12366,17 +12282,6 @@ msgid ""
 msgstr ""
 
 #, fuzzy
-msgid "Time-series Area Chart (legacy)"
-msgstr "Compartir gráfico"
-
-#, fuzzy
-msgid "Time-series Bar Chart (legacy)"
-msgstr "Serie Temporal - Gráfico de Barras"
-
-msgid "Time-series Line Chart (legacy)"
-msgstr ""
-
-#, fuzzy
 msgid "Time-series Percent Change"
 msgstr "Serie Temporal - Cambio Porcentual"
 
@@ -12396,9 +12301,6 @@ msgstr "Formato de fecha/hora inválido"
 
 msgid "Timezone"
 msgstr ""
-
-msgid "Timezone offset (in hours) for this datasource"
-msgstr "Desplazamiento de zona horaria (en horas) para esta fuente de datos"
 
 #, fuzzy
 msgid "Timezone selector"
@@ -12421,6 +12323,14 @@ msgstr "El título es obligatorio"
 
 msgid "Title or Slug"
 msgstr "Título o Slug"
+
+msgid "To Drill Down Header"
+msgstr ""
+
+msgid ""
+"To enable multiple column sorting, hold down the ⇧ Shift key while "
+"clicking the column header."
+msgstr ""
 
 msgid "To filter on a metric, use Custom SQL tab."
 msgstr "Para filtrar por una métrica, usa la pestaña SQL Personalizado"
@@ -12450,6 +12360,9 @@ msgstr "Detener"
 #, fuzzy
 msgid "Top left"
 msgstr "alerta"
+
+msgid "Top nth sorting"
+msgstr ""
 
 #, fuzzy
 msgid "Top right"
@@ -12671,6 +12584,9 @@ msgid ""
 "later. Please contact your administrator if this problem persists."
 msgstr ""
 
+msgid "Unable to parse SQL"
+msgstr ""
+
 msgid "Unable to retrieve dashboard colors"
 msgstr ""
 
@@ -12706,6 +12622,9 @@ msgstr "Expresión SQL"
 #, fuzzy, python-format
 msgid "Unexpected time range: %(error)s"
 msgstr "Error inesperado: "
+
+msgid "Unhide"
+msgstr ""
 
 #, fuzzy
 msgid "Unknown"
@@ -12746,6 +12665,9 @@ msgstr "Valor desconocido"
 #, fuzzy
 msgid "Unknown value"
 msgstr "Valor desconocido"
+
+msgid "Unpin"
+msgstr ""
 
 #, python-format
 msgid "Unsafe return type for function %(func)s: %(value_type)s"
@@ -12792,6 +12714,9 @@ msgstr "Actualizar"
 #, fuzzy
 msgid "Update chart"
 msgstr "Guardar gráfico"
+
+msgid "Updating Chart"
+msgstr ""
 
 msgid "Updating chart was stopped"
 msgstr "La actualización del gráfico ha sido detenida"
@@ -12899,11 +12824,11 @@ msgid ""
 "          Your chart must be one of these visualization types: [%s]"
 msgstr ""
 
-msgid "Use date formatting even when metric value is not a timestamp"
+msgid "Use current extent"
 msgstr ""
 
-msgid "Use legacy datasource editor"
-msgstr "Usar editor de datasource legado"
+msgid "Use date formatting even when metric value is not a timestamp"
+msgstr ""
 
 msgid "Use metrics as a top level group for columns or for rows"
 msgstr ""
@@ -13038,12 +12963,6 @@ msgid ""
 "show relevant values"
 msgstr ""
 
-msgid "Vehicle Types"
-msgstr ""
-
-msgid "Verbose Name"
-msgstr "Nombre detallado"
-
 msgid "Version"
 msgstr ""
 
@@ -13054,9 +12973,6 @@ msgid "Vertical"
 msgstr ""
 
 msgid "Vertical (Left)"
-msgstr ""
-
-msgid "Video game consoles"
 msgstr ""
 
 #, fuzzy
@@ -13105,9 +13021,6 @@ msgstr ""
 msgid "Virtual (SQL)"
 msgstr ""
 
-msgid "Virtual dataset"
-msgstr "Conjunto de datos virtual"
-
 #, fuzzy
 msgid "Virtual dataset query cannot be empty"
 msgstr "La consulta de conjunto virtual debe ser de solo lectura"
@@ -13143,11 +13056,6 @@ msgstr ""
 msgid ""
 "Visualize geospatial data like 3D buildings, landscapes, or objects in "
 "grid view."
-msgstr ""
-
-msgid ""
-"Visualize how a metric changes over time using bars. Add a group by "
-"column to visualize group level metrics and how they change over time."
 msgstr ""
 
 msgid ""
@@ -13195,13 +13103,6 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Visualizes the flow of different group's values through different stages "
-"of a system. New stages in the pipeline are visualized as nodes or "
-"layers. The thickness of the bars or edges represent the metric being "
-"visualized."
-msgstr ""
-
-msgid ""
 "Visualizes the words in a column that appear the most often. Bigger font "
 "corresponds to higher frequency."
 msgstr ""
@@ -13214,6 +13115,12 @@ msgstr "Tipo"
 
 msgid "WED"
 msgstr "MIÉ"
+
+msgid "WFS"
+msgstr ""
+
+msgid "WMS"
+msgstr ""
 
 #, fuzzy, python-format
 msgid "Waiting on %s"
@@ -13228,9 +13135,6 @@ msgstr ""
 
 #, fuzzy
 msgid "Warning"
-msgstr "Mensaje de Aviso"
-
-msgid "Warning Message"
 msgstr "Mensaje de Aviso"
 
 msgid "Warning!"
@@ -13327,6 +13231,9 @@ msgstr "semana"
 msgid "Weight"
 msgstr "Altura"
 
+msgid "Welcome"
+msgstr ""
+
 #, fuzzy, python-format
 msgid ""
 "We’re having trouble loading these results. Queries are set to timeout "
@@ -13372,13 +13279,6 @@ msgstr ""
 msgid "When a secondary metric is provided, a linear color scale is used."
 msgstr ""
 
-msgid ""
-"When allowing CREATE TABLE AS option in SQL Lab, this option forces the "
-"table to be created in this schema"
-msgstr ""
-"Cuando se permite la opción CREATE TABLE AS en el laboratorio SQL, esta "
-"opción hace que la tabla se cree en este esquema"
-
 msgid "When checked, the map will zoom to your data after each query"
 msgstr ""
 
@@ -13400,6 +13300,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"When unchecked, colors from the selected color scheme will be used for "
+"time shifted series"
+msgstr ""
+
+msgid ""
 "When using \"Autocomplete filters\", this can be used to improve "
 "performance of the query fetching the values. Use this option to apply a "
 "predicate (WHERE clause) to the query selecting the distinct values from "
@@ -13413,21 +13318,13 @@ msgstr "Cuando usas 'Group By', estás limitado a una sola métrica"
 msgid "When using other than adaptive formatting, labels may overlap"
 msgstr ""
 
-msgid "When using this option, default value can’t be set"
+msgid ""
+"When using this option, default value can’t be set. Using this option may"
+" impact the load times for your dashboard."
 msgstr ""
 
 msgid "Whether the progress bar overlaps when there are multiple groups of data"
 msgstr ""
-
-msgid "Whether the table was generated by the 'Visualize' flow in SQL Lab"
-msgstr ""
-
-msgid ""
-"Whether this column is exposed in the `Filters` section of the explore "
-"view."
-msgstr ""
-"Si esta columna está expuesta en la sección `Filtros` de la vista de "
-"exploración."
 
 msgid ""
 "Whether to align background charts with both positive and negative values"
@@ -13475,11 +13372,6 @@ msgstr ""
 msgid "Whether to display the labels."
 msgstr ""
 
-msgid ""
-"Whether to display the labels. Note that the label only displays when the"
-" 5% threshold."
-msgstr ""
-
 msgid "Whether to display the legend (toggles)"
 msgstr ""
 
@@ -13495,6 +13387,9 @@ msgstr ""
 msgid "Whether to display the numerical values within the cells"
 msgstr ""
 
+msgid "Whether to display the percentage value in the tooltip"
+msgstr ""
+
 #, fuzzy
 msgid "Whether to display the stroke"
 msgstr "Métrica con la cual ordenar los resultados."
@@ -13508,6 +13403,9 @@ msgstr ""
 #, fuzzy
 msgid "Whether to display the tooltip labels."
 msgstr "Métrica con la cual ordenar los resultados."
+
+msgid "Whether to display the total value in the tooltip"
+msgstr ""
 
 msgid "Whether to display the trend line"
 msgstr ""
@@ -13540,30 +13438,8 @@ msgstr ""
 msgid "Whether to make the grid 3D"
 msgstr "Métrica con la cual ordenar los resultados."
 
-msgid "Whether to make the histogram cumulative"
-msgstr ""
-
-msgid ""
-"Whether to make this column available as a [Time Granularity] option, "
-"column has to be DATETIME or DATETIME-like"
-msgstr ""
-"Si hacer que esta columna esté disponible como una opción [Time "
-"Granularity], la columna debe ser DATETIME o DATETIME-like"
-
-msgid "Whether to normalize the histogram"
-msgstr ""
-
 msgid "Whether to populate autocomplete filters options"
 msgstr ""
-
-msgid ""
-"Whether to populate the filter's dropdown in the explore view's filter "
-"section with a list of distinct values fetched from the backend on the "
-"fly"
-msgstr ""
-"Si rellenar el menú desplegable del filtro en la sección de filtros de la"
-" vista de exploración con una lista de valores distintos obtenidos desde "
-"el backend sobre la marcha"
 
 #, fuzzy
 msgid "Whether to show as Nightingale chart."
@@ -13571,7 +13447,7 @@ msgstr "Serie Temporal - Gráfico de Nightingale Rose"
 
 msgid ""
 "Whether to show extra controls or not. Extra controls include things like"
-" making mulitBar charts stacked or side by side."
+" making multiBar charts stacked or side by side."
 msgstr ""
 
 msgid "Whether to show minor ticks on the axis"
@@ -13591,10 +13467,6 @@ msgid "Whether to sort ascending or descending on the base Axis."
 msgstr "Ordenar descendente o ascendente"
 
 msgid "Whether to sort descending or ascending"
-msgstr "Ordenar descendente o ascendente"
-
-#, fuzzy
-msgid "Whether to sort descending or ascending if a series limit is present"
 msgstr "Ordenar descendente o ascendente"
 
 msgid "Whether to sort results by the selected metric in descending order."
@@ -13636,6 +13508,9 @@ msgstr ""
 msgid "With a subheader"
 msgstr ""
 
+msgid "With this checkbox hide and show the original value."
+msgstr ""
+
 msgid "Word Cloud"
 msgstr ""
 
@@ -13658,9 +13533,6 @@ msgstr "Escribe una descripción para tu consulta"
 msgid "Write a handlebars template to render the data"
 msgstr ""
 
-msgid "X AXIS TITLE BOTTOM MARGIN"
-msgstr ""
-
 msgid "X AXIS TITLE MARGIN"
 msgstr ""
 
@@ -13679,6 +13551,9 @@ msgid "X Axis Label"
 msgstr ""
 
 msgid "X Axis Title"
+msgstr ""
+
+msgid "X Axis Title Margin"
 msgstr ""
 
 msgid "X Log Scale"
@@ -13704,6 +13579,9 @@ msgstr "Eje Y"
 #, fuzzy
 msgid "XScale Interval"
 msgstr "Intérvalo de actualización"
+
+msgid "XYZ"
+msgstr ""
 
 msgid "Y 2 bounds"
 msgstr ""
@@ -13771,6 +13649,9 @@ msgstr "año"
 msgid "Year (freq=AS)"
 msgstr ""
 
+msgid "Year Range"
+msgstr ""
+
 msgid "Yearly seasonality"
 msgstr ""
 
@@ -13827,6 +13708,19 @@ msgstr ""
 "Está importando uno o más conjuntos de datos que ya existen. "
 "Sobreescribir puede causar que se pierdan algunos de sus trabajos. ¿Está "
 "seguro de que quiere sobrescribir?"
+
+msgid ""
+"You are viewing this chart in a dashboard context with labels shared "
+"across multiple charts.\n"
+"        The color scheme selection is disabled."
+msgstr ""
+
+msgid ""
+"You are viewing this chart in the context of a dashboard that is directly"
+" affecting its colors.\n"
+"        To edit the color scheme, open this chart outside of the "
+"dashboard."
+msgstr ""
 
 #, fuzzy
 msgid "You can"
@@ -13903,9 +13797,6 @@ msgstr "No tienes permiso para acceder a la(s) fuente(s) de datos: %(name)s."
 #, fuzzy
 msgid "You don't have access to this embedded dashboard config."
 msgstr "No tienes permiso para acceder a la(s) fuente(s) de datos: %(name)s."
-
-msgid "You don't have any favorites yet!"
-msgstr "¡Aún no tienes favoritos!"
 
 #, fuzzy
 msgid "You don't have permission to modify the value."
@@ -13985,6 +13876,9 @@ msgstr ""
 msgid "Your chart is ready to go!"
 msgstr ""
 
+msgid "Your dashboard is near the size limit."
+msgstr ""
+
 #, fuzzy
 msgid "Your dashboard is too large. Please reduce its size before saving it."
 msgstr ""
@@ -14027,6 +13921,9 @@ msgid "Zero imputation"
 msgstr "descripción"
 
 msgid "Zoom"
+msgstr ""
+
+msgid "Zoom level"
 msgstr ""
 
 msgid "Zoom level of the map"
@@ -14152,9 +14049,6 @@ msgstr "en"
 msgid "auto"
 msgstr "en"
 
-msgid "auto (Smooth)"
-msgstr ""
-
 msgid "background"
 msgstr ""
 
@@ -14205,9 +14099,8 @@ msgstr "Administrar"
 msgid "chart"
 msgstr "gráfico"
 
-#, fuzzy
-msgid "charts"
-msgstr "gráfico"
+msgid "charts Controls!"
+msgstr ""
 
 msgid "choose WHERE or HAVING..."
 msgstr "elige WHERE o HAVING..."
@@ -14217,6 +14110,9 @@ msgid "clear all filters"
 msgstr "Buscar / Filtrar"
 
 msgid "click here"
+msgstr ""
+
+msgid "close"
 msgstr ""
 
 msgid "code ISO 3166-1 alpha-2 (cca2)"
@@ -14275,16 +14171,8 @@ msgstr ""
 msgid "cumsum"
 msgstr ""
 
-#, fuzzy
-msgid "cumulative"
-msgstr "Activo"
-
 msgid "dashboard"
 msgstr ""
-
-#, fuzzy
-msgid "dashboards"
-msgstr "Dashboards"
 
 msgid "database"
 msgstr "Base de datos"
@@ -14355,9 +14243,6 @@ msgstr ""
 msgid "default"
 msgstr "Por defecto"
 
-msgid "delete"
-msgstr "eliminar"
-
 #, fuzzy
 msgid "descendant"
 msgstr "Orden descendente"
@@ -14372,9 +14257,8 @@ msgstr "descripción"
 msgid "dialect+driver://username:password@host:port/database"
 msgstr ""
 
-#, fuzzy
-msgid "draft"
-msgstr "Borrador"
+msgid "drill down header"
+msgstr ""
 
 msgid "dttm"
 msgstr "dttm"
@@ -14418,10 +14302,6 @@ msgid "e.g. xy12345.us-east-2.aws"
 msgstr ""
 
 #, fuzzy
-msgid "e.g., a \"user id\" column"
-msgstr "Columna de Tiempo"
-
-#, fuzzy
 msgid "edit mode"
 msgstr "Nombre de la consulta"
 
@@ -14431,6 +14311,9 @@ msgstr ""
 #, fuzzy
 msgid "entries"
 msgstr "Series"
+
+msgid "entries per page"
+msgstr ""
 
 #, fuzzy
 msgid "error"
@@ -14481,6 +14364,9 @@ msgstr "Configuración"
 msgid "ffill"
 msgstr ""
 
+msgid "final year"
+msgstr ""
+
 #, fuzzy
 msgid "flat"
 msgstr "en"
@@ -14509,11 +14395,6 @@ msgstr "Compartir"
 msgid "hour"
 msgstr "hora"
 
-msgid ""
-"image-rendering CSS attribute of the canvas object that defines how the "
-"browser scales up the image"
-msgstr ""
-
 msgid "in"
 msgstr "en"
 
@@ -14531,6 +14412,19 @@ msgid "is expected to be a number"
 msgstr ""
 
 msgid "is expected to be an integer"
+msgstr ""
+
+#, python-format
+msgid ""
+"is linked to %s charts that appear on %s dashboards and users have %s SQL"
+" Lab tabs using this database open. Are you sure you want to continue? "
+"Deleting the database will break those objects."
+msgstr ""
+
+#, python-format
+msgid ""
+"is linked to %s charts that appear on %s dashboards. Are you sure you "
+"want to continue? Deleting the dataset will break those objects."
 msgstr ""
 
 msgid "key a-z"
@@ -14670,18 +14564,9 @@ msgstr ""
 msgid "page_size.all"
 msgstr ""
 
-msgid "page_size.entries"
-msgstr ""
-
-msgid "page_size.show"
-msgstr ""
-
 #, fuzzy
 msgid "pending"
 msgstr "Orden Descendente"
-
-msgid "percentile (exclusive)"
-msgstr ""
 
 msgid ""
 "percentiles must be a list or tuple with two numeric values, of which the"
@@ -14692,13 +14577,13 @@ msgstr ""
 msgid "permalink state not found"
 msgstr "No se encontró el estado del informe programado"
 
-msgid "pixelated (Sharp)"
-msgstr ""
-
 msgid "pixels"
 msgstr ""
 
 msgid "previous calendar month"
+msgstr ""
+
+msgid "previous calendar quarter"
 msgstr ""
 
 msgid "previous calendar week"
@@ -14706,10 +14591,6 @@ msgstr ""
 
 msgid "previous calendar year"
 msgstr ""
-
-#, fuzzy
-msgid "published"
-msgstr "No publicado"
 
 #, fuzzy
 msgid "quarter"
@@ -14731,10 +14612,6 @@ msgstr ""
 
 #, fuzzy
 msgid "recent"
-msgstr "Recientes"
-
-#, fuzzy
-msgid "recents"
 msgstr "Recientes"
 
 #, fuzzy
@@ -14762,9 +14639,8 @@ msgstr "Seguridad a nivel de registros"
 msgid "running"
 msgstr "Ejecutando"
 
-#, fuzzy
-msgid "saved queries"
-msgstr "Consultas Guardadas"
+msgid "save"
+msgstr ""
 
 #, fuzzy
 msgid "seconds"
@@ -14780,9 +14656,8 @@ msgid ""
 "series"
 msgstr ""
 
-#, fuzzy
-msgid "shift start date"
-msgstr "El Gráfico ha cambiado"
+msgid "show ChartFilter"
+msgstr ""
 
 msgid "sql"
 msgstr ""
@@ -14848,10 +14723,6 @@ msgid "textarea"
 msgstr "caja de texto"
 
 #, fuzzy
-msgid "to"
-msgstr "Detener"
-
-#, fuzzy
 msgid "top"
 msgstr "Detener"
 
@@ -14862,6 +14733,12 @@ msgstr "¿Deshacer?"
 #, fuzzy
 msgid "unknown type icon"
 msgstr "Valor desconocido"
+
+msgid "unset"
+msgstr ""
+
+msgid "updated"
+msgstr ""
 
 msgid ""
 "upper percentile must be greater than 0 and less than 100. Must be higher"
@@ -14892,9 +14769,6 @@ msgstr "Triángulo"
 #, fuzzy
 msgid "view instructions"
 msgstr "Tiempo en segundos"
-
-msgid "virtual"
-msgstr ""
 
 #, fuzzy
 msgid "viz type"
@@ -14931,5 +14805,16 @@ msgstr ""
 msgid "year"
 msgstr "año"
 
+#, python-format
+msgid "you have only %(count)s results."
+msgstr ""
+
 msgid "zoom area"
 msgstr ""
+
+msgid "© Layer attribution"
+msgstr ""
+
+msgid "₹,Indian(Th,L,Cr)"
+msgstr ""
+

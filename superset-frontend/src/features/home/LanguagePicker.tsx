@@ -74,7 +74,7 @@ export default function LanguagePicker(props: LanguagePickerProps) {
           style={{ whiteSpace: 'normal', height: 'auto' }}
         >
           <StyledLabel className="f16">
-            <i className={`flag ${languages[langKey].flag}`} />
+            {/* <i className={`flag ${languages[langKey].flag}`} /> */}
             <a href={languages[langKey].url}>{languages[langKey].name}</a>
           </StyledLabel>
         </Menu.Item>

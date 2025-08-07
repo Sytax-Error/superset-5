@@ -89,6 +89,7 @@ services:
     restart: unless-stopped
     ports:
       - 8088:8088
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
     user: *superset-user
@@ -263,6 +264,22 @@ services:
     volumes: *superset-volumes
     healthcheck:
       test: ["CMD-SHELL", "celery inspect ping -A superset.tasks.celery_app:app -d celery@$$HOSTNAME"]
+  api-service:
+    image: python:3.9
+    container_name: superset_api
+    restart: unless-stopped
+    volumes:
+      - ./docker/api/autoapi.py:/docker/api/autoapi.py
+      - ./docker/api/requirements.txt:/docker/api/requirements.txt
+    working_dir: /docker/api
+    command: >
+      sh -c "pip install --upgrade pip &&
+             pip install --no-cache-dir -r requirements.txt &&
+             python autoapi.py"
+    ports:
+      - "8081:8081"
+    depends_on:
+      - superset
 
   api-service:
     image: python:3.12

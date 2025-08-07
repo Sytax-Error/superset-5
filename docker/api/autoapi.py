@@ -20,7 +20,7 @@ app = Flask(__name__)
 CORS(app, supports_credentials=True)
 app.secret_key = "your_secret_key"
 
-ip = "10.25.53.161"
+ip = "10.25.53.164"
 
 # Superset Configuration
 # SUPERSET_URL = "http://10.25.53.161:8088"
@@ -49,25 +49,26 @@ app.config.update(
 
 
 # Add security headers to every response
-@app.after_request
-def add_security_headers(response):
-    response.headers['X-Content-Type-Options'] = 'nosniff'
-    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
-    response.headers['X-XSS-Protection'] = '1; mode=block'
-    response.headers['Referrer-Policy'] = 'no-referrer'
-    response.headers['Permissions-Policy'] = "geolocation=(), microphone=(), camera=(), fullscreen=()"
-    response.headers['Content-Security-Policy'] = (
-            "default-src 'self'; "
-            "img-src 'self' data: blob:; "
-            "font-src 'self' data:; "
-            "connect-src 'self'; "
-            "style-src 'self' 'unsafe-inline'; "  # Add this line
-            "script-src 'self' 'unsafe-eval'; "  # add this line
-            "frame-ancestors 'self'; "
-            "base-uri 'self'; "
-            "object-src 'none';"
-    )
-    return response
+# @app.after_request
+# def add_security_headers(response):
+#     response.headers['X-Content-Type-Options'] = 'nosniff'
+#     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+#     response.headers['X-XSS-Protection'] = '1; mode=block'
+#     response.headers['Referrer-Policy'] = 'no-referrer'
+#     response.headers['Permissions-Policy'] = "geolocation=(), microphone=(), camera=(), fullscreen=()"
+#     response.headers['Content-Security-Policy'] = (
+#             "default-src 'self'; "
+#             "img-src 'self' data: blob:; "
+#             "font-src 'self' data:; "
+#             "connect-src 'self'; "
+#             "style-src 'self' 'unsafe-inline'; "  # Add this line
+#             "script-src 'self' 'unsafe-eval'; "  # add this line
+#             "frame-ancestors 'self'; "
+#             "base-uri 'self'; "
+#             "object-src 'none';"
+#     )
+#     return response
+
 
 # In-memory login attempt tracker
 login_attempts = defaultdict(lambda: {"count": 0, "last_attempt": None, "blocked_until": None})
@@ -219,8 +220,8 @@ def login():
     if is_demo_user_expired(username):
         return jsonify({"error": "🔒 Demo account has expired after 15 Days", "status": 403}), 403
 
-    # response = requests.post(f"http://{ip}:8081/generate_token", json={"email": email})
-    response = requests.post(f"http://{ip}/generate_token", json={"email": email})
+    response = requests.post(f"http://{ip}:8081/generate_token", json={"email": email})
+
     if response.status_code == 200:
         return jsonify(response.json())
 
