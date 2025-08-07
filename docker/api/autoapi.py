@@ -69,6 +69,7 @@ app.config.update(
 #     )
 #     return response
 
+
 # In-memory login attempt tracker
 login_attempts = defaultdict(lambda: {"count": 0, "last_attempt": None, "blocked_until": None})
 # ------------------- CAPTCHA ROUTES -------------------
@@ -220,6 +221,7 @@ def login():
         return jsonify({"error": "🔒 Demo account has expired after 15 Days", "status": 403}), 403
 
     response = requests.post(f"http://{ip}:8081/generate_token", json={"email": email})
+
     if response.status_code == 200:
         return jsonify(response.json())
 

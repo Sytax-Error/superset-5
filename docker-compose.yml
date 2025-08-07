@@ -63,7 +63,10 @@ services:
 
   db:
     env_file:
-      - docker/.env # default 
+      - path: docker/.env # default
+        required: true
+      - path: docker/.env-local # optional override
+        required: false
     image: postgres:15
     container_name: superset_db
     restart: unless-stopped
@@ -75,7 +78,10 @@ services:
 
   superset:
     env_file:
-      - docker/.env # default 
+      - path: docker/.env # default
+        required: true
+      - path: docker/.env-local # optional override
+        required: false
     build:
       <<: *common-build
     container_name: superset_app
@@ -83,8 +89,7 @@ services:
     restart: unless-stopped
     ports:
       - 8088:8088
-      # When in cypress-mode ->
-      # - 8081:8081
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
     user: *superset-user
@@ -135,7 +140,10 @@ services:
     container_name: superset_init
     command: ["/app/docker/docker-init.sh"]
     env_file:
-      - docker/.env # default 
+      - path: docker/.env # default
+        required: true
+      - path: docker/.env-local # optional override
+        required: false
     depends_on:
       db:
         condition: service_started
@@ -173,7 +181,10 @@ services:
     container_name: superset_node
     command: ["/app/docker/docker-frontend.sh"]
     env_file:
-      - docker/.env # default 
+      - path: docker/.env # default
+        required: true
+      - path: docker/.env-local # optional override
+        required: false
     volumes: *superset-volumes
 
   superset-worker:
@@ -182,7 +193,10 @@ services:
     container_name: superset_worker
     command: ["/app/docker/docker-bootstrap.sh", "worker"]
     env_file:
-      - docker/.env # default 
+      - path: docker/.env # default
+        required: true
+      - path: docker/.env-local # optional override
+        required: false
     environment:
       CELERYD_CONCURRENCY: 2
       CYPRESS_CONFIG: "${CYPRESS_CONFIG:-}"
@@ -207,7 +221,10 @@ services:
     container_name: superset_worker_beat
     command: ["/app/docker/docker-bootstrap.sh", "beat"]
     env_file:
-      - docker/.env # default 
+      - path: docker/.env # default
+        required: true
+      - path: docker/.env-local # optional override
+        required: false
     restart: unless-stopped
     depends_on:
       - superset-worker
@@ -225,7 +242,10 @@ services:
     container_name: superset_tests_worker
     command: ["/app/docker/docker-bootstrap.sh", "worker"]
     env_file:
-      - docker/.env # default 
+      - path: docker/.env # default
+        required: true
+      - path: docker/.env-local # optional override
+        required: false
     profiles:
       - optional
     environment:
@@ -246,6 +266,23 @@ services:
       test: ["CMD-SHELL", "celery inspect ping -A superset.tasks.celery_app:app -d celery@$$HOSTNAME"]
   api-service:
     image: python:3.9
+    container_name: superset_api
+    restart: unless-stopped
+    volumes:
+      - ./docker/api/autoapi.py:/docker/api/autoapi.py
+      - ./docker/api/requirements.txt:/docker/api/requirements.txt
+    working_dir: /docker/api
+    command: >
+      sh -c "pip install --upgrade pip &&
+             pip install --no-cache-dir -r requirements.txt &&
+             python autoapi.py"
+    ports:
+      - "8081:8081"
+    depends_on:
+      - superset
+
+  api-service:
+    image: python:3.12
     container_name: superset_api
     restart: unless-stopped
     volumes:

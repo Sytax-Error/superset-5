@@ -23,7 +23,7 @@ from datetime import datetime
 from typing import Any, Callable, cast
 from urllib import parse
 
-from flask import abort, flash, g, redirect, request, Response
+from flask import abort, flash, g, redirect, request, Response,session
 from flask_appbuilder import expose
 from flask_appbuilder.security.decorators import (
     has_access,
@@ -893,31 +893,78 @@ class Superset(BaseSupersetView):
     @event_logger.log_this
     @expose("/welcome/")
     def welcome(self) -> FlaskResponse:
-        """Personalized welcome page"""
-        if not g.user or not get_user_id():
-            if conf["PUBLIC_ROLE_LIKE"]:
-                return self.render_template("superset/public_welcome.html")
-            return redirect(appbuilder.get_url_for_login)
+        """Personalized welcome page with enhanced role-based access control"""
+        try:
+            # Check authentication with proper error handling
+            if not hasattr(g, 'user') or g.user is None or not get_user_id():
+                logger.warning("Unauthenticated access attempt to welcome page")
+                return redirect(appbuilder.get_url_for_login)
 
-        if welcome_dashboard_id := (
-            db.session.query(UserAttribute.welcome_dashboard_id)
-            .filter_by(user_id=get_user_id())
-            .scalar()
-        ):
-            return self.dashboard(dashboard_id_or_slug=str(welcome_dashboard_id))
+            # Check for welcome dashboard
+            welcome_dashboard_id = (
+                db.session.query(UserAttribute.welcome_dashboard_id)
+                .filter_by(user_id=get_user_id())
+                .scalar()
+            )
+            if welcome_dashboard_id:
+                return self.dashboard(dashboard_id_or_slug=str(welcome_dashboard_id))
 
-        payload = {
-            "user": bootstrap_user_data(g.user, include_perms=True),
-            "common": common_bootstrap_payload(),
-        }
+            # Build user data with error handling
+            try:
+                user_data = bootstrap_user_data(g.user, include_perms=True)
+                common_data = common_bootstrap_payload()
+            except Exception as e:
+                logger.error(f"Error loading user data: {str(e)}")
+                flash(_("Error loading user preferences. Please try again."), "danger")
+                return redirect("/")
 
-        return self.render_template(
-            "superset/spa.html",
-            entry="spa",
-            bootstrap_data=json.dumps(
-                payload, default=json.pessimistic_json_iso_dttm_ser
-            ),
-        )
+            # Role determination with priority hierarchy
+            roles = list(user_data.get('roles', {}).keys())
+            role = None
+            
+            # Define role priority (highest to lowest)
+            role_priority = [
+                'Sambhav',
+                'WCD_DataSet', 
+                'Sambhav_dataset',
+                'agri_dataset'
+            ]
+            
+            # Find the highest priority role the user has
+            for priority_role in role_priority:
+                if priority_role in roles:
+                    role = priority_role
+                    break
+            
+            # Fallback to first role if no priority role found
+            if not role and roles:
+                role = roles[0]
+
+            # Set session variables
+            session['user_role'] = role
+            session.modified = True  # Ensure session is saved
+
+            # Prepare response payload
+            payload = {
+                "user": user_data,
+                "common": common_data,
+                "user_role": role  # Explicitly include role in response
+            }
+
+            return self.render_template(
+                "superset/spa.html",
+                entry="spa",
+                bootstrap_data=json.dumps(
+                    payload,
+                    default=json.pessimistic_json_iso_dttm_ser,
+                ),
+            )
+
+        except Exception as e:
+            logger.exception("Unexpected error in welcome view")
+            flash(_("An unexpected error occurred. Please contact support."), "danger")
+            return redirect("/")
+
 
     @has_access
     @event_logger.log_this
