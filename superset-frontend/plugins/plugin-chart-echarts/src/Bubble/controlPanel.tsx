@@ -34,7 +34,7 @@ import {
 } from '../controls';
 import { defaultYAxis } from '../defaults';
 
-const { logAxis, truncateYAxis, yAxisBounds, opacity } = DEFAULT_FORM_DATA;
+const { logAxis, truncateYAxis, yAxisBounds, opacity,zoomable } = DEFAULT_FORM_DATA;
 
 const config: ControlPanelConfig = {
   controlPanelSections: [
@@ -67,6 +67,18 @@ const config: ControlPanelConfig = {
       tabOverride: 'customize',
       controlSetRows: [
         ['color_scheme'],
+        [
+          {
+            name: 'zoomable',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Data Zoom'),
+              default: zoomable,
+              renderTrigger: true,
+              description: t('Enable data zooming controls'),
+            },
+          },
+        ],  
         ...legendSection,
         [
           {
@@ -219,6 +231,20 @@ const config: ControlPanelConfig = {
             },
           },
         ],
+        [
+          {
+            name: `show_yAxis`,
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show Y Axis'),
+              renderTrigger: true,
+              default: true,
+              description: t(
+                'Whether to display the numerical values within the cells',
+              ),
+            },
+          },
+        ],  
         ['y_axis_format'],
         [
           {

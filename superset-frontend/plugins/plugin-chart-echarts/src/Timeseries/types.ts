@@ -90,6 +90,7 @@ export type EchartsTimeseriesFormData = QueryFormData & {
   richTooltip: boolean;
   xAxisLabelRotation: number;
   showValue: boolean;
+  dataLabelsVerticalAlign:boolean;
   onlyTotal: boolean;
   showExtraControls: boolean;
   percentageThreshold: number;

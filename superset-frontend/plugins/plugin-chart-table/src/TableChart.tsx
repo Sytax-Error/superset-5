@@ -51,6 +51,7 @@ import {
   t,
   tn,
   useTheme,
+  CategoricalColorNamespace,
 } from '@superset-ui/core';
 import { Dropdown, Menu, Tooltip } from '@superset-ui/chart-controls';
 import {
@@ -163,8 +164,8 @@ function cellBackground({
   value: number;
   colorPositiveNegative: boolean;
 }) {
-  const r = colorPositiveNegative && value < 0 ? 150 : 0;
-  return `rgba(${r},0,0,0.2)`;
+  const r = colorPositiveNegative && value < 0 ? 150 : 225;
+  return `rgba(${r},0,0,0.5)`;
 }
 
 function SortIcon<D extends object>({ column }: { column: ColumnInstance<D> }) {
@@ -267,7 +268,11 @@ export default function TableChart<D extends DataRecord = DataRecord>(
     isUsingTimeComparison,
     basicColorFormatters,
     basicColorColumnFormatters,
+    color_scheme,
   } = props;
+  
+  const linearColorScale = CategoricalColorNamespace.getScale(color_scheme);
+  const fixedRandomColors = linearColorScale.colors;
   const comparisonColumns = [
     { key: 'all', label: t('Display all') },
     { key: '#', label: '#' },
@@ -893,6 +898,15 @@ export default function TableChart<D extends DataRecord = DataRecord>(
             // eslint-disable-next-line react/no-danger
             return <StyledCell {...cellProps} dangerouslySetInnerHTML={html} />;
           }
+          const a = i - 1;
+          let b;
+          const a1 = parseFloat('0.' + row.index);
+
+          if (row.index <= 7) {
+            b = 0.8 - a1;
+          } else {
+            b = 0.1;
+          }
           // If cellProps renders textContent already, then we don't have to
           // render `Cell`. This saves some time for large tables.
           return (
@@ -906,6 +920,10 @@ export default function TableChart<D extends DataRecord = DataRecord>(
                       ? 'negative'
                       : 'positive',
                   )}
+                 style={{
+                      backgroundColor: `${fixedRandomColors[a]} `,
+                      opacity: b,
+                  }}
                   css={cellBarStyles}
                   role="presentation"
                 />

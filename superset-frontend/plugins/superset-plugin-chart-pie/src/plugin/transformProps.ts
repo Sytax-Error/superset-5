@@ -40,6 +40,7 @@ export default function transformProps(chartProps: ChartProps) {
   const { data = [] } = queriesData[0];
   // const percentFormatter = getNumberFormatter(NumberFormats.PERCENT_2_POINT);
   const minShowLabelAngle = (showLabelsThreshold || 0) * 3.6;
+  // const refs: Refs = {};
 
   const numberFormatter = getValueFormatter(
     metric,
@@ -65,6 +66,7 @@ export default function transformProps(chartProps: ChartProps) {
     formData,
     colorScheme,
     outerRadius,
+    // refs,
     donut,
     showLegend,
     legendOrientation,
@@ -80,7 +82,7 @@ export default function transformProps(chartProps: ChartProps) {
     currentQuarter: formData?.currentQuarter,
     withoutQuarter: formData?.withoutQuarter,
     show_values: showValues,
-    showLabels,
+    showLabels: showLabels,
     dataLabelsVerticalAlign: formData?.dataLabelsVerticalAlign,
     finalYear: formData?.finalYear,
     showChartFilter: formData?.showChartFilter,

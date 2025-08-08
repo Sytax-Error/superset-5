@@ -69,6 +69,18 @@ import { DashboardStatus } from 'src/features/dashboards/types';
 import { UserWithPermissionsAndRoles } from 'src/types/bootstrapTypes';
 import { findPermission } from 'src/utils/findPermission';
 import { ModifiedInfo } from 'src/components/AuditInfo';
+import {
+  saveDashboardFinished,
+  saveDashboardRequestSuccess,
+} from 'src/dashboard/actions/dashboardState';
+import { useDispatch } from 'react-redux';
+import {
+  dashboardInfoChanged,
+  SAVE_CHART_CONFIG_COMPLETE,
+} from 'src/dashboard/actions/dashboardInfo';
+import { SET_NATIVE_FILTERS_CONFIG_COMPLETE } from 'src/dashboard/actions/nativeFilters';
+// import { getClientErrorObject } from 'src/utils/getClientErrorObject';
+import TourGuidedashboard from 'src/components/Tour/TourGuidedashboard';
 
 const PAGE_SIZE = 25;
 const PASSWORDS_NEEDED_MESSAGE = t(
@@ -99,6 +111,10 @@ export interface Dashboard {
   changed_on_delta_humanized: string;
   changed_by: string;
   dashboard_title: string;
+  json_metadata:any;
+  position_json:any;
+  duplicate_slices:any;
+  css:any;
   id: number;
   published: boolean;
   url: string;
@@ -166,6 +182,7 @@ function DashboardList(props: DashboardListProps) {
     undefined,
     DASHBOARD_COLUMNS_TO_FETCH,
   );
+  const dispatch = useDispatch();
   const dashboardIds = useMemo(() => dashboards.map(d => d.id), [dashboards]);
   const [saveFavoriteStatus, favoriteStatus] = useFavoriteStatus(
     'dashboard',
@@ -268,7 +285,90 @@ function DashboardList(props: DashboardListProps) {
       ),
     );
   }
+  function handleDashboardCopy(edits: Dashboard) {
+    const metadata = JSON.parse(edits?.json_metadata || '{}');
 
+    // Step 2: Parse the position_json that contains the chart layout and positioning
+    const positionJson = JSON.parse(edits?.position_json || '{}'); // Assuming `position_json` is available in `edits`
+
+    // Step 3: Merge the positionJson into the 'position' field inside the metadata object
+    const updatedMetadata = {
+      ...metadata, // Keep existing metadata fields
+      positions: positionJson,
+    };
+
+    // Step 3: Create the payload for copying the dashboard with the updated title and metadata
+    const copyPayload = {
+      dashboard_title: `${edits?.dashboard_title} ${t('[copy]')}`, // Ensure the new copy has a distinct title
+      css: edits?.css == null ? '' : edits?.css,
+      duplicate_slices: edits?.duplicate_slices, // Copy the slices from the original dashboard
+      json_metadata: JSON.stringify(updatedMetadata), // Convert merged metadata back to JSON string
+    };
+
+
+    // Step 4: Send a POST request to create the new dashboard copy
+    SupersetClient.post({
+      endpoint: `/api/v1/dashboard/${edits.id}/copy/`, // Use the `/copy/` endpoint
+      headers: { 'Content-Type': 'application/json' },
+      jsonPayload: copyPayload, // Use jsonPayload for POST requests
+    })
+      .then(copyResponse => {
+        // onUpdateSuccess(copyResponse) // Handle the success of the copy operation
+        onCopySuccess(copyResponse);
+      })
+      .catch(error => {
+        // onError(error);
+        createErrorHandler(errMsg =>
+          addDangerToast(
+            t('An error occurred while fetching dashboards: %s', errMsg),
+          ),
+        )
+      });
+    // })
+    // .catch(error => {
+    //   error.json().then((errorDetails) => {
+    //     console.log('Error while updating:', errorDetails); // This will give more details about the error
+    //   });
+    // });
+  }
+  const onCopySuccess = (response: any) => {
+    const lastModifiedTime = response.json.result.last_modified_time;
+    if (lastModifiedTime) {
+      dispatch(saveDashboardRequestSuccess(lastModifiedTime));
+    }
+    const updatedDashboard = response.json.result;
+    // syncing with the backend transformations of the metadata
+    if (updatedDashboard.json_metadata) {
+      const metadata = JSON.parse(updatedDashboard.json_metadata);
+      dispatch(
+        dashboardInfoChanged({
+          metadata,
+        }),
+      );
+      if (metadata.chart_configuration) {
+        dispatch({
+          type: SAVE_CHART_CONFIG_COMPLETE,
+          chartConfiguration: metadata.chart_configuration,
+        });
+      }
+      if (metadata.native_filter_configuration) {
+        dispatch({
+          type: SET_NATIVE_FILTERS_CONFIG_COMPLETE,
+          filterConfig: metadata.native_filter_configuration,
+        });
+      }
+    }
+    if (lastModifiedTime) {
+      dispatch(saveDashboardRequestSuccess(lastModifiedTime));
+    }
+    dispatch(saveDashboardFinished());
+    dispatch(addSuccessToast(t('New dashboard was Create successfully.')));
+    if (response.json?.result?.id) {
+
+      window?.location?.reload();
+    } else {
+    }
+  };
   const handleBulkDashboardExport = (dashboardsToExport: Dashboard[]) => {
     const ids = dashboardsToExport.map(({ id }) => id);
     handleResourceExport('dashboard', ids, () => {
@@ -294,6 +394,33 @@ function DashboardList(props: DashboardListProps) {
       ),
     );
   }
+  const [pinnedItems] = useState<number[]>([]);
+
+  const sortedData = useMemo(() => {
+    return [...dashboards].sort((a, b) => {
+      const isPinnedA = pinnedItems.includes(a.id);
+      const isPinnedB = pinnedItems.includes(b.id);
+
+      // If both are pinned, keep them in their order of being pinned
+      if (isPinnedA && isPinnedB) {
+        return pinnedItems.indexOf(a.id) - pinnedItems.indexOf(b.id);
+      }
+      // Sort the dashboardList based on the favoriteStatus
+      // Place items with favoriteStatus true at the top
+      if (favoriteStatus) {
+        return (
+          Number(favoriteStatus[b.id] || false) - Number(favoriteStatus[a.id] || false)
+        );
+      }
+
+      // If only one is pinned, move the pinned one to the top
+      if (isPinnedA) return -1;
+      if (isPinnedB) return 1;
+
+      // If neither is pinned, maintain their original order
+      return 0;
+    });
+  }, [dashboards, pinnedItems, favoriteStatus]);
 
   const columns = useMemo(
     () => [
@@ -304,11 +431,28 @@ function DashboardList(props: DashboardListProps) {
           },
         }: any) =>
           user?.userId && (
-            <FaveStar
+            <>
+            {/* <FaveStar
               itemId={id}
               saveFaveStar={saveFavoriteStatus}
               isStarred={favoriteStatus[id]}
-            />
+            /> */}
+            <Tooltip
+              id="fave-unfave-tooltip"
+              title={
+                favoriteStatus[id] ? 'Unpin as favorite' : 'Pin as favorite'
+              }
+              placement="bottom" // Specify placement if needed
+            >
+              <span>
+                <FaveStar
+                  itemId={id}
+                  saveFaveStar={saveFavoriteStatus}
+                  isStarred={favoriteStatus[id]}
+                />
+              </span>
+            </Tooltip>
+            </>
           ),
         Header: '',
         id: 'id',
@@ -341,6 +485,16 @@ function DashboardList(props: DashboardListProps) {
         ),
         Header: t('Name'),
         accessor: 'dashboard_title',
+      },
+      {
+        Cell: ({
+          row: {
+            original: { changed_by_name: changedByName },
+          },
+        }: any) => <>{changedByName}</>,
+        Header: t('Modified by'),
+        accessor: 'changed_by.first_name',
+        size: 'xl',
       },
       {
         Cell: ({
@@ -404,6 +558,18 @@ function DashboardList(props: DashboardListProps) {
         size: 'xl',
       },
       {
+        Cell: ({
+          row: {
+            original: { created_by: createdBy },
+          },
+        }: any) =>
+          createdBy ? `${createdBy.first_name} ${createdBy.last_name}` : '',
+        Header: t('Created by'),
+        accessor: 'created_by',
+        disableSortBy: true,
+        size: 'xl',
+      },
+      {
         Cell: ({ row: { original } }: any) => {
           const handleDelete = () =>
             handleDashboardDelete(
@@ -414,6 +580,7 @@ function DashboardList(props: DashboardListProps) {
             );
           const handleEdit = () => openDashboardEditModal(original);
           const handleExport = () => handleBulkDashboardExport([original]);
+          const handleEdit1 = () => handleDashboardCopy(original);
 
           return (
             <Actions className="actions">
@@ -475,6 +642,22 @@ function DashboardList(props: DashboardListProps) {
                     onClick={handleEdit}
                   >
                     <Icons.EditAlt data-test="edit-alt" />
+                  </span>
+                </Tooltip>
+              )}
+              {user?.userId && (
+                <Tooltip
+                  id="export-action-tooltip"
+                  title={t('Duplicate')}
+                  placement="bottom"
+                >
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    className="action-button"
+                    onClick={handleEdit1}
+                  >
+                    <Icons.CopyOutlined data-test="duplicate" />
                   </span>
                 </Tooltip>
               )}
@@ -569,6 +752,28 @@ function DashboardList(props: DashboardListProps) {
             addDangerToast(
               t(
                 'An error occurred while fetching dashboard owner values: %s',
+                errMsg,
+              ),
+            ),
+          ),
+          props.user,
+        ),
+        paginate: true,
+      },
+      {
+        Header: t('Created by'),
+        key: 'created_by',
+        id: 'created_by',
+        input: 'select',
+        operator: FilterOperator.RelationOneMany,
+        unfilteredLabel: t('All'),
+        fetchSelects: createFetchRelated(
+          'dashboard',
+          'created_by',
+          createErrorHandler(errMsg =>
+            addDangerToast(
+              t(
+                'An error occurred while fetching dashboard created by values: %s',
                 errMsg,
               ),
             ),
@@ -705,7 +910,15 @@ function DashboardList(props: DashboardListProps) {
   }
   return (
     <>
-      <SubMenu name={t('Dashboards')} buttons={subMenuButtons} />
+      {/* <SubMenu name={t('Dashboards')} buttons={subMenuButtons} /> */}
+      <SubMenu
+      name={
+        <div style={{ alignItems:'center',display:'flex'}}>
+          {t('Dashboards')}
+          <TourGuidedashboard page="dashboardList" />
+        </div>
+      } 
+      buttons={subMenuButtons} />
       <ConfirmStatusChange
         title={t('Please confirm')}
         description={t(
@@ -772,7 +985,7 @@ function DashboardList(props: DashboardListProps) {
                 className="dashboard-list-view"
                 columns={columns}
                 count={dashboardCount}
-                data={dashboards}
+                data={sortedData}
                 disableBulkSelect={toggleBulkSelect}
                 fetchData={fetchData}
                 refreshData={refreshData}

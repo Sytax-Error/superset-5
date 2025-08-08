@@ -47,25 +47,25 @@ const StyledCard = styled(Card)`
   background-color: rgba(255, 255, 255, 0.1); /* Light transparent white */
   // border-radius: 10px; /* Rounded corners */
   box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25); /* Subtle shadow for depth */
-  // // border: 1px solid rgba(5,58,138,0.2); /* Optional: a subtle border */
+  border: 2px solid white; /* Optional: a subtle border */
   // backdrop-filter: blur(10px); /* Optional: adds a blurred effect */
 
   ${({ theme }) => `
   border-radius: ${theme.gridUnit}px;
   overflow: hidden;
 
-    .antd5-card-body {
-      padding: ${theme.gridUnit * 4}px
-        ${theme.gridUnit * 2}px ${theme.gridUnit * 4}px ${theme.gridUnit * 4}px;
-      // background-color: red !important; /* Ensure card body background color */
-      border: 0; /* Remove any border from the Ant Design card */
+    // .antd5-card-body {
+    //   padding: ${theme.gridUnit * 4}px
+    //     ${theme.gridUnit * 2}px ${theme.gridUnit * 4}px ${theme.gridUnit * 4}px;
+    //   // background-color: red !important; /* Ensure card body background color */
+    //   border: 0; /* Remove any border from the Ant Design card */
 
-      }
-      .ant-card-meta-detail > div:not(:last-child) {
-        // margin-bottom: 10;
-        // background-color: transparent !important; /* Remove any unwanted background */
+    //   }
+    //   .antd5-card-meta-detail > div:not(:last-child) {
+    //     // margin-bottom: 10;
+    //     // background-color: transparent !important; /* Remove any unwanted background */
   
-      }
+    //   }
       .gradient-container {
         position: relative;
         height: 100%;
@@ -86,7 +86,7 @@ const StyledCard = styled(Card)`
 
 const Cover = styled.div`
   height: 264px;
-  // border: 1px solid ${({ theme }) => theme.colors.grayscale.light2};
+  // border: 10px solid red;
   overflow: hidden;
 
   .cover-footer {
@@ -96,24 +96,27 @@ const Cover = styled.div`
 `;
 
 const TitleContainer = styled.div`
-  // background-color:red
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
 
   .card-actions {
     margin-left: auto;
     align-self: flex-end;
-    // padding-left: ${({ theme }) => theme.gridUnit}px;
+    padding-left: ${({ theme }) => theme.gridUnit}px;
     span[role='img'] {
       display: flex;
       align-items: center;
     }
   }
-  .card-actions1 {
-    margin-top: 5px;
-  }
+  // .card-actions1 {
+  //   margin-top: 5px;
+  // }
 
   .titleRow {
     display: flex;
-    align-self: flex-start;
+    justify-content: flex-start;
+    flex-direction: row;
     color: #043b8a;
   }
 `;
@@ -129,15 +132,16 @@ const TitleLink = styled.span`
 const TitleRight = styled.span`
   position: absolute;
   right: 5px;
+  font-weight: 400;
   bottom: ${({ theme }) => theme.gridUnit * 1}px;
-  color: #053a8a;
+  // color: #053a8a;
 `;
 
 const CoverFooter = styled.div`
   display: flex;
   flex-wrap: nowrap;
   position: relative;
-  top: -${({ theme }) => theme.gridUnit * 12}px;
+  top: -${({ theme }) => theme.gridUnit * 9}px;
   padding: 0 8px;
 `;
 

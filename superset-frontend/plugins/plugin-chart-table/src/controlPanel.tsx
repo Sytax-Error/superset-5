@@ -616,6 +616,7 @@ const config: ControlPanelConfig = {
             },
           },
         ],
+        ['color_scheme'],
         [
           {
             name: 'conditional_formatting',
