@@ -80,6 +80,7 @@ export const DEFAULT_FORM_DATA: EchartsTimeseriesFormData = {
   xAxisLabelRotation: defaultXAxis.xAxisLabelRotation,
   groupby: [],
   showValue: false,
+  dataLabelsVerticalAlign:false,
   onlyTotal: false,
   percentageThreshold: 0,
   orientation: OrientationType.Vertical,

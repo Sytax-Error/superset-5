@@ -36,7 +36,7 @@ import { parseAxisBound } from '../utils/controls';
 import { getDefaultTooltip } from '../utils/tooltip';
 import { getPadding } from '../Timeseries/transformers';
 import { convertInteger } from '../utils/convertInteger';
-import { NULL_STRING } from '../constants';
+import { NULL_STRING, TIMESERIES_CONSTANTS } from '../constants';
 
 const isIterable = (obj: any): obj is Iterable<any> =>
   obj != null && typeof obj[Symbol.iterator] === 'function';
@@ -124,6 +124,8 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
     tooltipSizeFormat,
     opacity,
     showLegend,
+    zoomable,
+    showYAxis,
     legendOrientation,
     legendMargin,
     legendType,
@@ -178,7 +180,7 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
     showLegend,
     legendOrientation,
     true,
-    false,
+    zoomable,
     legendMargin,
     true,
     'Left',
@@ -190,13 +192,16 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
   const echartOptions: EChartsCoreOption = {
     series,
     xAxis: {
-      axisLabel: { formatter: xAxisFormatter },
+      axisLabel: {
+        formatter: xAxisFormatter,
+        rotate: xAxisLabelRotation
+      },
       splitLine: {
         lineStyle: {
           type: 'dashed',
         },
       },
-      nameRotate: xAxisLabelRotation,
+      // nameRotate: xAxisLabelRotation,
       scale: true,
       name: bubbleXAxisTitle,
       nameLocation: 'middle',
@@ -208,13 +213,17 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
       ...getMinAndMaxFromBounds(xAxisType, truncateXAxis, xAxisMin, xAxisMax),
     },
     yAxis: {
-      axisLabel: { formatter: yAxisFormatter },
+      axisLabel: {
+        rotate: yAxisLabelRotation,
+        show: showYAxis ? true : false, // Hides primary Y-axis label values
+        formatter: yAxisFormatter
+      },
       splitLine: {
         lineStyle: {
           type: 'dashed',
         },
       },
-      nameRotate: yAxisLabelRotation,
+      // nameRotate: yAxisLabelRotation,
       scale: truncateYAxis,
       name: bubbleYAxisTitle,
       nameLocation: 'middle',
@@ -227,9 +236,33 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
       type: logYAxis ? AxisType.Log : AxisType.Value,
     },
     legend: {
-      ...getLegendProps(legendType, legendOrientation, showLegend, theme),
+      ...getLegendProps(legendType, legendOrientation, showLegend, theme, zoomable),
       data: Array.from(legends),
     },
+    toolbox: {
+      show: zoomable,
+      top: TIMESERIES_CONSTANTS.toolboxTop,
+      right: TIMESERIES_CONSTANTS.toolboxRight,
+      feature: {
+        dataZoom: {
+          yAxisIndex: false,
+          title: {
+            zoom: 'zoom area',
+            back: 'restore zoom',
+          },
+        },
+      },
+    },
+    dataZoom: zoomable
+      ? [
+        {
+          type: 'slider',
+          start: TIMESERIES_CONSTANTS.dataZoomStart,
+          end: TIMESERIES_CONSTANTS.dataZoomEnd,
+          bottom: TIMESERIES_CONSTANTS.zoomBottom,
+        },
+      ]
+      : [],
     tooltip: {
       show: !inContextMenu,
       ...getDefaultTooltip(refs),

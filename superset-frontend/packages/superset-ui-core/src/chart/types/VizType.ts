@@ -62,9 +62,10 @@ export enum VizType {
   Waterfall = 'waterfall',
   WordCloud = 'word_cloud',
   WorldMap = 'world_map',
+  // #custom charts
   BigNumberLine = 'bignumber_line',
   DrillDown = 'drill_down',
   HierarchyTable = 'hierarchy_table',
-  PieChart = 'pie_chart',
+  CustomPie = 'custom_pie',
   CountryMapHierarchy = 'country_map_hierarchy',
 }

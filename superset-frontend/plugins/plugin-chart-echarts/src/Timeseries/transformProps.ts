@@ -163,6 +163,9 @@ export default function transformProps(
     seriesType,
     showLegend,
     showValue,
+    showYAxis,
+    showXAxis,
+    dataLabelsVerticalAlign,
     sliceId,
     sortSeriesType,
     sortSeriesAscending,
@@ -321,6 +324,7 @@ export default function transformProps(
               labelMap?.[seriesName]?.[0],
             ) ?? defaultFormatter),
         showValue,
+        dataLabelsVerticalAlign,  
         onlyTotal,
         totalStackedValues: sortedTotalValues,
         showValueIndexes,
@@ -484,6 +488,7 @@ export default function transformProps(
     nameGap: convertInteger(xAxisTitleMargin),
     nameLocation: 'middle',
     axisLabel: {
+      show: showXAxis?true:false, // Hides primary X-axis label values\
       hideOverlap: true,
       formatter: xAxisFormatter,
       rotate: xAxisLabelRotation,
@@ -512,6 +517,7 @@ export default function transformProps(
     minorTick: { show: minorTicks },
     minorSplitLine: { show: minorSplitLine },
     axisLabel: {
+      show: showYAxis?true:false, // Hides primary Y-axis label values
       formatter: getYAxisFormatter(
         metrics,
         forcePercentFormatter,
