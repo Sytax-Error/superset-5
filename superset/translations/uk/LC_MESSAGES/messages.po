@@ -18,17 +18,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  \n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2024-07-30 17:32-0600\n"
+"POT-Creation-Date: 2025-08-06 15:37+0530\n"
 "PO-Revision-Date: 2023-09-17 12:57+0300\n"
 "Last-Translator: \n"
 "Language: uk\n"
 "Language-Team: \n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.8.0\n"
 
 msgid ""
 "\n"
@@ -73,12 +73,12 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"            Error: %(text)s\n"
+"            <p>Your report/alert was unable to be generated because of "
+"the following error: %(text)s</p>\n"
+"            <p>Please check your dashboard/chart for errors.</p>\n"
+"            <p><b><a href=\"%(url)s\">%(call_to_action)s</a></b></p>\n"
 "            "
 msgstr ""
-"\n"
-"            Помилка: %(text)s\n"
-"            "
 
 msgid " (excluded)"
 msgstr " (виключається)"
@@ -96,8 +96,16 @@ msgstr " інформаційна панель або "
 msgid " a new one"
 msgstr " новий"
 
+#, python-format
+msgid " at line %(line)d"
+msgstr ""
+
 msgid " expression which needs to adhere to the "
 msgstr " вираз, який повинен дотримуватися до "
+
+#, python-format
+msgid " near '%(highlight)s'"
+msgstr ""
 
 msgid " source code of Superset's sandboxed parser"
 msgstr " Вихідний код аналізатора пісочниці Superset"
@@ -172,14 +180,8 @@ msgid "%(dialect)s cannot be used as a data source for security reasons."
 msgstr "%(dialect)s не можна використовувати як джерело даних з міркувань безпеки."
 
 #, python-format
-msgid ""
-"%(message)s\n"
-"This may be triggered by: \n"
-"%(issues)s"
+msgid "%(label)s file"
 msgstr ""
-"%(message)s\n"
-"Це може бути спровоковано:\n"
-"%(issues)s"
 
 #, python-format
 msgid "%(name)s.csv"
@@ -192,22 +194,6 @@ msgstr "%(name)s.CSV"
 #, python-format
 msgid "%(object)s does not exist in this database."
 msgstr "%(object)s не існує в цій базі даних."
-
-#, python-format
-msgid "%(other)s charts will appear here"
-msgstr "%(other)s -діаграми з’являться тут"
-
-#, python-format
-msgid "%(other)s dashboards will appear here"
-msgstr "%(other)s інформаційні панелі з’являться тут"
-
-#, python-format
-msgid "%(other)s recents will appear here"
-msgstr "%(other)s останнє з’явиться тут"
-
-#, python-format
-msgid "%(other)s saved queries will appear here"
-msgstr "%(other)s збережені запити з’являться тут"
 
 #, python-format
 msgid "%(prefix)s %(title)s"
@@ -224,16 +210,6 @@ msgstr ""
 msgid "%(rows)d rows returned"
 msgstr "%(rows)d рядки повернулися"
 
-#, python-format
-msgid ""
-"%(subtitle)s\n"
-"This may be triggered by:\n"
-" %(issue)s"
-msgstr ""
-"%(subtitle)s\n"
-"Це може бути спровоковано:\n"
-" %(issue)s"
-
 #, fuzzy, python-format
 msgid "%(suggestion)s instead of \"%(undefinedParameter)s?\""
 msgid_plural ""
@@ -242,10 +218,6 @@ msgid_plural ""
 msgstr[0] "%(suggestion)s замість “%(undefinedParameter)s?\""
 msgstr[1] ""
 msgstr[2] ""
-
-#, fuzzy, python-format
-msgid "%(type)s File"
-msgstr "%(prefix)s %(title)s"
 
 #, python-format
 msgid ""
@@ -411,6 +383,10 @@ msgstr ""
 "зберігатись, якщо ви очистите файли cookie або змінить браузери.\n"
 "\n"
 
+#, python-format
+msgid "... and %s others"
+msgstr ""
+
 msgid "0 Selected"
 msgstr "0 Вибрано"
 
@@ -471,6 +447,9 @@ msgstr "1 рік старту частоти"
 
 msgid "10 minute"
 msgstr "10 хвилин"
+
+msgid "10000"
+msgstr ""
 
 msgid "104 weeks"
 msgstr "104 тижні"
@@ -634,8 +613,20 @@ msgstr "> = (Більший або рівний)"
 msgid "A Big Number"
 msgstr "Велика кількість"
 
-msgid "Select column names from a dropdown list that should be parsed as dates."
-msgstr "Виберіть імена стовпців зі списку, що випадає, які слід розібрати як дати."
+msgid "A checkbox to make a Mixed chart visible. "
+msgstr ""
+
+msgid "A checkbox to make a chart visible. "
+msgstr ""
+
+msgid "A checkbox to make indicator visibale"
+msgstr ""
+
+msgid "A checkbox to make indicator visibale "
+msgstr ""
+
+msgid "A checkbox to make the "
+msgstr ""
 
 msgid "A comma-separated list of schemas that files are allowed to upload to."
 msgstr "Список схем, відокремлений комами, до яких файли дозволяють завантажувати."
@@ -645,6 +636,9 @@ msgstr ""
 
 msgid "A database with the same name already exists."
 msgstr "База даних з тим самим іменем вже існує."
+
+msgid "A date is required when using custom date shift"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -739,14 +733,6 @@ msgid ""
 msgstr ""
 "Набір параметрів, які стають доступними у запиті за допомогою синтаксису "
 "шаблону Jinja"
-
-msgid ""
-"A time series chart that visualizes how a related metric from multiple "
-"groups vary over time. Each group is visualized using a different color."
-msgstr ""
-"Діаграма часових рядів, яка візуалізує, як пов'язана метрика з декількох "
-"груп різниться з часом. Кожна група візуалізується за допомогою іншого "
-"кольору."
 
 msgid "A timeout occurred while executing the query."
 msgstr "Під час виконання запиту стався таймаут."
@@ -847,23 +833,20 @@ msgstr "недавні"
 msgid "Add CSS template"
 msgstr "Додайте шаблон CSS"
 
-msgid "Add Chart"
-msgstr "Додайте діаграму"
-
-msgid "Add Column"
-msgstr "Додайте стовпчик"
-
 msgid "Add Dashboard"
 msgstr "Додайте Інформаційну панель"
 
-msgid "Add Database"
-msgstr "Додати базу даних"
+msgid "Add Divider"
+msgstr ""
+
+msgid "Add Filter"
+msgstr ""
+
+msgid "Add Layer"
+msgstr ""
 
 msgid "Add Log"
 msgstr "Додати журнал"
-
-msgid "Add Metric"
-msgstr "Додати показник"
 
 msgid "Add Report"
 msgstr "Додайте звіт"
@@ -965,9 +948,6 @@ msgstr ""
 "                    базових даних або обмежити наявні значення, "
 "відображені у фільтрі."
 
-msgid "Add filters and dividers"
-msgstr "Додайте фільтри та роздільники"
-
 msgid "Add item"
 msgstr "Додати елемент"
 
@@ -982,6 +962,9 @@ msgstr "Додайте новий кольоровий форматер"
 
 msgid "Add new formatter"
 msgstr "Додати новий форматер"
+
+msgid "Add or edit filters"
+msgstr ""
 
 msgid "Add required control values to preview chart"
 msgstr "Додайте необхідні контрольні значення для попереднього перегляду діаграми"
@@ -1004,11 +987,15 @@ msgstr "Додайте назву інформаційної панелі"
 msgid "Add to dashboard"
 msgstr "Додайте до інформаційної панелі"
 
-msgid "Add/Edit Filters"
-msgstr "Додати/редагувати фільтри"
-
 msgid "Added"
 msgstr "Доданий"
+
+#, python-format
+msgid "Added 1 new column to the virtual dataset"
+msgid_plural "Added %s new columns to the virtual dataset"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #, fuzzy, python-format
 msgid "Added to 1 dashboard"
@@ -1025,9 +1012,6 @@ msgstr "Можуть знадобитися додаткові поля"
 
 msgid "Additional information"
 msgstr "Додаткова інформація"
-
-msgid "Additional metadata"
-msgstr "Додаткові метадані"
 
 msgid "Additional padding for legend."
 msgstr "Додаткові прокладки для легенди."
@@ -1094,6 +1078,12 @@ msgstr "Розширений тип даних"
 
 msgid "Advanced-Analytics"
 msgstr "Розширена аналітика"
+
+msgid "Affected Charts"
+msgstr ""
+
+msgid "Affected Dashboards"
+msgstr ""
 
 msgid "After"
 msgstr "Після"
@@ -1210,6 +1200,10 @@ msgstr "Вирівняти +/-"
 msgid "All"
 msgstr "Всі"
 
+#, python-format
+msgid "All %s hidden columns"
+msgstr ""
+
 msgid "All Text"
 msgstr "Весь текст"
 
@@ -1225,26 +1219,14 @@ msgstr "Всі фільтри"
 msgid "All panels"
 msgstr "Всі панелі"
 
-msgid "All panels with this column will be affected by this filter"
-msgstr "На всі панелі з цим стовпцем впливатимуть цей фільтр"
-
 msgid "Allow CREATE TABLE AS"
 msgstr "Дозволити створити таблицю як"
-
-msgid "Allow CREATE TABLE AS option in SQL Lab"
-msgstr "Дозволити створювати таблицю як опцію в лабораторії SQL"
 
 msgid "Allow CREATE VIEW AS"
 msgstr "Дозволити створити перегляд як"
 
-msgid "Allow CREATE VIEW AS option in SQL Lab"
-msgstr "Дозволити створити перегляд як опцію в лабораторії SQL"
-
-msgid "Allow Csv Upload"
-msgstr "Дозволити завантаження CSV"
-
-msgid "Allow DML"
-msgstr "Дозволити DML"
+msgid "Allow DDL and DML"
+msgstr ""
 
 msgid "Allow changing catalogs"
 msgstr ""
@@ -1277,31 +1259,23 @@ msgstr ""
 msgid "Allow file uploads to database"
 msgstr "Дозволити завантаження файлів у базу даних"
 
-msgid ""
-"Allow manipulation of the database using non-SELECT statements such as "
-"UPDATE, DELETE, CREATE, etc."
-msgstr ""
-"Дозволити маніпулювання базою даних за допомогою операторів, що не "
-"вибирають, такі як оновлення, видалення, створення тощо."
-
 msgid "Allow node selections"
 msgstr "Дозволити вибір вузлів"
 
 msgid "Allow sending multiple polygons as a filter event"
 msgstr "Дозволити надсилання декількох багатокутників як події фільтра"
 
+msgid ""
+"Allow the execution of DDL (Data Definition Language: CREATE, DROP, "
+"TRUNCATE, etc.) and DML (Data Modification Language: INSERT, UPDATE, "
+"DELETE, etc)"
+msgstr ""
+
 msgid "Allow this database to be explored"
 msgstr "Дозволити досліджувати цю базу даних"
 
 msgid "Allow this database to be queried in SQL Lab"
 msgstr "Дозволити цю базу даних запитувати в лабораторії SQL"
-
-msgid ""
-"Allow users to run non-SELECT statements (UPDATE, DELETE, CREATE, ...) in"
-" SQL Lab"
-msgstr ""
-"Дозволити користувачам запускати оператори, що не вибирали (оновити, "
-"видаляти, створювати, ...) у лабораторії SQL"
 
 msgid "Allowed Domains (comma separated)"
 msgstr "Дозволені домени (розділені кома)"
@@ -1352,6 +1326,9 @@ msgstr ""
 msgid "An error has occurred"
 msgstr "Сталася помилка"
 
+msgid "An error has occurred while syncing virtual dataset columns"
+msgstr ""
+
 msgid "An error occurred"
 msgstr "Виникла помилка"
 
@@ -1361,6 +1338,9 @@ msgstr "Сталася помилка збереження набору дани
 #, fuzzy
 msgid "An error occurred when running alert query"
 msgstr "Помилка сталася під час обрізки журналів "
+
+msgid "An error occurred while accessing the copy link."
+msgstr ""
 
 msgid "An error occurred while accessing the value."
 msgstr "Під час доступу до значення сталася помилка."
@@ -1375,6 +1355,9 @@ msgstr ""
 #, python-format
 msgid "An error occurred while creating %ss: %s"
 msgstr "Помилка сталася під час створення %ss: %s"
+
+msgid "An error occurred while creating the copy link."
+msgstr ""
 
 msgid "An error occurred while creating the data source"
 msgstr "Під час створення джерела даних сталася помилка"
@@ -1706,12 +1689,6 @@ msgstr "Застосувати фільтри"
 msgid "Apply metrics on"
 msgstr "Застосувати показники на"
 
-msgid "Apply to all panels"
-msgstr "Застосовуйте до всіх панелей"
-
-msgid "Apply to specific panels"
-msgstr "Застосовуйте до певних панелей"
-
 msgid "April"
 msgstr "Квітень"
 
@@ -1803,14 +1780,11 @@ msgstr "Призначити набір параметрів як"
 msgid "Assist"
 msgstr "основа"
 
-msgid "Associated Charts"
-msgstr "Асоційовані діаграми"
-
-msgid "Async Execution"
-msgstr "Виконання асинхронізації"
-
 msgid "Asynchronous query execution"
 msgstr "Асинхронне виконання запитів"
+
+msgid "Attribution"
+msgstr ""
 
 msgid "August"
 msgstr "Серпень"
@@ -1835,6 +1809,12 @@ msgstr "Auto -Complete Query Prediac"
 
 msgid "Automatic Color"
 msgstr "Автоматичний колір"
+
+msgid "Autosize Column"
+msgstr ""
+
+msgid "Autosize all columns"
+msgstr ""
 
 msgid "Available sorting modes:"
 msgstr "Доступні режими сортування:"
@@ -1879,6 +1859,9 @@ msgstr "Назад до всіх"
 msgid "Backend"
 msgstr "Бекен"
 
+msgid "Background Color"
+msgstr ""
+
 msgid "Backward values"
 msgstr "Назад значення"
 
@@ -1894,9 +1877,6 @@ msgstr "Бар"
 msgid "Bar Chart"
 msgstr "Гістограма"
 
-msgid "Bar Chart (legacy)"
-msgstr "Діаграма (спадщина)"
-
 msgid "Bar Charts are used to show metrics as a series of bars."
 msgstr "Барські діаграми використовуються для показу показників як серії барів."
 
@@ -1909,8 +1889,20 @@ msgstr "Орієнтація"
 msgid "Base"
 msgstr "Базовий"
 
+msgid "Base exponent"
+msgstr ""
+
+msgid "Base height"
+msgstr ""
+
 #, python-format
 msgid "Base layer map style. See Mapbox documentation: %s"
+msgstr ""
+
+msgid "Base slope"
+msgstr ""
+
+msgid "Base width"
 msgstr ""
 
 msgid "Based on a metric"
@@ -1932,9 +1924,6 @@ msgstr "Основна інформація"
 msgid "Batch editing %d filters:"
 msgstr "Редагування партії %d фільтрів:"
 
-msgid "Battery level over time"
-msgstr "Рівень акумулятора з часом"
-
 msgid "Be careful."
 msgstr "Будь обережний."
 
@@ -1953,9 +1942,15 @@ msgstr ""
 msgid "Big Number with Trendline"
 msgstr "Велика кількість з Trendline"
 
+msgid "Bignumber With Line"
+msgstr ""
+
 #, fuzzy
 msgid "Bins"
 msgstr "у"
+
+msgid "Bold Text"
+msgstr ""
 
 msgid "Bottom"
 msgstr "Дно"
@@ -1970,6 +1965,9 @@ msgid "Bottom margin, in pixels, allowing for more room for axis labels"
 msgstr ""
 "Нижній запас, в пікселях, що дозволяє отримати більше місця для етикетки "
 "осі"
+
+msgid "Bottom nth sorting"
+msgstr ""
 
 msgid "Bottom right"
 msgstr "Знизу праворуч"
@@ -2085,9 +2083,6 @@ msgstr "Куляна діаграма"
 msgid "Business"
 msgstr "Бізнес"
 
-msgid "Business Data Type"
-msgstr "Тип даних бізнесу"
-
 msgid ""
 "By default, each filter loads at most 1000 choices at the initial page "
 "load. Check this box if you have more than 1000 filter values and want to"
@@ -2159,8 +2154,8 @@ msgstr "Шаблони CSS"
 msgid "CSS templates could not be deleted."
 msgstr "Шаблон CSS не можна було видалити."
 
-msgid "CSV Upload"
-msgstr "Завантаження CSV"
+msgid "CSV upload"
+msgstr ""
 
 msgid "CTAS & CVAS SCHEMA"
 msgstr "Схема CTAS & CVAS"
@@ -2175,8 +2170,8 @@ msgstr ""
 "ваш запит має вибір як останнє твердження. Потім спробуйте знову "
 "запустити свій запит."
 
-msgid "CTAS Schema"
-msgstr "Схема CTAS"
+msgid "CUSTOM"
+msgstr ""
 
 msgid ""
 "CVAS (create view as select) can only be run with a query with a single "
@@ -2192,9 +2187,6 @@ msgstr "CVAS (створити перегляд як SELECT) Запит має �
 
 msgid "CVAS (create view as select) query is not a SELECT statement."
 msgstr "CVAS (Створіть перегляд як SELECT) Запит не є оператором SELECT."
-
-msgid "Cache Timeout"
-msgstr "Тайм -аут кешу"
 
 msgid "Cache Timeout (seconds)"
 msgstr "Час кешу (секунди)"
@@ -2240,9 +2232,6 @@ msgstr "Не можна переміщувати вкладку верхньог
 msgid "Can select multiple values"
 msgstr "Може вибрати кілька значень"
 
-msgid "Can't have overlap between Series and Breakdowns"
-msgstr "Не може бути перекриття між серіями та розбиттями"
-
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -2255,6 +2244,10 @@ msgstr "Не вдається отримати доступ до запиту"
 msgid "Cannot delete a database that has datasets attached"
 msgstr "Не вдається видалити базу даних, в якій додаються набори даних"
 
+#, python-format
+msgid "Cannot find the table (%s) metadata."
+msgstr ""
+
 msgid "Cannot have multiple credentials for the SSH Tunnel"
 msgstr "Не може бути декількох облікових даних для тунелю SSH"
 
@@ -2264,6 +2257,9 @@ msgstr "Не вдається завантажувати фільтр"
 #, python-format
 msgid "Cannot parse time string [%(human_readable)s]"
 msgstr "Не вдається розбирати часовий рядок [%(human_readable)s]"
+
+msgid "Cartodiagram"
+msgstr ""
 
 #, fuzzy
 msgid "Catalog"
@@ -2342,8 +2338,8 @@ msgstr "Змінити порядок стовпців."
 msgid "Change order of rows."
 msgstr "Змінити порядок рядків."
 
-msgid "Changed By"
-msgstr "Змінений"
+msgid "Change the alignment of data labels"
+msgstr ""
 
 #, fuzzy
 msgid "Changed by"
@@ -2400,9 +2396,6 @@ msgstr "Графік"
 #, python-format
 msgid "Chart %(id)s not found"
 msgstr "Діаграма %(id)s не знайдено"
-
-msgid "Chart Cache Timeout"
-msgstr "ЧАС КАХ ЧАСУВАННЯ"
 
 #, python-format
 msgid "Chart Data: %s"
@@ -2502,6 +2495,9 @@ msgstr "Параметри діаграми недійсні."
 msgid "Chart properties updated"
 msgstr "Властивості діаграми оновлені"
 
+msgid "Chart size"
+msgstr ""
+
 msgid "Chart title"
 msgstr "Назва діаграми"
 
@@ -2551,6 +2547,9 @@ msgstr "Вибір [радіуса точки] повинен бути прис�
 msgid "Choose File"
 msgstr "Виберіть файл"
 
+msgid "Choose a chart for displaying on the map"
+msgstr ""
+
 msgid "Choose a chart or dashboard not both"
 msgstr "Виберіть діаграму або інформаційну панель, а не обидва"
 
@@ -2572,9 +2571,6 @@ msgstr "Виберіть формат числа"
 
 msgid "Choose a source"
 msgstr "Виберіть джерело"
-
-msgid "Choose a source and a target"
-msgstr "Виберіть джерело та ціль"
 
 msgid "Choose a target"
 msgstr "Виберіть ціль"
@@ -2662,9 +2658,6 @@ msgstr "Форма радіолокаційного кола"
 msgid "Circular"
 msgstr "Круговий"
 
-msgid "Classic chart that visualizes how metrics change over time."
-msgstr "Класична діаграма, яка візуалізує, як змінюються показники з часом."
-
 msgid ""
 "Classic row-by-column spreadsheet like view of a dataset. Use tables to "
 "showcase a view into the underlying data or to show aggregated metrics."
@@ -2688,10 +2681,10 @@ msgstr "Очистіть усі дані"
 msgid "Clear form"
 msgstr "Чітка форма"
 
-msgid "Click on \"+Add/Edit Filters\" button to create new dashboard filters"
+msgid ""
+"Click on \"Add or Edit Filters\" option in Settings to create new "
+"dashboard filters"
 msgstr ""
-"Натисніть кнопку \"+додавання/редагування фільтрів\", щоб створити нові "
-"фільтри для інформаційної панелі"
 
 msgid ""
 "Click on \"Create chart\" button in the control panel on the left to "
@@ -2721,6 +2714,9 @@ msgstr ""
 "розкриває лише необхідні поля, необхідні для підключення цієї бази даних."
 
 msgid "Click to add a contour"
+msgstr ""
+
+msgid "Click to add new layer"
 msgstr ""
 
 msgid "Click to cancel sorting"
@@ -2843,9 +2839,6 @@ msgstr "Стовпчик “%(column)s” не є числовим або не �
 msgid "Column Configuration"
 msgstr "Конфігурація стовпців"
 
-msgid "Column Data Types"
-msgstr "Типи даних стовпців"
-
 msgid "Column Formatting"
 msgstr "Форматування стовпців"
 
@@ -2865,9 +2858,6 @@ msgstr "Стовпчик, що містить дані довготи"
 #, fuzzy
 msgid "Column data types"
 msgstr "Типи даних стовпців"
-
-msgid "Column datatype"
-msgstr "Тип даних стовпців"
 
 msgid "Column header tooltip"
 msgstr "Підказка заголовка стовпців"
@@ -2897,18 +2887,18 @@ msgstr ""
 "Стовпчик для використання в якості рядків рядків даних даних. Залиште "
 "порожній, якщо немає стовпця індексу."
 
-#, fuzzy
-msgid "Columnar Upload"
-msgstr "Стовпчик"
+msgid "Column type"
+msgstr ""
+
+msgid "Columnar upload"
+msgstr ""
 
 msgid "Columns"
 msgstr "Колони"
 
-msgid "Columns To Be Parsed as Dates"
-msgstr "Стовпці, які слід проаналізувати як дати"
-
-msgid "Columns To Read"
-msgstr "Стовпці для читання"
+#, python-format
+msgid "Columns (%s)"
+msgstr ""
 
 #, python-format
 msgid "Columns missing in dataset: %(invalid_columns)s"
@@ -2920,6 +2910,9 @@ msgstr "Стовпці відсутні в даних datasource: %(invalid_colu
 
 msgid "Columns subtotal position"
 msgstr "Стовпці субтотального положення"
+
+msgid "Columns to be parsed as dates"
+msgstr ""
 
 msgid "Columns to calculate distribution across."
 msgstr "Стовпці для обчислення розподілу поперек."
@@ -2936,8 +2929,17 @@ msgstr "Стовпці до групи на стовпцях"
 msgid "Columns to group by on the rows"
 msgstr "Стовпці до групи на рядках"
 
+msgid "Columns to read"
+msgstr ""
+
+msgid "Combiled the column value with all the level."
+msgstr ""
+
 msgid "Combine metrics"
 msgstr "Поєднати показники"
+
+msgid "Combined Column"
+msgstr ""
 
 msgid ""
 "Comma-separated color picks for the intervals, e.g. 1,2,4. Integers "
@@ -2980,22 +2982,6 @@ msgstr ""
 "Порівняється, як метрика змінюється з часом між різними групами. Кожна "
 "група відображається на ряд, і змінюється з часом, візуалізується довжини"
 " планки та колір."
-
-msgid ""
-"Compares metrics from different categories using bars. Bar lengths are "
-"used to indicate the magnitude of each value and color is used to "
-"differentiate groups."
-msgstr ""
-"Порівнює показники різних категорій за допомогою барів. Довжина смуги "
-"використовується для позначення величини кожного значення, а колір "
-"використовується для диференціації груп."
-
-msgid ""
-"Compares the lengths of time different activities take in a shared "
-"timeline view."
-msgstr ""
-"Порівняйте тривалість часу, коли різні види діяльності займаються "
-"спільним переглядом часової шкали."
 
 msgid "Comparison"
 msgstr "Порівняння"
@@ -3055,6 +3041,9 @@ msgstr "Налаштуйте фільтрувальні сфери"
 
 msgid "Configure the basics of your Annotation Layer."
 msgstr "Налаштуйте основи вашого шару анотації."
+
+msgid "Configure the chart size for each zoom level"
+msgstr ""
 
 msgid "Configure this dashboard to embed it into an external web application."
 msgstr ""
@@ -3143,8 +3132,14 @@ msgstr "Скопіюється в буфер обміну!"
 msgid "Copy"
 msgstr "Копіювати"
 
+msgid "Copy SELECT statement"
+msgstr ""
+
 msgid "Copy SELECT statement to the clipboard"
 msgstr "Скопіюйте оператор SELECT у буфер обміну"
+
+msgid "Copy URL"
+msgstr ""
 
 msgid "Copy and Paste JSON credentials"
 msgstr "Копіювати та вставити облікові дані JSON"
@@ -3154,9 +3149,6 @@ msgstr "Скопіюйте та вставте весь обліковий за�
 
 msgid "Copy link"
 msgstr "Копіювати посилання"
-
-msgid "Copy message"
-msgstr "Скопіюйте повідомлення"
 
 #, python-format
 msgid "Copy of %s"
@@ -3174,6 +3166,9 @@ msgstr "Скопіюйте URL -адресу запитів"
 msgid "Copy query link to your clipboard"
 msgstr "Скопіюйте посилання на запит у свій буфер обміну"
 
+msgid "Copy the current data"
+msgstr ""
+
 #, fuzzy
 msgid "Copy the identifier of the account you are trying to connect to."
 msgstr "Скопіюйте назву бази даних, до якої ви намагаєтесь підключитися."
@@ -3189,6 +3184,9 @@ msgstr "Копіювати в буфер обміну"
 
 msgid "Copy to clipboard"
 msgstr "Копіювати в буфер обміну"
+
+msgid "Corner Radius"
+msgstr ""
 
 msgid "Correlation"
 msgstr "Співвідношення"
@@ -3352,6 +3350,9 @@ msgstr ""
 msgid "Current"
 msgstr "рахувати"
 
+msgid "Current Quarter"
+msgstr ""
+
 #, fuzzy
 msgid "Current day"
 msgstr "Запустити запит"
@@ -3382,6 +3383,9 @@ msgstr "Звичайний"
 #, fuzzy
 msgid "Custom Conditional Formatting"
 msgstr "Умовне форматування"
+
+msgid "Custom Pie"
+msgstr ""
 
 msgid "Custom Plugin"
 msgstr "Спеціальний плагін"
@@ -3435,9 +3439,6 @@ msgstr ""
 
 msgid "Cyclic dependency detected"
 msgstr "Виявлена ​​циклічна залежність"
-
-msgid "D3 Format"
-msgstr "Формат D3"
 
 msgid "D3 format"
 msgstr "Формат D3"
@@ -3499,6 +3500,18 @@ msgstr "Дашборд [%s] був щойно створений, а діагр�
 msgid "Dashboard [{}] just got created and chart [{}] was added to it"
 msgstr "Дашборд [{}] був щойно створений, і діаграма [{}] була додана до нього"
 
+msgid "Dashboard cannot be copied due to invalid parameters."
+msgstr ""
+
+msgid "Dashboard cannot be favorited."
+msgstr ""
+
+msgid "Dashboard cannot be unfavorited."
+msgstr ""
+
+msgid "Dashboard color configuration could not be updated."
+msgstr ""
+
 msgid "Dashboard could not be deleted."
 msgstr "Не вдалося видалити інформаційну панель."
 
@@ -3510,6 +3523,9 @@ msgstr "Дашборд не існує"
 
 msgid "Dashboard imported"
 msgstr "Дашборд імпортовано"
+
+msgid "Dashboard native filters could not be patched."
+msgstr ""
 
 msgid "Dashboard parameters are invalid."
 msgstr "Параметри інформаційної панелі недійсні."
@@ -3558,10 +3574,6 @@ msgstr "Бридкий"
 msgid "Data"
 msgstr "Дані"
 
-#, fuzzy
-msgid "Data Imported"
-msgstr "Імпортний набір даних"
-
 msgid "Data Table"
 msgstr "Таблиця даних"
 
@@ -3590,6 +3602,12 @@ msgstr ""
 #, fuzzy, python-format
 msgid "Data for %s"
 msgstr "Додаткові дані для JS"
+
+msgid "Data imported"
+msgstr ""
+
+msgid "Data labels vertical align"
+msgstr ""
 
 msgid "Data preview"
 msgstr "Попередній перегляд даних"
@@ -3751,13 +3769,6 @@ msgstr ""
 "Набори даних можна створити з таблиць баз даних або запитів SQL. Виберіть"
 " таблицю бази даних зліва або "
 
-msgid ""
-"Datasets can have a main temporal column (main_dttm_col), but can also "
-"have secondary time columns. When this attribute is true, whenever the "
-"secondary columns are filtered, the same filter is applied to the main "
-"datetime column."
-msgstr ""
-
 #, fuzzy
 msgid "Datasets could not be deleted."
 msgstr "Набір даних не можна було видалити."
@@ -3791,9 +3802,6 @@ msgstr "Рядок формату дати"
 
 msgid "Date/Time"
 msgstr "Дата, час"
-
-msgid "Datetime Format"
-msgstr "Формат DateTime"
 
 msgid ""
 "Datetime column not provided as part table configuration and is required "
@@ -3830,8 +3838,8 @@ msgstr "Вирішує, який стовпець для сортування б
 msgid "Decides which measure to sort the base axis by."
 msgstr "Вирішує, яка міра для сортування базової осі за."
 
-msgid "Decimal Character"
-msgstr "Десятковий характер"
+msgid "Decimal character"
+msgstr ""
 
 msgid "Deck.gl - 3D Grid"
 msgstr "Палуба.gl - 3D сітка"
@@ -3875,9 +3883,6 @@ msgstr "створити"
 msgid "Default Catalog"
 msgstr "Значення за замовчуванням"
 
-msgid "Default Endpoint"
-msgstr "Кінцева точка за замовчуванням"
-
 #, fuzzy
 msgid "Default Schema"
 msgstr "Виберіть схему"
@@ -3885,10 +3890,11 @@ msgstr "Виберіть схему"
 msgid "Default URL"
 msgstr "URL -адреса за замовчуванням"
 
-msgid "Default URL to redirect to when accessing from the dataset list page"
+msgid ""
+"Default URL to redirect to when accessing from the dataset list page.\n"
+"            Accepts relative URLs such as <span style=„white-space: "
+"nowrap;”>/superset/dashboard/{id}/</span>"
 msgstr ""
-"URL -адреса за замовчуванням для перенаправлення на доступ до доступу зі "
-"сторінки списку даних"
 
 msgid "Default Value"
 msgstr "Значення за замовчуванням"
@@ -3964,15 +3970,15 @@ msgstr ""
 msgid "Define the database, SQL query, and triggering conditions for alert."
 msgstr ""
 
+msgid "Defined the last drill down value."
+msgstr ""
+
 msgid ""
 "Defines a rolling window function to apply, works along with the "
 "[Periods] text box"
 msgstr ""
 "Визначає функцію котячого вікна для застосування, працює разом із "
 "текстовим полем [періоди]"
-
-msgid "Defines how each series is broken down"
-msgstr "Визначає, як розбивається кожна серія"
 
 msgid "Defines the grid size in pixels"
 msgstr "Визначає розмір сітки в пікселях"
@@ -4136,11 +4142,9 @@ msgid "Deleted: %s"
 msgstr "Видалено: %s"
 
 msgid ""
-"Deleting a tab will remove all content within it. You may still reverse "
-"this action with the"
+"Deleting a tab will remove all content within it and will deactivate any "
+"related alerts or reports. You may still reverse this action with the"
 msgstr ""
-"Видалення вкладки видалить весь вміст всередині неї. Ви все ще можете "
-"змінити цю дію за допомогою"
 
 msgid "Delimited long & lat single column"
 msgstr "Розмежований одиночний стовпчик Long & Lat"
@@ -4151,17 +4155,11 @@ msgstr "Розмежування"
 msgid "Delivery method"
 msgstr "Метод доставки"
 
-msgid "Demographics"
-msgstr "Демографія"
-
 msgid "Density"
 msgstr "Щільність"
 
 msgid "Dependent on"
 msgstr "Залежить від"
-
-msgid "Deprecated"
-msgstr "Застарілий"
 
 msgid "Description"
 msgstr "Опис"
@@ -4321,9 +4319,6 @@ msgstr "Розповсюджувати"
 msgid "Distribution"
 msgstr "Розподіл"
 
-msgid "Distribution - Bar Chart"
-msgstr "Розповсюдження - штрих -діаграма"
-
 msgid "Divider"
 msgstr "Роздільник"
 
@@ -4352,8 +4347,17 @@ msgstr "Завантажте як зображення"
 msgid "Download as image"
 msgstr "Завантажте як зображення"
 
+msgid "Download is on the way"
+msgstr ""
+
 msgid "Download to CSV"
 msgstr "Завантажте в CSV"
+
+#, python-format
+msgid ""
+"Downloading %(rows)s rows based on the LIMIT configuration. If you want "
+"the entire result set, you need to adjust the LIMIT."
+msgstr ""
 
 msgid "Draft"
 msgstr "Розтягувати"
@@ -4378,6 +4382,9 @@ msgstr "Накресліть розділені лінії для незначн
 
 msgid "Draw split lines for minor y-axis ticks"
 msgstr "Накресліть розділені лінії для незначних кліщів у осі Y"
+
+msgid "Drill Down Up To"
+msgstr ""
 
 msgid "Drill by"
 msgstr "Свердлити"
@@ -4474,24 +4481,6 @@ msgstr ""
 "-ауту, якщо він не визначений."
 
 msgid ""
-"Duration (in seconds) of the caching timeout for charts of this database."
-" A timeout of 0 indicates that the cache never expires. Note this "
-"defaults to the global timeout if undefined."
-msgstr ""
-"Тривалість (за секунди) тайм -ауту кешування для діаграм цієї бази даних."
-" Час очікування 0 вказує на те, що кеш ніколи не закінчується. Зверніть "
-"увагу на це за замовчуванням до глобального тайм -ауту, якщо він не "
-"визначений."
-
-msgid ""
-"Duration (in seconds) of the caching timeout for this chart. Note this "
-"defaults to the datasource/table timeout if undefined."
-msgstr ""
-"Тривалість (за секунди) тайм -ауту кешування для цієї діаграми. Зверніть "
-"увагу на за замовчуванням до часу очікування даних/таблиці, якщо він не "
-"визначений."
-
-msgid ""
 "Duration (in seconds) of the caching timeout for this chart. Set to -1 to"
 " bypass the cache. Note this defaults to the dataset's timeout if "
 "undefined."
@@ -4499,15 +4488,6 @@ msgstr ""
 "Тривалість (за секунди) тайм -ауту кешування для цієї діаграми. "
 "Встановіть -1, щоб обійти кеш. Зверніть увагу на за замовчуванням до часу"
 " очікування набору даних, якщо він не визначений."
-
-msgid ""
-"Duration (in seconds) of the caching timeout for this table. A timeout of"
-" 0 indicates that the cache never expires. Note this defaults to the "
-"database timeout if undefined."
-msgstr ""
-"Тривалість (за секунди) тайм -ауту кешування для цієї таблиці. Час "
-"очікування 0 вказує на те, що кеш ніколи не закінчується. Зверніть увагу "
-"на цей час очікування бази даних, якщо він не визначений."
 
 msgid ""
 "Duration (in seconds) of the metadata caching timeout for schemas of this"
@@ -4579,29 +4559,17 @@ msgstr "Редагувати CSS"
 msgid "Edit CSS template properties"
 msgstr "Редагувати властивості шаблону CSS"
 
-msgid "Edit Chart"
-msgstr "Редагувати діаграму"
-
 msgid "Edit Chart Properties"
 msgstr "Редагувати властивості діаграми"
 
-msgid "Edit Column"
-msgstr "Редагувати стовпчик"
-
 msgid "Edit Dashboard"
 msgstr "Редагувати Дашборд"
-
-msgid "Edit Database"
-msgstr "Редагувати базу даних"
 
 msgid "Edit Dataset "
 msgstr "Редагувати набір даних "
 
 msgid "Edit Log"
 msgstr "Редагувати журнал"
-
-msgid "Edit Metric"
-msgstr "Метрика редагування"
 
 msgid "Edit Plugin"
 msgstr "Редагувати плагін"
@@ -4611,13 +4579,6 @@ msgstr "Редагувати звіт"
 
 msgid "Edit Rule"
 msgstr "Правило редагування"
-
-msgid "Edit Table"
-msgstr "Редагувати таблицю"
-
-#, fuzzy
-msgid "Edit Tag"
-msgstr "Редагувати журнал"
 
 msgid "Edit annotation"
 msgstr "Редагувати анотацію"
@@ -4654,6 +4615,9 @@ msgstr "Редагувати властивості"
 
 msgid "Edit query"
 msgstr "Редагувати запит"
+
+msgid "Edit tag"
+msgstr ""
 
 msgid "Edit template"
 msgstr "Редагувати шаблон"
@@ -4709,6 +4673,9 @@ msgstr "Вбудувати код"
 msgid "Embed dashboard"
 msgstr "Вбудувати інформаційну панель"
 
+msgid "Embedded dashboard could not be deleted."
+msgstr ""
+
 msgid "Embedding deactivated."
 msgstr "Вбудовування деактивовано."
 
@@ -4717,9 +4684,6 @@ msgstr "Виносити подій фільтра"
 
 msgid "Emphasis"
 msgstr "Наголос"
-
-msgid "Employment and education"
-msgstr "Зайнятість та освіта"
 
 msgid "Empty circle"
 msgstr "Порожнє коло"
@@ -4743,9 +4707,6 @@ msgid "Enable 'Allow file uploads to database' in any database's settings"
 msgstr ""
 "Увімкніть \"Дозволити завантаження файлів у базу даних\" в налаштуваннях "
 "будь -якої бази даних"
-
-msgid "Enable Filter Select"
-msgstr "Увімкнути фільтр Виберіть"
 
 msgid "Enable cross-filtering"
 msgstr "Увімкнути перехресне фільтрування"
@@ -4842,6 +4803,9 @@ msgstr "Введіть тривалість за лічені секунди"
 msgid "Enter fullscreen"
 msgstr "Введіть повноекранний"
 
+msgid "Enter nth no."
+msgstr ""
+
 #, fuzzy
 msgid "Enter report name"
 msgstr "Назва звіту"
@@ -4850,11 +4814,11 @@ msgstr "Назва звіту"
 msgid "Enter the required %(dbModelName)s credentials"
 msgstr "Введіть необхідні дані %(dbModelName)s"
 
+msgid "Enter the unique project id for your database."
+msgstr ""
+
 msgid "Entity"
 msgstr "Об'єкт"
-
-msgid "Entity ID"
-msgstr "Ідентифікатор сутності"
 
 msgid "Equal Date Sizes"
 msgstr "Рівні розміри дати"
@@ -4868,6 +4832,9 @@ msgstr "Помилка"
 #, fuzzy
 msgid "Error Fetching Tagged Objects"
 msgstr "Були помилкові об'єкти, пов’язані з набором даних"
+
+msgid "Error faving chart"
+msgstr ""
 
 #, python-format
 msgid "Error in jinja expression in HAVING clause: %(msg)s"
@@ -4891,6 +4858,9 @@ msgstr "Помилка завантаження діаграм даних. Фі�
 msgid "Error message"
 msgstr "Повідомлення про помилку"
 
+msgid "Error parsing"
+msgstr ""
+
 #, fuzzy
 msgid "Error reading CSV file"
 msgstr "Сталася помилка збереження набору даних"
@@ -4906,6 +4876,9 @@ msgstr "Завантажте файл Excel"
 #, fuzzy
 msgid "Error saving dataset"
 msgstr "Сталася помилка збереження набору даних"
+
+msgid "Error unfaving chart"
+msgstr ""
 
 msgid "Error while fetching charts"
 msgstr "Помилка під час отримання діаграм"
@@ -4941,15 +4914,6 @@ msgstr "Оцініть вартість перед проведенням зап
 msgid "Event"
 msgstr "Подія"
 
-msgid "Event Flow"
-msgstr "Потік подій"
-
-msgid "Event Names"
-msgstr "Назви подій"
-
-msgid "Event definition"
-msgstr "Визначення події"
-
 msgid "Event flow"
 msgstr "Потік подій"
 
@@ -4971,11 +4935,10 @@ msgstr "Приклад"
 msgid "Examples"
 msgstr "Приклади"
 
-#, fuzzy
-msgid "Excel Upload"
-msgstr "Завантаження CSV"
-
 msgid "Excel file format cannot be determined"
+msgstr ""
+
+msgid "Excel upload"
 msgstr ""
 
 msgid "Exclude selected values"
@@ -5070,12 +5033,6 @@ msgstr "Експорт до Ямла"
 msgid "Export to Pivoted .CSV"
 msgstr "Експорт до повороту .csv"
 
-msgid "Export to YAML"
-msgstr "Експорт до Ямла"
-
-msgid "Export to YAML?"
-msgstr "Експорт до Ямла?"
-
 msgid "Export to full .CSV"
 msgstr "Експорт до повного .csv"
 
@@ -5095,11 +5052,8 @@ msgstr "Викрити базу даних у лабораторії SQL"
 msgid "Expose in SQL Lab"
 msgstr "Викриття в лабораторії SQL"
 
-msgid "Expose this DB in SQL Lab"
-msgstr "Викрити цей БД у лабораторії SQL"
-
-msgid "Expression"
-msgstr "Вираз"
+msgid "Extent"
+msgstr ""
 
 msgid "Extra"
 msgstr "Додатковий"
@@ -5124,10 +5078,6 @@ msgstr ""
 "платформи даних \",\" Деталі \":\" Ця таблиця є джерелом істини \". }, "
 "\"попередження_markdown\": \"Це попередження\". } `."
 
-#, python-format
-msgid "Extra field cannot be decoded by JSON. %(msg)s"
-msgstr "Додаткове поле не може розшифровувати JSON. %(msg)s"
-
 msgid "Extra parameters for use in jinja templated queries"
 msgstr "Додаткові параметри для використання в шаблонних запитах Jinja"
 
@@ -5147,6 +5097,9 @@ msgstr "Екструдований"
 msgid "FEB"
 msgstr "Лютий"
 
+msgid "FIT DATA"
+msgstr ""
+
 msgid "FRI"
 msgstr "Пт"
 
@@ -5161,10 +5114,6 @@ msgstr "Провалився"
 
 msgid "Failed at retrieving results"
 msgstr "Не вдалося отримати результати"
-
-#, python-format
-msgid "Failed at stopping query. %s"
-msgstr "Не вдалося зупинити запит. %s"
 
 msgid "Failed to create report"
 msgstr "Не вдалося створити звіт"
@@ -5194,6 +5143,9 @@ msgstr "Не вдалося зберегти перехресне фільтру
 msgid "Failed to start remote query on a worker."
 msgstr "Не вдалося запустити віддалений запит на працівника."
 
+msgid "Failed to stop query."
+msgstr ""
+
 #, fuzzy
 msgid "Failed to tag items"
 msgstr "Виберіть усі елементи"
@@ -5217,9 +5169,6 @@ msgstr ""
 
 msgid "February"
 msgstr "Лютий"
-
-msgid "Fetch Values Predicate"
-msgstr "Значення отримання предикатів"
 
 msgid "Fetch data preview"
 msgstr "Попередній перегляд даних"
@@ -5246,14 +5195,10 @@ msgid "File"
 msgstr "Файл"
 
 #, fuzzy
-msgid "File Settings"
-msgstr "Налаштування фільтра"
-
-#, fuzzy
 msgid "File extension is not allowed."
 msgstr "URI даних заборонено."
 
-msgid "File size exceeds the maximum allowed size."
+msgid "File settings"
 msgstr ""
 
 #, fuzzy
@@ -5322,9 +5267,6 @@ msgstr "Список значень фільтра не може бути пор
 msgid "Filter your charts"
 msgstr "Відфільтруйте свої діаграми"
 
-msgid "Filterable"
-msgstr "Фільтруваний"
-
 msgid "Filters"
 msgstr "Фільтри"
 
@@ -5336,10 +5278,6 @@ msgstr "Фільтри за метриками"
 
 msgid "Filters for comparison must have a value"
 msgstr ""
-
-#, python-format
-msgid "Filters out of scope (%d)"
-msgstr "Фільтри поза обсягом (%d)"
 
 msgid ""
 "Filters with the same group key will be ORed together within the group, "
@@ -5394,6 +5332,9 @@ msgstr "Фіксований радіус точки"
 
 msgid "Flow"
 msgstr "Протікати"
+
+msgid "Font Size"
+msgstr ""
 
 msgid "Font size"
 msgstr "Розмір шрифту"
@@ -5579,6 +5520,9 @@ msgstr "Налаштування Geojson"
 msgid "Geohash"
 msgstr "Геохаш"
 
+msgid "Geometry Column"
+msgstr ""
+
 msgid "Get the last date by the date unit."
 msgstr "Отримайте останню дату до одиниці дати."
 
@@ -5638,9 +5582,6 @@ msgstr "Груповий ключ"
 msgid "Group by"
 msgstr "Група"
 
-msgid "Groupable"
-msgstr "Груповий"
-
 msgid "Guest user cannot modify chart payload"
 msgstr ""
 
@@ -5657,22 +5598,14 @@ msgstr "Шаблон ручки"
 msgid "Hard value bounds applied for color coding."
 msgstr ""
 
-msgid ""
-"Hard value bounds applied for color coding. Is only relevant and applied "
-"when the normalization is applied against the whole heatmap."
-msgstr ""
-"Межі жорсткого значення застосовуються для кольорового кодування. Є "
-"актуальним і застосовується лише тоді, коли нормалізація застосовується "
-"проти всієї теплової карти."
-
 msgid "Has created by"
 msgstr "Створив"
 
 msgid "Header"
 msgstr "Заголовок"
 
-msgid "Header Row"
-msgstr "Заголовок"
+msgid "Header Text"
+msgstr ""
 
 #, fuzzy
 msgid "Header row"
@@ -5681,18 +5614,17 @@ msgstr "Заголовок"
 msgid "Heatmap"
 msgstr "Теплова карта"
 
-#, fuzzy
-msgid "Heatmap (legacy)"
-msgstr "Лінійна діаграма (спадщина)"
-
-msgid "Heatmap Options"
-msgstr "Варіанти теплової карти"
-
 msgid "Height"
 msgstr "Висота"
 
 msgid "Height of the sparkline"
 msgstr "Висота іскрової лінії"
+
+msgid "Hello Controls!"
+msgstr ""
+
+msgid "Hide Column"
+msgstr ""
 
 msgid "Hide Line"
 msgstr "Приховувати лінію"
@@ -5715,12 +5647,11 @@ msgstr "Приховує лінію для часових рядів"
 msgid "Hierarchy"
 msgstr "Ієрархія"
 
+msgid "Hierarchy Table"
+msgstr ""
+
 msgid "Histogram"
 msgstr "Гістограма"
-
-#, fuzzy
-msgid "Histogram (legacy)"
-msgstr "Лінійна діаграма (спадщина)"
 
 msgid "Home"
 msgstr "Домашня сторінка"
@@ -5789,6 +5720,9 @@ msgstr "Ідентифікатор"
 msgid "Id of root node of the tree."
 msgstr "Id кореневого вузла дерева."
 
+msgid "Identify the map"
+msgstr ""
+
 msgid ""
 "If Presto or Trino, all the queries in SQL Lab are going to be executed "
 "as the currently logged on user who must have permission to run them. If "
@@ -5802,33 +5736,23 @@ msgstr ""
 "запити в якості облікового запису послуг, але представлять себе в даний "
 "час в даний час користувачеві через властивість hive.server2.proxy.user."
 
-msgid ""
-"If Presto, all the queries in SQL Lab are going to be executed as the "
-"currently logged on user who must have permission to run them.<br/>If "
-"Hive and hive.server2.enable.doAs is enabled, will run the queries as "
-"service account, but impersonate the currently logged on user via "
-"hive.server2.proxy.user property."
-msgstr ""
-"Якщо Presto, всі запити в лабораторії SQL будуть виконані як в даний час "
-"реєстрували користувача, який повинен мати дозвіл на їх запуск. Обліковий"
-" запис служби, але представляє себе в даний час зафіксовано користувача "
-"через властивість hive.server2.proxy.user."
-
-msgid "If Table Already Exists"
-msgstr "Якщо таблиця вже існує"
-
 msgid "If a metric is specified, sorting will be done based on the metric value"
 msgstr ""
 "Якщо вказано метрику, сортування буде здійснено на основі метричного "
 "значення"
 
 msgid ""
+"If changes are made to your SQL query, columns in your dataset will be "
+"synced when saving the dataset."
+msgstr ""
+
+msgid ""
 "If enabled, this control sorts the results/values descending, otherwise "
 "it sorts the results ascending."
 msgstr ""
 
-msgid "If selected, please set the schemas allowed for csv upload in Extra."
-msgstr "Якщо вибрано, встановіть схеми, дозволені для завантаження CSV додатково."
+msgid "If table already exists"
+msgstr ""
 
 #, fuzzy
 msgid "Ignore cache when generating report"
@@ -5849,9 +5773,6 @@ msgstr "Завантажити зображення не вдалося, оно�
 msgid "Impersonate logged in user (Presto, Trino, Drill, Hive, and GSheets)"
 msgstr "Видання себе в системі в системі (Presto, Trino, Drill, Hive та Gsheets)"
 
-msgid "Impersonate the logged on user"
-msgstr "Видати себе за реєстрацію користувача"
-
 msgid "Import"
 msgstr "Імпорт"
 
@@ -5861,9 +5782,6 @@ msgstr "Імпорт %s"
 
 msgid "Import Dashboard(s)"
 msgstr "Імпортувати Дашборд(и)"
-
-msgid "Import a table definition"
-msgstr "Імпортувати визначення таблиці"
 
 msgid "Import chart failed for an unknown reason"
 msgstr "Діаграма імпорту не вдалася з невідомих причин"
@@ -5895,14 +5813,6 @@ msgstr "Імпортувати запити"
 msgid "Import saved query failed for an unknown reason."
 msgstr "Збережений імпорт не вдалося з невідомих причин."
 
-msgid ""
-"Important! Select this if the table is not already sorted by entity id, "
-"else there is no guarantee that all events for each entity are returned."
-msgstr ""
-"Важливо! Виберіть це, якщо таблиця ще не відсортована за ідентифікатором "
-"сутності, інакше немає гарантії, що всі події для кожної сутності "
-"повертаються."
-
 msgid "In"
 msgstr "У"
 
@@ -5929,16 +5839,31 @@ msgstr "створити"
 msgid "Index"
 msgstr "Індекс"
 
-msgid "Index Column"
-msgstr "Стовпчик індексу"
-
-#, fuzzy
-msgid "Index Label"
-msgstr "Етикетки діапазону"
+msgid "Index column"
+msgstr ""
 
 #, fuzzy
 msgid "Index label"
 msgstr "Етикетки діапазону"
+
+#, python-format
+msgid "Indexes (%s)"
+msgstr ""
+
+msgid "India Map Hierarchy"
+msgstr ""
+
+msgid "Indian(Cr)"
+msgstr ""
+
+msgid "Indian(L)"
+msgstr ""
+
+msgid "Indian(Th,L,Cr)"
+msgstr ""
+
+msgid "Indian(Thous,Lakh,Crore)"
+msgstr ""
 
 msgid "Info"
 msgstr "Інформація"
@@ -5957,6 +5882,12 @@ msgstr ""
 
 msgid "Input field supports custom rotation. e.g. 30 for 30°"
 msgstr "Поле введення підтримує власне обертання. напр. 30 на 30 °"
+
+msgid "Insert Layer URL"
+msgstr ""
+
+msgid "Insert Layer title"
+msgstr ""
 
 msgid "Intensity"
 msgstr "Інтенсивність"
@@ -5987,9 +5918,6 @@ msgstr "Стовпчик запуску інтервалу"
 
 msgid "Intervals"
 msgstr "Інтервали"
-
-msgid "Intesity"
-msgstr "Нечіткість"
 
 msgid ""
 "Invalid Connection String: Expecting String of the form "
@@ -6038,6 +5966,9 @@ msgstr ""
 
 msgid "Invalid date/timestamp format"
 msgstr "Недійсна дата/формат часової позначки"
+
+msgid "Invalid executor type"
+msgstr ""
 
 #, python-format
 msgid "Invalid filter operation type: %(op)s"
@@ -6283,12 +6214,6 @@ msgstr "Великий"
 msgid "Last"
 msgstr "Останній"
 
-msgid "Last Changed"
-msgstr "Востаннє змінився"
-
-msgid "Last Modified"
-msgstr "Останнє змінено"
-
 #, python-format
 msgid "Last Updated %s"
 msgstr "Останній оновлений %s"
@@ -6327,14 +6252,35 @@ msgstr "минулого тижня"
 msgid "Last year"
 msgstr "минулого року"
 
+msgid "Lat"
+msgstr ""
+
 msgid "Latitude"
 msgstr "Широта"
 
 msgid "Latitude of default viewport"
 msgstr "Широта перегляду за замовчуванням"
 
+msgid "Layer"
+msgstr ""
+
+msgid "Layer Name"
+msgstr ""
+
+msgid "Layer URL"
+msgstr ""
+
 msgid "Layer configuration"
 msgstr "Конфігурація шару"
+
+msgid "Layer title"
+msgstr ""
+
+msgid "Layer type"
+msgstr ""
+
+msgid "Layers"
+msgstr ""
 
 msgid "Layout"
 msgstr "Макет"
@@ -6347,13 +6293,6 @@ msgstr "Тип макета графа"
 
 msgid "Layout type of tree"
 msgstr "Тип макета дерева"
-
-msgid ""
-"Leaf nodes that represent fewer than this number of events will be "
-"initially hidden in the visualization"
-msgstr ""
-"Листові вузли, що представляють менше, ніж ця кількість подій, спочатку "
-"будуть приховані у візуалізації"
 
 msgid "Least recently modified"
 msgstr "Найменше нещодавно модифіковано"
@@ -6421,13 +6360,6 @@ msgstr "Як (нечутливий до випадків)"
 msgid "Limit type"
 msgstr "Тип обмеження"
 
-msgid ""
-"Limiting rows may result in incomplete data and misleading charts. "
-"Consider filtering or grouping source/target names instead."
-msgstr ""
-"Обмеження рядків може призвести до неповних даних та оманливих діаграм. "
-"Подумайте про фільтрацію або групування джерел/цільових імен."
-
 msgid "Limits the number of cells that get retrieved."
 msgstr "Обмежує кількість клітин, які отримують."
 
@@ -6471,6 +6403,9 @@ msgstr ""
 "задану категорію. Лінійна діаграма - це тип діаграми, яка відображає "
 "інформацію як ряд точок даних, підключених за допомогою прямих сегментів."
 " Це основний тип діаграми, поширений у багатьох полях."
+
+msgid "Line charts on a map"
+msgstr ""
 
 msgid "Line interpolation as defined by d3.js"
 msgstr "Лінійна інтерполяція, визначена D3.js"
@@ -6580,6 +6515,9 @@ msgstr "Вийти"
 msgid "Logs"
 msgstr "Журнали"
 
+msgid "Lon"
+msgstr ""
+
 msgid "Long dashed"
 msgstr "Довгий пункт"
 
@@ -6622,9 +6560,6 @@ msgstr "Мн"
 msgid "Main"
 msgstr "хв"
 
-msgid "Main Datetime Column"
-msgstr "Основний стовпець DateTime"
-
 msgid ""
 "Make sure that the controls are configured properly and the datasource "
 "contains data for the selected time range"
@@ -6660,8 +6595,14 @@ msgstr "Вручну встановити значення min/max для осі
 msgid "Map"
 msgstr "Карта"
 
+msgid "Map Options"
+msgstr ""
+
 msgid "Map Style"
 msgstr "Стиль карти"
+
+msgid "Map to be shown"
+msgstr ""
 
 msgid "MapBox"
 msgstr "Mapbox"
@@ -6702,14 +6643,17 @@ msgstr "Маркери"
 msgid "Markup type"
 msgstr "Тип розмітки"
 
+msgid "Match time shift color with original series"
+msgstr ""
+
 msgid "Max"
 msgstr "Максимум"
 
 msgid "Max Bubble Size"
 msgstr "Максимальний розмір міхура"
 
-msgid "Max Events"
-msgstr "Максимальні події"
+msgid "Max. features"
+msgstr ""
 
 msgid "Maximum"
 msgstr "Максимум"
@@ -6719,6 +6663,9 @@ msgstr "Максимальний розмір шрифту"
 
 msgid "Maximum Radius"
 msgstr "Максимальний радіус"
+
+msgid "Maximum number of features to fetch from service"
+msgstr ""
 
 msgid ""
 "Maximum radius size of the circle, in pixels. As the zoom level changes, "
@@ -6865,13 +6812,6 @@ msgstr ""
 "серія, якщо присутній ліміт серії або рядка. Якщо невизначений повернення"
 " до першої метрики (де це доречно)."
 
-msgid ""
-"Metric used to order the limit if a series limit is present. If undefined"
-" reverts to the first metric (where appropriate)."
-msgstr ""
-"Метрика, яка використовується для замовлення ліміту, якщо присутній ліміт"
-" серії. Якщо невизначений повернення до першої метрики (де це доречно)."
-
 msgid "Metrics"
 msgstr "Показники"
 
@@ -6910,9 +6850,6 @@ msgstr "Мінімальний розмір шрифту"
 
 msgid "Minimum Radius"
 msgstr "Мінімальний радіус"
-
-msgid "Minimum leaf node event count"
-msgstr "Мінімальний кількість подій вузла листя"
 
 msgid ""
 "Minimum radius size of the circle, in pixels. As the zoom level changes, "
@@ -6967,16 +6904,19 @@ msgstr "Змінений"
 msgid "Modified %s"
 msgstr "Модифіковані %s"
 
+#, python-format
+msgid "Modified 1 column in the virtual dataset"
+msgid_plural "Modified %s columns in the virtual dataset"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Modified by"
 msgstr "Змінений"
 
 #, fuzzy, python-format
 msgid "Modified by: %s"
 msgstr "Останнє змінено на %s"
-
-#, python-format
-msgid "Modified columns: %s"
-msgstr "Модифіковані стовпці: %s"
 
 msgid "Monday"
 msgstr "Понеділок"
@@ -7040,9 +6980,6 @@ msgstr "Потрібно вибрати або діаграму, або інфо
 msgid "Must have a [Group By] column to have 'count' as the [Label]"
 msgstr "Повинен мати стовпець [група за], щоб мати \"рахувати\" як [мітку]"
 
-msgid "Must have at least one numeric column specified"
-msgstr "Повинен мати щонайменше один числовий стовпчик"
-
 msgid "Must provide credentials for the SSH Tunnel"
 msgstr "Повинен надати облікові дані для тунелю SSH"
 
@@ -7066,9 +7003,6 @@ msgstr "Не згрупований"
 
 msgid "NOV"
 msgstr "Листопада"
-
-msgid "NOW"
-msgstr "Тепер"
 
 msgid "NUMERIC"
 msgstr "Числовий"
@@ -7095,9 +7029,6 @@ msgstr "Ім'я стовпця ідентифікатора"
 msgid "Name of the source nodes"
 msgstr "Назва вихідних вузлів"
 
-msgid "Name of the table that exists in the source database"
-msgstr "Назва таблиці, яка існує у вихідній базі даних"
-
 msgid "Name of the target nodes"
 msgstr "Назва цільових вузлів"
 
@@ -7114,18 +7045,23 @@ msgstr "Потрібна допомога? Дізнайтеся, як підкл
 msgid "Need help? Learn more about"
 msgstr "Потрібна допомога? Дізнайтеся більше про"
 
+msgid "Network Error"
+msgstr ""
+
 msgid "Network error"
 msgstr "Помилка мережі"
+
+msgid "Network error while attempting to fetch resource"
+msgstr ""
 
 msgid "Network error."
 msgstr "Помилка мережі."
 
+msgid "New Metrics"
+msgstr ""
+
 msgid "New chart"
 msgstr "Нова діаграма"
-
-#, python-format
-msgid "New columns added: %s"
-msgstr "Додано нові стовпці: %s"
 
 msgid "New dataset"
 msgstr "Новий набір даних"
@@ -7175,6 +7111,9 @@ msgstr "Ще немає правил"
 msgid "No Tags created"
 msgstr "було створено"
 
+msgid "No actions"
+msgstr ""
+
 msgid "No annotation layers"
 msgstr "Ніяких шарів анотації"
 
@@ -7193,9 +7132,6 @@ msgstr "Немає доступних фільтрів."
 msgid "No charts"
 msgstr "Немає діаграм"
 
-msgid "No charts yet"
-msgstr "Ще немає діаграм"
-
 msgid "No columns found"
 msgstr "Не знайдено стовпців"
 
@@ -7212,9 +7148,6 @@ msgstr "Не знайдено сумісних наборів даних"
 msgid "No compatible schema found"
 msgstr "Не знайдено сумісної схеми"
 
-msgid "No dashboards yet"
-msgstr "Ще немає інформаційних панелей"
-
 msgid "No data"
 msgstr "Немає даних"
 
@@ -7225,6 +7158,9 @@ msgstr ""
 
 msgid "No data in file"
 msgstr "Немає даних у файлі"
+
+msgid "No databases available"
+msgstr ""
 
 msgid "No databases match your search"
 msgstr "Жодне бази даних не відповідає вашому пошуку"
@@ -7255,12 +7191,6 @@ msgstr "Наразі глобальні фільтри не додаються"
 
 msgid "No matching records found"
 msgstr "Не знайдено відповідних записів"
-
-msgid "No of Bins"
-msgstr "Немає бункерів"
-
-msgid "No recents yet"
-msgstr "Ще немає жодних випадків"
 
 msgid "No records found"
 msgstr "Записів не знайдено"
@@ -7297,9 +7227,6 @@ msgstr "Збережених виразів не знайдено"
 
 msgid "No saved metrics found"
 msgstr "Збережених показників не знайдено"
-
-msgid "No saved queries yet"
-msgstr "Ще немає врятованих запитів"
 
 msgid "No stored results found, you need to re-run your query"
 msgstr ""
@@ -7398,6 +7325,9 @@ msgstr "Не спрацьований"
 
 msgid "Not up to date"
 msgstr "Не в курсі"
+
+msgid "Nothing here yet"
+msgstr ""
 
 msgid "Nothing triggered"
 msgstr "Ніщо не спрацювало"
@@ -7511,9 +7441,6 @@ msgstr "Жовтень"
 msgid "Offline"
 msgstr "Офлайн"
 
-msgid "Offset"
-msgstr "Компенсація"
-
 msgid "On Grace"
 msgstr "На благодать"
 
@@ -7542,6 +7469,9 @@ msgstr "Один або багато елементів керування, що
 
 msgid "One or many metrics to display"
 msgstr "Один або багато показників для відображення"
+
+msgid "One or more annotation layers failed loading."
+msgstr ""
 
 msgid "One or more columns already exist"
 msgstr "Один або кілька стовпців вже існують"
@@ -7573,12 +7503,6 @@ msgstr "Один або кілька параметрів, зазначених 
 msgid "One or more parameters specified in the query are missing."
 msgstr "Один або кілька параметрів, зазначених у запиті, відсутні."
 
-msgid "One ore more annotation layers failed loading."
-msgstr "Один руду більше анотаційних шарів не вдалося завантажити."
-
-msgid "Only SELECT statements are allowed against this database."
-msgstr "Протягом цієї бази даних допускаються лише вибору."
-
 msgid "Only Total"
 msgstr "Тільки повне"
 
@@ -7593,9 +7517,6 @@ msgstr ""
 "Застосовується лише тоді, коли \"тип мітки\" встановлюється для показу "
 "значень."
 
-msgid "Only selected panels will be affected by this filter"
-msgstr "На цей фільтр вплине лише вибрані панелі"
-
 msgid ""
 "Only show the total value on the stacked chart, and not show on the "
 "selected category"
@@ -7605,6 +7526,9 @@ msgstr ""
 
 msgid "Only single queries supported"
 msgstr "Підтримуються лише одиночні запити"
+
+msgid "Onselection filter values"
+msgstr ""
 
 msgid "Oops! An error occurred!"
 msgstr "На жаль! Виникла помилка!"
@@ -7680,14 +7604,18 @@ msgstr "Варіанти"
 msgid "Or choose from a list of other databases we support:"
 msgstr "Або виберіть зі списку інших баз даних, які ми підтримуємо:"
 
-msgid "Order by entity id"
-msgstr "Замовлення за сутністю ідентифікатор"
-
 msgid "Order results by selected columns"
 msgstr "Результати замовлення за вибраними стовпцями"
 
 msgid "Ordering"
 msgstr "Замовлення"
+
+msgid ""
+"Orders the query result that generates the source data for this chart. If"
+" a series or row limit is reached, this determines what data are "
+"truncated. If undefined, defaults to the first metric (where "
+"appropriate)."
+msgstr ""
 
 msgid "Orientation"
 msgstr "Орієнтація"
@@ -7813,6 +7741,9 @@ msgstr ""
 "Власники - це список користувачів, які можуть змінити інформаційну "
 "панель. Шукати за іменем або іменем користувача."
 
+msgid "PDF download failed, please refresh and try again."
+msgstr ""
+
 msgid "Page length"
 msgstr "Довжина сторінки"
 
@@ -7914,6 +7845,9 @@ msgstr "Відсоткові показники"
 msgid "Percentage threshold"
 msgstr "Відсоток поріг"
 
+msgid "Percentage%"
+msgstr ""
+
 msgid "Percentages"
 msgstr "Відсотки"
 
@@ -7944,9 +7878,6 @@ msgstr "Фізичний"
 msgid "Physical (table or view)"
 msgstr "Фізичний (таблиця або перегляд)"
 
-msgid "Physical dataset"
-msgstr "Фізичний набір даних"
-
 msgid "Pick a dimension from which categorical colors are defined"
 msgstr "Виберіть вимір, з якого визначені категоричні кольори"
 
@@ -7968,14 +7899,8 @@ msgstr "Виберіть набір діаграм палуби"
 msgid "Pick a title for you annotation."
 msgstr "Виберіть заголовок для вас анотацію."
 
-msgid "Pick at least one field for [Series]"
-msgstr "Виберіть принаймні одне поле для [серії]"
-
 msgid "Pick at least one metric"
 msgstr "Виберіть хоча б одну метрику"
-
-msgid "Pick exactly 2 columns as [Source / Target]"
-msgstr "Виберіть рівно 2 стовпці як [джерело / ціль]"
 
 msgid ""
 "Pick one or more columns that should be shown in the annotation. If you "
@@ -7990,9 +7915,8 @@ msgstr "Виберіть улюблену мову розмітки"
 msgid "Pie Chart"
 msgstr "Кругова діаграма"
 
-#, fuzzy
-msgid "Pie Chart (legacy)"
-msgstr "Лінійна діаграма (спадщина)"
+msgid "Pie charts on a map"
+msgstr ""
 
 msgid "Pie shape"
 msgstr "Форма пирога"
@@ -8002,6 +7926,12 @@ msgstr ""
 
 msgid "Pin"
 msgstr "Шпилька"
+
+msgid "Pin Left"
+msgstr ""
+
+msgid "Pin Right"
+msgstr ""
 
 msgid "Pivot Table"
 msgstr "Поворотна таблиця"
@@ -8089,9 +8019,6 @@ msgstr[0] "Будь ласка, зверніться до власника ді�
 msgstr[1] ""
 msgstr[2] ""
 
-msgid "Please save the query to enable sharing"
-msgstr "Збережіть запит, щоб увімкнути обмін"
-
 msgid "Please save your chart first, then try creating a new email report."
 msgstr ""
 "Спочатку збережіть свою діаграму, а потім спробуйте створити новий звіт "
@@ -8173,9 +8100,6 @@ msgstr "Полілінія"
 msgid "Populate \"Default value\" to enable this control"
 msgstr "Населення \"значення за замовчуванням\", щоб увімкнути цей контроль"
 
-msgid "Population age data"
-msgstr "Дані віку населення"
-
 msgid "Port"
 msgstr "Порт"
 
@@ -8213,15 +8137,6 @@ msgstr "Доступні значення попереднього фільтр�
 msgid "Pre-filter is required"
 msgstr "Потрібен попередній фільтр"
 
-msgid ""
-"Predicate applied when fetching distinct value to populate the filter "
-"control component. Supports jinja template syntax. Applies only when "
-"`Enable Filter Select` is on."
-msgstr ""
-"Приклад застосовується при отримання чіткого значення для заповнення "
-"компонента управління фільтром. Підтримує синтаксис шаблону Jinja. "
-"Застосовується лише тоді, коли увімкнено `Увімкнути Filter Select`."
-
 msgid "Predictive"
 msgstr "Прогнозний"
 
@@ -8240,10 +8155,6 @@ msgstr "Попередній перегляд"
 #, fuzzy
 msgid "Preview uploaded file"
 msgstr "Завантажте файл Excel"
-
-#, python-format
-msgid "Preview: `%s`"
-msgstr "Попередній перегляд: `%S`"
 
 msgid "Previous"
 msgstr "Попередній"
@@ -8290,8 +8201,8 @@ msgstr "Прогресувати"
 msgid "Progressive"
 msgstr "Прогресивний"
 
-msgid "Propagate"
-msgstr "Розповсюджувати"
+msgid "Project Id"
+msgstr ""
 
 msgid "Proportional"
 msgstr "Пропорційний"
@@ -8319,9 +8230,6 @@ msgid "Put some positive value greater than 0"
 msgstr "Значення повинно бути більше 0"
 
 msgid "Put the labels outside of the pie?"
-msgstr "Поставити етикетки поза пирогом?"
-
-msgid "Put the labels outside the pie?"
 msgstr "Поставити етикетки поза пирогом?"
 
 msgid "Put your code here"
@@ -8427,10 +8335,6 @@ msgstr "Радіус у метрах"
 msgid "Radius in miles"
 msgstr "Радіус у милях"
 
-#, python-format
-msgid "Ran %s"
-msgstr "Ran %s"
-
 msgid "Range"
 msgstr "Діапазон"
 
@@ -8458,26 +8362,11 @@ msgstr "Співвідношення"
 msgid "Raw records"
 msgstr "RAW Records"
 
-msgid "Recently created charts, dashboards, and saved queries will appear here"
+msgid "Recent"
 msgstr ""
-"Нещодавно створені діаграми, інформаційні панелі та збережені запити "
-"з’являться тут"
-
-msgid "Recently edited charts, dashboards, and saved queries will appear here"
-msgstr ""
-"Нещодавно відредаговані діаграми, інформаційні панелі та збереженні "
-"запити з’являться тут"
 
 msgid "Recently modified"
 msgstr "Нещодавно змінений"
-
-msgid "Recently viewed charts, dashboards, and saved queries will appear here"
-msgstr ""
-"Нещодавно переглянуті діаграми, інформаційні панелі та збережені запити "
-"з’являться тут"
-
-msgid "Recents"
-msgstr "Втілення"
 
 msgid "Recipients are separated by \",\" or \";\""
 msgstr "Одержувачі розділені \",\" або \";\""
@@ -8493,11 +8382,6 @@ msgstr ""
 
 msgid "Red for increase, green for decrease"
 msgstr ""
-
-msgid "Redirects to this endpoint when clicking on the table from the table list"
-msgstr ""
-"Перенаправлення до цієї кінцевої точки при натисканні на таблицю зі "
-"списку таблиці"
 
 msgid "Redo the action"
 msgstr "Переробити дію"
@@ -8539,6 +8423,9 @@ msgstr "Інтервал оновлення"
 
 msgid "Refresh interval saved"
 msgstr "Оновити інтервал збережено"
+
+msgid "Refresh table schema"
+msgstr ""
 
 msgid "Refresh the default values"
 msgstr "Оновити значення за замовчуванням"
@@ -8598,8 +8485,11 @@ msgid "Remove table preview"
 msgstr "Видалити попередній перегляд таблиці"
 
 #, python-format
-msgid "Removed columns: %s"
-msgstr "Видалені стовпці: %s"
+msgid "Removed 1 column from the virtual dataset"
+msgid_plural "Removed %s columns from the virtual dataset"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "Rename tab"
 msgstr "Перейменуйте вкладку"
@@ -8610,11 +8500,10 @@ msgstr ""
 msgid "Render columns in HTML format"
 msgstr ""
 
-msgid "Render data in HTML format if applicable."
+msgid ""
+"Renders table cells as HTML when applicable. For example, HTML <a> tags "
+"will be rendered as hyperlinks."
 msgstr ""
-
-msgid "Rendering"
-msgstr "Візуалізація"
 
 msgid "Replace"
 msgstr "Замінити"
@@ -8712,6 +8601,9 @@ msgstr "Відштовхування"
 msgid "Repulsion strength between nodes"
 msgstr "Сила відштовхування між вузлами"
 
+msgid "Request Access"
+msgstr ""
+
 #, python-format
 msgid "Request is incorrect: %(error)s"
 msgstr "Запит невірний: %(error)s"
@@ -8744,6 +8636,9 @@ msgstr "REPAMBLE ORTERCTION вимагає DateTimeIndex"
 msgid "Reset"
 msgstr "Скинути"
 
+msgid "Reset columns"
+msgstr ""
+
 msgid "Reset state"
 msgstr "Скидання стану"
 
@@ -8768,6 +8663,9 @@ msgstr "Бекенд результатів не налаштовано."
 
 msgid "Results backend needed for asynchronous queries is not configured."
 msgstr "Результати, необхідні для асинхронних запитів, не налаштована."
+
+msgid "Retry fetching results"
+msgstr ""
 
 msgid "Return to specific datetime."
 msgstr "Повернення до конкретного часу."
@@ -8894,9 +8792,6 @@ msgstr "Рядки на сторінку, 0 означає, що немає па
 msgid "Rows subtotal position"
 msgstr "Рядки субтотального положення"
 
-msgid "Rows to Read"
-msgstr "Ряди для читання"
-
 #, fuzzy
 msgid "Rows to read"
 msgstr "Ряди для читання"
@@ -8964,14 +8859,11 @@ msgstr "SQL"
 msgid "SQL Copied!"
 msgstr "SQL скопійований!"
 
-msgid "SQL Expression"
-msgstr "Вираз SQL"
-
 msgid "SQL Lab"
 msgstr "SQL LAB"
 
-msgid "SQL Lab View"
-msgstr "Перегляд лабораторії SQL"
+msgid "SQL Lab queries"
+msgstr ""
 
 #, python-format
 msgid ""
@@ -9067,19 +8959,9 @@ msgstr "Зразки для набору даних не вдалося отри
 msgid "Samples for datasource could not be retrieved."
 msgstr "Зразки для даних не вдалося отримати."
 
-msgid "Sankey"
-msgstr "Санкі"
-
 #, fuzzy
 msgid "Sankey Chart"
 msgstr "Зберегти діаграму"
-
-#, fuzzy
-msgid "Sankey Diagram (legacy)"
-msgstr "Діаграма Санкі"
-
-msgid "Sankey Diagram with Loops"
-msgstr "Діаграма Санкі з петлями"
 
 msgid "Satellite"
 msgstr "Супутник"
@@ -9141,9 +9023,6 @@ msgstr "Зберегти або перезаписати набір даних"
 msgid "Save query"
 msgstr "Зберегти запит"
 
-msgid "Save the query to enable this feature"
-msgstr "Збережіть запит, щоб увімкнути цю функцію"
-
 msgid "Save this query as a virtual dataset to continue exploring"
 msgstr "Збережіть цей запит як віртуальний набір даних для продовження вивчення"
 
@@ -9176,6 +9055,9 @@ msgstr "Масштаб і рухайтеся"
 
 msgid "Scale only"
 msgstr "Лише масштаб"
+
+msgid "Scale type"
+msgstr ""
 
 msgid "Scatter"
 msgstr "Розсіювати"
@@ -9225,11 +9107,6 @@ msgstr "Схема"
 
 msgid "Schema cache timeout"
 msgstr "Час очікування кешу схеми"
-
-msgid "Schema, as used only in some databases like Postgres, Redshift and DB2"
-msgstr ""
-"Схема, як використовується лише в деяких базах даних, таких як Postgres, "
-"Redshift та DB2"
 
 msgid "Schemas allowed for File upload"
 msgstr "Схеми дозволені для завантаження файлів"
@@ -9313,9 +9190,6 @@ msgstr "Секунди %s"
 #, fuzzy
 msgid "Seconds value"
 msgstr "секунди"
-
-msgid "Secure Extra"
-msgstr "Забезпечити додаткове"
 
 msgid "Secure extra"
 msgstr "Забезпечити додаткове"
@@ -9411,6 +9285,9 @@ msgstr "Виберіть схему, якщо база даних підтрим
 msgid "Select a sheet name from the uploaded file"
 msgstr "Виберіть базу даних для завантаження файлу в"
 
+msgid "Select a tab"
+msgstr ""
+
 msgid ""
 "Select a time grain for the visualization. The grain is the time interval"
 " represented by a single point on the chart."
@@ -9427,9 +9304,6 @@ msgstr "Виберіть усі дані"
 
 msgid "Select all items"
 msgstr "Виберіть усі елементи"
-
-msgid "Select any columns for metadata inspection"
-msgstr "Виберіть будь -які стовпці для перевірки метаданих"
 
 #, fuzzy
 msgid "Select catalog or type to search catalogs"
@@ -9454,6 +9328,9 @@ msgstr "Виберіть кольорову гаму"
 
 msgid "Select column"
 msgstr "Виберіть стовпець"
+
+msgid "Select column names from a dropdown list that should be parsed as dates."
+msgstr "Виберіть імена стовпців зі списку, що випадає, які слід розібрати як дати."
 
 msgid ""
 "Select columns that will be displayed in the table. You can multiselect "
@@ -9514,6 +9391,9 @@ msgstr "Виберіть за замовчуванням значення First 
 msgid "Select format"
 msgstr "Формат значення"
 
+msgid "Select how many recent years to show."
+msgstr ""
+
 msgid ""
 "Select one or many metrics to display, that will be displayed in the "
 "percentages of total. Percentage metrics will be calculated only from "
@@ -9546,6 +9426,9 @@ msgstr "Виберіть або введіть ім'я набору даних"
 msgid "Select owners"
 msgstr "Виберіть власників"
 
+msgid "Select page size"
+msgstr ""
+
 msgid "Select saved metrics"
 msgstr "Виберіть Збережена показниця"
 
@@ -9559,8 +9442,17 @@ msgstr "Виберіть схему або введіть для схем пош
 msgid "Select scheme"
 msgstr "Виберіть схему"
 
+msgid ""
+"Select shape for computing values. \"FIXED\" sets all zoom levels to the "
+"same size. \"LINEAR\" increases sizes linearly based on specified slope. "
+"\"EXP\" increases sizes exponentially based on specified exponent"
+msgstr ""
+
 msgid "Select subject"
 msgstr "Виберіть тему"
+
+msgid "Select tab"
+msgstr ""
 
 msgid "Select table or type to search tables"
 msgstr "Виберіть таблицю або введіть для пошукових таблиць"
@@ -9597,12 +9489,6 @@ msgstr ""
 msgid "Select the geojson column"
 msgstr "Виберіть стовпчик Geojson"
 
-msgid "Select the number of bins for the histogram"
-msgstr "Виберіть кількість бункерів для гістограми"
-
-msgid "Select the numeric columns to draw the histogram"
-msgstr "Виберіть числові стовпці, щоб намалювати гістограму"
-
 #, python-format
 msgid ""
 "Select values in highlighted field(s) in the control panel. Then run the "
@@ -9628,9 +9514,6 @@ msgstr "Надіслати як PNG"
 msgid "Send as text"
 msgstr "Надіслати як текст"
 
-msgid "Send range filter events to other charts"
-msgstr "Надіслати події фільтра діапазону на інші діаграми"
-
 msgid "September"
 msgstr "Вересень"
 
@@ -9642,12 +9525,6 @@ msgstr "Серія"
 
 msgid "Series Height"
 msgstr "Висота серії"
-
-msgid "Series Limit Sort By"
-msgstr "Серія ліміту сортування"
-
-msgid "Series Limit Sort Descending"
-msgstr "Серія обмежує сортування"
 
 msgid "Series Order"
 msgstr "Замовлення серії"
@@ -9676,6 +9553,9 @@ msgstr "Сервер Пагінування"
 
 msgid "Service Account"
 msgstr "Рахунок служби"
+
+msgid "Service version"
+msgstr ""
 
 msgid "Set auto-refresh interval"
 msgstr "Встановіть інтервал автоматичного рефреша"
@@ -9706,6 +9586,9 @@ msgstr "Налаштування"
 
 msgid "Settings for time series"
 msgstr "Налаштування часових рядів"
+
+msgid "Shape"
+msgstr ""
 
 msgid "Share"
 msgstr "Розподіляти"
@@ -9764,6 +9647,9 @@ msgstr "Показувати"
 msgid "Show %s entries"
 msgstr "Показати показник"
 
+msgid "Show Bar Chart"
+msgstr ""
+
 msgid "Show Bubbles"
 msgstr "Показати бульбашки"
 
@@ -9777,14 +9663,14 @@ msgstr "Показати стільникові смуги"
 msgid "Show Chart"
 msgstr "Показати діаграму"
 
-msgid "Show Column"
-msgstr "Показати колонку"
-
 msgid "Show Dashboard"
 msgstr "Показати приладову панель"
 
-msgid "Show Database"
-msgstr "Показати базу даних"
+msgid "Show Finyear"
+msgstr ""
+
+msgid "Show Indicator"
+msgstr ""
 
 msgid "Show Labels"
 msgstr "Показувати етикетки"
@@ -9795,17 +9681,14 @@ msgstr "Показувати журнал"
 msgid "Show Markers"
 msgstr "Шоу маркерів"
 
-msgid "Show Metric"
-msgstr "Показати показник"
-
 msgid "Show Metric Names"
 msgstr "Показати метричні назви"
 
+msgid "Show Orignal Value"
+msgstr ""
+
 msgid "Show Range Filter"
 msgstr "Показати фільтр діапазону"
-
-msgid "Show Table"
-msgstr "Показати таблицю"
 
 msgid "Show Timestamp"
 msgstr "Показати часову позначку"
@@ -9829,6 +9712,9 @@ msgstr "Показувати цінність"
 msgid "Show Values"
 msgstr "Показувати значення"
 
+msgid "Show X-axis Labels"
+msgstr ""
+
 msgid "Show Y-axis"
 msgstr "Показати вісь Y"
 
@@ -9847,6 +9733,9 @@ msgstr "Покажи все..."
 
 msgid "Show axis line ticks"
 msgstr "Показати кліщі лінії осі"
+
+msgid "Show bar Values Format"
+msgstr ""
 
 msgid "Show cell bars"
 msgstr "Показати стільникові смуги"
@@ -9867,6 +9756,9 @@ msgstr "Показати точки даних як маркери кола на
 msgid "Show empty columns"
 msgstr "Показати порожні стовпці"
 
+msgid "Show entries per page"
+msgstr ""
+
 msgid ""
 "Show hierarchical relationships of data, with the value represented by "
 "area, showing proportion and contribution to the whole."
@@ -9886,11 +9778,17 @@ msgstr "Показати етикетки, коли у вузла є діти."
 msgid "Show legend"
 msgstr "Показати легенду"
 
+msgid "Show legend on pie"
+msgstr ""
+
 msgid "Show less columns"
 msgstr "Показати менше стовпців"
 
 msgid "Show less..."
 msgstr "Показувати менше ..."
+
+msgid "Show metrics dropdown on chart"
+msgstr ""
 
 #, fuzzy
 msgid "Show minor ticks on axes."
@@ -9931,12 +9829,33 @@ msgstr "Шоу маркерів"
 msgid "Show the value on top of the bar"
 msgstr "Покажіть значення на вершині бару"
 
+msgid "Show total"
+msgstr ""
+
 msgid ""
 "Show total aggregations of selected metrics. Note that row limit does not"
 " apply to the result."
 msgstr ""
 "Показати загальну сукупність вибраних показників. Зауважте, що обмеження "
 "рядка не застосовується до результату."
+
+msgid "Show values"
+msgstr ""
+
+msgid "Show values on bars"
+msgstr ""
+
+msgid "Show values on big number chart"
+msgstr ""
+
+msgid "Show y-axis Grid"
+msgstr ""
+
+msgid "Show y-axis Labels"
+msgstr ""
+
+msgid "Show years"
+msgstr ""
 
 msgid ""
 "Showcases a single metric front-and-center. Big number is best used to "
@@ -10014,17 +9933,14 @@ msgstr "Єдине значення"
 msgid "Single value type"
 msgstr "Тип єдиного значення"
 
+msgid "Size in pixels"
+msgstr ""
+
 msgid "Size of edge symbols"
 msgstr "Розмір символів краю"
 
 msgid "Size of marker. Also applies to forecast observations."
 msgstr "Розмір маркера. Також застосовується до прогнозних спостережень."
-
-msgid "Sizes of vehicles"
-msgstr "Розміри транспортних засобів"
-
-msgid "Skip Rows"
-msgstr "Пропустити ряди"
 
 msgid "Skip blank lines rather than interpreting them as Not A Number values"
 msgstr "Пропустити порожні рядки, а не інтерпретувати їх як не значення числа"
@@ -10098,9 +10014,6 @@ msgstr "Вибач, щось пішло не так. Спробуйте ще р�
 msgid "Sorry, something went wrong. Try again later."
 msgstr "Вибач, щось пішло не так. Спробуйте ще раз пізніше."
 
-msgid "Sorry, there appears to be no data"
-msgstr "Вибачте, даних, як видається, немає"
-
 #, python-format
 msgid "Sorry, there was an error saving this %s: %s"
 msgstr "Вибачте, була помилка, заощадивши цей %s: %s"
@@ -10119,9 +10032,6 @@ msgstr ""
 
 msgid "Sort"
 msgstr "Сортувати"
-
-msgid "Sort Bars"
-msgstr "Сортування барів"
 
 msgid "Sort Descending"
 msgstr "Сортувати низхід"
@@ -10143,9 +10053,6 @@ msgstr "Сортуйте вісь"
 
 msgid "Sort ascending"
 msgstr "Сортувати висхід"
-
-msgid "Sort bars by x labels."
-msgstr "Сортуйте смуги за x мітками."
 
 msgid "Sort by"
 msgstr "Сортувати за"
@@ -10172,20 +10079,20 @@ msgstr "Сортувати значення фільтра"
 msgid "Sort metric"
 msgstr "Метрика сортування"
 
+msgid "Sort query by"
+msgstr ""
+
 msgid "Sort rows by"
 msgstr "Сортувати ряди за"
 
 msgid "Sort series in ascending order"
 msgstr "Сортування серії у зростаючому порядку"
 
-msgid "Sort type"
-msgstr "Тип сортування"
+msgid "Sort type (nth number controls)"
+msgstr ""
 
 msgid "Source"
 msgstr "Джерело"
-
-msgid "Source / Target"
-msgstr "Джерело / ціль"
 
 msgid "Source SQL"
 msgstr "Джерело SQL"
@@ -10231,9 +10138,6 @@ msgstr "Квадратні милі"
 msgid "Stack"
 msgstr "Стек"
 
-msgid "Stack Trace:"
-msgstr "Стечко слід:"
-
 msgid "Stack series"
 msgstr "Серія стека"
 
@@ -10247,9 +10151,6 @@ msgid "Stacked Bars"
 msgstr "Складені бари"
 
 msgid "Stacked Style"
-msgstr "Складений стиль"
-
-msgid "Stacked style"
 msgstr "Складений стиль"
 
 msgid "Standard time series"
@@ -10352,9 +10253,6 @@ msgstr "Вулиці"
 msgid "Strength to pull the graph toward center"
 msgstr "Сила, щоб потягнути граф до центру"
 
-msgid "Stretched style"
-msgstr "Розтягнутий стиль"
-
 msgid "Stroke Color"
 msgstr "Колір удару"
 
@@ -10372,6 +10270,9 @@ msgstr "Стиль"
 
 msgid "Style the ends of the progress bar with a round cap"
 msgstr "Стильні кінці смуги прогресу з круглою шапкою"
+
+msgid "SubHeader Text"
+msgstr ""
 
 msgid "Subdomain"
 msgstr "Субдомен"
@@ -10434,6 +10335,9 @@ msgstr "Суперсетна діаграма"
 msgid "Superset Embedded SDK documentation."
 msgstr "Суперсет вбудована документація SDK."
 
+msgid "Superset Plugin Drill Down Chart"
+msgstr ""
+
 msgid "Superset chart"
 msgstr "Суперсетна діаграма"
 
@@ -10449,9 +10353,6 @@ msgstr "Суперсет зіткнувся з несподіваною поми
 msgid "Supported databases"
 msgstr "Підтримувані бази даних"
 
-msgid "Survey Responses"
-msgstr "Відповіді на опитування"
-
 msgid "Swap dataset"
 msgstr "Swap DataSet"
 
@@ -10466,6 +10367,12 @@ msgstr ""
 "Швейцарський армійський ніж для візуалізації даних. Виберіть між крок, "
 "рядками, розсіюванням та штрихами. Цей тип Viz також має багато варіантів"
 " налаштування."
+
+msgid "Switch to the next tab"
+msgstr ""
+
+msgid "Switch to the previous tab"
+msgstr ""
 
 msgid "Symbol"
 msgstr "Символ"
@@ -10490,9 +10397,6 @@ msgstr ""
 
 msgid "TABLES"
 msgstr "Столи"
-
-msgid "TEMPORAL X-AXIS"
-msgstr "Тимчасова осі x"
 
 msgid "TEMPORAL_RANGE"
 msgstr "Temporal_range"
@@ -10531,6 +10435,9 @@ msgstr ""
 "Таблиця [%(table_name)s] Не вдалося знайти, будь ласка, перевірте "
 "підключення до бази даних, схеми та назву таблиці"
 
+msgid "Table actions"
+msgstr ""
+
 msgid ""
 "Table already exists. You can change your 'if table already exists' "
 "strategy to append or replace or provide a different Table Name to use."
@@ -10541,6 +10448,9 @@ msgstr "Тайм -аут кешу таблиці"
 
 msgid "Table columns"
 msgstr "Стовпці таблиці"
+
+msgid "Table name"
+msgstr ""
 
 msgid "Table name undefined"
 msgstr "Назва таблиці не визначена"
@@ -10611,13 +10521,6 @@ msgstr "Позначений об’єкт не можна було видали
 msgid "Tags"
 msgstr "Теги"
 
-msgid ""
-"Take your data points, and group them into \"bins\" to see where the "
-"densest areas of information lie"
-msgstr ""
-"Візьміть свої точки даних та групуйте їх у \"бункери\", щоб побачити, де "
-"лежать найгустіші області інформації"
-
 msgid "Target"
 msgstr "Цільовий"
 
@@ -10643,6 +10546,9 @@ msgid ""
 msgstr ""
 "Шаблове посилання, можна включити {{metric}} або інші значення, що "
 "надходять з елементів управління."
+
+msgid "Temporal X-Axis"
+msgstr ""
 
 msgid ""
 "Terminate running queries when browser window closed or navigated to "
@@ -10698,9 +10604,6 @@ msgstr ""
 "Geojsonlayer приймає дані, відформатовані Geojson, і представляє їх як "
 "інтерактивні багатокутники, лінії та точки (кола, ікони та/або тексти)."
 
-msgid "The SQL is invalid and cannot be parsed."
-msgstr ""
-
 msgid ""
 "The Sankey chart visually tracks the movement and transformation of "
 "values across\n"
@@ -10732,6 +10635,9 @@ msgstr "Анотація врятована"
 
 msgid "The annotation has been updated"
 msgstr "Анотація оновлена"
+
+msgid "The background color of the charts."
+msgstr ""
 
 msgid ""
 "The category of source nodes used to assign colors. If a node is "
@@ -10789,6 +10695,12 @@ msgstr ""
 "Колірна гамма визначається спорідненою інформаційною панеллю.\n"
 "        Відредагуйте кольорову гаму у властивостях приладної панелі."
 
+msgid ""
+"The colors of this chart might be overridden by custom label colors of "
+"the related dashboard.\n"
+"    Check the JSON metadata in the Advanced settings."
+msgstr ""
+
 msgid "The column header label"
 msgstr "Мітка заголовка стовпчика"
 
@@ -10800,6 +10712,12 @@ msgstr ""
 
 msgid "The column was deleted or renamed in the database."
 msgstr "Стовпчик був видалений або перейменований у базу даних."
+
+msgid "The configuration for the map layers"
+msgstr ""
+
+msgid "The corner radius of the chart background"
+msgstr ""
 
 msgid ""
 "The country code standard that Superset should expect to find in the "
@@ -10814,25 +10732,8 @@ msgstr "Приладна панель збережена"
 msgid "The data source seems to have been deleted"
 msgstr "Джерело даних, здається, було видалено"
 
-msgid ""
-"The data type that was inferred by the database. It may be necessary to "
-"input a type manually for expression-defined columns in some cases. In "
-"most case users should not need to alter this."
+msgid "The database"
 msgstr ""
-"Тип даних, який висловився в базі даних. У деяких випадках може "
-"знадобитися вводити тип вручну для визначені виразами стовпців. У "
-"більшості випадків користувачам не потрібно це змінювати."
-
-#, python-format
-msgid ""
-"The database %s is linked to %s charts that appear on %s dashboards and "
-"users have %s SQL Lab tabs using this database open. Are you sure you "
-"want to continue? Deleting the database will break those objects."
-msgstr ""
-"База даних %s пов'язана з діаграмами %s, які з’являються на інформаційних"
-" панелях %s, а користувачі мають %s SQL Lab вкладки, використовуючи цю "
-"базу даних. Ви впевнені, що хочете продовжувати? Видалення бази даних "
-"порушить ці об'єкти."
 
 msgid "The database columns that contains lines information"
 msgstr "Стовпці бази даних, що містить інформацію про рядки"
@@ -10867,15 +10768,8 @@ msgstr "База даних була видалена."
 msgid "The database was not found."
 msgstr "База даних не була знайдена."
 
-#, python-format
-msgid ""
-"The dataset %s is linked to %s charts that appear on %s dashboards. Are "
-"you sure you want to continue? Deleting the dataset will break those "
-"objects."
+msgid "The dataset"
 msgstr ""
-"DataSet %s пов'язаний з діаграмами %s, які з’являються на інформаційних "
-"панелях %s. Ви впевнені, що хочете продовжувати? Видалення набору даних "
-"порушить ці об'єкти."
 
 msgid "The dataset associated with this chart no longer exists"
 msgstr "Набір даних, пов'язаний з цією діаграмою, більше не існує"
@@ -10942,6 +10836,15 @@ msgid ""
 "call."
 msgstr "Об'єкт Engine_Params розпаковується в дзвінок SQLALCHEMY.CREATE_ENGINE."
 
+msgid "The exponent to compute all sizes from. \"EXP\" only"
+msgstr ""
+
+msgid ""
+"The extent of the map on application start. FIT DATA automatically sets "
+"the extent so that all data points are included in the viewport. CUSTOM "
+"allows users to define the extent manually."
+msgstr ""
+
 #, python-format
 msgid ""
 "The following entries in `series_columns` are missing in `columns`: "
@@ -10958,6 +10861,9 @@ msgstr ""
 
 msgid "The function to use when aggregating points into groups"
 msgstr "Функція, яку слід використовувати при агрегуванні точок у групи"
+
+msgid "The height of the current zoom level to compute all heights from"
+msgstr ""
 
 msgid ""
 "The histogram chart displays the distribution of a dataset by\n"
@@ -10993,26 +10899,11 @@ msgstr "Ім'я хоста неможливо вирішити."
 msgid "The id of the active chart"
 msgstr "Ідентифікатор активної діаграми"
 
-msgid ""
-"The list of charts associated with this table. By altering this "
-"datasource, you may change how these associated charts behave. Also note "
-"that charts need to point to a datasource, so this form will fail at "
-"saving if removing charts from a datasource. If you want to change the "
-"datasource for a chart, overwrite the chart from the 'explore view'"
+msgid "The layer attribution"
 msgstr ""
-"Список діаграм, пов’язаних з цією таблицею. Змінюючи цю дані, ви можете "
-"змінити, як поводяться ці пов'язані діаграми. Також зауважте, що діаграми"
-" повинні вказати на даний момент, тому ця форма не зможе зберегти, якщо "
-"видалити діаграми з даних. Якщо ви хочете змінити дані для діаграми, "
-"перезапишіть діаграму з \"Вивчення перегляду\""
 
 msgid "The lower limit of the threshold range of the Isoband"
 msgstr ""
-
-msgid "The maximum number of events to return, equivalent to the number of rows"
-msgstr ""
-"Максимальна кількість подій, що повертаються, еквівалентні кількості "
-"рядків"
 
 msgid ""
 "The maximum number of subdivisions of each group; lower values are pruned"
@@ -11056,6 +10947,17 @@ msgstr ""
 "захотіти, щоб ваш \"мінливий період\" був 7, так що всі показані точки "
 "даних - це загальна кількість 7 періодів. Це приховає \"рампу\", що "
 "відбудеться протягом перших 7 періодів"
+
+msgid ""
+"The minimum value of metrics. It is an optional configuration. If not "
+"set, it will be the minimum value of the data"
+msgstr ""
+
+msgid "The name of the geometry column"
+msgstr ""
+
+msgid "The name of the layer as described in GetCapabilities"
+msgstr ""
 
 #, fuzzy
 msgid "The name of the rule must be unique"
@@ -11309,6 +11211,9 @@ msgid ""
 "function)."
 msgstr ""
 
+msgid "The result size exceeds the allowed limit."
+msgstr ""
+
 msgid "The results backend no longer has the data from the query."
 msgstr "Результати, що бекрономиться, більше не мають даних із запиту."
 
@@ -11352,10 +11257,13 @@ msgstr "Схема була видалена або перейменована �
 msgid "The screenshot could not be downloaded. Please, try again later."
 msgstr ""
 
+msgid "The screenshot has been downloaded."
+msgstr ""
+
 msgid "The screenshot is being generated. Please, do not leave the page."
 msgstr ""
 
-msgid "The screenshot is now being downloaded."
+msgid "The service url of the layer"
 msgstr ""
 
 #, fuzzy
@@ -11364,6 +11272,12 @@ msgstr "Розмір квадратної клітини, пікселів"
 
 msgid "The size of the square cell, in pixels"
 msgstr "Розмір квадратної клітини, пікселів"
+
+msgid "The size of your header font"
+msgstr ""
+
+msgid "The slope to compute all sizes from. \"LINEAR\" only"
+msgstr ""
 
 #, fuzzy
 msgid "The submitted payload failed validation."
@@ -11391,15 +11305,11 @@ msgstr ""
 "Таблиця “%(table_name)s\" не існує. Для запуску цього запиту необхідно "
 "використовувати дійсну таблицю."
 
-msgid ""
-"The table was created. As part of this two-phase configuration process, "
-"you should now click the edit button by the new table to configure it."
-msgstr ""
-"Стол був створений. У рамках цього двофазного процесу конфігурації тепер "
-"слід натиснути кнопку Редагувати за новою таблицею, щоб налаштувати її."
-
 msgid "The table was deleted or renamed in the database."
 msgstr "Таблицю було видалено або перейменовано в базу даних."
+
+msgid "The text you want to see in the header"
+msgstr ""
 
 msgid ""
 "The time column for the visualization. Note that you can define arbitrary"
@@ -11463,6 +11373,9 @@ msgstr ""
 msgid "The time unit used for the grouping of blocks"
 msgstr "Одиниця часу, що використовується для групування блоків"
 
+msgid "The type of the layer"
+msgstr ""
+
 msgid "The type of visualization to display"
 msgstr "Тип візуалізації для відображення"
 
@@ -11489,12 +11402,21 @@ msgstr ""
 "Ім'я користувача, що надається при підключенні до бази даних, не є "
 "дійсним."
 
+msgid "The version of the service"
+msgstr ""
+
+msgid "The visible title of the layer"
+msgstr ""
+
 msgid "The way the ticks are laid out on the X-axis"
 msgstr "Те, як кліщі викладені на осі x"
 
 #, fuzzy
 msgid "The width of the Isoline in pixels"
 msgstr "Ширина ліній"
+
+msgid "The width of the current zoom level to compute all widths from"
+msgstr ""
 
 msgid "The width of the lines"
 msgstr "Ширина ліній"
@@ -11512,9 +11434,6 @@ msgstr "На цю інформаційну панель не додано діа
 msgid "There are no components added to this tab"
 msgstr "На цю вкладку немає компонентів"
 
-msgid "There are no databases available"
-msgstr "Баз даних немає"
-
 msgid "There are no filters in this dashboard."
 msgstr "На цій інформаційній панелі немає фільтрів."
 
@@ -11527,6 +11446,9 @@ msgid ""
 msgstr ""
 "У запиті SQL є помилка синтаксису. Можливо, було неправильне написання чи"
 " друкарську помилку."
+
+msgid "There is currently no information to display."
+msgstr ""
 
 msgid ""
 "There is no chart definition associated with this component, could it "
@@ -11556,6 +11478,9 @@ msgstr "Була помилка, яка отримала улюблений ст
 msgid "There was an error fetching the filtered charts and dashboards:"
 msgstr "Була помилка, яка отримала улюблений статус: %s"
 
+msgid "There was an error generating the permalink."
+msgstr ""
+
 #, fuzzy
 msgid "There was an error loading the catalogs"
 msgstr "Сталася помилка, що завантажує таблиці"
@@ -11571,6 +11496,9 @@ msgstr "Сталася помилка, що завантажує схеми"
 
 msgid "There was an error loading the tables"
 msgstr "Сталася помилка, що завантажує таблиці"
+
+msgid "There was an error retrieving dashboard tabs."
+msgstr ""
 
 #, python-format
 msgid "There was an error saving the favorite status: %s"
@@ -11662,26 +11590,9 @@ msgstr "Існувала проблема, що переглядає вибра�
 msgid "There was an issue previewing the selected query. %s"
 msgstr "Була проблема, що переглядає вибраний запит. %s"
 
-msgid ""
-"There's a loop in your Sankey, please provide a tree. Here's a faulty "
-"link: {}"
-msgstr ""
-"У вашому Санкі є петля, будь ласка, надайте дерево. Ось несправне "
-"посилання: {}"
-
 #, fuzzy
 msgid "These are the datasets this filter will be applied to."
 msgstr "Це таблиці, до яких цей фільтр буде застосований."
-
-msgid ""
-"These parameters are generated dynamically when clicking the save or "
-"overwrite button in the explore view. This JSON object is exposed here "
-"for reference and for power users who may want to alter specific "
-"parameters."
-msgstr ""
-"Ці параметри генеруються динамічно при натисканні кнопки збереження або "
-"перезапис у перегляді. Цей об’єкт JSON викривають тут для довідок та для "
-"користувачів живлення, які можуть захотіти змінити конкретні параметри."
 
 msgid ""
 "This JSON object is generated dynamically when clicking the save or "
@@ -11735,14 +11646,6 @@ msgid ""
 msgstr ""
 "Цей тип діаграми не підтримується при використанні незбереженого запиту "
 "як джерела діаграми. "
-
-msgid ""
-"This color scheme is being overridden by custom label colors.\n"
-"    Check the JSON metadata in the Advanced settings"
-msgstr ""
-"Ця кольорова гамма перекривається за допомогою спеціальних кольорів "
-"етикетки.\n"
-"    Перевірте метадані JSON у розширених налаштуваннях"
 
 msgid "This column might be incompatible with current dataset"
 msgstr "Цей стовпець може бути несумісним з поточним набором даних"
@@ -11827,6 +11730,12 @@ msgstr ""
 msgid "This dashboard was saved successfully."
 msgstr "Ця інформаційна панель була успішно збережена."
 
+msgid ""
+"This database does not allow for DDL/DML, and the query could not be "
+"parsed to confirm it is a read-only query. Please contact your "
+"administrator for more assistance."
+msgstr ""
+
 msgid "This database is managed externally, and can't be edited in Superset"
 msgstr "Ця база даних керує зовні, і не може бути відредагована в суперсеті"
 
@@ -11853,13 +11762,6 @@ msgid ""
 "This field is used as a unique identifier to attach the metric to charts."
 " It is also used as the alias in the SQL query."
 msgstr ""
-
-msgid ""
-"This fields acts a Superset view, meaning that Superset will run a query "
-"against this string as a subquery."
-msgstr ""
-"Ця поля діє на суперсетний вигляд, що означає, що Superset буде "
-"виконувати запит проти цього рядка як підзапит."
 
 msgid "This filter might be incompatible with current dataset"
 msgstr "Цей фільтр може бути несумісним із поточним набором даних"
@@ -11899,16 +11801,6 @@ msgstr ""
 
 msgid "This may be triggered by:"
 msgstr "Це може бути спровоковано:"
-
-#, fuzzy
-msgid ""
-"This metric is used to define row selection criteria (how the rows are "
-"sorted) if a series or row limit is present. If not defined, it reverts "
-"to the first metric (where appropriate)."
-msgstr ""
-"Metric, що використовується для визначення того, як сортується верхня "
-"серія, якщо присутній ліміт серії або рядка. Якщо невизначений повернення"
-" до першої метрики (де це доречно)."
 
 msgid "This metric might be incompatible with current dataset"
 msgstr "Цей показник може бути несумісним із поточним набором даних"
@@ -12036,9 +11928,6 @@ msgstr "Співвідношення часу"
 msgid "Time Series"
 msgstr "Часовий ряд"
 
-msgid "Time Series - Bar Chart"
-msgstr "Часові серії - Барна діаграма"
-
 msgid "Time Series - Line Chart"
 msgstr "Часовий ряд - Лінійна діаграма"
 
@@ -12053,9 +11942,6 @@ msgstr "Часовий ряд - відсоток зміни"
 
 msgid "Time Series - Period Pivot"
 msgstr "Часовий ряд - Період"
-
-msgid "Time Series - Stacked"
-msgstr "Часовий ряд - складений"
 
 msgid "Time Series Options"
 msgstr "Параметри часових рядів"
@@ -12150,15 +12036,6 @@ msgstr ""
 "Рядок часу неоднозначний. Будь ласка, вкажіть [%(human_readable)s тому] "
 "або [%(human_readable)s пізніше]."
 
-msgid "Time-series Area Chart (legacy)"
-msgstr "Діаграма області (спадщина)"
-
-msgid "Time-series Bar Chart (legacy)"
-msgstr "Діаграма штрих часу (Legacy)"
-
-msgid "Time-series Line Chart (legacy)"
-msgstr "Лінійна діаграма (спадщина)"
-
 msgid "Time-series Percent Change"
 msgstr "Зміна відсотків часових рядів"
 
@@ -12177,9 +12054,6 @@ msgstr "Формат часової позначки"
 msgid "Timezone"
 msgstr "Часовий пояс"
 
-msgid "Timezone offset (in hours) for this datasource"
-msgstr "Зсув часового поясу (у годинах) для цього даних"
-
 msgid "Timezone selector"
 msgstr "Вибір часу"
 
@@ -12197,6 +12071,14 @@ msgstr "Потрібна назва"
 
 msgid "Title or Slug"
 msgstr "Назва або слим"
+
+msgid "To Drill Down Header"
+msgstr ""
+
+msgid ""
+"To enable multiple column sorting, hold down the ⇧ Shift key while "
+"clicking the column header."
+msgstr ""
 
 msgid "To filter on a metric, use Custom SQL tab."
 msgstr "Щоб фільтрувати метрику, використовуйте власну вкладку SQL."
@@ -12222,6 +12104,9 @@ msgstr "Топ"
 
 msgid "Top left"
 msgstr "Зверху ліворуч"
+
+msgid "Top nth sorting"
+msgstr ""
 
 msgid "Top right"
 msgstr "Праворуч зверху"
@@ -12442,6 +12327,9 @@ msgstr ""
 "повернеться пізніше. Зверніться до свого адміністратора, якщо ця проблема"
 " зберігається."
 
+msgid "Unable to parse SQL"
+msgstr ""
+
 msgid "Unable to retrieve dashboard colors"
 msgstr "Не в змозі отримати кольори панелі панелі"
 
@@ -12475,6 +12363,9 @@ msgstr "Збережених виразів не знайдено"
 #, fuzzy, python-format
 msgid "Unexpected time range: %(error)s"
 msgstr "Несподіваний часовий діапазон: %s"
+
+msgid "Unhide"
+msgstr ""
 
 msgid "Unknown"
 msgstr "Невідомий"
@@ -12512,6 +12403,9 @@ msgstr "Невідомий тип"
 
 msgid "Unknown value"
 msgstr "Невідоме значення"
+
+msgid "Unpin"
+msgstr ""
 
 #, python-format
 msgid "Unsafe return type for function %(func)s: %(value_type)s"
@@ -12555,6 +12449,9 @@ msgstr "Оновлення"
 
 msgid "Update chart"
 msgstr "Оновлення діаграми"
+
+msgid "Updating Chart"
+msgstr ""
 
 msgid "Updating chart was stopped"
 msgstr "Оновлення діаграми було припинено"
@@ -12659,13 +12556,13 @@ msgstr ""
 "\n"
 "          Ваша діаграма повинна бути одним із цих типів візуалізації: [%s]"
 
+msgid "Use current extent"
+msgstr ""
+
 msgid "Use date formatting even when metric value is not a timestamp"
 msgstr ""
 "Використовуйте форматування дати навіть тоді, коли метричне значення не є"
 " часовою позначкою"
-
-msgid "Use legacy datasource editor"
-msgstr "Використовуйте редактор Legacy DataSource"
 
 msgid "Use metrics as a top level group for columns or for rows"
 msgstr "Використовуйте показники як групу вищого рівня для стовпців або для рядків"
@@ -12809,12 +12706,6 @@ msgstr ""
 "Значення, вибрані в інших фільтрах, впливатимуть на параметри фільтра, "
 "щоб показати лише відповідні значення"
 
-msgid "Vehicle Types"
-msgstr "Типи транспортних засобів"
-
-msgid "Verbose Name"
-msgstr "Назва багатослів'я"
-
 msgid "Version"
 msgstr "Версія"
 
@@ -12826,9 +12717,6 @@ msgstr "Вертикальний"
 
 msgid "Vertical (Left)"
 msgstr "Вертикальний (зліва)"
-
-msgid "Video game consoles"
-msgstr "Консолі відеоігор"
 
 msgid "View"
 msgstr "Переглянути"
@@ -12870,9 +12758,6 @@ msgstr "Віртуальний"
 
 msgid "Virtual (SQL)"
 msgstr "Віртуальний (SQL)"
-
-msgid "Virtual dataset"
-msgstr "Віртуальний набір даних"
 
 msgid "Virtual dataset query cannot be empty"
 msgstr "Віртуальний запит набору даних не може бути порожнім"
@@ -12917,14 +12802,6 @@ msgid ""
 msgstr ""
 "Візуалізуйте геопросторові дані, такі як 3D -будівлі, ландшафти або "
 "предмети в View."
-
-msgid ""
-"Visualize how a metric changes over time using bars. Add a group by "
-"column to visualize group level metrics and how they change over time."
-msgstr ""
-"Візуалізуйте, як метрика змінюється з часом за допомогою брусків. Додайте"
-" групу за стовпцем для візуалізації показників групи та того, як вони "
-"змінюються з часом."
 
 msgid ""
 "Visualize multiple levels of hierarchy using a familiar tree-like "
@@ -12991,16 +12868,6 @@ msgstr ""
 "діаграму часових рядів."
 
 msgid ""
-"Visualizes the flow of different group's values through different stages "
-"of a system. New stages in the pipeline are visualized as nodes or "
-"layers. The thickness of the bars or edges represent the metric being "
-"visualized."
-msgstr ""
-"Візуалізує потік значень різних груп через різні етапи системи. Нові "
-"етапи в трубопроводі візуалізуються як вузли або шари. Товщина брусків "
-"або країв представляє показник, який візуалізується."
-
-msgid ""
 "Visualizes the words in a column that appear the most often. Bigger font "
 "corresponds to higher frequency."
 msgstr ""
@@ -13016,6 +12883,12 @@ msgstr "Тип з -за"
 msgid "WED"
 msgstr "Одружуватися"
 
+msgid "WFS"
+msgstr ""
+
+msgid "WMS"
+msgstr ""
+
 #, fuzzy, python-format
 msgid "Waiting on %s"
 msgstr "Показуючи %s %s"
@@ -13029,9 +12902,6 @@ msgstr "Хочете додати нову базу даних?"
 
 msgid "Warning"
 msgstr "УВАГА"
-
-msgid "Warning Message"
-msgstr "Попереджувальне повідомлення"
 
 msgid "Warning!"
 msgstr "УВАГА!"
@@ -13135,6 +13005,9 @@ msgstr "Тиждень %s"
 msgid "Weight"
 msgstr "Вага"
 
+msgid "Welcome"
+msgstr ""
+
 #, fuzzy, python-format
 msgid ""
 "We’re having trouble loading these results. Queries are set to timeout "
@@ -13185,13 +13058,6 @@ msgstr ""
 msgid "When a secondary metric is provided, a linear color scale is used."
 msgstr "Коли надається вторинна метрика, використовується лінійна кольорова шкала."
 
-msgid ""
-"When allowing CREATE TABLE AS option in SQL Lab, this option forces the "
-"table to be created in this schema"
-msgstr ""
-"При дозволі створювати таблицю як опцію в лабораторії SQL, ця опція "
-"змушує створювати таблицю в цій схемі"
-
 msgid "When checked, the map will zoom to your data after each query"
 msgstr "Після перевірки карта збільшиться до ваших даних після кожного запиту"
 
@@ -13220,6 +13086,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"When unchecked, colors from the selected color scheme will be used for "
+"time shifted series"
+msgstr ""
+
+msgid ""
 "When using \"Autocomplete filters\", this can be used to improve "
 "performance of the query fetching the values. Use this option to apply a "
 "predicate (WHERE clause) to the query selecting the distinct values from "
@@ -13241,19 +13112,13 @@ msgstr ""
 "При використанні, крім адаптивного форматування, мітки можуть "
 "перекриватися"
 
-msgid "When using this option, default value can’t be set"
-msgstr "При використанні цієї опції значення за замовчуванням не можна встановити"
+msgid ""
+"When using this option, default value can’t be set. Using this option may"
+" impact the load times for your dashboard."
+msgstr ""
 
 msgid "Whether the progress bar overlaps when there are multiple groups of data"
 msgstr "Чи перекривається панель прогресу, коли існує кілька груп даних"
-
-msgid "Whether the table was generated by the 'Visualize' flow in SQL Lab"
-msgstr "Чи створена таблиця за допомогою \"візуалізації\" потоку в лабораторії SQL"
-
-msgid ""
-"Whether this column is exposed in the `Filters` section of the explore "
-"view."
-msgstr "Чи викривається цей стовпець у розділі \"Фільтри\" перегляду \"Вивчення\"."
 
 msgid ""
 "Whether to align background charts with both positive and negative values"
@@ -13306,13 +13171,6 @@ msgstr "Чи відображати таблицю інтерактивних д
 msgid "Whether to display the labels."
 msgstr "Чи відображати мітки."
 
-msgid ""
-"Whether to display the labels. Note that the label only displays when the"
-" 5% threshold."
-msgstr ""
-"Чи відображати мітки. Зауважте, що мітка відображається лише тоді, коли "
-"поріг 5%."
-
 msgid "Whether to display the legend (toggles)"
 msgstr "Чи відображати легенду (перемикає)"
 
@@ -13328,6 +13186,9 @@ msgstr "Чи відображати значення min та максималь
 msgid "Whether to display the numerical values within the cells"
 msgstr "Чи відображати числові значення всередині комірок"
 
+msgid "Whether to display the percentage value in the tooltip"
+msgstr ""
+
 msgid "Whether to display the stroke"
 msgstr "Чи відображати хід"
 
@@ -13340,6 +13201,9 @@ msgstr "Чи відображати часову позначку"
 #, fuzzy
 msgid "Whether to display the tooltip labels."
 msgstr "Чи відображати мітки."
+
+msgid "Whether to display the total value in the tooltip"
+msgstr ""
 
 msgid "Whether to display the trend line"
 msgstr "Чи відображати лінію тренду"
@@ -13368,29 +13232,8 @@ msgstr "Чи включати часову деталізацію, визнач�
 msgid "Whether to make the grid 3D"
 msgstr "Чи робити сітку 3D"
 
-msgid "Whether to make the histogram cumulative"
-msgstr "Чи робити гістограму кумулятивною"
-
-msgid ""
-"Whether to make this column available as a [Time Granularity] option, "
-"column has to be DATETIME or DATETIME-like"
-msgstr ""
-"Незалежно від того, щоб зробити цей стовпець доступним як параметр [Час "
-"деталізації], стовпець повинен бути датетом або датетом"
-
-msgid "Whether to normalize the histogram"
-msgstr "Чи нормалізувати гістограму"
-
 msgid "Whether to populate autocomplete filters options"
 msgstr "Чи заповнити автозаповнення параметрів фільтрів"
-
-msgid ""
-"Whether to populate the filter's dropdown in the explore view's filter "
-"section with a list of distinct values fetched from the backend on the "
-"fly"
-msgstr ""
-"Чи заповнити спадне місце у розділі фільтра «Дослідження перегляду» зі "
-"списком різних значень, отриманих з бекенду на льоту"
 
 #, fuzzy
 msgid "Whether to show as Nightingale chart."
@@ -13398,11 +13241,8 @@ msgstr "Чи показувати хід датчика діаграми"
 
 msgid ""
 "Whether to show extra controls or not. Extra controls include things like"
-" making mulitBar charts stacked or side by side."
+" making multiBar charts stacked or side by side."
 msgstr ""
-"Проявляти додаткові елементи управління чи ні. Додаткові елементи "
-"керування включають такі речі, як створення мулітбарів, складеними або "
-"поруч."
 
 msgid "Whether to show minor ticks on the axis"
 msgstr "Чи слід показувати незначні кліщі на осі"
@@ -13421,9 +13261,6 @@ msgstr "Чи сортувати висхідну чи спускатися на 
 
 msgid "Whether to sort descending or ascending"
 msgstr "Чи сортувати низхідну чи висхідну"
-
-msgid "Whether to sort descending or ascending if a series limit is present"
-msgstr "Чи слід сортувати низхідну чи підніматися, якщо присутній ліміт серії"
 
 msgid "Whether to sort results by the selected metric in descending order."
 msgstr "Чи слід сортувати результати за вибраним показником у порядку зменшення."
@@ -13461,6 +13298,9 @@ msgstr "Вікно повинно бути> 0"
 msgid "With a subheader"
 msgstr "З підзаголовком"
 
+msgid "With this checkbox hide and show the original value."
+msgstr ""
+
 msgid "Word Cloud"
 msgstr "Слово хмара"
 
@@ -13482,9 +13322,6 @@ msgstr "Напишіть опис свого запиту"
 msgid "Write a handlebars template to render the data"
 msgstr "Напишіть шаблон ручки для надання даних"
 
-msgid "X AXIS TITLE BOTTOM MARGIN"
-msgstr "X Осі Назва Нижня краю"
-
 msgid "X AXIS TITLE MARGIN"
 msgstr ""
 
@@ -13503,6 +13340,9 @@ msgstr "X мітка вісь"
 
 msgid "X Axis Title"
 msgstr "Назва X Axis"
+
+msgid "X Axis Title Margin"
+msgstr ""
 
 msgid "X Log Scale"
 msgstr "X шкала журналу"
@@ -13524,6 +13364,9 @@ msgstr "X-вісь"
 
 msgid "XScale Interval"
 msgstr "Xscale Interval"
+
+msgid "XYZ"
+msgstr ""
 
 msgid "Y 2 bounds"
 msgstr "Y 2 межі"
@@ -13586,6 +13429,9 @@ msgstr "Рік"
 
 msgid "Year (freq=AS)"
 msgstr "Рік (freq = as)"
+
+msgid "Year Range"
+msgstr ""
 
 msgid "Yearly seasonality"
 msgstr "Щорічна сезонність"
@@ -13651,6 +13497,19 @@ msgstr ""
 "Ви імпортуєте один або кілька збережених запитів, які вже існують. "
 "Перезавантаження може призвести до втрати частини своєї роботи. Ви "
 "впевнені, що хочете перезаписати?"
+
+msgid ""
+"You are viewing this chart in a dashboard context with labels shared "
+"across multiple charts.\n"
+"        The color scheme selection is disabled."
+msgstr ""
+
+msgid ""
+"You are viewing this chart in the context of a dashboard that is directly"
+" affecting its colors.\n"
+"        To edit the color scheme, open this chart outside of the "
+"dashboard."
+msgstr ""
 
 msgid "You can"
 msgstr "Ти можеш"
@@ -13736,9 +13595,6 @@ msgstr "Ви не маєте доступу до цього набору дан�
 msgid "You don't have access to this embedded dashboard config."
 msgstr "У вас немає доступу до цієї вбудованої конфігурації інформаційної панелі."
 
-msgid "You don't have any favorites yet!"
-msgstr "У вас ще немає улюблених!"
-
 msgid "You don't have permission to modify the value."
 msgstr "У вас немає дозволу на зміну значення."
 
@@ -13823,6 +13679,9 @@ msgstr "Ваша діаграма не оновлена"
 msgid "Your chart is ready to go!"
 msgstr "Ваша діаграма готова йти!"
 
+msgid "Your dashboard is near the size limit."
+msgstr ""
+
 msgid "Your dashboard is too large. Please reduce its size before saving it."
 msgstr ""
 "Ваша інформаційна панель занадто велика. Будь ласка, зменшіть його "
@@ -13864,6 +13723,9 @@ msgstr "Нульова імпутація"
 
 msgid "Zoom"
 msgstr "Масштаб"
+
+msgid "Zoom level"
+msgstr ""
 
 msgid "Zoom level of the map"
 msgstr "Рівень масштабу карти"
@@ -13987,9 +13849,6 @@ msgstr "в"
 msgid "auto"
 msgstr "автоматичний"
 
-msgid "auto (Smooth)"
-msgstr "авто (Smooth)"
-
 msgid "background"
 msgstr "фон"
 
@@ -14036,8 +13895,8 @@ msgstr "зміна"
 msgid "chart"
 msgstr "діаграма"
 
-msgid "charts"
-msgstr "діаграми"
+msgid "charts Controls!"
+msgstr ""
 
 msgid "choose WHERE or HAVING..."
 msgstr "виберіть WHERE або HAVING ..."
@@ -14047,6 +13906,9 @@ msgstr "очистіть усі фільтри"
 
 msgid "click here"
 msgstr "натисніть тут"
+
+msgid "close"
+msgstr ""
 
 msgid "code ISO 3166-1 alpha-2 (cca2)"
 msgstr "код ISO 3166-1 Альфа-2 (CCA2)"
@@ -14101,14 +13963,8 @@ msgstr "css_template"
 msgid "cumsum"
 msgstr "кумсум"
 
-msgid "cumulative"
-msgstr "кумулятивний"
-
 msgid "dashboard"
 msgstr "панель приладів"
-
-msgid "dashboards"
-msgstr "інформаційні панелі"
 
 msgid "database"
 msgstr "база даних"
@@ -14174,9 +14030,6 @@ msgstr "палуба"
 msgid "default"
 msgstr "за замовчуванням"
 
-msgid "delete"
-msgstr "видаляти"
-
 msgid "descendant"
 msgstr "нащадок"
 
@@ -14189,8 +14042,8 @@ msgstr "відхилення"
 msgid "dialect+driver://username:password@host:port/database"
 msgstr "dialect+driver://username:password@host:port/database"
 
-msgid "draft"
-msgstr "розтягувати"
+msgid "drill down header"
+msgstr ""
 
 msgid "dttm"
 msgstr "dttm"
@@ -14232,9 +14085,6 @@ msgstr "напр. World_Population"
 msgid "e.g. xy12345.us-east-2.aws"
 msgstr "напр. xy12345.us-east-2.aws"
 
-msgid "e.g., a \"user id\" column"
-msgstr "наприклад, стовпець “user id”"
-
 msgid "edit mode"
 msgstr "режим редагування"
 
@@ -14244,6 +14094,9 @@ msgstr "Виберіть тему"
 
 msgid "entries"
 msgstr "записи"
+
+msgid "entries per page"
+msgstr ""
 
 msgid "error"
 msgstr "помилка"
@@ -14287,6 +14140,9 @@ msgstr "приплив"
 msgid "ffill"
 msgstr "ффіл"
 
+msgid "final year"
+msgstr ""
+
 msgid "flat"
 msgstr "рівномірний"
 
@@ -14311,11 +14167,6 @@ msgstr "ось"
 msgid "hour"
 msgstr "година"
 
-msgid ""
-"image-rendering CSS attribute of the canvas object that defines how the "
-"browser scales up the image"
-msgstr "CSS атрибут об'єкта canvas, який визначає, як браузер збільшує зображення"
-
 msgid "in"
 msgstr "у"
 
@@ -14335,6 +14186,19 @@ msgstr "очікується, що буде числом"
 
 msgid "is expected to be an integer"
 msgstr "очікується, що буде цілим числом"
+
+#, python-format
+msgid ""
+"is linked to %s charts that appear on %s dashboards and users have %s SQL"
+" Lab tabs using this database open. Are you sure you want to continue? "
+"Deleting the database will break those objects."
+msgstr ""
+
+#, python-format
+msgid ""
+"is linked to %s charts that appear on %s dashboards. Are you sure you "
+"want to continue? Deleting the dataset will break those objects."
+msgstr ""
 
 msgid "key a-z"
 msgstr "літера A-Z"
@@ -14460,17 +14324,8 @@ msgstr "p99"
 msgid "page_size.all"
 msgstr "page_size.all"
 
-msgid "page_size.entries"
-msgstr "page_size.entries"
-
-msgid "page_size.show"
-msgstr "page_size.show"
-
 msgid "pending"
 msgstr "що очікує"
-
-msgid "percentile (exclusive)"
-msgstr "відсотковий (ексклюзивний)"
 
 msgid ""
 "percentiles must be a list or tuple with two numeric values, of which the"
@@ -14482,9 +14337,6 @@ msgstr ""
 msgid "permalink state not found"
 msgstr "стан постійного посилання не знайдено"
 
-msgid "pixelated (Sharp)"
-msgstr "пікселізований (різкий)"
-
 #, fuzzy
 msgid "pixels"
 msgstr "Пікселі"
@@ -14492,14 +14344,14 @@ msgstr "Пікселі"
 msgid "previous calendar month"
 msgstr "попередній календарний місяць"
 
+msgid "previous calendar quarter"
+msgstr ""
+
 msgid "previous calendar week"
 msgstr "попередній календарний тиждень"
 
 msgid "previous calendar year"
 msgstr "попередній календарний рік"
-
-msgid "published"
-msgstr "опублікований"
 
 msgid "quarter"
 msgstr "чверть"
@@ -14518,9 +14370,6 @@ msgstr "перезавантажити"
 
 msgid "recent"
 msgstr "недавній"
-
-msgid "recents"
-msgstr "недавні"
 
 #, fuzzy
 msgid "recipients"
@@ -14544,8 +14393,8 @@ msgstr "rowlevelsecurity"
 msgid "running"
 msgstr "біг"
 
-msgid "saved queries"
-msgstr "збережені запити"
+msgid "save"
+msgstr ""
 
 msgid "seconds"
 msgstr "секунди"
@@ -14562,9 +14411,8 @@ msgstr ""
 "використовують однакову шкалу; Зміна: Показати зміни порівняно з першою "
 "точкою даних у кожній серії"
 
-#, fuzzy
-msgid "shift start date"
-msgstr "Дата початку"
+msgid "show ChartFilter"
+msgstr ""
 
 msgid "sql"
 msgstr ""
@@ -14621,9 +14469,6 @@ msgstr "іконка тимчасового типу"
 msgid "textarea"
 msgstr "textarea"
 
-msgid "to"
-msgstr "до"
-
 msgid "top"
 msgstr "топ"
 
@@ -14632,6 +14477,12 @@ msgstr "скасувати"
 
 msgid "unknown type icon"
 msgstr "іконка невідомого типу"
+
+msgid "unset"
+msgstr ""
+
+msgid "updated"
+msgstr ""
 
 msgid ""
 "upper percentile must be greater than 0 and less than 100. Must be higher"
@@ -14657,9 +14508,6 @@ msgstr "дисперсія"
 
 msgid "view instructions"
 msgstr "переглянути інструкції"
-
-msgid "virtual"
-msgstr "віртуальний"
 
 msgid "viz type"
 msgstr "тип з -за"
@@ -14695,5 +14543,16 @@ msgstr "y: Значення нормалізуються в кожному ря�
 msgid "year"
 msgstr "рік"
 
+#, python-format
+msgid "you have only %(count)s results."
+msgstr ""
+
 msgid "zoom area"
 msgstr "масштаб"
+
+msgid "© Layer attribution"
+msgstr ""
+
+msgid "₹,Indian(Th,L,Cr)"
+msgstr ""
+

@@ -1,3 +1,4 @@
+/* eslint-disable no-param-reassign */
 /* eslint-disable array-callback-return */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
@@ -219,9 +220,6 @@ export default memo(
     loading,
     highlightRowId,
     columnsForWrapText,
-    data,
-    handleId,
-    apiId,
   }: TableCollectionProps) => (
     <Table
       {...getTableProps()}
@@ -230,14 +228,12 @@ export default memo(
     >
       <thead>
         {headerGroups.map(headerGroup => {
-          let b = false;
-          if (data !== undefined) {
-            const a = data[0]?.url?.includes('/superset/dashboard');
-            b = a;
-          }
+          const url = window.location.href;
+          let isDashboardListPage = false;
+          isDashboardListPage = url.includes('dashboard/list/');
           return (
             <tr {...headerGroup.getHeaderGroupProps()}>
-              {b ? (
+              {isDashboardListPage ? (
                 <div
                   style={{
                     display: 'flex',
@@ -315,14 +311,19 @@ export default memo(
             prepareRow(row);
             // @ts-ignore
             const rowId = row?.original?.id;
-            let b = false;
-            if (data !== undefined) {
-              const a = data[0]?.url?.includes('/superset/dashboard');
-              b = a;
-            }
-
-            const uniqueArray = [...new Set(apiId)];
-            const xyz = uniqueArray.filter(item => item === rowId);
+            const url = window.location.href;
+            let isDashboardListPage = false;
+            isDashboardListPage = url.includes('dashboard/list/');
+            const xyz = row?.cells?.filter((cell: any) => {
+              if (cell.column.Header === 'Name') {
+                const originalString = cell.value;
+                const lowerString = originalString?.toLowerCase();
+                const searchString = 'api';
+                const c = lowerString?.includes(searchString);
+                return c;
+              }
+              return false;
+            });
 
             return (
               <tr
@@ -335,22 +336,23 @@ export default memo(
                 })}
                 key={i}
               >
-                {b ? (
+                {isDashboardListPage ? (
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'flex-end',
                       alignItems: 'center',
-                      padding: '8px 0',
+                      padding: '12px 0px',
+                      cursor: 'default',
                     }}
                   >
                     <div
-                      className="pointer"
                       style={{
-                        width: '40px',
-                        backgroundColor:
-                          xyz[0] === rowId ? '#008000b0' : '#ffa900ed',
-                        padding: '2px 0',
+                        width: '44px',
+                        backgroundColor: xyz?.length
+                          ? '#008000b0'
+                          : '#ffa900ed',
+                        padding: '4px 0',
                         justifyContent: 'center',
                         alignItems: 'center',
                         display: 'flex',
@@ -365,33 +367,33 @@ export default memo(
                           lineHeight: '15px',
                         }}
                       >
-                        {xyz[0] === rowId ? 'API' : 'CSV'}
+                        {xyz?.length ? 'API' : 'CSV'}
                       </text>
                     </div>
                   </div>
                 ) : null}
-                {row?.cells?.map((cell, i) => {
+                {row?.cells?.map((cell: any, i) => {
+                  let baseString;
+                  let urlValue;
                   if (cell.column.hidden) return null;
                   const columnCellProps = cell.column.cellProps || {};
                   const isWrapText = columnsForWrapText?.includes(
                     cell.column.Header as string,
                   );
 
-                  if (cell.column.Header === 'Title') {
+                  if (cell.column.Header === 'Name') {
                     const originalString = cell.value;
                     const lowerString = cell.value.toLowerCase();
                     const searchString = 'api';
-                    const b = lowerString.includes(searchString);
-                    if (b) {
+                    const isDashboardListPage =
+                      lowerString.includes(searchString);
+                    if (isDashboardListPage) {
                       const index = lowerString.indexOf(searchString);
-                      const baseString = originalString.slice(0, index);
-                      data.map((item: any) => {
-                        if (item.id === rowId) {
-                          // eslint-disable-next-line no-param-reassign
-                          item.dashboard_title = baseString;
-                          handleId(item.id);
-                        }
-                      });
+                      baseString = originalString.slice(0, index);
+                      if (cell.row.original.id === rowId) {
+                        // cell.row.original.dashboard_title = baseString;
+                        urlValue = cell.row.original.url;
+                      }
                     }
                   }
 
@@ -415,7 +417,15 @@ export default memo(
                         className={cx({ 'loading-bar': loading })}
                         role={loading ? 'progressbar' : undefined}
                       >
-                        <span data-test="cell-text">{cell.render('Cell')}</span>
+                        {baseString ? (
+                          <span data-test="cell-text">
+                            <a href={urlValue}>{baseString}</a>
+                          </span>
+                        ) : (
+                          <span data-test="cell-text">
+                            {cell.render('Cell')}
+                          </span>
+                        )}
                       </span>
                     </td>
                   );
@@ -449,9 +459,7 @@ export default memo(
                         <span data-test="cell-text">{cell.render('Cell')}</span>
                       </span>
                     </td>
-                    
                   );
-
                 })} */}
               </tr>
             );
