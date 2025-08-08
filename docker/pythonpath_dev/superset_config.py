@@ -27,14 +27,8 @@ import sys
 # user_data_dir = tempfile.mkdtemp()
 from celery.schedules import crontab
 from flask_caching.backends.filesystemcache import FileSystemCache
-from superset.custom_security import CustomSecurityManager
-CUSTOM_SECURITY_MANAGER = CustomSecurityManager
-from flask import session, Flask
-from datetime import timedelta
 
 logger = logging.getLogger()
-
-ip = os.getenv("IP")
 
 DATABASE_DIALECT = os.getenv("DATABASE_DIALECT")
 DATABASE_USER = os.getenv("DATABASE_USER")
@@ -61,8 +55,6 @@ SQLALCHEMY_EXAMPLES_URI = (
     f"{EXAMPLES_USER}:{EXAMPLES_PASSWORD}@"
     f"{EXAMPLES_HOST}:{EXAMPLES_PORT}/{EXAMPLES_DB}"
 )
-
-
 
 REDIS_HOST = os.getenv("REDIS_HOST", "redis")
 REDIS_PORT = os.getenv("REDIS_PORT", "6379")
@@ -175,14 +167,6 @@ SQLLAB_CTAS_NO_LIMIT = True
 
 log_level_text = os.getenv("SUPERSET_LOG_LEVEL", "INFO")
 LOG_LEVEL = getattr(logging, log_level_text.upper(), logging.INFO)
-# ENABLE_TIME_ROTATE = True
-
-# # Set CSRF settings
-# WTF_CSRF_ENABLED = True
-# WTF_CSRF_TIME_LIMIT = 3600
-
-# # Enable secure session cookies
-# SESSION_COOKIE_SECURE = True
 
 if os.getenv("CYPRESS_CONFIG") == "true":
     # When running the service as a cypress backend, we need to import the config
@@ -195,24 +179,6 @@ if os.getenv("CYPRESS_CONFIG") == "true":
     from superset_test_config import *  # noqa
 
     sys.path.pop(0)
-
-
-AUTH_ROLE_PUBLIC = None
-# session control config starts-> session should be logout within 30 mins
-def make_session_permanent():
-    ''' Enable maxAge for the cookie 'session' '''
-    session.permanent = True
-
-PERMANENT_SESSION_LIFETIME = timedelta(hours=4)
-# PERMANENT_SESSION_LIFETIME = timedelta(minutes=2)
-SESSION_REFRESH_EACH_REQUEST = True
-
-
-
-def FLASK_APP_MUTATOR(app: Flask) -> None:
-    app.before_request_funcs.setdefault(None, []).append(make_session_permanent)
-
-FAB_ADD_SECURITY_API = True
 
 #
 # Optionally import superset_config_docker.py (which will have been included on

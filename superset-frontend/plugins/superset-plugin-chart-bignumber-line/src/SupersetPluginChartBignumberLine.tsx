@@ -550,7 +550,7 @@ export default function SupersetPluginChartBignumberLine(
 
   // Extract aggregation type and metric name from metricsData
   const getAggregationDetails = (metricsData1: any) => {
-    const match = metricsData1.match(/(\w+)\(([^)]+)\)/);
+    const match = metricsData1?.match(/(\w+)\(([^)]+)\)/);
     if (match) {
       const [, aggregationType, metricName] = match;
       return { aggregationType, metricName };
