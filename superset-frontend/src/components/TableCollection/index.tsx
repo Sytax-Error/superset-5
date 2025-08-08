@@ -170,10 +170,10 @@ export const Table = styled.table`
     }
 
     .table-row-selected {
-        background-color: ${theme.colors.primary.light1};
+        background-color: ${theme.colors.primary.light3};
 
       &:hover {
-        background-color: ${theme.colors.primary.light1};
+        background-color: ${theme.colors.primary.light4};
       }
     }
 

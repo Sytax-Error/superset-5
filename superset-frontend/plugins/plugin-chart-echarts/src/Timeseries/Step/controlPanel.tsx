@@ -68,6 +68,34 @@ const config: ControlPanelConfig = {
         ['time_shift_color'],
         [
           {
+            name: `show_yAxis`,
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show Y Axis Label'),
+              renderTrigger: true,
+              default: true,
+              description: t(
+                'Whether to display the numerical values within the cells',
+              ),
+            },
+          },
+        ],
+        [
+          {
+            name: `show_xAxis`,
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show X Axis Label'),
+              renderTrigger: true,
+              default: true,
+              description: t(
+                'Whether to display the numerical values within the cells',
+              ),
+            },
+          },
+        ],
+        [
+          {
             name: 'seriesType',
             config: {
               type: 'SelectControl',

@@ -45,6 +45,8 @@ export type EchartsBubbleFormData = QueryFormData &
     tooltipFormat: string;
     x: string;
     y: string;
+    showValue: boolean;
+    zoomable:boolean;
   };
 
 export interface EchartsBubbleChartProps

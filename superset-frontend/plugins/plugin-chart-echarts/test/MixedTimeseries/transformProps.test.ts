@@ -59,6 +59,8 @@ const formData: EchartsMixedTimeseriesFormData = {
   truncateYAxisSecondary: false,
   xAxisLabelRotation: 0,
   xAxisTitle: '',
+  dataLabelsVerticalAlign:false,
+  dataLabelsVerticalAlignB:false,
   xAxisTitleMargin: 0,
   yAxisBounds: [undefined, undefined],
   yAxisBoundsSecondary: [undefined, undefined],

@@ -187,7 +187,7 @@ export default class MainPreset extends Preset {
           key: VizType.HierarchyTable,
         }),
         new SupersetPluginChartPie().configure({
-          key: VizType.PieChart,
+          key: VizType.CustomPie,
         }),
         new SupersetPluginCountryMapHierarchy().configure({
           key: VizType.CountryMapHierarchy,
