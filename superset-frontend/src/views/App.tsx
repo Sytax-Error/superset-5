@@ -1,3 +1,6 @@
+/* eslint-disable react/button-has-type */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+/* eslint-disable import/no-extraneous-dependencies */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -16,7 +19,8 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { Suspense, useEffect } from 'react';
+// eslint-disable-next-line no-restricted-syntax
+import React, { Suspense, useEffect, useState } from 'react';
 import { hot } from 'react-hot-loader/root';
 import {
   BrowserRouter as Router,
@@ -25,11 +29,9 @@ import {
   useLocation,
 } from 'react-router-dom';
 import { bindActionCreators } from 'redux';
-import { css } from '@superset-ui/core';
 import { GlobalStyles } from 'src/GlobalStyles';
 import ErrorBoundary from 'src/components/ErrorBoundary';
 import Loading from 'src/components/Loading';
-import { Layout } from 'src/components';
 import Menu from 'src/features/home/Menu';
 import getBootstrapData from 'src/utils/getBootstrapData';
 import ToastContainer from 'src/components/MessageToasts/ToastContainer';
@@ -40,8 +42,50 @@ import { Logger, LOG_ACTIONS_SPA_NAVIGATION } from 'src/logger/LogUtils';
 import setupExtensions from 'src/setup/setupExtensions';
 import { logEvent } from 'src/logger/actions';
 import { store } from 'src/views/store';
-import { RootContextProviders } from './RootContextProviders';
+import { useIdle } from 'react-use';
+
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTimes } from '@fortawesome/free-solid-svg-icons';
+import Chatbot from 'react-chatbot-kit';
+import '../../node_modules/bootstrap/dist/css/bootstrap.min.css';
+import IConfig from 'react-chatbot-kit/build/src/interfaces/IConfig';
+
+import './App.css';
+import './main.css';
+import { Player } from '@lottiefiles/react-lottie-player';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Filler,
+  Legend,
+  BarElement,
+  ArcElement,
+  registerables,
+} from 'chart.js';
 import { ScrollToTop } from './ScrollToTop';
+import ActionProvider from './ActionProvider';
+import MessageParser from './MessageParser';
+import { RootContextProviders } from './RootContextProviders';
+import Config from './Config';
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Filler,
+  Legend,
+  ...registerables,
+);
 
 setupApp();
 setupPlugins();
@@ -89,11 +133,83 @@ function disableDevtool() {
     }
   });
 }
+export function RenderChatBotView() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleChatbot = () => {
+    setIsOpen(!isOpen);
+  };
+
+  return (
+    <div className="floating-chatbot">
+      {!isOpen && (
+        <div onClick={toggleChatbot}>
+          <Player
+            src="https://lottie.host/e35cb32b-52ce-4e14-b8f2-b8dc5e969ead/20KN8Rh4TO.json"
+            className="player"
+            style={{
+              height: '80px',
+              width: '80px',
+            }}
+            autoplay
+            loop
+          />
+        </div>
+      )}
+
+      {isOpen && (
+        <button
+          className="btn btn-secondary"
+          style={{
+            position: 'absolute',
+            top: '0px',
+            right: '0px',
+            zIndex: 9999,
+            backgroundColor: '#318cd5',
+            height: '40px',
+            color: 'white',
+          }}
+          onClick={toggleChatbot}
+        >
+          <FontAwesomeIcon icon={faTimes} />
+        </button>
+      )}
+
+      {/* Chatbot component */}
+      {isOpen && (
+        <Chatbot
+          config={Config as IConfig}
+          messageParser={MessageParser}
+          actionProvider={ActionProvider}
+        />
+      )}
+    </div>
+  );
+}
 
 const App = () => {
+  const isIdle = useIdle(3600000); // User is considered idle after 1 Hour return (
+  const user = bootstrapData?.user;
+  const roles = user?.roles || [];
+  const isViewer = Object.keys(roles).some(
+    item => item === 'Viewer' || item === 'Public',
+  );
+
+  if (isIdle) {
+    localStorage.removeItem('tooltip_data');
+    localStorage.removeItem('formDataValue');
+    localStorage.removeItem('quarterOnTab');
+    localStorage.removeItem('userInput');
+    localStorage.removeItem('last_tab_id');
+    localStorage.removeItem('redux');
+    window.location.href = '/logout/';
+  }
+
   disableDevtool();
+
   return (
     <Router>
+      {!isViewer && RenderChatBotView()}
       <ScrollToTop />
       <LocationPathnameLogger />
       <RootContextProviders>
@@ -106,20 +222,9 @@ const App = () => {
           {routes.map(({ path, Component, props = {}, Fallback = Loading }) => (
             <Route path={path} key={path}>
               <Suspense fallback={<Fallback />}>
-                <Layout.Content
-                  css={css`
-                    display: flex;
-                    flex-direction: column;
-                  `}
-                >
-                  <ErrorBoundary
-                    css={css`
-                      margin: 16px;
-                    `}
-                  >
-                    <Component user={bootstrapData.user} {...props} />
-                  </ErrorBoundary>
-                </Layout.Content>
+                <ErrorBoundary>
+                  <Component user={bootstrapData.user} {...props} />
+                </ErrorBoundary>
               </Suspense>
             </Route>
           ))}
