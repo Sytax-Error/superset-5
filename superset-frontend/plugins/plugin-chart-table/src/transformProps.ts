@@ -477,7 +477,7 @@ const transformProps = (
     allow_rearrange_columns: allowRearrangeColumns,
     allow_render_html: allowRenderHtml,
     time_compare,
-    color_scheme:color_scheme,
+    color_scheme,
     comparison_color_enabled: comparisonColorEnabled = false,
     comparison_color_scheme: comparisonColorScheme = ColorSchemeEnum.Green,
     comparison_type,

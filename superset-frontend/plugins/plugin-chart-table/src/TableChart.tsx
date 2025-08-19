@@ -270,7 +270,7 @@ export default function TableChart<D extends DataRecord = DataRecord>(
     basicColorColumnFormatters,
     color_scheme,
   } = props;
-  
+
   const linearColorScale = CategoricalColorNamespace.getScale(color_scheme);
   const fixedRandomColors = linearColorScale.colors;
   const comparisonColumns = [
@@ -900,7 +900,7 @@ export default function TableChart<D extends DataRecord = DataRecord>(
           }
           const a = i - 1;
           let b;
-          const a1 = parseFloat('0.' + row.index);
+          const a1 = parseFloat(`0.${row.index}`);
 
           if (row.index <= 7) {
             b = 0.8 - a1;
@@ -920,9 +920,9 @@ export default function TableChart<D extends DataRecord = DataRecord>(
                       ? 'negative'
                       : 'positive',
                   )}
-                 style={{
-                      backgroundColor: `${fixedRandomColors[a]} `,
-                      opacity: b,
+                  style={{
+                    backgroundColor: `${fixedRandomColors[a]} `,
+                    opacity: b,
                   }}
                   css={cellBarStyles}
                   role="presentation"

@@ -347,7 +347,7 @@ const config: ControlPanelConfig = {
               ),
             },
           },
-        ], 
+        ],
         ...showValueSection,
         [minorTicks],
         [

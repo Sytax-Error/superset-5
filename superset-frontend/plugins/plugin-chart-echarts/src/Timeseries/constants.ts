@@ -27,10 +27,6 @@ import {
   EchartsTimeseriesSeriesType,
   EchartsTimeseriesFormData,
 } from './types';
-// import {
-//   DEFAULT_LEGEND_FORM_DATA,
-//   DEFAULT_TITLE_FORM_DATA,
-// } from '../constants';
 import { defaultXAxis } from '../defaults';
 
 // @ts-ignore
@@ -80,7 +76,7 @@ export const DEFAULT_FORM_DATA: EchartsTimeseriesFormData = {
   xAxisLabelRotation: defaultXAxis.xAxisLabelRotation,
   groupby: [],
   showValue: false,
-  dataLabelsVerticalAlign:false,
+  dataLabelsVerticalAlign: false,
   onlyTotal: false,
   percentageThreshold: 0,
   orientation: OrientationType.Vertical,

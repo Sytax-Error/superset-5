@@ -106,21 +106,20 @@ const StyledNav = styled(AntdMenu)`
     padding: ${({ theme }) => theme.gridUnit * 2}px
       ${({ theme }) => theme.gridUnit * 4}px;
     &:hover {
-      background-color: ${({ theme }) =>theme.colors.primary.dark1};
+      background-color: ${({ theme }) => theme.colors.primary.dark1};
       border-bottom: 2px solid transparent;
       & a:after {
         opacity: 1;
         width: 100%;
       }
-    color: ${({ theme }) => theme.colors.grayscale.dark1};
-
+      color: ${({ theme }) => theme.colors.grayscale.dark1};
     }
   }
   &.antd5-menu-horizontal > .antd5-menu-item-selected {
     box-sizing: border-box;
     border-bottom: 2px solid ${({ theme }) => theme.colors.primary.base};
   }
-      line-height: 40px;
+  line-height: 40px;
   // border: none;
 
   // & > .antd5-menu-item,
@@ -168,8 +167,8 @@ const StyledSubMenu = styled(AntdMenu.SubMenu)`
     display: flex;
     flex-direction: row-reverse;
     svg {
-        font-size: ${({ theme }) => theme.gridUnit * 6}px;
-        color: ${({ theme }) => theme.colors.grayscale.base};
+      font-size: ${({ theme }) => theme.gridUnit * 6}px;
+      color: ${({ theme }) => theme.colors.grayscale.base};
     }
     &:after {
       content: '';
@@ -188,8 +187,8 @@ const StyledSubMenu = styled(AntdMenu.SubMenu)`
   .ant-dropdown-menu-submenu-arrow:after {
     content: none !important;
   }
-    // .antd5-menu-item-icon svg {
-    // font-size :10px}
+  // .antd5-menu-item-icon svg {
+  // font-size :10px}
 `;
 export type MenuMode = AntdMenuProps['mode'];
 export type MenuItem = Required<AntdMenuProps>['items'][number];

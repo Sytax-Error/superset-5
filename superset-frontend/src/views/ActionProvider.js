@@ -4,7 +4,7 @@ class ActionProvider {
     this.setState = setStateFunc;
     this.createClientMessage = createClientMessage;
   }
-  //method for add message in our chatbot
+
   addMessageToBotState = messages => {
     if (Array.isArray(messages)) {
       this.setState(state => ({
@@ -52,6 +52,7 @@ class ActionProvider {
     });
     this.addMessageToBotState(messages);
   };
+
   Chart1 = () => {
     const messages = this.createChatBotMessage(
       `Have you connected to dataset`,
@@ -82,6 +83,7 @@ class ActionProvider {
 
     this.addMessageToBotState(messages);
   };
+
   DashboardandCharts = () => {
     const messages = this.createChatBotMessage(
       `Steps for Dashboard and Charts:`,
@@ -93,6 +95,7 @@ class ActionProvider {
 
     this.addMessageToBotState(messages);
   };
+
   CSV1 = () => {
     const messages = this.createChatBotMessage(
       `Have you connected to database`,
@@ -103,6 +106,7 @@ class ActionProvider {
     );
     this.addMessageToBotState(messages);
   };
+
   CSVandExcel = () => {
     const messages = this.createChatBotMessage(
       `Steps to connect CSV and Excel:`,
@@ -114,6 +118,7 @@ class ActionProvider {
 
     this.addMessageToBotState(messages);
   };
+
   CSV = () => {
     const messages = this.createChatBotMessage(`Steps to upload CSV`, {
       withAvatar: true,
@@ -121,6 +126,7 @@ class ActionProvider {
     });
     this.addMessageToBotState(messages);
   };
+
   DatabaseConnectivity = () => {
     const messages = this.createChatBotMessage(
       `Steps for Database Connectivity`,
@@ -142,6 +148,7 @@ class ActionProvider {
     );
     this.addMessageToBotState(messages);
   };
+
   MySQL = () => {
     const messages = this.createChatBotMessage(`Steps for connecting MySQL`, {
       withAvatar: true,
@@ -149,6 +156,7 @@ class ActionProvider {
     });
     this.addMessageToBotState(messages);
   };
+
   CSVandCharts = () => {
     const messages = this.createChatBotMessage(
       `Steps for connecting CSV and creating Charts are`,
@@ -159,6 +167,7 @@ class ActionProvider {
     );
     this.addMessageToBotState(messages);
   };
+
   PostgreSQL = () => {
     const messages = this.createChatBotMessage(
       `Steps for connecting PostgreSQL`,
@@ -169,6 +178,7 @@ class ActionProvider {
     );
     this.addMessageToBotState(messages);
   };
+
   SQLite = () => {
     const messages = this.createChatBotMessage(`Steps for connecting SQLite`, {
       withAvatar: true,
@@ -176,6 +186,7 @@ class ActionProvider {
     });
     this.addMessageToBotState(messages);
   };
+
   Presto = () => {
     const messages = this.createChatBotMessage(`Steps for connecting Presto`, {
       withAvatar: true,
@@ -183,6 +194,7 @@ class ActionProvider {
     });
     this.addMessageToBotState(messages);
   };
+
   Exit = () => {
     const message = this.createChatBotMessage(`Bye!`, {
       withAvatar: true,

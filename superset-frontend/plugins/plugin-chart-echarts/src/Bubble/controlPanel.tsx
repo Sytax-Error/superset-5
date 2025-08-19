@@ -34,7 +34,8 @@ import {
 } from '../controls';
 import { defaultYAxis } from '../defaults';
 
-const { logAxis, truncateYAxis, yAxisBounds, opacity,zoomable } = DEFAULT_FORM_DATA;
+const { logAxis, truncateYAxis, yAxisBounds, opacity, zoomable } =
+  DEFAULT_FORM_DATA;
 
 const config: ControlPanelConfig = {
   controlPanelSections: [
@@ -78,7 +79,7 @@ const config: ControlPanelConfig = {
               description: t('Enable data zooming controls'),
             },
           },
-        ],  
+        ],
         ...legendSection,
         [
           {
@@ -244,7 +245,7 @@ const config: ControlPanelConfig = {
               ),
             },
           },
-        ],  
+        ],
         ['y_axis_format'],
         [
           {

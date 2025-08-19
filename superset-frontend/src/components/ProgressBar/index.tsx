@@ -40,7 +40,7 @@ const ProgressBar = styled(({ striped, ...props }: ProgressBarProps) => (
   // .ant-progress-text {
   //   font-size: ${({ theme }) => theme.typography.sizes.s}px;
   // }
-    .antd5-progress-outer {
+  .antd5-progress-outer {
     ${({ percent }) => !percent && `display: none;`}
   }
   .ant-progress-text {

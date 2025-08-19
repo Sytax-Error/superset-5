@@ -5,16 +5,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { styled, CategoricalColorNamespace, t } from '@superset-ui/core';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
-// import * as echarts from 'echarts/core';
-// import {
-//   TitleComponent,
-//   TooltipComponent,
-//   LegendComponent,
-// } from 'echarts/components';
-// import { PieChart } from 'echarts/charts';
-// import { Pie } from 'react-chartjs-2';
-// import { LabelLayout } from 'echarts/features';
-// import { CanvasRenderer } from 'echarts/renderers';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
 import {
   Chart as ChartJS,
@@ -31,7 +21,6 @@ import {
   removeUnderscor,
 } from 'plugins/helpingMethoads/methods';
 import { EChartsOption } from 'echarts/types/dist/shared';
-// import { Refs } from '@superset-ui/plugin-chart-echarts/src/types';
 import Echart from '../../plugin-chart-echarts/src/components/Echart';
 import LOADING_GIF from '../../../src/assets/images/loading.gif';
 import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
@@ -437,7 +426,6 @@ export default function SupersetPluginChartPie(
 
             const col = columnValue[columnValue.length - 1];
 
-
             // updated.sort((a: any, b: any) => a[col]?.localeCompare(b[col]));
             updated.sort((a: any, b: any) =>
               String(a[col] || '')?.localeCompare(String(b[col] || '')),
@@ -762,7 +750,7 @@ export default function SupersetPluginChartPie(
         },
         emphasis: {
           label: {
-            show: showLabels?true:false,
+            show: !!showLabels,
             fontWeight: 'bold',
           },
         },
@@ -908,21 +896,18 @@ export default function SupersetPluginChartPie(
   const localRefs = {
     divRef: customDivRef,
   };
-  
 
   return (
     <Styles
-    ref={customDivRef}
-
+      ref={customDivRef}
       // ref={divRef}
       // boldText={props.boldText}
       height={height}
       width={width}
     >
-
       {defaultBarDataset && dataValue.length > 0 && !isLoading ? (
-        <div >  
-          <Header >
+        <div>
+          <Header>
             <LeftContainer style={{ width: '80%' }}>
               {columnValue.length > 1 && (
                 <BackButton style={{ fontSize }} onClick={() => handleBack()}>
@@ -958,16 +943,16 @@ export default function SupersetPluginChartPie(
                           >
                             <ValueText
                               key={i}
-                              style={{ fontSize: fontSize, marginRight: 5 }}
+                              style={{ fontSize, marginRight: 5 }}
                             >
                               {fomatedText}:
                             </ValueText>
-                            <ValueText1 style={{ fontSize: fontSize }}>
+                            <ValueText1 style={{ fontSize }}>
                               {item.value}
                             </ValueText1>
                             <ValueText1
                               style={{
-                                fontSize: fontSize,
+                                fontSize,
                                 margin:
                                   selectedItems.length - 1 !== i ? '0 10px' : 0,
                               }}
@@ -977,25 +962,23 @@ export default function SupersetPluginChartPie(
                           </div>
                         );
                       })}
-                      <ValueText1 style={{ margin: '0 10px', fontSize: fontSize }}>
+                      <ValueText1 style={{ margin: '0 10px', fontSize }}>
                         {'>'}
                       </ValueText1>
-                      <ValueText1
-                        style={{ fontWeight: 'bold', fontSize: fontSize }}
-                      >
+                      <ValueText1 style={{ fontWeight: 'bold', fontSize }}>
                         {lastColumnstringFomation}
                       </ValueText1>
                       {/* </SelectedValueText> */}
                       {/* </ValueDiv> */}
                     </ValueScroll>
                   ) : (
-                    <ValueText style={{ fontWeight: 'bold', fontSize: fontSize }}>
+                    <ValueText style={{ fontWeight: 'bold', fontSize }}>
                       {lastColumnstringFomation}
                     </ValueText>
                   )}
                 </>
               ) : (
-                <ValueText style={{ fontWeight: 'bold', fontSize: fontSize }}>
+                <ValueText style={{ fontWeight: 'bold', fontSize }}>
                   {lastColumnstringFomation}
                 </ValueText>
               )}
@@ -1003,10 +986,10 @@ export default function SupersetPluginChartPie(
             <RightIcon>
               {columnValue?.length > 1 && (
                 <RightIconDiv>
-                  <ButtonDiv style={{ fontSize: fontSize }} onClick={scrollLeft}>
+                  <ButtonDiv style={{ fontSize }} onClick={scrollLeft}>
                     &lt;
                   </ButtonDiv>
-                  <ButtonDiv style={{ fontSize: fontSize }} onClick={scrollRight}>
+                  <ButtonDiv style={{ fontSize }} onClick={scrollRight}>
                     &gt;
                   </ButtonDiv>
                 </RightIconDiv>
@@ -1045,7 +1028,7 @@ export default function SupersetPluginChartPie(
                           marginLeft: 5,
                           cursor: 'pointer',
                           color: visibleSegments[index] ? '#000' : 'gray',
-                          fontSize: fontSize,
+                          fontSize,
                         }}
                       >
                         {label}
@@ -1054,20 +1037,17 @@ export default function SupersetPluginChartPie(
                   ))}
                 </LegendItemmain>
               </ValueScroll>
-              <ButtonDiv style={{ fontSize: fontSize }} onClick={scrollLeft}>
+              <ButtonDiv style={{ fontSize }} onClick={scrollLeft}>
                 &lt;
               </ButtonDiv>
-              <ButtonDiv style={{ fontSize: fontSize }} onClick={scrollRight}>
+              <ButtonDiv style={{ fontSize }} onClick={scrollRight}>
                 &gt;
               </ButtonDiv>
-              <ButtonDiv
-                style={{ fontSize: fontSize }}
-                onClick={showAllLegends}
-              >
+              <ButtonDiv style={{ fontSize }} onClick={showAllLegends}>
                 All
               </ButtonDiv>
               <ButtonDiv
-                style={{ marginRight: 10, fontSize: fontSize }}
+                style={{ marginRight: 10, fontSize }}
                 onClick={hideAllLegends}
               >
                 Ivn

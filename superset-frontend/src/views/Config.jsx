@@ -18,10 +18,11 @@ import Presto from './widgets/Presto';
 import DashboardandCharts from './widgets/DashboardandCharts';
 import CSVandExcel from './widgets/CSVandExcel';
 import CSVandCharts from './widgets/CSVandCharts';
+
 const botName = 'Pragyan';
 
 const config = {
-  botName: botName,
+  botName,
   customStyles: {
     botMessageBox: {
       backgroundColor: '#2162cfc7',
