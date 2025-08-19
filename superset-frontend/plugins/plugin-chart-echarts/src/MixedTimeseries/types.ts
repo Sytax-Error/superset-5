@@ -81,8 +81,8 @@ export type EchartsMixedTimeseriesFormData = QueryFormData & {
   seriesTypeB: EchartsTimeseriesSeriesType;
   showValue: boolean;
   showValueB: boolean;
-  dataLabelsVerticalAlign:boolean;
-  dataLabelsVerticalAlignB:boolean;
+  dataLabelsVerticalAlign: boolean;
+  dataLabelsVerticalAlignB: boolean;
   stack: StackType;
   stackB: StackType;
   yAxisIndex?: number;
@@ -126,8 +126,8 @@ export const DEFAULT_FORM_DATA: EchartsMixedTimeseriesFormData = {
   seriesTypeB: TIMESERIES_DEFAULTS.seriesType,
   showValue: TIMESERIES_DEFAULTS.showValue,
   showValueB: TIMESERIES_DEFAULTS.showValue,
-  dataLabelsVerticalAlign:TIMESERIES_DEFAULTS.dataLabelsVerticalAlign,
-  dataLabelsVerticalAlignB:TIMESERIES_DEFAULTS.dataLabelsVerticalAlign,
+  dataLabelsVerticalAlign: TIMESERIES_DEFAULTS.dataLabelsVerticalAlign,
+  dataLabelsVerticalAlignB: TIMESERIES_DEFAULTS.dataLabelsVerticalAlign,
   stack: TIMESERIES_DEFAULTS.stack,
   stackB: TIMESERIES_DEFAULTS.stack,
   yAxisIndex: 0,

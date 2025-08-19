@@ -445,7 +445,7 @@ export default function transformProps(
         areaOpacity: opacityB,
         seriesType: seriesTypeB,
         showValue: showValueB,
-        dataLabelsVerticalAlign:dataLabelsVerticalAlignB,
+        dataLabelsVerticalAlign: dataLabelsVerticalAlignB,
         stack: Boolean(stackB),
         stackIdSuffix: '\nb',
         yAxisIndex: yAxisIndexB,
@@ -548,7 +548,7 @@ export default function transformProps(
         minorTick: { show: minorTicks },
         minorSplitLine: { show: minorSplitLine },
         axisLabel: {
-          show: showYAxis?true:false, // Hides primary Y-axis label values
+          show: !!showYAxis, // Hides primary Y-axis label values
           formatter: getYAxisFormatter(
             metrics,
             !!contributionMode,
@@ -572,7 +572,7 @@ export default function transformProps(
         splitLine: { show: false },
         minorSplitLine: { show: minorSplitLine },
         axisLabel: {
-          show: showYAxisB?true:false, // Hides primary Y-axis label values
+          show: !!showYAxisB, // Hides primary Y-axis label values
           formatter: getYAxisFormatter(
             metricsB,
             !!contributionMode,
