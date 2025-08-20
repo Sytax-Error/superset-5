@@ -59,6 +59,7 @@ import Icons from 'src/components/Icons';
 import { UserWithPermissionsAndRoles } from 'src/types/bootstrapTypes';
 import SavedQueryPreviewModal from 'src/features/queries/SavedQueryPreviewModal';
 import { findPermission } from 'src/utils/findPermission';
+import TourGuidedashboard from 'src/components/Tour/TourGuidedashboard';
 
 const PAGE_SIZE = 25;
 const PASSWORDS_NEEDED_MESSAGE = t(
@@ -177,10 +178,20 @@ function SavedQueryList({
     },
     [addDangerToast],
   );
+  const header =   (
+            <div style={{ alignItems:'center',display:'flex'}}>
+        {t('SQL')}
+        <TourGuidedashboard
+          page="SavedQueryList"
+        />
+      </div>
 
+  );
   const menuData: SubMenuProps = {
     activeChild: 'Saved queries',
     ...commonMenuData,
+    name:  header
+
   };
 
   const subMenuButtons: Array<ButtonProps> = [];

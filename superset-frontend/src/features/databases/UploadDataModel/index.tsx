@@ -583,7 +583,7 @@ const UploadDataModal: FunctionComponent<UploadDataModalProps> = ({
       data-test="upload-modal"
       onHandledPrimaryAction={form.submit}
       onHide={onClose}
-      width="500px"
+      width="800px"
       primaryButtonName="Upload"
       centered
       show={show}

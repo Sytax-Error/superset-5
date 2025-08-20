@@ -560,10 +560,10 @@ function DashboardList(props: DashboardListProps) {
       {
         Cell: ({
           row: {
-            original: { created_by: createdBy },
+            original: { changed_by: changedBy },
           },
         }: any) =>
-          createdBy ? `${createdBy.first_name} ${createdBy.last_name}` : '',
+          changedBy ? `${changedBy.first_name} ${changedBy.last_name}` : '',
         Header: t('Created by'),
         accessor: 'created_by',
         disableSortBy: true,
