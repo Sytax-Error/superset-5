@@ -194,7 +194,7 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
     xAxis: {
       axisLabel: {
         formatter: xAxisFormatter,
-        rotate: xAxisLabelRotation
+        rotate: xAxisLabelRotation,
       },
       splitLine: {
         lineStyle: {
@@ -215,8 +215,8 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
     yAxis: {
       axisLabel: {
         rotate: yAxisLabelRotation,
-        show: showYAxis ? true : false, // Hides primary Y-axis label values
-        formatter: yAxisFormatter
+        show: !!showYAxis, // Hides primary Y-axis label values
+        formatter: yAxisFormatter,
       },
       splitLine: {
         lineStyle: {
@@ -236,7 +236,13 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
       type: logYAxis ? AxisType.Log : AxisType.Value,
     },
     legend: {
-      ...getLegendProps(legendType, legendOrientation, showLegend, theme, zoomable),
+      ...getLegendProps(
+        legendType,
+        legendOrientation,
+        showLegend,
+        theme,
+        zoomable,
+      ),
       data: Array.from(legends),
     },
     toolbox: {
@@ -255,13 +261,13 @@ export default function transformProps(chartProps: EchartsBubbleChartProps) {
     },
     dataZoom: zoomable
       ? [
-        {
-          type: 'slider',
-          start: TIMESERIES_CONSTANTS.dataZoomStart,
-          end: TIMESERIES_CONSTANTS.dataZoomEnd,
-          bottom: TIMESERIES_CONSTANTS.zoomBottom,
-        },
-      ]
+          {
+            type: 'slider',
+            start: TIMESERIES_CONSTANTS.dataZoomStart,
+            end: TIMESERIES_CONSTANTS.dataZoomEnd,
+            bottom: TIMESERIES_CONSTANTS.zoomBottom,
+          },
+        ]
       : [],
     tooltip: {
       show: !inContextMenu,

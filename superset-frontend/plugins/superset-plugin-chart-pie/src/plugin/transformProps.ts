@@ -82,7 +82,7 @@ export default function transformProps(chartProps: ChartProps) {
     currentQuarter: formData?.currentQuarter,
     withoutQuarter: formData?.withoutQuarter,
     show_values: showValues,
-    showLabels: showLabels,
+    showLabels,
     dataLabelsVerticalAlign: formData?.dataLabelsVerticalAlign,
     finalYear: formData?.finalYear,
     showChartFilter: formData?.showChartFilter,

@@ -69,7 +69,7 @@ const defaultTheme = {
       // light3: '#D2EDF4',
       // light4: '#E9F6F9',
       // light5: '#F3F8FA',
-      base:'#004594',
+      base: '#004594',
       // base: '#064c9d',
       // dark1:'#1361D1',
       // base: '#66BCFE',

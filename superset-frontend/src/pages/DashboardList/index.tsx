@@ -23,7 +23,7 @@ import {
   SupersetClient,
   t,
 } from '@superset-ui/core';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import rison from 'rison';
@@ -73,7 +73,6 @@ import {
   saveDashboardFinished,
   saveDashboardRequestSuccess,
 } from 'src/dashboard/actions/dashboardState';
-import { useDispatch } from 'react-redux';
 import {
   dashboardInfoChanged,
   SAVE_CHART_CONFIG_COMPLETE,
@@ -111,10 +110,10 @@ export interface Dashboard {
   changed_on_delta_humanized: string;
   changed_by: string;
   dashboard_title: string;
-  json_metadata:any;
-  position_json:any;
-  duplicate_slices:any;
-  css:any;
+  json_metadata: any;
+  position_json: any;
+  duplicate_slices: any;
+  css: any;
   id: number;
   published: boolean;
   url: string;
@@ -305,7 +304,6 @@ function DashboardList(props: DashboardListProps) {
       json_metadata: JSON.stringify(updatedMetadata), // Convert merged metadata back to JSON string
     };
 
-
     // Step 4: Send a POST request to create the new dashboard copy
     SupersetClient.post({
       endpoint: `/api/v1/dashboard/${edits.id}/copy/`, // Use the `/copy/` endpoint
@@ -314,15 +312,16 @@ function DashboardList(props: DashboardListProps) {
     })
       .then(copyResponse => {
         // onUpdateSuccess(copyResponse) // Handle the success of the copy operation
+        // eslint-disable-next-line @typescript-eslint/no-use-before-define
         onCopySuccess(copyResponse);
       })
-      .catch(error => {
+      .catch(() => {
         // onError(error);
         createErrorHandler(errMsg =>
           addDangerToast(
             t('An error occurred while fetching dashboards: %s', errMsg),
           ),
-        )
+        );
       });
     // })
     // .catch(error => {
@@ -364,9 +363,9 @@ function DashboardList(props: DashboardListProps) {
     dispatch(saveDashboardFinished());
     dispatch(addSuccessToast(t('New dashboard was Create successfully.')));
     if (response.json?.result?.id) {
-
       window?.location?.reload();
     } else {
+      /* empty */
     }
   };
   const handleBulkDashboardExport = (dashboardsToExport: Dashboard[]) => {
@@ -396,31 +395,34 @@ function DashboardList(props: DashboardListProps) {
   }
   const [pinnedItems] = useState<number[]>([]);
 
-  const sortedData = useMemo(() => {
-    return [...dashboards].sort((a, b) => {
-      const isPinnedA = pinnedItems.includes(a.id);
-      const isPinnedB = pinnedItems.includes(b.id);
+  const sortedData = useMemo(
+    () =>
+      [...dashboards].sort((a, b) => {
+        const isPinnedA = pinnedItems.includes(a.id);
+        const isPinnedB = pinnedItems.includes(b.id);
 
-      // If both are pinned, keep them in their order of being pinned
-      if (isPinnedA && isPinnedB) {
-        return pinnedItems.indexOf(a.id) - pinnedItems.indexOf(b.id);
-      }
-      // Sort the dashboardList based on the favoriteStatus
-      // Place items with favoriteStatus true at the top
-      if (favoriteStatus) {
-        return (
-          Number(favoriteStatus[b.id] || false) - Number(favoriteStatus[a.id] || false)
-        );
-      }
+        // If both are pinned, keep them in their order of being pinned
+        if (isPinnedA && isPinnedB) {
+          return pinnedItems.indexOf(a.id) - pinnedItems.indexOf(b.id);
+        }
+        // Sort the dashboardList based on the favoriteStatus
+        // Place items with favoriteStatus true at the top
+        if (favoriteStatus) {
+          return (
+            Number(favoriteStatus[b.id] || false) -
+            Number(favoriteStatus[a.id] || false)
+          );
+        }
 
-      // If only one is pinned, move the pinned one to the top
-      if (isPinnedA) return -1;
-      if (isPinnedB) return 1;
+        // If only one is pinned, move the pinned one to the top
+        if (isPinnedA) return -1;
+        if (isPinnedB) return 1;
 
-      // If neither is pinned, maintain their original order
-      return 0;
-    });
-  }, [dashboards, pinnedItems, favoriteStatus]);
+        // If neither is pinned, maintain their original order
+        return 0;
+      }),
+    [dashboards, pinnedItems, favoriteStatus],
+  );
 
   const columns = useMemo(
     () => [
@@ -432,26 +434,26 @@ function DashboardList(props: DashboardListProps) {
         }: any) =>
           user?.userId && (
             <>
-            {/* <FaveStar
+              {/* <FaveStar
               itemId={id}
               saveFaveStar={saveFavoriteStatus}
               isStarred={favoriteStatus[id]}
             /> */}
-            <Tooltip
-              id="fave-unfave-tooltip"
-              title={
-                favoriteStatus[id] ? 'Unpin as favorite' : 'Pin as favorite'
-              }
-              placement="bottom" // Specify placement if needed
-            >
-              <span>
-                <FaveStar
-                  itemId={id}
-                  saveFaveStar={saveFavoriteStatus}
-                  isStarred={favoriteStatus[id]}
-                />
-              </span>
-            </Tooltip>
+              <Tooltip
+                id="fave-unfave-tooltip"
+                title={
+                  favoriteStatus[id] ? 'Unpin as favorite' : 'Pin as favorite'
+                }
+                placement="bottom" // Specify placement if needed
+              >
+                <span>
+                  <FaveStar
+                    itemId={id}
+                    saveFaveStar={saveFavoriteStatus}
+                    isStarred={favoriteStatus[id]}
+                  />
+                </span>
+              </Tooltip>
             </>
           ),
         Header: '',
@@ -912,13 +914,14 @@ function DashboardList(props: DashboardListProps) {
     <>
       {/* <SubMenu name={t('Dashboards')} buttons={subMenuButtons} /> */}
       <SubMenu
-      name={
-        <div style={{ alignItems:'center',display:'flex'}}>
-          {t('Dashboards')}
-          <TourGuidedashboard page="dashboardList" />
-        </div>
-      } 
-      buttons={subMenuButtons} />
+        name={
+          <div style={{ alignItems: 'center', display: 'flex' }}>
+            {t('Dashboards')}
+            <TourGuidedashboard page="dashboardList" />
+          </div>
+        }
+        buttons={subMenuButtons}
+      />
       <ConfirmStatusChange
         title={t('Please confirm')}
         description={t(

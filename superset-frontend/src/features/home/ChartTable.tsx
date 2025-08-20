@@ -34,7 +34,11 @@ import { useHistory } from 'react-router-dom';
 import { Filter, TableTab } from 'src/views/CRUD/types';
 import PropertiesModal from 'src/explore/components/PropertiesModal';
 import { User } from 'src/types/bootstrapTypes';
-import { CardContainer, getFilterValues, PAGE_SIZE } from 'src/views/CRUD/utils';
+import {
+  CardContainer,
+  getFilterValues,
+  PAGE_SIZE,
+} from 'src/views/CRUD/utils';
 import { LoadingCards } from 'src/pages/Home';
 import ChartCard from 'src/features/charts/ChartCard';
 import Chart from 'src/types/Chart';
@@ -222,7 +226,10 @@ function ChartTable({
         />
         {charts?.length ? (
           // <CardContainer showThumbnails={showThumbnails}>
-          <CardContainer className="recentCards" showThumbnails={showThumbnails}> 
+          <CardContainer
+            className="recentCards"
+            showThumbnails={showThumbnails}
+          >
             {charts.map(e => (
               <ChartCard
                 key={`${e.id}`}

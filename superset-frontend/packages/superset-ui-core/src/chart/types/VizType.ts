@@ -68,4 +68,6 @@ export enum VizType {
   HierarchyTable = 'SupersetPluginHierarchyTable',
   CustomPie = 'SupersetPluginChartPie',
   CountryMapHierarchy = 'SupersetPluginCountryMapHierarchy',
+  SupersetPluginChartsEditor = 'SupersetPluginChartsEditor',
+  SupersetPluginChartDemo = 'SupersetPluginChartDemo',
 }

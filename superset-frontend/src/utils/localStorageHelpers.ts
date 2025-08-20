@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/naming-convention */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -40,7 +41,7 @@ export enum LocalStorageKeys {
   HomepageCollapseState = 'homepage_collapse_state',
   HomepageActivityFilter = 'homepage_activity_filter',
   DatasetnameSetSuccessful = 'datasetname_set_successful',
-  tour_completed_page='tour_completed_page',
+  tour_completed_page = 'tour_completed_page',
   /** END LEGACY LOCAL STORAGE KEYS */
 
   /**
@@ -61,7 +62,7 @@ export enum LocalStorageKeys {
 
 export type LocalStorageValues = {
   db: object | null;
-  tour_completed_page:boolean;
+  tour_completed_page: boolean;
   chart_split_sizes: [number, number];
   controls_width: number;
   datasource_width: number;

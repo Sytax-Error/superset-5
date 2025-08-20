@@ -249,7 +249,9 @@ export default function SupersetPluginChartBignumberLine(
       const yearA = (a?.quarter_year as string)?.split(' ')[1];
       const yearB = (b?.quarter_year as string)?.split(' ')[1];
       const quarterA = (a.quarter_year as string)?.split('Q')[1]?.split('(')[0];
-      const quarterB = (b?.quarter_year as string)?.split('Q')[1]?.split('(')[0];
+      const quarterB = (b?.quarter_year as string)
+        ?.split('Q')[1]
+        ?.split('(')[0];
       if (yearA && yearB) {
         if (yearA === yearB) {
           return quarterB.localeCompare(quarterA);
@@ -374,9 +376,8 @@ export default function SupersetPluginChartBignumberLine(
       const sortedData = [...data];
 
       sortedData?.sort((a, b) => {
-        const yearA = parseInt(a.finyear?.
-          
-          ('-')[0], 10);
+        const yearA = parseInt(a.finyear?.('-')[0], 10);
+        // const yearA = parseInt(a.finyear?.split('-')[0], 10);
         const yearB = parseInt(b.finyear?.split('-')[0], 10);
         return yearA - yearB;
       });

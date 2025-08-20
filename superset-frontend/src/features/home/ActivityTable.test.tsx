@@ -84,8 +84,8 @@ const activityEditedTabProps = {
   setActiveChild: mockSetActiveChild,
   user: { userId: '1' },
   isFetchingActivityData: false,
-  headerTitle:false,
-  count:false
+  headerTitle: false,
+  count: false,
 };
 
 const activityViewedTabProps = {
