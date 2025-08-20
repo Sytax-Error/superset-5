@@ -17,6 +17,14 @@
  * under the License.
  */
 import ReactDOM from 'react-dom';
+import { Provider, createStore } from 'jotai';
 import App from './App';
 
-ReactDOM.render(<App />, document.getElementById('app'));
+const myStore = createStore();
+
+ReactDOM.render(
+  <Provider store={myStore}>
+    <App />
+  </Provider>,
+  document.getElementById('app'),
+);

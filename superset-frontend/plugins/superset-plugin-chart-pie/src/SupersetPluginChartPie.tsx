@@ -21,7 +21,6 @@ import {
   removeUnderscor,
 } from 'plugins/helpingMethoads/methods';
 import { EChartsOption } from 'echarts/types/dist/shared';
-import { Refs } from '@superset-ui/plugin-chart-echarts/src/types';
 import Echart from '../../plugin-chart-echarts/src/components/Echart';
 import LOADING_GIF from '../../../src/assets/images/loading.gif';
 import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
@@ -96,6 +95,8 @@ const StyledLoader = styled.div`
 `;
 
 const Styles = styled.div<SupersetPluginChartPieStylesProps>`
+  // padding: ${({ theme }: any) => theme.gridUnit * 4}px;
+  // border-radius: ${({ theme }: any) => theme.gridUnit * 2}px;
   height: ${({ height }: any) => height};
   width: ${({ width }: any) => width};
 `;
@@ -247,7 +248,7 @@ export default function SupersetPluginChartPie(
   } = props;
 
   const { addWarningToast } = useToasts();
-  const refs: Refs = {};
+  // const refs: Refs = {};
 
   const [dataValue, setDataValue] = useState<any>([]);
   const [columnValue, setColumnValue] = useState([columns[0]]);
@@ -425,6 +426,7 @@ export default function SupersetPluginChartPie(
 
             const col = columnValue[columnValue.length - 1];
 
+            // updated.sort((a: any, b: any) => a[col]?.localeCompare(b[col]));
             updated.sort((a: any, b: any) =>
               String(a[col] || '')?.localeCompare(String(b[col] || '')),
             );
@@ -888,13 +890,24 @@ export default function SupersetPluginChartPie(
   const hideAllLegends = () => {
     setVisibleSegments(Array(chartData?.labels?.length).fill(false));
   };
-  const divRef = useRef<HTMLDivElement>(null);
+  const customDivRef = useRef<HTMLDivElement>(null);
+
+  // Avoid mutating shared `refs` directly
+  const localRefs = {
+    divRef: customDivRef,
+  };
 
   return (
-    <Styles ref={divRef} height={height} width={width}>
+    <Styles
+      ref={customDivRef}
+      // ref={divRef}
+      // boldText={props.boldText}
+      height={height}
+      width={width}
+    >
       {defaultBarDataset && dataValue.length > 0 && !isLoading ? (
-        <div ref={divRef}>
-          <Header ref={divRef}>
+        <div>
+          <Header>
             <LeftContainer style={{ width: '80%' }}>
               {columnValue.length > 1 && (
                 <BackButton style={{ fontSize }} onClick={() => handleBack()}>
@@ -955,6 +968,8 @@ export default function SupersetPluginChartPie(
                       <ValueText1 style={{ fontWeight: 'bold', fontSize }}>
                         {lastColumnstringFomation}
                       </ValueText1>
+                      {/* </SelectedValueText> */}
+                      {/* </ValueDiv> */}
                     </ValueScroll>
                   ) : (
                     <ValueText style={{ fontWeight: 'bold', fontSize }}>
@@ -1041,7 +1056,7 @@ export default function SupersetPluginChartPie(
           )}
 
           <Echart
-            refs={refs}
+            refs={localRefs}
             height={height - 50}
             width={width}
             echartOptions={handleChartOptions(filteredDataForChart)}

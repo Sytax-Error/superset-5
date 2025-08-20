@@ -155,6 +155,7 @@ export function transformSeries(
     stackIdSuffix?: string;
     yAxisIndex?: number;
     showValue?: boolean;
+    dataLabelsVerticalAlign?: boolean;
     onlyTotal?: boolean;
     legendState?: LegendState;
     formatter?: ValueFormatter;
@@ -185,6 +186,7 @@ export function transformSeries(
     stackIdSuffix,
     yAxisIndex = 0,
     showValue,
+    dataLabelsVerticalAlign,
     onlyTotal,
     formatter,
     legendState,
@@ -321,6 +323,10 @@ export function transformSeries(
     label: {
       show: !!showValue,
       position: isHorizontal ? 'right' : 'top',
+      rotate: dataLabelsVerticalAlign ? 90 : 0,
+      distance: dataLabelsVerticalAlign ? 15 : 20, // Maintain consistent distance from the candle
+      align: 'center', // Center alignment for rotated and non-rotated labels
+      verticalAlign: dataLabelsVerticalAlign ? 'middle' : 'top', //
       formatter: (params: any) => {
         // don't show confidence band value labels, as they're already visible on the tooltip
         if (

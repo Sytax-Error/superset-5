@@ -245,10 +245,12 @@ export default function SupersetPluginChartBignumberLine(
     });
   } else {
     sortedData = [...data]?.sort((a, b) => {
-      const yearA = (a?.quarter_year as string).split(' ')[1];
-      const yearB = (b?.quarter_year as string).split(' ')[1];
-      const quarterA = (a.quarter_year as string).split('Q')[1].split('(')[0];
-      const quarterB = (b?.quarter_year as string).split('Q')[1].split('(')[0];
+      const yearA = (a?.quarter_year as string)?.split(' ')[1];
+      const yearB = (b?.quarter_year as string)?.split(' ')[1];
+      const quarterA = (a.quarter_year as string)?.split('Q')[1]?.split('(')[0];
+      const quarterB = (b?.quarter_year as string)
+        ?.split('Q')[1]
+        ?.split('(')[0];
       if (yearA && yearB) {
         if (yearA === yearB) {
           return quarterB.localeCompare(quarterA);
@@ -373,7 +375,8 @@ export default function SupersetPluginChartBignumberLine(
       const sortedData = [...data];
 
       sortedData?.sort((a, b) => {
-        const yearA = parseInt(a.finyear?.split('-')[0], 10);
+        const yearA = parseInt(a.finyear?.('-')[0], 10);
+        // const yearA = parseInt(a.finyear?.split('-')[0], 10);
         const yearB = parseInt(b.finyear?.split('-')[0], 10);
         return yearA - yearB;
       });
@@ -548,12 +551,12 @@ export default function SupersetPluginChartBignumberLine(
 
   // Extract aggregation type and metric name from metricsData
   const getAggregationDetails = (metricsData1: any) => {
-    const match = metricsData1.match(/(\w+)\(([^)]+)\)/);
+    const match = metricsData1?.match(/(\w+)\(([^)]+)\)/);
     if (match) {
       const [, aggregationType, metricName] = match;
       return { aggregationType, metricName };
     }
-    return { aggregationType: metricsData1.toUpperCase(), metricName: '' };
+    return { aggregationType: metricsData1?.toUpperCase(), metricName: '' };
   };
 
   // Calculate the aggregation based on extracted type and metric name

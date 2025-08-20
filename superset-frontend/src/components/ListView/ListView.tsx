@@ -50,8 +50,8 @@ const ListViewStyles = styled.div`
     .header {
       display: flex;
       padding-bottom: ${({ theme }) => theme.gridUnit * 4}px;
-      background-image: linear-gradient(to right, #0b74ccad, #9fd3ff);
-      padding: 10px;
+      // background-image: linear-gradient(to right, #0b74ccad, #9fd3ff);
+      // padding: 10px;
       & .controls {
         display: flex;
         flex-wrap: wrap;
@@ -93,7 +93,7 @@ const BulkSelectWrapper = styled(Alert)`
     border-radius: 0;
     margin-bottom: 0;
     color: ${theme.colors.grayscale.dark1};
-    background-image:linear-gradient(to right, #0b74ccad, #9fd3ff);
+    // background-image:linear-gradient(to right, #0b74ccad, #9fd3ff);
 
     .selectedCopy {
       display: inline-block;

@@ -23,7 +23,8 @@
 import logging
 import os
 import sys
-
+# import tempfile
+# user_data_dir = tempfile.mkdtemp()
 from celery.schedules import crontab
 from flask_caching.backends.filesystemcache import FileSystemCache
 from superset.custom_security import CustomSecurityManager
@@ -67,6 +68,7 @@ REDIS_HOST = os.getenv("REDIS_HOST", "redis")
 REDIS_PORT = os.getenv("REDIS_PORT", "6379")
 REDIS_CELERY_DB = os.getenv("REDIS_CELERY_DB", "0")
 REDIS_RESULTS_DB = os.getenv("REDIS_RESULTS_DB", "1")
+REDIS_THUMBNAIL_DB = os.getenv("REDIS_THUMBNAIL_DB", "2")  # Optional but recommended
 
 RESULTS_BACKEND = FileSystemCache("/app/superset_home/sqllab")
 
@@ -94,6 +96,8 @@ class CeleryConfig:
     result_backend = f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_RESULTS_DB}"
     worker_prefetch_multiplier = 1
     task_acks_late = False
+    # task_soft_time_limit = 120  # total allowed execution time per task (seconds)
+    # task_time_limit = 150  
     beat_schedule = {
         "reports.scheduler": {
             "task": "reports.scheduler",
@@ -107,61 +111,64 @@ class CeleryConfig:
 
 
 CELERY_CONFIG = CeleryConfig
-
-CSP_POLICY = (
-    "default-src 'self'; "
-    "img-src 'self' data: blob:; "
-    "font-src 'self' data:; "
-    # "connect-src 'self'; "
-    "connect-src 'self' http://{ip}:8081 http://{ip}:3000 http://10.194.83.68 https://lottie.host; "
-    "style-src 'self' 'unsafe-inline'; "  # Add this line
-    "script-src 'self' 'unsafe-eval'; "  # add this line
-    "frame-ancestors 'self'; "
-    "base-uri 'self'; "
-    "object-src 'none';"
-)
-
-
-# Define your HTTP headers dictionary
-HTTP_HEADERS = {
-    "X-Frame-Options": "SAMEORIGIN",
-    "Referrer-Policy": "same-origin",
-    "X-Content-Type-Options": "nosniff",
-    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
-    "X-XSS-Protection": "1; mode=block",
-    "Content-Security-Policy": CSP_POLICY,
-}
-
-# Apply headers to all responses
-def add_security_headers(response):
-    for header, value in HTTP_HEADERS.items():
-        response.headers[header] = value
-    return response
-
-# Hook into Superset's Flask app
-def init_app(app):
-    app.after_request(add_security_headers)
-
-CORS_OPTIONS = {
-    "send_wildcard": True,
-    "supports_credentials": True,
-    "allow_headers": ["*"],
-    "resources": ["*"],
-    "origins": [
-        "{ip}"
-    ]
-}
-
-SECRET_KEY = os.getenv("SECRET_KEY")
-JWT_SECRET = os.getenv("JWT_SECRET")
-PREVIOUS_SECRET_KEY = "CHANGE_ME_TO_A_COMPLEX_RANDOM_SECRET"
-
+SECRET_KEY = "PXpFMYnxyFELavvN4fM4hKWmK8uvV2i1P3GZvG4OQMfMUDEJ1Ux5QYC3"
+JWT_SECRET = "4fbeb666c75d7d3aeb14d4413121bd7c1e4a61b808ae8ae2689ee4840a8fcb6c"
+PREVIOUS_SECRET_KEY = "PXpFMYnxyFELavvN4fM4hKWmK8uvV2i1P3GZvG4OQMfMUDEJ1Ux5QYC31"
 # SQLALCHEMY_DATABASE_URI = 'postgresql+psycopg2://postgres:Cloud#$1110@10.194.92.118:5432/pragyan_bi'
-SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI")
+SQLALCHEMY_DATABASE_URI = 'postgresql+psycopg2://postgres:Cloud#$1110@10.194.92.118:5432/pragyanBI_production'
 
-FEATURE_FLAGS = {"ALERT_REPORTS": True}
+FEATURE_FLAGS = {
+    "ALERT_REPORTS": True,
+    # "THUMBNAILS": True,
+    # "THUMBNAILS_SQLA_LISTENERS": True,
+    # "PLAYWRIGHT_REPORTS_AND_THUMBNAILS":True
+    }
+# # WEBDRIVER_OPTION_ARGS = ["--headless", "--disable-gpu"]
+# # Wait time before looking for charts
+# SCREENSHOT_SELENIUM_HEADSTART = 5
+
+# # Time to wait for chart animations (default is 1)
+# SCREENSHOT_SELENIUM_ANIMATION_WAIT = 5
+
+# # Time to wait for chart containers to load
+# # SCREENSHOT_LOAD_WAIT = 30
+# SCREENSHOT_LOCATE_WAIT = 30
+# SCREENSHOT_REPLACE_UNEXPECTED_ERRORS=True
+# SCREENSHOT_LOAD_WAIT = 60  # seconds
+
+# # WEBDRIVER_OPTION_ARGS = [
+# #     f"--user-data-dir={tmp_user_data_dir}",
+# #     "--no-sandbox",
+# #     "--headless",
+# #     "--disable-gpu",
+# #     "--disable-dev-shm-usage",
+# # ]
+# # WEBDRIVER_OPTION_ARGS = ['--headless', '--disable-gpu']
+# WEBDRIVER_OPTION_ARGS = [
+#     "--headless",
+#     "--disable-gpu",
+#     "--no-sandbox",
+#     "--disable-dev-shm-usage",
+#     "--user-data-dir=/tmp/chrome-profile"
+#     # DON'T add --user-data-dir here
+# ]
 ALERT_REPORTS_NOTIFICATION_DRY_RUN = True
-WEBDRIVER_BASEURL = "http://superset:8088/"  # When using docker compose baseurl should be http://superset_app:8088/  # noqa: E501
+WEBDRIVER_BASEURL = "http://superset:8088"
+# THUMBNAIL_CACHE_CONFIG = {
+#     "CACHE_TYPE": "RedisCache",
+#     "CACHE_DEFAULT_TIMEOUT": 3600,
+#     "CACHE_KEY_PREFIX": "thumbnail_",
+#     "CACHE_REDIS_HOST": REDIS_HOST,
+#     "CACHE_REDIS_PORT": REDIS_PORT,
+#     "CACHE_REDIS_DB": REDIS_THUMBNAIL_DB,  # Use a separate DB for thumbnails
+# }
+# THUMBNAIL_STORAGE = "superset.utils.thumbnail.FileSystemThumbnail"
+# THUMBNAIL_FOLDER = "/app/superset_home/thumbnails"
+# WEBDRIVER_TYPE = "chrome"
+# WEBDRIVER_WINDOW = {"width": 1920, "height": 1080, "pixel_density": 1.0}
+
+# THUMBNAIL_SELENIUM_USER = "admin"
+
 # The base URL for the email report hyperlinks.
 WEBDRIVER_BASEURL_USER_FRIENDLY = WEBDRIVER_BASEURL
 SQLLAB_CTAS_NO_LIMIT = True

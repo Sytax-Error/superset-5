@@ -36,7 +36,7 @@ const StyledHeader = styled.div`
     margin-right: ${({ theme }) => theme.gridUnit * 3}px;
     text-align: left;
     font-size: 18px;
-    // padding: ${({ theme }) => theme.gridUnit * 3}px;
+    padding: ${({ theme }) => theme.gridUnit * 3}px;
     display: inline-block;
     line-height: ${({ theme }) => theme.gridUnit * 9}px;
   }
@@ -50,7 +50,7 @@ const StyledHeader = styled.div`
     right: 0;
     ul.antd5-menu-root {
       padding: 0px;
-    }
+    }  
     li[role='menuitem'] {
       border: 0;
       border-bottom: none;
@@ -94,8 +94,8 @@ const StyledHeader = styled.div`
   }
 
   .menu .antd5-menu-item:hover {
-    line-height: 25px; /* Adjust the line height */
-    border-bottom: 3px solid ${({ theme }) => theme.colors.primary.base}; /* Lighter color for hover state */
+    // line-height: 25px; /* Adjust the line height */
+    border-bottom: 2px solid ${({ theme }) => theme.colors.primary.base}; /* Lighter color for hover state */
   }
 
   .menu .antd5-menu-item {
@@ -109,6 +109,7 @@ const StyledHeader = styled.div`
       div {
         font-size: ${({ theme }) => theme.typography.sizes.m}px;
         // changes
+        padding-bottom: 8px;
         margin-right: 25px;
         color: ${({ theme }) => theme.colors.secondary.dark1};
         font-weight: ${({ theme }) => theme.typography.weights.medium};
@@ -154,12 +155,15 @@ const StyledHeader = styled.div`
       color: ${({ theme }) => theme.colors.primary.dark1};
       border-bottom: none;
       border-radius: ${({ theme }) => theme.borderRadius}px;
-      margin-bottom: ${({ theme }) => theme.gridUnit * 2}px;
+      // margin-bottom: ${({ theme }) => theme.gridUnit * 2}px;
       text-decoration: none;
     }
   }
-  .antd5-menu-submenu-title > span {
+    .antd5-menu-item:hover,
+    .antd5-menu-item:has(> span > .active) {
     color: ${({ theme }) => theme.colors.primary.base};
+      // background-color: ${({ theme }) => theme.colors.secondary.light4};
+    }
   }
   .btn-link {
     padding: 10px 0;
@@ -174,28 +178,27 @@ const StyledHeader = styled.div`
       margin-left: ${({ theme }) => theme.gridUnit * 2}px;
     }
   }
-  .antd5-menu-submenu {
-    span[role='img'] {
-      position: absolute;
-      right: ${({ theme }) => -theme.gridUnit + -2}px;
-      top: ${({ theme }) => theme.gridUnit + 1}px !important;
-    }
-  }
-  .dropdown-menu-links > div.antd5-menu-submenu-title,
-  .antd5-menu-submenu-open.antd5-menu-submenu-active
-    > div.antd5-menu-submenu-title {
-    color: #000;
-  }
+  // .antd5-menu-submenu {
+  //   span[role='img'] {
+  //     position: absolute;
+  //     right: ${({ theme }) => -theme.gridUnit + -2}px;
+  //     top: ${({ theme }) => theme.gridUnit + 1}px !important;
+  //   }
+  // }
+  // .dropdown-menu-links > div.antd5-menu-submenu-title,
+  // .antd5-menu-submenu-open.antd5-menu-submenu-active > div.antd5-menu-submenu-title {
+  //   color: #000;
+  // }
 `;
 
 const styledDisabled = (theme: SupersetTheme) => css`
   color: ${theme.colors.grayscale.light1};
   cursor: not-allowed;
 
-  .antd5-menu-item-active {
-    color: ${theme.colors.grayscale.light1};
-    cursor: default;
-  }
+  // .antd5-menu-item-active {
+  //   color: ${theme.colors.grayscale.light1};
+  //   cursor: default;
+  // }
   &:hover {
     color: ${theme.colors.grayscale.light1};
   }

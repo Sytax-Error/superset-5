@@ -41,32 +41,77 @@ interface MenuProps {
 
 const StyledHeader = styled.header`
   ${({ theme }) => `
-     .antd5-menu-item {
-          padding: 0 ${theme.gridUnit * 2}px 0
-            ${theme.gridUnit * 2}px !important;
-      }
-      .antd5-menu-horizontal:not(.antd5-menu-dark) > .antd5-menu-item-selected, .antd5-menu-horizontal:not(.antd5-menu-dark) > .antd5-menu-submenu-selected {
-          color: red;
-          border-bottom: 0px solid red;
-      }
-     .antd5-menu-item-selected:not(.antd5-menu-item-active)>a {
-          marign:12px;
-          color: #fff; /* Text color */
-          border-bottom: 3px solid #94ccfa; /* Bottom border */
-          background: #064c9d; /* Background color */
-          border-radius: 10px; /* Rounded corners */
-      }
-     .css-123gj54.antd5-menu-item a:focus {
-          border-bottom: 3px solid #94ccfa;
-          background-color: #064c9d;
-          border-radius: 10px; /* Rounded corners */
-          color:#fff;
-      }
-    .antd5-menu-submenu antd5-menu-submenu-horizontal dropdown-menu-links css-1hb74ry {
-          background-color:red
-      }
-      marign:12px;
-      z-index:10;
+//   .css-1434fqe.antd5-menu-item a {
+//     -webkit-transition: background-color 0.3s;
+//     /* transition: background-color 0.3s; */
+//     background: rgb(255 255 255 / 0.1);
+//     /* margin: 20px; */
+//     padding: 7px;
+//     border: 1px solid rgb(255 255 255 / 0.2);
+//     border-radius: 4px;
+// }
+/* ✅ Selected tab */
+.antd5-menu-item-selected > .antd5-menu-title-content > a {
+  background: rgb(255 255 255 / 0.1);
+  padding: 7px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 4px;
+  font-weight: bold;
+  // font-size:20px;
+  color: #ffffff;
+}
+
+/* ✅ Non-selected tabs */
+.antd5-menu-item:not(.antd5-menu-item-selected) > .antd5-menu-title-content > a {
+  // background: rgb(255 255 255 / 0.1);
+  padding: 7px;
+  // border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 4px;
+  color: rgb(255 255 255 / 1);  /* better contrast than 0.2 */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ✅ Hover effect (both selected and unselected) */
+.antd5-menu-item > .antd5-menu-title-content > a:hover {
+  background-color: #1361d1;
+  // color: #ffffff;
+  // border-radius: 6px;
+  // font-weight: bold;
+  
+
+
+}
+.antd5-menu-title-content {
+color:#fff;
+}
+    //  .antd5-menu-item {
+    //       padding: 0 ${theme.gridUnit * 2}px 0
+    //         ${theme.gridUnit * 2}px !important;
+    //   }
+    //   .antd5-menu-horizontal:not(.antd5-menu-dark) > .antd5-menu-item-selected, .antd5-menu-horizontal:not(.antd5-menu-dark) > .antd5-menu-submenu-selected {
+    //       color: red;
+    //       border-bottom: 0px solid red;
+          
+    //   }
+    //  .antd5-menu-horizontal:not(.antd5-menu-dark)>a {
+    //       marign:12px;
+    //       color: #fff; /* Text color */
+    //       border-bottom: 3px solid #94ccfa; /* Bottom border */
+    //       background: #064c9d; /* Background color */
+    //       border-radius: 10px; /* Rounded corners */
+    //   }
+    //  .css-123gj54.antd5-menu-item a:focus {
+    //       border-bottom: 3px solid #94ccfa;
+    //       background-color: #064c9d;
+    //       border-radius: 10px; /* Rounded corners */
+    //       color:#fff;
+    //   }
+    // .antd5-menu-submenu antd5-menu-submenu-horizontal dropdown-menu-links css-1hb74ry {
+    //       background-color:green
+    //   }
+      margin-bottom: 2px;
+      z-index: 10;
+
       &:nth-last-of-type(2) nav {
         margin-bottom: 2px;
       }
@@ -119,54 +164,54 @@ const StyledHeader = styled.header`
           display: none;
         }
       }
-      .main-nav .antd5-menu-submenu-title > svg {
-        top: ${theme.gridUnit * 5.25}px;
-      }
+      // .main-nav .antd5-menu-submenu-title > svg {
+      //   top: ${theme.gridUnit * 5.25}px;
+      // }
       @media (max-width: 767px) {
         .navbar-brand {
           float: none;
         }
       }
-      .antd5-menu-horizontal .antd5-menu-item {
-        height: 100%;
-        line-height: inherit;
-      }
-      .antd5-menu > .antd5-menu-item > a {
-        padding: ${theme.gridUnit * 2}px;
-      }
+      // .antd5-menu-horizontal .antd5-menu-item {
+      //   height: 100%;
+      //   line-height: inherit;
+      // }
+      // .antd5-menu > .antd5-menu-item > a {
+      //   padding: ${theme.gridUnit * 2}px;
+      // }
       @media (max-width: 767px) {
         .antd5-menu-item {
           padding: 0 ${theme.gridUnit * 6}px 0
             ${theme.gridUnit * 3}px !important;
         }
-        .antd5-menu > .antd5-menu-item > a {
-          padding: 10px;
+        .antd5-menu > .antd5-menu-item > span > a {
+          padding: 0px;
         }
         .main-nav .antd5-menu-submenu-title > svg:nth-of-type(1) {
           display: none;
         }
-        .antd5-menu-item-active > a {
+        }
+        // .antd5-menu-item-active > a {
 
-          &:hover {
-            color: ${theme.colors.primary.base} ;
-            background-color: transparent !important;
-          }
-        }
-      }  
-      .antd5-menu-item a {
-        &:hover {
-          color: #fff;
-          background-color: #1361D1;
-          border-radius: 10px; /* Rounded corners */
-          border-bottom: 3px solid #94ccfa;
-          margin: 10px;
-          padding: 10px;
-          &:after {
-            opacity: 1;
-            width: 100%;
-          }
-        }
-      }
+        //   &:hover {
+        //     color: ${theme.colors.primary.base} ;
+        //     background-color: transparent !important;
+        //   }
+        // }
+      // .antd5-menu-item a {
+      //   &:hover {
+      //     // color: #fff;
+      //     // background-color: #1361D1;
+      //     // border-radius: 10px; /* Rounded corners */
+      //     // border-bottom: 3px solid #94ccfa;
+      //     // margin: 10px;
+      //     // padding: 10px;
+      //     // &:after {
+      //     //   opacity: 1;
+      //     //   width: 100%;
+      //     // }
+      //   }
+      // }
   `}
 `;
 const { SubMenu } = MainNav;
@@ -174,7 +219,7 @@ const { SubMenu } = MainNav;
 const StyledSubMenu = styled(SubMenu)`
   &.antd5-menu-submenu-active {
     .antd5-menu-title-content {
-      color: ${({ theme }) => theme.colors.primary.base};
+      color: ${({ theme }) => theme.colors.primary.light1};
     }
   }
 `;
@@ -209,6 +254,7 @@ export function Menu({
 
   enum Paths {
     Explore = '/explore',
+    Home = '/superset/welcome',
     Dashboard = '/dashboard',
     Chart = '/chart',
     Datasets = '/tablemodelview',
@@ -220,6 +266,9 @@ export function Menu({
   useEffect(() => {
     const path = location.pathname;
     switch (true) {
+      case path.startsWith(Paths.Home):
+        setActiveTabs(['Home']);
+        break;
       case path.startsWith(Paths.Dashboard):
         setActiveTabs(['Dashboards']);
         break;

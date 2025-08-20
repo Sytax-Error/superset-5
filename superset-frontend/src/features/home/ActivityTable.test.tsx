@@ -84,6 +84,8 @@ const activityEditedTabProps = {
   setActiveChild: mockSetActiveChild,
   user: { userId: '1' },
   isFetchingActivityData: false,
+  headerTitle: false,
+  count: false,
 };
 
 const activityViewedTabProps = {
@@ -128,13 +130,8 @@ test('calls the getEdited batch call when edited tab is clicked', async () => {
   expect(editedButton).toBeInTheDocument();
   userEvent.click(editedButton);
   expect(mockSetActiveChild).toHaveBeenCalledWith(TableTab.Edited);
-  rerender(
-    <ActivityTable
-      headerTitle={undefined}
-      count={undefined}
-      {...activityEditedTabProps}
-    />,
-  );
+  rerender(<ActivityTable {...activityEditedTabProps} />);
+
   // simulate the render after getEditedObjects has been called
   await waitFor(() => {
     expect(screen.getByText(/chartychart/i)).toBeInTheDocument();
