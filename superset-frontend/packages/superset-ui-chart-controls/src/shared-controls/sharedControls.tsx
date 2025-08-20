@@ -46,6 +46,7 @@ import {
   isDefined,
   NO_TIME_RANGE,
   validateMaxValue,
+  validateNonEmpty,
 } from '@superset-ui/core';
 
 import {
@@ -89,11 +90,23 @@ const categoricalSchemeRegistry = getCategoricalSchemeRegistry();
 const sequentialSchemeRegistry = getSequentialSchemeRegistry();
 
 export const PRIMARY_COLOR = { r: 0, g: 122, b: 135, a: 1 };
-
+export const WHITE_COLOR = { r: 255, g: 255, b: 255, a: 100 };
+export const BLACK_COLOR = { r: 0, g: 0, b: 0, a: 100 };
+const ROTATION_OPTIONS = ['none', 45, 90, 120];
 const ROW_LIMIT_OPTIONS = [10, 50, 100, 250, 500, 1000, 5000, 10000, 50000];
 const SERIES_LIMITS = [5, 10, 25, 50, 100, 500];
 const COLOR_TYPE = ['Color Gradient', 'Simple Colors'];
+const LAGEND_OPTION = ['none', 'top', 'bottom'];
+
 const MAP_OPTIONS = ['India', 'North East Region'];
+const CHART_OPTIONS = [
+  'ColumnChart',
+  'AreaChart',
+  'LineChart',
+  'ScatterChart',
+  'PieChart',
+  'DonutChart',
+];
 
 const appContainer = document.getElementById('app');
 const { user } = JSON.parse(
@@ -444,6 +457,99 @@ const drill_down_upto: SharedControlConfig<'SelectControl'> = {
   hidden: true,
 };
 
+const handleStateControls = (state: any, value: any) => {
+  const valueLength = value.value?.length;
+  const valueArray: any = value.value;
+  const isDonutInclude = valueArray?.includes('DonutChart');
+  const isPieInclude = valueArray?.includes('PieChart');
+  const bothInclude = ['DonutChart', 'PieChart'].every(chart =>
+    valueArray?.includes(chart),
+  );
+
+  if (valueLength === 1) {
+    const VALUE = value.value[0];
+    if (VALUE === 'PieChart' || VALUE === 'DonutChart') {
+      state.controls.legend_options.hidden = true;
+      state.controls.x_axis_label_rotation.hidden = true;
+      state.controls.xAxis_label.hidden = true;
+      state.controls.background_color_scheme.hidden = true;
+      if (VALUE === 'DonutChart') {
+        state.controls.Pie_chart_3d.hidden = true;
+        state.controls.donut_inner_radius.hidden = false;
+      } else {
+        state.controls.Pie_chart_3d.hidden = false;
+        state.controls.donut_inner_radius.hidden = true;
+      }
+    } else {
+      state.controls.legend_options.hidden = false;
+      state.controls.x_axis_label_rotation.hidden = false;
+      state.controls.xAxis_label.hidden = false;
+      state.controls.background_color_scheme.hidden = false;
+      state.controls.Pie_chart_3d.hidden = true;
+      state.controls.donut_inner_radius.hidden = true;
+    }
+  } else if (valueLength === 2) {
+    if (bothInclude) {
+      state.controls.legend_options.hidden = true;
+      state.controls.x_axis_label_rotation.hidden = true;
+      state.controls.xAxis_label.hidden = true;
+      state.controls.background_color_scheme.hidden = true;
+      state.controls.Pie_chart_3d.hidden = false;
+      state.controls.donut_inner_radius.hidden = false;
+    } else {
+      if (isDonutInclude) {
+        state.controls.Pie_chart_3d.hidden = true;
+        state.controls.donut_inner_radius.hidden = false;
+      } else if (isPieInclude) {
+        state.controls.Pie_chart_3d.hidden = false;
+        state.controls.donut_inner_radius.hidden = true;
+      } else {
+        state.controls.Pie_chart_3d.hidden = true;
+        state.controls.donut_inner_radius.hidden = true;
+      }
+      state.controls.legend_options.hidden = false;
+      state.controls.x_axis_label_rotation.hidden = false;
+      state.controls.xAxis_label.hidden = false;
+      state.controls.background_color_scheme.hidden = false;
+    }
+  } else {
+    if (isDonutInclude && isPieInclude) {
+      state.controls.Pie_chart_3d.hidden = false;
+      state.controls.donut_inner_radius.hidden = false;
+    } else if (isDonutInclude) {
+      state.controls.Pie_chart_3d.hidden = true;
+      state.controls.donut_inner_radius.hidden = false;
+    } else if (isPieInclude) {
+      state.controls.Pie_chart_3d.hidden = false;
+      state.controls.donut_inner_radius.hidden = true;
+    } else {
+      state.controls.Pie_chart_3d.hidden = true;
+      state.controls.donut_inner_radius.hidden = true;
+    }
+    state.controls.legend_options.hidden = false;
+    state.controls.x_axis_label_rotation.hidden = false;
+    state.controls.xAxis_label.hidden = false;
+    state.controls.background_color_scheme.hidden = false;
+  }
+};
+
+const background_color_scheme: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('Background Color'),
+  description: t('Use this to define a Chart background color.'),
+  default: WHITE_COLOR,
+  renderTrigger: true,
+  hidden: false,
+};
+const chart_color_scheme: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('chart Color'),
+  description: t('Use this to define a Chart  color.'),
+  default: WHITE_COLOR,
+  renderTrigger: true,
+  hidden: false,
+};
+
 const combined_column: SharedControlConfig<'SelectControl'> = {
   type: 'SelectControl',
   freeForm: true,
@@ -495,6 +601,90 @@ const Map_Options: SharedControlConfig<'SelectControl'> = {
   choices: formatSelectOptions(MAP_OPTIONS),
   description: t('Identify the map'),
 };
+const chart_option: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  label: t('Chart Options'),
+  default: ['AreaChart'],
+  description: t('Available chart list.'),
+  freeForm: true,
+  clearable: true,
+  multi: true,
+  disable: true,
+  choices: formatSelectOptions(CHART_OPTIONS),
+  mapStateToProps: (state: any, value: any) => {
+    handleStateControls(state, value);
+    return state;
+  },
+  validators: [validateNonEmpty],
+};
+
+const x_axis_label_rotation: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  freeForm: true,
+  label: t('X-axis Label Angle'),
+  clearable: false,
+  default: 'none',
+  choices: formatSelectOptions(ROTATION_OPTIONS),
+  description: t('Axis label angle.'),
+  hidden: false,
+};
+
+const legend_options: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  freeForm: true,
+  label: t('Lagend Options'),
+  clearable: false,
+  default: 'none',
+  choices: formatSelectOptions(LAGEND_OPTION),
+  description: t('Available chart lagend options.'),
+  hidden: false,
+};
+
+const header_color_scheme: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('Header Text Color'),
+  description: t('Use this to define a Chart Header color.'),
+  default: BLACK_COLOR,
+  renderTrigger: true,
+};
+
+const container_color_scheme: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('Bckground Color'),
+  description: t('Use this to change the background color of container.'),
+  default: WHITE_COLOR,
+  renderTrigger: true,
+};
+const dropdown_color_scheme: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('DD Background'),
+  description: t('Use this to change the doropdown background color.'),
+  default: WHITE_COLOR,
+  renderTrigger: true,
+};
+const dropdown_bg_scheme: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('Dropdown Color'),
+  description: t('Use this to change the doropdown background color.'),
+  default: WHITE_COLOR,
+  renderTrigger: true,
+  hidden: true,
+};
+const dd_text_color: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('DD Text color'),
+  description: t('Use this to define a DropDonw Text color.'),
+  default: BLACK_COLOR,
+  renderTrigger: true,
+};
+const dd_option_text: SharedControlConfig<'ColorPickerControl'> = {
+  type: 'ColorPickerControl',
+  label: t('Options Text'),
+  description: t('Use this to define a DropDonw options Text color.'),
+  default: BLACK_COLOR,
+  renderTrigger: true,
+  hidden: true,
+};
 
 export default {
   metrics: dndAdhocMetricsControl,
@@ -543,4 +733,15 @@ export default {
   combined_column,
   Color_Options,
   Map_Options,
+  chart_option,
+  background_color_scheme,
+  chart_color_scheme,
+  x_axis_label_rotation,
+  legend_options,
+  header_color_scheme,
+  container_color_scheme,
+  dropdown_color_scheme,
+  dropdown_bg_scheme,
+  dd_option_text,
+  dd_text_color,
 };
