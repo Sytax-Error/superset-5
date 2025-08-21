@@ -16,6 +16,8 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+// eslint-disable-next-line no-restricted-syntax
+import React from 'react';
 import { t } from '@superset-ui/core';
 import {
   ControlPanelConfig,

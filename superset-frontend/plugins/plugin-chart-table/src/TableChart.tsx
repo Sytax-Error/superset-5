@@ -16,7 +16,8 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import {
+// eslint-disable-next-line no-restricted-syntax
+import React, {
   CSSProperties,
   useCallback,
   useLayoutEffect,
