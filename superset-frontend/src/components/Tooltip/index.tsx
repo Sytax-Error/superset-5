@@ -18,11 +18,17 @@
  */
 import { supersetTheme } from '@superset-ui/core';
 import { Tooltip as AntdTooltip } from 'antd-v5';
-import { TooltipProps, TooltipPlacement } from 'antd-v5/lib/tooltip';
+import type { TooltipProps as AntdTooltipProps, TooltipPlacement } from 'antd-v5/lib/tooltip';
 
-export { TooltipProps, TooltipPlacement };
+// ✅ Create alias
+export type TooltipOptions = AntdTooltipProps;
 
-export const Tooltip = ({ overlayStyle, ...props }: TooltipProps) => (
+// Optional: export TooltipProps too
+export type { AntdTooltipProps as TooltipProps, TooltipPlacement };
+type CustomTooltipProps = AntdTooltipProps & {
+  overlayStyle?: React.CSSProperties; // marked deprecated manually
+};
+export const Tooltip = ({ overlayStyle, ...props }: CustomTooltipProps) => (
   <>
     <AntdTooltip
       styles={{

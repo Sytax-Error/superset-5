@@ -73,6 +73,7 @@ export default function transformProps(chartProps: ChartProps) {
     custommetrics: datasource?.metrics,
     formData,
     showFinyear: formData?.showFinyear,
+    showTotalValue:formData?.showTotalValue,
     colorScheme,
     showIndicator: formData?.showIndicator,
     showMixedChart: formData?.showMixedChart,

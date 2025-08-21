@@ -90,7 +90,7 @@ const StyledHeader = styled.div`
   }
   .menu .antd5-menu-item.active {
     line-height: 25px; /* Adjust the line height */
-    border-bottom: 3px solid #007bf1; /* Set the color and thickness of the active line */
+    // border-bottom: 3px solid #007bf1; /* Set the color and thickness of the active line */
   }
 
   .menu .antd5-menu-item:hover {

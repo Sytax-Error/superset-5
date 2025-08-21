@@ -140,6 +140,7 @@ export default function SupersetPluginChartBignumberLine(
     columns,
     showFinyear,
     yearRangeSelector,
+    showTotalValue,
     metrics,
     colorScheme,
     headerText,
@@ -623,25 +624,24 @@ export default function SupersetPluginChartBignumberLine(
               width: width - 30,
             }}
           >
-            {demo.length > 0 && showFinyear ? (
+        {demo.length > 0 && showFinyear ? (
               <TitleDiv large={large} small={small} style={{ height: '30%' }}>
-                <text className="titleText">{`(${lastcol}):${numberFormatter(
-                  lastValue,
-                )}`}</text>
+               {showTotalValue} <text className="titleText">{`(${lastcol}):${numberFormatter(lastValue)}`}</text>
                 <div className="innerDiv">
                   <text className="titleText">Total: </text>
-                  <text className="titleText">{numberFormatter(total)}</text>
+               {showTotalValue &&   <text className="titleText">{numberFormatter(total)}</text>}
                   {showOrignalValue && (
-                    <text className="resultText">
-                      {' ('}
-                      {Number(total).toFixed(2)})
-                    </text>
+                  <text className="resultText">
+                    {' ('}
+                    {Number(total).toFixed(2)}
+                    {')'}
+                  </text>
                   )}
                 </div>
                 <text
                   style={{
-                    fontSize,
-                    fontWeight: boldText === true ? 'bold' : 'normal',
+                    fontSize: fontSize,
+                    fontWeight: boldText == true ? 'bold' : 'normal',
                   }}
                   className="subheaderText"
                 >
@@ -649,17 +649,17 @@ export default function SupersetPluginChartBignumberLine(
                 </text>
               </TitleDiv>
             ) : (
-              <TitleDiv1 large={large} small={small}>
+          <TitleDiv1 large={large} small={small}>
                 <div className="innerDiv">
-                  <text className="titleText">{numberFormatter(total)}</text>
+               {showTotalValue &&   <text className="titleText">{numberFormatter(total)}</text>}
                   <text className="resultText">
                     {showOrignalValue ? Number(total).toFixed(2) : ''}
                   </text>
                 </div>
                 <text
                   style={{
-                    fontSize,
-                    fontWeight: boldText === true ? 'bold' : 'normal',
+                    fontSize: fontSize,
+                    fontWeight: boldText == true ? 'bold' : 'normal',
                   }}
                   className="subheaderText"
                 >
@@ -674,7 +674,7 @@ export default function SupersetPluginChartBignumberLine(
                   <div
                     style={{
                       width: '100%',
-                      height: '80%',
+                      height: !showTotalValue?'95%':'80%',
                       borderRadius: 8,
                       // padding: '8px',              // Optional: some spacing around chart
                       boxSizing: 'border-box',

@@ -72,6 +72,20 @@ const config: ControlPanelConfig = {
         ],
         [
           {
+            name: 'show_total_value',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show Total Value'),
+              renderTrigger: true,
+              default: false,
+              description: t(
+                'With this checkbox hide and show the original value.',
+              ),
+            },
+          },
+        ],
+        [
+          {
             name: 'show_indicator',
             config: {
               type: 'CheckboxControl',

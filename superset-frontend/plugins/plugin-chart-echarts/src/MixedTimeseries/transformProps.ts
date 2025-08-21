@@ -176,6 +176,7 @@ export default function transformProps(
     dataLabelsVerticalAlignB,
     showYAxis,
     showYAxisB,
+    showXAxis,
     stack,
     stackB,
     truncateXAxis,
@@ -518,6 +519,7 @@ export default function transformProps(
       nameGap: convertInteger(xAxisTitleMargin),
       nameLocation: 'middle',
       axisLabel: {
+        show: showXAxis?true:false, // Hides primary Y-axis label values
         formatter: xAxisFormatter,
         rotate: xAxisLabelRotation,
       },
