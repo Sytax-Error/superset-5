@@ -36,7 +36,7 @@ export default class SupersetPluginChartBignumberLine extends ChartPlugin {
   constructor() {
     const metadata = new ChartMetadata({
       description: 'Superset Plugin Chart Bignumber Line',
-      name: t('Bignumber With Line'),
+      name: t('Bignumber (Line/Bar)'),
       thumbnail,
       tags: [t('Custom Plugins')],
     });

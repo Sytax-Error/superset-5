@@ -36,7 +36,7 @@ export default class SupersetPluginChartsEditor extends ChartPlugin {
   constructor() {
     const metadata = new ChartMetadata({
       description: 'Superset Plugin Charts Editor',
-      name: t('Multi Chart'),
+      name: t('Multi Charts'),
       thumbnail,
       tags: [t('Custom Plugins')],
     });

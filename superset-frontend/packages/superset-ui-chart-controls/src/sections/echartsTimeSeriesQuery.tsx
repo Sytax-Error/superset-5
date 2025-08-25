@@ -29,6 +29,18 @@ import {
 
 const controlsWithoutXAxis: ControlSetRow[] = [
   ['metrics'],
+  [
+    {
+      name: 'showChartFilter',
+      config: {
+        type: 'CheckboxControl',
+        label: t('show metrics dropdown'),
+        default: false,
+        renderTrigger: true,
+        description: t('Show metrics dropdown on chart'),
+      },
+    },
+  ],
   ['groupby'],
   [contributionModeControl],
   ['adhoc_filters'],

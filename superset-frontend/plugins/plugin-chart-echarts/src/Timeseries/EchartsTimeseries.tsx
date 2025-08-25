@@ -1,3 +1,4 @@
+/* eslint-disable import/no-extraneous-dependencies */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -16,7 +17,8 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+// eslint-disable-next-line no-restricted-syntax
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   DTTM_ALIAS,
   BinaryQueryObjectFilterClause,
@@ -30,6 +32,7 @@ import {
 import type { ViewRootGroup } from 'echarts/types/src/util/types';
 import type GlobalModel from 'echarts/types/src/model/Global';
 import type ComponentModel from 'echarts/types/src/model/Component';
+import MetricsDropdown from 'plugins/helpingMethoads/metricsDropdown';
 import { EchartsHandler, EventHandlers } from '../types';
 import Echart from '../components/Echart';
 import { TimeseriesChartTransformedProps } from './types';
@@ -58,6 +61,7 @@ export default function EchartsTimeseries({
   emitCrossFilters,
   coltypeMapping,
   onLegendScroll,
+  showChartFilter,
 }: TimeseriesChartTransformedProps) {
   const { stack } = formData;
   const echartRef = useRef<EchartsHandler | null>(null);
@@ -66,10 +70,13 @@ export default function EchartsTimeseries({
   const clickTimer = useRef<ReturnType<typeof setTimeout>>();
   const extraControlRef = useRef<HTMLDivElement>(null);
   const [extraControlHeight, setExtraControlHeight] = useState(0);
+  const [data, setData] = useState(echartOptions);
+  const [selectedMetric, setSelectedMetric] = useState();
+
   useEffect(() => {
     const updatedHeight = extraControlRef.current?.offsetHeight || 0;
     setExtraControlHeight(updatedHeight);
-  }, [formData.showExtraControls]);
+  }, [formData.showExtraControls, data, echartOptions, showChartFilter]);
 
   const hasDimensions = ensureIsArray(groupby).length > 0;
 
@@ -261,18 +268,32 @@ export default function EchartsTimeseries({
       }
     },
   };
+  const handleDataChange = (childData: any) => {
+    setData(childData); // Value comming from it's child
+  };
 
+  const getSelectedMatricValue = (childData: any) => {
+    setSelectedMetric(childData);
+  };
   return (
     <>
       <div ref={extraControlRef}>
         <ExtraControls formData={formData} setControlValue={setControlValue} />
       </div>
+      <MetricsDropdown
+        echartOptions={echartOptions}
+        formData={formData}
+        showChartFilter={showChartFilter}
+        onDataChange={handleDataChange}
+        getSelectedMatricValue={getSelectedMatricValue}
+        selectedMetricValue={selectedMetric}
+      />
       <Echart
         ref={echartRef}
         refs={refs}
-        height={height - extraControlHeight}
+        height={height - extraControlHeight - 100}
         width={width}
-        echartOptions={echartOptions}
+        echartOptions={data}
         eventHandlers={eventHandlers}
         zrEventHandlers={zrEventHandlers}
         selectedValues={selectedValues}

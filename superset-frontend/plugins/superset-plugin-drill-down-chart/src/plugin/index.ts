@@ -36,7 +36,7 @@ export default class SupersetPluginDrillDownChart extends ChartPlugin {
   constructor() {
     const metadata = new ChartMetadata({
       description: 'Superset Plugin Drill Down Chart',
-      name: t('Superset Plugin Drill Down Chart'),
+      name: t('Drill Down'),
       thumbnail,
       tags: [t('Custom Plugins')],
     });
