@@ -108,6 +108,7 @@ export type TimeseriesChartTransformedProps =
     ContextMenuTransformedProps &
     CrossFilterTransformedProps & {
       legendData?: OptionName[];
+      showChartFilter?: any;
       xValueFormatter: TimeFormatter | StringConstructor;
       xAxis: {
         label: string;

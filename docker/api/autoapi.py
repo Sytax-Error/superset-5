@@ -20,8 +20,8 @@ app = Flask(__name__)
 CORS(app, supports_credentials=True)
 app.secret_key = "your_secret_key"
 
-ip = "10.25.53.164"
-
+# ip = "10.25.53.164"
+ip = "10.194.83.67"
 # Superset Configuration
 # SUPERSET_URL = "http://10.25.53.161:8088"
 SUPERSET_URL = f"http://{ip}"

@@ -36,7 +36,7 @@ export default class SupersetPluginChartDemo extends ChartPlugin {
   constructor() {
     const metadata = new ChartMetadata({
       description: 'Superset Plugin Chart Demo',
-      name: t('Big Number (Quarters'),
+      name: t('Big Number (Quarters)'),
       thumbnail,
       tags: [t('Custom Plugins')],
     });

@@ -36,7 +36,7 @@ export default class SupersetPluginHierarchyTable extends ChartPlugin {
   constructor() {
     const metadata = new ChartMetadata({
       description: 'Superset Plugin Hierarchy Table',
-      name: t('Hierarchy Table'),
+      name: t('Table Hierarchy'),
       thumbnail,
       tags: [t('Custom Plugins')],
     });
