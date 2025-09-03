@@ -71,6 +71,7 @@ const Styles = styled.div`
     padding-bottom: 1.5em;
     white-space: nowrap;
     overflow-x: auto;
+    padding: 33px 0px;
   }
 `;
 function ChartTable({
