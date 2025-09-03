@@ -22,18 +22,17 @@
 #
 import logging
 import os
-import sys
 
 from celery.schedules import crontab
 from flask_caching.backends.filesystemcache import FileSystemCache
+#nicsi_custom_code
 from superset.custom_security import CustomSecurityManager
 CUSTOM_SECURITY_MANAGER = CustomSecurityManager
 from flask import session, Flask
 from datetime import timedelta
+# from flask_cors import CORS
 
 logger = logging.getLogger()
-
-# ip = 10.194.83.67
 
 DATABASE_DIALECT = os.getenv("DATABASE_DIALECT")
 DATABASE_USER = os.getenv("DATABASE_USER")
@@ -61,8 +60,6 @@ SQLALCHEMY_EXAMPLES_URI = (
     f"{EXAMPLES_HOST}:{EXAMPLES_PORT}/{EXAMPLES_DB}"
 )
 
-
-
 REDIS_HOST = os.getenv("REDIS_HOST", "redis")
 REDIS_PORT = os.getenv("REDIS_PORT", "6379")
 REDIS_CELERY_DB = os.getenv("REDIS_CELERY_DB", "0")
@@ -76,137 +73,158 @@ CACHE_CONFIG = {
     "CACHE_KEY_PREFIX": "superset_",
     "CACHE_REDIS_HOST": REDIS_HOST,
     "CACHE_REDIS_PORT": REDIS_PORT,
+    
     "CACHE_REDIS_DB": REDIS_RESULTS_DB,
 }
 DATA_CACHE_CONFIG = CACHE_CONFIG
 
-ENABLE_CORS = True
-TALISMAN_ENABLED = False
 
 class CeleryConfig:
     broker_url = f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_CELERY_DB}"
-    imports = (
-        "superset.sql_lab",
-        "superset.tasks.scheduler",
-        "superset.tasks.thumbnails",
-        "superset.tasks.cache",
-    )
+    imports = ("superset.sql_lab",)
     result_backend = f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_RESULTS_DB}"
-    worker_prefetch_multiplier = 1
+    worker_prefetch_multiplier = 10
     task_acks_late = False
     beat_schedule = {
         "reports.scheduler": {
             "task": "reports.scheduler",
-            "schedule": crontab(minute="*", hour="*"),
+            "schedule": crontab(minute="59", hour="23"),
         },
         "reports.prune_log": {
             "task": "reports.prune_log",
-            "schedule": crontab(minute=10, hour=0),
+            "schedule": crontab(minute='59', hour="23"),
         },
     }
 
 
 CELERY_CONFIG = CeleryConfig
 
-CSP_POLICY = (
-    "default-src 'self'; "
-    "img-src 'self' data: blob:; "
-    "font-src 'self' data:; "
-    # "connect-src 'self'; "
-    "connect-src 'self' http://10.194.83.67:8081 http://10.194.83.67:3000 http://10.194.83.68 https://lottie.host; "
-    "style-src 'self' 'unsafe-inline'; "  # Add this line
-    "script-src 'self' 'unsafe-eval'; "  # add this line
-    "frame-ancestors 'self'; "
-    "base-uri 'self'; "
-    "object-src 'none';"
-)
+ALERT_REPORTS_NOTIFICATION_DRY_RUN = True
+WEBDRIVER_BASEURL = "http://superset:8088/"
+# The base URL for the email report hyperlinks.
+WEBDRIVER_BASEURL_USER_FRIENDLY = WEBDRIVER_BASEURL
+
+SQLLAB_CTAS_NO_LIMIT = True
 
 
+# nicsi_custom_code starts
+ROW_LIMIT = 5000
+SECRET_KEY = "PXpFMYnxyFELavvN4fM4hKWmK8uvV2i1P3GZvG4OQMfMUDEJ1Ux5QYC3"
+JWT_SECRET = "4fbeb666c75d7d3aeb14d4413121bd7c1e4a61b808ae8ae2689ee4840a8fcb6c"
+PREVIOUS_SECRET_KEY = "CHANGE_ME_TO_A_COMPLEX_RANDOM_SECRET"
+SUPERSET_WEBSERVER_PORT = 8088
+# Flask-WTF flag for CSRF
+WTF_CSRF_ENABLED = True
+# Add endpoints that need to be exempt from CSRF protection
+WTF_CSRF_EXEMPT_LIST = []
+# A CSRF token that expires in 1 year
+WTF_CSRF_TIME_LIMIT = 60 * 60 * 24 * 365
 
-# Define your HTTP headers dictionary
-HTTP_HEADERS = {
-    "X-Frame-Options": "SAMEORIGIN",
-    "Referrer-Policy": "same-origin",
-    "X-Content-Type-Options": "nosniff",
-    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
-    "X-XSS-Protection": "1; mode=block",
-    "Content-Security-Policy": CSP_POLICY,
-}
+# Set this API key to enable Mapbox visualizations
+MAPBOX_API_KEY = ''
+ENABLE_PROXY_FIX = True
 
-# Apply headers to all responses
-def add_security_headers(response):
-    for header, value in HTTP_HEADERS.items():
-        response.headers[header] = value
-    return response
+# config for iframe
+SESSION_COOKIE_SAMESITE = None
+PUBLIC_ROLE_LIKE_GAMMA = True
+PUBLIC_ROLE_LIKE = 'Gamma'
 
-# Hook into Superset's Flask app
-def init_app(app):
-    app.after_request(add_security_headers)
+SQLALCHEMY_DATABASE_URI = 'postgresql+psycopg2://postgres:Cloud#$1110@10.194.92.118:5432/pragyan_bi'
 
+ENABLE_CORS = True
 CORS_OPTIONS = {
     "send_wildcard": True,
     "supports_credentials": True,
     "allow_headers": ["*"],
     "resources": ["*"],
     "origins": [
-        "{ip}"
+        "http://localhost:3000",
+        "http://localhost:5000",
+        "http://localhost:8080",
+        "http://localhost:8088",
+        "http://localhost:6379",
+        "http://localhost:9000",
+        "http://127.0.0.1:8088",
+        "http://127.0.0.1:8080",
+        "http://127.0.0.1:6379",
+        "http://127.0.0.1:9000",
+        "http://10.194.83.67:8088",
+        "http://10.194.83.67:80",
+        "http://10.194.83.67",
+        "https://pragyan.nic.in/",
+        "http://10.194.83.66",
+        "https://164.100.211.208:443/",
+        "http://10.25.53.164:3000",
+        
+
     ]
 }
 
-SECRET_KEY = os.getenv("SECRET_KEY")
-JWT_SECRET = os.getenv("JWT_SECRET")
-PREVIOUS_SECRET_KEY = "CHANGE_ME_TO_A_COMPLEX_RANDOM_SECRET"
+TALISMAN_CONFIG = {
+    "content_security_policy": {
+        "default-src": ["'self'","http://localhost:3000/","http://10.25.53.164:3000", "http://10.194.83.67",
+                        "https://pragyan.nic.in/","http://10.194.83.66","https://164.100.211.208:443/"],
+        "img-src": ["'self'", "blob:", "data:"],
+        "worker-src": ["'self'", "blob:"],
+        "connect-src": [
+            "'self'",
+            "https://api.mapbox.com",
+            "https://events.mapbox.com",
+        ],
+        "object-src": "'none'",
+        "style-src": [
+            "'self'",
+            "'unsafe-inline'",
+        ],
+        "script-src": ["'self'", "'strict-dynamic'"],
+    },
+    "content_security_policy_nonce_in": ["script-src"],
+    "force_https": False,
+    "session_cookie_secure": False,
+}
 
-# SQLALCHEMY_DATABASE_URI = 'postgresql+psycopg2://postgres:Cloud#$1110@10.194.92.118:5432/pragyan_bi'
-SQLALCHEMY_DATABASE_URI = os.getenv("SQLALCHEMY_DATABASE_URI")
+TALISMAN_ENABLED = False
+HTTP_HEADERS={"X-Frame-Options":"ALLOWALL"}
+ALLOW_MARKDOWN_HTML = True
 
-FEATURE_FLAGS = {"ALERT_REPORTS": True}
-ALERT_REPORTS_NOTIFICATION_DRY_RUN = True
-WEBDRIVER_BASEURL = "http://superset:8088/"  # When using docker compose baseurl should be http://superset_app:8088/  # noqa: E501
-# The base URL for the email report hyperlinks.
-WEBDRIVER_BASEURL_USER_FRIENDLY = WEBDRIVER_BASEURL
-SQLLAB_CTAS_NO_LIMIT = True
+GUEST_ROLE_NAME = 'Public'
+GUEST_TOKEN_JWT_SECRET = "4fbeb666c75d7d3aeb14d4413121bd7c1e4a61b808ae8ae2689ee4840a8fcb6c"
+GUEST_TOKEN_JWT_ALGO = "HS256"
+GUEST_TOKEN_HEADER_NAME = "X-GuestToken"
+GUEST_TOKEN_JWT_EXP_SECONDS = 300
+FEATURE_FLAGS = {
+  "EMBEDDED_SUPERSET": True,
+  "DASHBOARD_RBAC": True,
+  "ENABLE_JAVASCRIPT_CONTROLS": True,
+  "ALERT_REPORTS": True,
+  "DRILL_TO_DETAIL": True,
+  "DASHBOARD_CROSS_FILTERS": True,
+  "DASHBOARD_NATIVE_FILTERS": True,
+  "ALLOW_MARKDOWN_HTML": True,
+  "DASHBOARD_EDIT_MODE": True,
 
-log_level_text = os.getenv("SUPERSET_LOG_LEVEL", "INFO")
-LOG_LEVEL = getattr(logging, log_level_text.upper(), logging.INFO)
-# ENABLE_TIME_ROTATE = True
-
-# # Set CSRF settings
-# WTF_CSRF_ENABLED = True
-# WTF_CSRF_TIME_LIMIT = 3600
-
-# # Enable secure session cookies
-# SESSION_COOKIE_SECURE = True
-
-if os.getenv("CYPRESS_CONFIG") == "true":
-    # When running the service as a cypress backend, we need to import the config
-    # located @ tests/integration_tests/superset_test_config.py
-    base_dir = os.path.dirname(__file__)
-    module_folder = os.path.abspath(
-        os.path.join(base_dir, "../../tests/integration_tests/")
-    )
-    sys.path.insert(0, module_folder)
-    from superset_test_config import *  # noqa
-
-    sys.path.pop(0)
+  "THUMBNAILS": False,
+  "THUMBNAILS_SQLA_LISTENERS": False,
+}
+# EXTRA_CSS = ["/static/assets/stylesheets/custom-styles.css"]  # Update this with the path to your custom stylesheet
 
 
-AUTH_ROLE_PUBLIC = None
 # session control config starts-> session should be logout within 30 mins
 def make_session_permanent():
     ''' Enable maxAge for the cookie 'session' '''
     session.permanent = True
 
-PERMANENT_SESSION_LIFETIME = timedelta(hours=4)
-# PERMANENT_SESSION_LIFETIME = timedelta(minutes=2)
-SESSION_REFRESH_EACH_REQUEST = True
-
-
+PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
 
 def FLASK_APP_MUTATOR(app: Flask) -> None:
     app.before_request_funcs.setdefault(None, []).append(make_session_permanent)
 
 FAB_ADD_SECURITY_API = True
+
+# session control config ends
+    
+# nicsi_custom_code ends
+
 
 #
 # Optionally import superset_config_docker.py (which will have been included on
