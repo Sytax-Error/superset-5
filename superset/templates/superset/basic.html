@@ -1,33 +1,27 @@
 <!DOCTYPE html>
-{% import 'appbuilder/general/lib.html' as lib %}
-{% from 'superset/partials/asset_bundle.html' import css_bundle, js_bundle with context %}
-
-{% set favicons = appbuilder.app.config['FAVICONS'] %}
+{% import 'appbuilder/general/lib.html' as lib %} {% from
+'superset/partials/asset_bundle.html' import css_bundle, js_bundle with context
+%} {% set favicons = appbuilder.app.config['FAVICONS'] %}
 <html>
 
 <head>
   <title>
-    {% block title %}
-    {% if title %}
-    {{ title }}
-    {% elif appbuilder and appbuilder.app_name %}
-    {{ appbuilder.app_name }}
-    {% endif %}
-    {% endblock %}
+    {% block title %} {% if title %} {{ title }} {% elif appbuilder and
+    appbuilder.app_name %} {{ appbuilder.app_name }} {% endif %} {% endblock
+    %}
   </title>
-  {% block head_meta %}{% endblock %}
-  {% block head_css %}
-  {% for favicon in favicons %}
+  {% block head_meta %}{% endblock %} {% block head_css %} {% for favicon in
+  favicons %}
   <link rel="{{favicon.rel if favicon.rel else " icon"}}" type="{{favicon.type if favicon.type else " image/png"}}" {%
-    if favicon.sizes %}sizes={{favicon.sizes}}{% endif %} href="{{ "" if favicon.href.startswith(" http") else
-    assets_prefix }}{{favicon.href}}">
-  {% endfor %}
+    if favicon.sizes %}sizes={{favicon.sizes}}{% endif %} href="{{ "" if
+    favicon.href.startswith(" http") else assets_prefix }}{{favicon.href}}"> {%
+  endfor %}
   <link rel="stylesheet" type="text/css" href="{{ assets_prefix }}/static/appbuilder/css/flags/flags16.css" />
   <link rel="stylesheet" type="text/css"
-    href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/fontawesome.min.css">
-  <link rel="stylesheet" type="text/css" href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/regular.min.css">
-  <link rel="stylesheet" type="text/css" href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/solid.min.css">
-  <link rel="stylesheet" type="text/css" href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/brands.min.css">
+    href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/fontawesome.min.css" />
+  <link rel="stylesheet" type="text/css" href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/regular.min.css" />
+  <link rel="stylesheet" type="text/css" href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/solid.min.css" />
+  <link rel="stylesheet" type="text/css" href="{{ assets_prefix }}/static/appbuilder/css/fontawesome/brands.min.css" />
   <!-- <link rel="stylesheet" type="text/css"
     href="{{ assets_prefix }}/static/appbuilder/datepicker/bootstrap-datepicker.css">
   <link rel="stylesheet" type="text/css"
@@ -36,17 +30,10 @@
   <link rel="stylesheet" type="text/css"
     href="{{ assets_prefix }}/static/appbuilder/select2/select2-bootstrap-theme.css"> -->
 
-  {{ css_bundle("theme") }}
+  {{ css_bundle("theme") }} {% if entry %} {{ css_bundle(entry) }} {% endif %}
+  {% endblock %} {{ js_bundle("theme") }}
 
-  {% if entry %}
-  {{ css_bundle(entry) }}
-  {% endif %}
-
-  {% endblock %}
-
-  {{ js_bundle("theme") }}
-
-  <input type="hidden" name="csrf_token" id="csrf_token" value="{{ csrf_token() if csrf_token else '' }}">
+  <input type="hidden" name="csrf_token" id="csrf_token" value="{{ csrf_token() if csrf_token else '' }}" />
   <style>
     .m_header_left_logo img {
       height: 50px;
@@ -56,26 +43,23 @@
 
 <body {% if standalone_mode %}class="standalone" {% endif %}>
   {% block head %}
-  <header>
+  <header style="position: sticky; top: 0; z-index: 100">
     <div class="img-rounded nav-fixed-bottom">
       <div class="container-fluid">
         {% include 'superset/pragyan_header.html' %}
       </div>
     </div>
   </header>
-  {% endblock %}
-
-
-  {% block navbar %}
-  {% if not standalone_mode %}
-  {% include 'appbuilder/navbar.html' %}
-  {% endif %}
-  {% endblock %}
-
-  {% block body %}
+  {% endblock %} {% block navbar %} {% if not standalone_mode %} {% include
+  'appbuilder/navbar.html' %} {% endif %} {% endblock %} {% block body %}
   <div id="app" data-bootstrap="{{ bootstrap_data }}">
-    <img src="{{ assets_prefix }}/static/assets/images/loading.gif"
-      style="width: 50px; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%)">
+    <img src="{{ assets_prefix }}/static/assets/images/loading.gif" style="
+          width: 50px;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        " />
   </div>
   {% endblock %}
 
@@ -90,26 +74,19 @@
           </button>
           <h4 data-test="modal-title" class="modal-title"></h4>
         </div>
-        <div data-test="modal-body" class="modal-body">
-        </div>
+        <div data-test="modal-body" class="modal-body"></div>
         <div data-test="modal-footer" class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-default" data-dismiss="modal">
+            Close
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  {% block tail_js %}
-  {% if not standalone_mode %}
-  {{ js_bundle('menu') }}
-  {% endif %}
-  {% if entry %}
-  {{ js_bundle(entry) }}
-  {% endif %}
-  {% include "tail_js_custom_extra.html" %}
-  {% endblock %}
-
-  {% block footer %}
+  {% block tail_js %} {% if not standalone_mode %} {{ js_bundle('menu') }} {%
+  endif %} {% if entry %} {{ js_bundle(entry) }} {% endif %} {% include
+  "tail_js_custom_extra.html" %} {% endblock %} {% block footer %}
   <footer>
     <div class="img-rounded nav-fixed-bottom">
       <div class="container-fluid">

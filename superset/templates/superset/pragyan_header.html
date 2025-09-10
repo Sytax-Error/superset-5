@@ -1,42 +1,22 @@
-{% set base_logos = {
-'WCD_DataSet': {
-'left': 'wcd_logo_1.png',
-'center': 'wcd_Data_Visualisation_Platform_2.svg',
-'right': 'Pragyan_logo.svg'
-},
-'Sambhav_base': {
-'left': 'NER_logo.png',
-'center': 'Sambhav-logo-final.png',
-'right': 'Pragyan_logo.svg'
-},
-'agridataset_base': {
-'left': 'Ministry_of_Agriculture_India.png',
-'center': '',
-'right': 'Digital_India.png'
-},
-'default': {
-'left': 'Pragyan_logo.svg',
-'center': 'Data-Visualisations-Platform.svg',
-'right': 'ceda_logo.png'
-}
-} %}
-
-{% set role_map = {
-'WCD_DataSet': 'WCD_DataSet',
-'Sambhav': 'Sambhav_base',
-'agri_dataset':'agridataset_base',
-'Sambhav_dataset': 'Sambhav_base'
-} %}
-
-{% set requested_role = session.get('user_role', 'default') %}
-{% set resolved_role = role_map.get(requested_role, 'default') %}
-{% set role_logos = base_logos[resolved_role] %}
+{% set base_logos = { 'WCD_DataSet': { 'left': 'wcd_logo_1.png', 'center':
+'wcd_Data_Visualisation_Platform_2.svg', 'right': 'Pragyan_logo.svg' },
+'Sambhav_base': { 'left': 'NER_logo.png', 'center': 'Sambhav-logo-final.png',
+'right': 'Pragyan_logo.svg' }, 'agridataset_base': { 'left':
+'Ministry_of_Agriculture_India.png', 'center': '', 'right': 'Digital_India.png'
+}, 'default': { 'left': 'Pragyan_logo.svg', 'center':
+'Data-Visualisations-Platform.svg', 'right': 'ceda_logo.png' } } %} {% set
+role_map = { 'WCD_DataSet': 'WCD_DataSet', 'Sambhav': 'Sambhav_base',
+'agri_dataset':'agridataset_base', 'Sambhav_dataset': 'Sambhav_base' } %} {% set
+requested_role = session.get('user_role', 'default') %} {% set resolved_role =
+role_map.get(requested_role, 'default') %} {% set role_logos =
+base_logos[resolved_role] %}
 <div class="top_header" style="position: relative; padding: 0.5rem 0; margin: 0; width: 100%">
+  {% if session._user_id == None %} {% else %}
   <div class="row" style="width: 100%; display: flex; align-items: center">
-
     <div class="col-xs-12 col-md-6 col-lg-4">
       <div>
         {% if role_logos.left %}
+
         <!-- <a href="http://10.25.53.161:8088/superset/welcome/"> -->
         <img src="/static/assets/images/{{ role_logos.left }}" height="60px" alt="Left Logo" />
         <!-- </a> -->
@@ -66,6 +46,6 @@
         {% endif %}
       </div>
     </div>
-
   </div>
+  {% endif %}
 </div>

@@ -127,6 +127,8 @@ function disableDevtool() {
       ctrlShiftKey(e, 'I') ||
       ctrlShiftKey(e, 'j') ||
       ctrlShiftKey(e, 'J') ||
+      ctrlShiftKey(e, 'c') ||
+      ctrlShiftKey(e, 'C') ||
       (e.ctrlKey && e.key === 'u')
     ) {
       e.preventDefault();
