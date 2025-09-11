@@ -18,14 +18,19 @@
 from superset import app, talisman
 from superset.stats_logger import BaseStatsLogger
 from superset.superset_typing import FlaskResponse
-
+from flask import make_response
 from flask import jsonify, request
 import requests
 # from flask_cors import CORS
 # CORS(app, origins=["*"])
 # SUPRESET_BASE = "http://10.25.53.164"  # Default base URL, can be overridden by user
-SUPRESET_BASE = "http://10.194.83.67" #prod
-
+SUPRESET_BASE = "http://superset:8088"  # Docker service name
+ALLOWED_ORIGINS = [
+    "http://10.25.53.164:3000",
+    "http://10.25.53.161:3000",
+    "https://prayas.nic.in/"
+]
+# SUPRESET_BASE = "http://10.194.83.67" #prod
 @talisman(force_https=False)
 @app.route("/health")
 @app.route("/healthcheck")
@@ -48,8 +53,6 @@ def login(username, password):
 
     if response.status_code == 200:
         access_token = response.json().get('access_token')
-        print('HELLO LAVESH111',access_token)
-
         refresh_token = response.json().get('refresh_token')
     else:
         raise Exception("Login failed")
@@ -80,16 +83,31 @@ def create_guest_token(username, password, iframe_user, first_name, last_name, d
     return response.json().get('token')
 
 @talisman(force_https=False)
-@app.route('/api/guest_token', methods=['GET'])
-def guest_token() -> FlaskResponse:   
+@app.route('/api/guest_token', methods=['GET', 'OPTIONS'])
+def guest_token():
+    origin = request.headers.get("Origin")
+    if request.method == "OPTIONS":
+        response = make_response()
+        if origin in ALLOWED_ORIGINS:
+            response.headers['Access-Control-Allow-Origin'] = origin
+        response.headers['Access-Control-Allow-Credentials'] = 'true'
+        response.headers['Access-Control-Allow-Methods'] = 'GET, OPTIONS'
+        response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+        return response
 
-    username = request.args.get('username', 'admin')
-    password = request.args.get('password', 'admin')
-    iframe_user = request.args.get('username', 'iframuser')
-    first_name = request.args.get('first_name', 'lavesh')
-    last_name = request.args.get('last_name', 'mahajan')
-    dash_id = request.args.get('id', '0d142c0e-d8bf-4149-8587-2ed77428d7aa')
+    # Extract params
+    username = request.args.get('username')
+    password = request.args.get('password')
+    iframe_user = request.args.get('username')
+    first_name = request.args.get('first_name')
+    last_name = request.args.get('last_name')
+    dash_id = request.args.get('id')
 
+    # Generate guest token
     guest_token = create_guest_token(username, password, iframe_user, first_name, last_name, dash_id)
-    print('guest token value: ',guest_token)
-    return jsonify(guestToken=guest_token)
+    # Return with proper CORS headers
+    response = make_response(jsonify(guestToken=guest_token))
+    if origin in ALLOWED_ORIGINS:
+        response.headers['Access-Control-Allow-Origin'] = origin
+    response.headers['Access-Control-Allow-Credentials'] = 'true'
+    return response
