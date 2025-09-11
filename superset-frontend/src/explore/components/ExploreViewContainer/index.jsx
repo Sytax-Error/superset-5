@@ -604,7 +604,7 @@ function ExploreViewContainer(props) {
             }
             #app {
               flex-basis: 100%;
-              overflow: hidden;
+              // overflow: hidden;
               height: 100%;
             }
             #app-menu {
