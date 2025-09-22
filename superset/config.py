@@ -1864,7 +1864,7 @@ ENVIRONMENT_TAG_CONFIG = {
         },
         "development": {
             "color": "warning.base",
-            "text": "Pragyan 5.0.0",
+            "text": "Pragyan 2.0.0",
         },
         "production": {
             "color": "",
