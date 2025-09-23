@@ -596,19 +596,15 @@ function ExploreViewContainer(props) {
             body {
               height: 100vh;
               max-height: 100vh;
-              overflow: hidden;
             }
             #app-menu,
             #app {
-              flex: 1 1 auto;
-            }
-            #app {
               flex-basis: 100%;
-              // overflow: hidden;
+              overflow: hidden;
               height: 100%;
             }
-            #app-menu {
-              flex-shrink: 0;
+            #main-menu {
+              top: 0px !important;
             }
           `}
         />
