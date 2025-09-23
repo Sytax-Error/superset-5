@@ -61,20 +61,20 @@ const LoaderContainer = styled.div`
 
 const StyledLoader = styled.div`
   ${({ theme }: any) => `
-  max-width: 50%;
-  width: ${LOADER_WIDTH}px;
-  img {
-    width: ${SPINNER_WIDTH}px;
-    margin-left: ${(LOADER_WIDTH - SPINNER_WIDTH) * HALF}px;
-  }
-  div {
-    width: 100%;
-    margin-top: ${theme.gridUnit * MARGIN_MULTIPLIER}px;
-    text-align: center;
-    font-weight: ${theme.typography.weights.normal};
-    font-size: ${theme.typography.sizes.l}px;
-    color: ${theme.colors.grayscale.light1};
-  }
+    max-width: 50%;
+    width: ${LOADER_WIDTH}px;
+    img {
+      width: ${SPINNER_WIDTH}px;
+      margin-left: ${(LOADER_WIDTH - SPINNER_WIDTH) * HALF}px;
+    }
+    div {
+      width: 100%;
+      margin-top: ${theme.gridUnit * MARGIN_MULTIPLIER}px;
+      text-align: center;
+      font-weight: ${theme.typography.weights.normal};
+      font-size: ${theme.typography.sizes.l}px;
+      color: ${theme.colors.grayscale.light1};
+    }
   `}
 `;
 
@@ -82,20 +82,20 @@ const Table = styled.table`
   max-width: 95%;
   width: 100%;
   font-size: 14px;
-  border: 2px solid gray;
+  border: none;
 `;
 
 const Th = styled.th<{ textAlign: string }>`
   padding: 8px;
-  border: 1px solid gray;
+  border: 1px solid #808080ab;
   position: sticky;
   top: -1px;
   z-index: 1;
-  background-color: #757575;
-  color: whitesmoke;
+  background-color: #ffffff;
+  font-weight: 400;
   ${({ textAlign }: any) => `
     text-align:${textAlign};
-`}
+  `}
 `;
 const Td = styled.td<{
   textAlign: string;
@@ -103,15 +103,48 @@ const Td = styled.td<{
   background?: string;
 }>`
   ${({ theme, hover, background, textAlign }: any) => `
-  border: 1px solid  ${theme.colors.grayscale.light1}; 
-  padding: 8px;
-  background-color:${background};
-  color:${background && !hover ? '#ffffff' : 'black'};
-  :hover {
-    background-color:${hover ? '#6bc3ffa3' : null};
-  }
-    text-align:${textAlign};
-`}
+    border: 1px solid  ${theme.colors.grayscale.light1}; 
+    padding: 1px;
+    font-weight: 300;
+    background-color:${background};
+    position: relative;
+    height: 32px;
+    color:${background && !hover ? '#ffffff' : 'black'};
+    :hover {
+      background-color:${hover ? '#6bc3ffa3' : null};
+    }
+      text-align:${textAlign};
+  `}
+`;
+
+const BarDiv = styled.div`
+  width: 100%;
+  height: 100%;
+  background: ' #f0f0f0';
+  position: relative;
+`;
+
+const PorgressBar = styled.div`
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  ${({ value, maxValue, backgroundColor }: any) => `
+    width: ${(value / maxValue) * 100}%;
+    background: ${backgroundColor};
+  `}
+`;
+
+const BarValue = styled.text<{ background: any }>`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  ${({ value }: any) => `
+    color: ${value > 50 ? '#ffffff' : 'black'};
+ `}
 `;
 
 const WarningContainer = styled.div`
@@ -750,7 +783,7 @@ export default function SupersetPluginHierarchyTable(
               <TableContainer>
                 <Table>
                   <thead>
-                    <tr style={{ border: '2px solid gray' }}>
+                    <tr style={{ border: '1px solid gray' }}>
                       {Object.keys(filteredData[0])?.map(key => {
                         const columnConfig = formData.columnConfig?.[key];
                         const textAlign =
@@ -825,10 +858,26 @@ export default function SupersetPluginHierarchyTable(
                               onClick={() => elementClicked(key, row[key])}
                               hover={!!a}
                               className={a ? 'pointer' : ''}
-                              background={backgroundColor}
                               textAlign={textAlign}
                             >
-                              {formattedValue}
+                              {isNumeric && isMetricKey ? (
+                                <BarDiv>
+                                  {/* Fill div */}
+                                  <PorgressBar
+                                    value={value}
+                                    maxValue={maxValue}
+                                    backgroundColor={backgroundColor}
+                                  />
+                                  {/* Number on top */}
+                                  <BarValue value={(value / maxValue) * 100}>
+                                    {formattedValue}
+                                  </BarValue>
+                                </BarDiv>
+                              ) : (
+                                <text style={{ marginLeft: '8px' }}>
+                                  {formattedValue}
+                                </text>
+                              )}
                             </Td>
                           );
                         })}
