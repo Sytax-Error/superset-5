@@ -398,7 +398,7 @@ export default function SupersetPluginCountryMapHierarchy(
   const [geoData, setGeoData] = useState<any>(INDIA_TOPO_JSON);
   const [isStateSelected, setIsStateSelected] = useState(false);
   const [projectionConfig, setProjectionConfig] = useState<ProjectionConfig>({
-    center: [82.5, 22],
+    center: [94, 27],
     scale: Math.min(width, height) * 1.8,
   });
   const [zoom, setZoom] = useState(1); // scale multiplier
@@ -413,16 +413,13 @@ export default function SupersetPluginCountryMapHierarchy(
       });
     } else if (mapOptions === 'North East Region') {
       setGeoData(NORTH_EAST);
+      setZoom(1.6);
       setProjectionConfig({
-        center: [82.5, 22], // Default center for India
+        center: [113, 19], // Default center for India
         scale: Math.min(width, height) * 1.8,
       });
     }
   };
-
-  useEffect(() => {
-    handleDefaultMap();
-  }, [mapOptions]);
 
   const onMouseEnter = (geo: any) => () => {
     dataValue.forEach((item: any) => {
@@ -628,12 +625,8 @@ export default function SupersetPluginCountryMapHierarchy(
     return linearColorScale(val);
   });
   useEffect(() => {
-    // setMapCenter(width < 600 ? [82.5, 22] : [80, 22]);
-    setProjectionConfig({
-      center: [82.5, 22], // Default center for India
-      scale: Math.min(width, height) * 1.8,
-    });
-  }, [width, height]);
+    handleDefaultMap();
+  }, [width, height, mapOptions]);
 
   const legendBoxSize = Math.max(10, Math.floor(width * 0.015)); // 1.5% of width, min 10px
   const fontSize = Math.max(8, Math.floor(width * 0.012)); // Adjust font size
