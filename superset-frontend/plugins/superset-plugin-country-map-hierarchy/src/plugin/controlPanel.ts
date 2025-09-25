@@ -3,7 +3,6 @@ import {
   ControlPanelConfig,
   sharedControls,
 } from '@superset-ui/chart-controls';
-// import { metricsDropdownControlPanelConfig } from '../../../helpingMethoads/customControlPanel';
 import { drillDownControls } from '../../../helpingMethoads/customControls';
 
 const config: ControlPanelConfig = {
@@ -33,6 +32,7 @@ const config: ControlPanelConfig = {
             },
           },
         ],
+        drillDownControls.customizeColumns,
         ['adhoc_filters'],
         [
           {
@@ -41,6 +41,12 @@ const config: ControlPanelConfig = {
           },
         ],
         // metricsDropdownControlPanelConfig,
+        [
+          {
+            name: 'Map_Options',
+            config: sharedControls.Map_Options,
+          },
+        ],
         [
           {
             name: 'show_values',
@@ -106,15 +112,8 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        drillDownControls.customizeColumns,
         ['linear_color_scheme'],
         ['y_axis_format'],
-        [
-          {
-            name: 'Map_Options',
-            config: sharedControls.Map_Options,
-          },
-        ],
       ],
     },
   ],
