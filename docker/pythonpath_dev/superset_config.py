@@ -135,8 +135,8 @@ ENABLE_CORS = True
 CORS_OPTIONS = {
     "send_wildcard": True,
     "supports_credentials": True,
-    "allow_headers": ["*"],
-    "resources": ["*"],
+    "allow_headers": ["Content-Type", "Authorization"],
+    "resources": ["/api/*", "/superset/*"],
     "origins": [
         "http://localhost:3000",
         "http://localhost:5000",

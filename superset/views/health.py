@@ -28,7 +28,7 @@ SUPRESET_BASE = "http://superset:8088"  # Docker service name
 ALLOWED_ORIGINS = [
     "http://10.25.53.164:3000",
     "http://10.25.53.161:3000",
-    "https://prayas.nic.in/"
+    "https://pragyan.nic.in/"
 ]
 # SUPRESET_BASE = "http://10.194.83.67" #prod
 @talisman(force_https=False)

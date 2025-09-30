@@ -70,4 +70,5 @@ export enum VizType {
   CountryMapHierarchy = 'SupersetPluginCountryMapHierarchy',
   SupersetPluginChartsEditor = 'SupersetPluginChartsEditor',
   SupersetPluginChartDemo = 'SupersetPluginChartDemo',
+  SupersetPluginMap = 'SupersetPluginMap',
 }
