@@ -95,17 +95,23 @@ def guest_token():
         response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
         return response
 
-    # Extract params
-    username = request.args.get('username')
-    password = request.args.get('password')
-    iframe_user = request.args.get('username')
-    first_name = request.args.get('first_name')
-    last_name = request.args.get('last_name')
+    # Extract only non-sensitive params from client
+    iframe_user = request.args.get('iframe_user', 'iframe_user')
+    first_name = request.args.get('first_name', 'iframe')
+    last_name = request.args.get('last_name', 'user')
     dash_id = request.args.get('id')
 
-    # Generate guest token
-    guest_token = create_guest_token(username, password, iframe_user, first_name, last_name, dash_id)
-    # Return with proper CORS headers
+    # Server uses **internal credentials** to generate guest token
+    # NO username/password from client
+    guest_token = create_guest_token(
+        username="aadmin",  # server-side account
+        password="@@dm1n#",      # server-side only
+        iframe_user=iframe_user,
+        first_name=first_name,
+        last_name=last_name,
+        dash_id=dash_id
+    )
+
     response = make_response(jsonify(guestToken=guest_token))
     if origin in ALLOWED_ORIGINS:
         response.headers['Access-Control-Allow-Origin'] = origin

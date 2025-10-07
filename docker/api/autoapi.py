@@ -159,5 +159,215 @@ def logout():
         return {"status": 400, "error": "Missing username"}
     return {"status": 200, "message": "Logged out successfully"}
 
+
+# ------------------- LOCATION API -------------------
+
+@app.route('/api/locations', methods=['POST'])
+def upsert_locations():
+    data = request.get_json()
+    locations = data.get('locations', [])
+
+    if not isinstance(locations, list):
+        return jsonify({'error': 'Invalid input, locations must be a list'}), 400
+
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cursor = conn.cursor()
+        cursor.execute("""
+            INSERT INTO priority_table_columns (id, locations)
+            VALUES (1, %s)
+            ON CONFLICT (id)
+            DO UPDATE SET locations = EXCLUDED.locations;
+        """, (locations,))
+        conn.commit()
+        conn.close()
+        return jsonify({'message': 'Inserted or updated successfully', 'id': 1}), 200
+    except Exception as e:
+        return jsonify({'error': f'Database error: {e}'}), 500
+
+@app.route('/api/locations', methods=['GET'])
+def get_all_locations():
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cursor = conn.cursor()
+        cursor.execute('SELECT id, locations FROM priority_table_columns')
+        rows = cursor.fetchall()
+        conn.close()
+        result = [{'id': row[0], 'locations': row[1]} for row in rows]
+        return jsonify(result), 200
+    except Exception as e:
+        return jsonify({'error': f'Database error: {e}'}), 500
+
+@app.route('/api/locations/<int:id_val>', methods=['GET'])
+def get_locations_by_id(id_val):
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cursor = conn.cursor()
+        cursor.execute('SELECT locations FROM priority_table_columns WHERE id = %s', (id_val,))
+        row = cursor.fetchone()
+        conn.close()
+        if row:
+            return jsonify({'id': id_val, 'locations': row[0]})
+        return jsonify({'error': 'ID not found'}), 404
+    except Exception as e:
+        return jsonify({'error': f'Database error: {e}'}), 500
+
+@app.route('/api/locations/<int:id_val>', methods=['PUT'])
+def update_locations(id_val):
+    data = request.get_json()
+    locations = data.get('locations', [])
+    if not isinstance(locations, list):
+        return jsonify({'error': 'Invalid input'}), 400
+
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cursor = conn.cursor()
+        cursor.execute('UPDATE priority_table_columns SET locations = %s WHERE id = %s', (locations, id_val))
+        conn.commit()
+        conn.close()
+        return jsonify({'message': f'Updated locations for ID {id_val}'})
+    except Exception as e:
+        return jsonify({'error': f'Database error: {e}'}), 500 
+
+@app.route('/api/locations/<int:id_val>', methods=['DELETE'])
+def delete_locations(id_val):
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM priority_table_columns WHERE id = %s', (id_val,))
+        conn.commit()
+        conn.close()
+        return jsonify({'message': f'Deleted locations for ID {id_val}'})
+    except Exception as e:
+        return jsonify({'error': f'Database error: {e}'}), 500
+
+
+########################### Goverment Autherized function #####################################################
+
+STATIC_HASHED_PASSWORD = "scrypt:32768:8:1$eEgSw3jUau15rLvr$b80760a534e5398b3c406c018312af8cba5787ff4deecedea9eadd5cf7050059e8546decf036b765da68bf958bb20e6ce035b2231558a59ef8d821ce6c1e8971"
+
+# Allowed email domains
+ALLOWED_DOMAINS = {
+    "nic.in", "nicsi.com", "gov.in", "govcontractor.in",
+    "mdoner.gov.in", "nha.gov.in", "indianoil.in",
+    "digitalindiagov.in", "recl.in"
+}
+
+
+# Function: Get email domain
+def get_email_domain(email):
+    return email.split('@')[-1].strip().lower()
+
+# Function: Database connection
+def get_db_connection():
+    return psycopg2.connect(**DB_CONFIG)
+
+# Function: Get next user ID
+def get_next_user_id():
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM public.ab_user;")
+            return cur.fetchone()[0]
+
+# API Endpoint: Add user
+@app.route("/api/add_user", methods=["POST"])
+def add_user():
+    data = request.get_json()
+
+    first_name = data.get("first_name")
+    last_name = data.get("last_name")
+    username = data.get("username")
+    email = data.get("email")
+
+    fixed_role_id = 10
+
+    # Basic validation
+    if not all([first_name, last_name, username, email]):
+        return jsonify({"success": False, "error": "Missing required fields"}), 400
+
+    # Domain validation
+    domain = get_email_domain(email)
+    if domain not in ALLOWED_DOMAINS:
+        return jsonify({
+            "success": False,
+            "error": f"Registration only allowed for authorized email domains: {', '.join(ALLOWED_DOMAINS)}"
+        }), 403
+
+    user_id = get_next_user_id()
+
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                # Insert into ab_user
+                cur.execute(
+                    """
+                    INSERT INTO public.ab_user(
+                        id, first_name, last_name, username, password, active, email,
+                        last_login, login_count, fail_login_count, created_on,
+                        changed_on, created_by_fk, changed_by_fk)
+                    VALUES (%s, %s, %s, %s, %s, TRUE, %s, NULL, 0, 0, NOW(), NOW(), NULL, NULL)
+                    RETURNING id;
+                    """,
+                    (user_id, first_name, last_name, username, STATIC_HASHED_PASSWORD, email),
+                )
+                new_user_id = cur.fetchone()[0]
+
+                # Insert into ab_user_role
+                cur.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM public.ab_user_role;")
+                next_role_id = cur.fetchone()[0]
+
+                cur.execute(
+                    """
+                    INSERT INTO public.ab_user_role(id, user_id, role_id)
+                    VALUES (%s, %s, %s);
+                    """,
+                    (next_role_id, new_user_id, fixed_role_id),
+                )
+
+                conn.commit()
+
+                return jsonify({
+                    "success": True,
+                    "message": "User registered successfully",
+                    "user_id": new_user_id,
+                    "role_id": fixed_role_id
+                })
+
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+
+@app.route("/api/users", methods=["GET"])
+def list_users():
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT 
+                        id, first_name, last_name, username, email, active, created_on
+                    FROM 
+                        public.ab_user
+                    ORDER BY id ASC;
+                """)
+                users = cur.fetchall()
+
+                user_list = []
+                for user in users:
+                    user_list.append({
+                        "id": user[0],
+                        "first_name": user[1],
+                        "last_name": user[2],
+                        "username": user[3],
+                        "email": user[4],
+                        "active": user[5],
+                        "created_on": user[6].isoformat() if user[6] else None
+                    })
+
+                return jsonify({"success": True, "users": user_list})
+
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8081, debug=True)
