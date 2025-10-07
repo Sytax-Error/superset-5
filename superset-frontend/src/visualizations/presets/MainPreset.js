@@ -86,7 +86,6 @@ import { SupersetPluginChartPie } from 'plugins/superset-plugin-chart-pie/src';
 import { SupersetPluginCountryMapHierarchy } from 'plugins/superset-plugin-country-map-hierarchy/src';
 import { SupersetPluginChartsEditor } from 'plugins/superset-plugin-charts-editor/src';
 import { SupersetPluginChartDemo } from 'plugins/superset-plugin-chart-demo/src';
-import { SupersetPluginMap } from 'plugins/superset-plugin-map/src';
 
 import TimeTableChartPlugin from '../TimeTable';
 
@@ -201,9 +200,7 @@ export default class MainPreset extends Preset {
         new SupersetPluginChartDemo().configure({
           key: VizType.SupersetPluginChartDemo,
         }),
-        new SupersetPluginMap().configure({
-          key: VizType.SupersetPluginMap,
-        }),
+
         new CartodiagramPlugin({
           defaultLayers: [
             {
