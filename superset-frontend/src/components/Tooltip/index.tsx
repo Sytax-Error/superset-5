@@ -18,7 +18,10 @@
  */
 import { supersetTheme } from '@superset-ui/core';
 import { Tooltip as AntdTooltip } from 'antd-v5';
-import type { TooltipProps as AntdTooltipProps, TooltipPlacement } from 'antd-v5/lib/tooltip';
+import type {
+  TooltipProps as AntdTooltipProps,
+  TooltipPlacement,
+} from 'antd-v5/lib/tooltip';
 
 // ✅ Create alias
 export type TooltipOptions = AntdTooltipProps;

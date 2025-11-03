@@ -178,20 +178,16 @@ function SavedQueryList({
     },
     [addDangerToast],
   );
-  const header =   (
-            <div style={{ alignItems:'center',display:'flex'}}>
-        {t('SQL')}
-        <TourGuidedashboard
-          page="SavedQueryList"
-        />
-      </div>
-
+  const header = (
+    <div style={{ alignItems: 'center', display: 'flex' }}>
+      {t('SQL')}
+      <TourGuidedashboard page="SavedQueryList" />
+    </div>
   );
   const menuData: SubMenuProps = {
     activeChild: 'Saved queries',
     ...commonMenuData,
-    name:  header
-
+    name: header,
   };
 
   const subMenuButtons: Array<ButtonProps> = [];

@@ -41,7 +41,15 @@ const LOADER_WIDTH = 200;
 const SPINNER_WIDTH = 50;
 const HALF = 0.5;
 const MARGIN_MULTIPLIER = 3;
-
+interface PorgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
+  value: number;
+  maxValue: number;
+  backgroundColor: string;
+}
+interface BarValueProps {
+  value: number;
+  background?: any; // optional, if you still need it
+}
 const LoaderContainer = styled.div`
   ${({ theme }: any) => `
   padding: ${theme.gridUnit * 8}px
@@ -124,7 +132,7 @@ const BarDiv = styled.div`
   position: relative;
 `;
 
-const PorgressBar = styled.div`
+const PorgressBar = styled.div<PorgressBarProps>`
   height: 100%;
   border-radius: 2px;
   transition: width 0.3s ease;
@@ -134,7 +142,7 @@ const PorgressBar = styled.div`
   `}
 `;
 
-const BarValue = styled.text<{ background: any }>`
+const BarValue = styled.text<BarValueProps>`
   position: absolute;
   top: 50%;
   left: 50%;

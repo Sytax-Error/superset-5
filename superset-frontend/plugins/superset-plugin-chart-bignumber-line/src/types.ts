@@ -60,6 +60,6 @@ export type SupersetPluginChartBignumberLineProps =
       custommetrics: any;
       showFinyear: any;
       yearRangeSelector: any;
-      showTotalValue:any;
+      showTotalValue: any;
       // add typing here for the props you pass in from transformProps.ts!
     };

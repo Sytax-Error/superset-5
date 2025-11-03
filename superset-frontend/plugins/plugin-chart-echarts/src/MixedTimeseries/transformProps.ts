@@ -519,7 +519,7 @@ export default function transformProps(
       nameGap: convertInteger(xAxisTitleMargin),
       nameLocation: 'middle',
       axisLabel: {
-        show: showXAxis?true:false, // Hides primary Y-axis label values
+        show: !!showXAxis, // Hides primary Y-axis label values
         formatter: xAxisFormatter,
         rotate: xAxisLabelRotation,
       },
