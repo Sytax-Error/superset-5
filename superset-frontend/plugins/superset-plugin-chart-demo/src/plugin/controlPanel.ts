@@ -136,7 +136,9 @@ const config: ControlPanelConfig = {
     {
       label: t('Display settings'),
       expanded: true,
-      tabOverride: 'data',
+      visibility: ({ controls }: any) =>
+        controls.cols.value.length !== 0 &&
+        controls.metrics.value !== undefined,
       controlSetRows: [
         [
           {
@@ -147,12 +149,105 @@ const config: ControlPanelConfig = {
               renderTrigger: true,
               default: false,
               description: t('Show values on big number'),
+              hidden: false,
+              visibility: ({ controls }: any) =>
+                controls.cols.value.length !== 0 &&
+                controls.metrics.value !== undefined,
             },
           },
         ],
         [
           {
-            name: 'subheader1',
+            name: 'align_vertically',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Align vertically'),
+              renderTrigger: true,
+              default: false,
+              description: t('Boxes align vertically'),
+              visibility: ({ controls }: any) =>
+                controls.show_values.value !== undefined &&
+                controls.show_values.value,
+            },
+          },
+        ],
+        [
+          {
+            name: 'card_width,',
+            config: {
+              type: 'SliderControl',
+              label: t('Card width'),
+              description: t('Width for card'),
+              renderTrigger: true,
+              min: 10,
+              max: 50,
+              default: 33,
+              visibility: ({ controls }: any) =>
+                controls.show_values.value !== undefined,
+            },
+          },
+        ],
+        [
+          {
+            name: 'title_font_size',
+            config: {
+              type: 'SliderControl',
+              label: t('Title font size'),
+              description: t('Font size for title text elements'),
+              renderTrigger: true,
+              min: 10,
+              max: 40,
+              default: 24,
+              visibility: ({ controls }: any) =>
+                controls.show_values.value !== undefined &&
+                controls.show_values.value,
+            },
+          },
+        ],
+
+        [
+          {
+            name: 'value_font_size',
+            config: {
+              type: 'SliderControl',
+              label: t('Value font size'),
+              description: t('Font size for Value text elements'),
+              renderTrigger: true,
+              min: 10,
+              max: 40,
+              default: 20,
+              visibility: ({ controls }: any) =>
+                controls.show_values.value !== undefined &&
+                controls.show_values.value,
+            },
+          },
+        ],
+        [
+          {
+            name: 'text_alignment',
+            config: sharedControls.text_alignment,
+          },
+        ],
+        [
+          {
+            name: 'value_container_width',
+            config: {
+              type: 'SliderControl',
+              label: t('Value Section width'),
+              description: t('Width for container'),
+              renderTrigger: true,
+              min: 40,
+              max: 100,
+              default: 100,
+              visibility: ({ controls }: any) =>
+                controls.value_text.value !== '' ||
+                controls.title_text.value !== '',
+            },
+          },
+        ],
+        [
+          {
+            name: 'title_text',
             config: {
               type: 'TextControl',
               label: t('Subheader 1'),
@@ -160,13 +255,16 @@ const config: ControlPanelConfig = {
               description: t(
                 'Description text that shows up below your Big Number',
               ),
-              visibility: ({ controls }: any) => controls.show_values.value,
+              visibility: ({ controls }: any) =>
+                controls.show_values.value !== undefined &&
+                controls.show_values.value,
             },
           },
         ],
+
         [
           {
-            name: 'subheader2',
+            name: 'value_text',
             config: {
               type: 'TextControl',
               label: t('Subheader 2'),
@@ -174,24 +272,61 @@ const config: ControlPanelConfig = {
               description: t(
                 'Description text that shows up below your Big Number',
               ),
-              visibility: ({ controls }: any) => controls.show_values.value,
+              visibility: ({ controls }: any) =>
+                controls.show_values.value !== undefined &&
+                controls.show_values.value,
             },
           },
         ],
         [
           {
-            name: 'subheader3',
+            name: 'subheader_container_width,',
             config: {
-              type: 'TextControl',
-              label: t('Subheader 3'),
+              type: 'SliderControl',
+              label: t('Subheader section width'),
+              description: t('Width for Subheader container'),
               renderTrigger: true,
-              description: t(
-                'Description text that shows up below your Big Number',
-              ),
-              visibility: ({ controls }: any) => controls.show_values.value,
+              min: 10,
+              max: 40,
+              default: 30,
+              visibility: ({ controls }: any) =>
+                controls.value_text.value !== '' ||
+                controls.title_text.value !== '',
             },
           },
         ],
+        [
+          {
+            name: 'subheader_font_size',
+            config: {
+              type: 'SliderControl',
+              label: t('Subheader font size'),
+              description: t('Font size for subheaders text'),
+              renderTrigger: true,
+              min: 10,
+              max: 40,
+              default: 24,
+              visibility: ({ controls }: any) =>
+                controls.value_text.value !== '' ||
+                controls.title_text.value !== '',
+            },
+          },
+        ],
+
+        // [
+        //   {
+        //     name: 'subheader3',
+        //     config: {
+        //       type: 'TextControl',
+        //       label: t('Subheader 3'),
+        //       renderTrigger: true,
+        //       description: t(
+        //         'Description text that shows up below your Big Number',
+        //       ),
+        //      visibility: ({ controls }: any) =>
+        //     },
+        //   },
+        // ],
       ],
     },
 

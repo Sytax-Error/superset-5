@@ -41,6 +41,15 @@ export type SupersetPluginChartDemoProps = SupersetPluginChartDemoStylesProps &
     subheader3: string;
     subheaderFontSize: number;
     numberFormatter: any;
+    titleText: any;
+    valueText: any;
+    titleFontSize: any;
+    valueFontSize: any;
+    valueContainerWidth: any;
+    subheaderContainerWidth: any;
+    alignVertically: any;
+    cardWidth: any;
+    textAlignment: any;
 
     // add typing here for the props you pass in from transformProps.ts!
   };

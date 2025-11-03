@@ -24,7 +24,21 @@ import {
 
 export default function transformProps(chartProps: ChartProps) {
   const { width, height, formData, queriesData } = chartProps;
-  const { boldText, headerFontSize, headerText } = formData;
+  const {
+    boldText,
+    headerFontSize,
+    headerText,
+    titleFontSize,
+    valueFontSize,
+    titleText,
+    valueText,
+    valueContainerWidth,
+    subheaderContainerWidth,
+    alignVertically,
+    cardWidth,
+    subheaderFontSize,
+    textAlignment,
+  } = formData;
   const data = queriesData[0].data as TimeseriesDataRecord[];
 
   // console.log('formData via TransformProps.ts', formData);
@@ -36,9 +50,7 @@ export default function transformProps(chartProps: ChartProps) {
     yAxisFormat,
     currencyFormat,
     showValues,
-    subheader1 = '',
-    subheader3 = '',
-    subheader2 = '',
+
     metric = 'value',
   } = formData;
 
@@ -49,11 +61,7 @@ export default function transformProps(chartProps: ChartProps) {
     yAxisFormat,
     currencyFormat,
   );
-  // console.log("data values 111",formData.cols);
-  const formattedSubheader1 = subheader1;
-  const formattedSubheader2 = subheader2;
-
-  const formattedSubheader3 = subheader3;
+  // console.log('data values 111', formData);
 
   return {
     width,
@@ -66,8 +74,15 @@ export default function transformProps(chartProps: ChartProps) {
     numberFormatter,
     columns: formData?.cols,
     show_values: showValues,
-    subheader1: formattedSubheader1,
-    subheader2: formattedSubheader2,
-    subheader3: formattedSubheader3,
+    titleText,
+    valueText,
+    titleFontSize,
+    valueFontSize,
+    valueContainerWidth,
+    subheaderContainerWidth,
+    alignVertically,
+    cardWidth,
+    subheaderFontSize,
+    textAlignment,
   };
 }

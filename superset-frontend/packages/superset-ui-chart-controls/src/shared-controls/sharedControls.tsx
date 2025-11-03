@@ -97,7 +97,7 @@ const ROW_LIMIT_OPTIONS = [10, 50, 100, 250, 500, 1000, 5000, 10000, 50000];
 const SERIES_LIMITS = [5, 10, 25, 50, 100, 500];
 const COLOR_TYPE = ['Color Gradient', 'Simple Colors'];
 const LAGEND_OPTION = ['none', 'top', 'bottom'];
-
+const TEXT_ALIGNMENT = ['Left', 'Right', 'Center'];
 const MAP_OPTIONS = ['India', 'North East Region'];
 const CHART_OPTIONS = [
   'ColumnChart',
@@ -686,6 +686,18 @@ const dd_option_text: SharedControlConfig<'ColorPickerControl'> = {
   hidden: true,
 };
 
+const text_alignment: SharedControlConfig<'SelectControl'> = {
+  type: 'SelectControl',
+  freeForm: true,
+  label: t('Text Alignment Options'),
+  clearable: false,
+  renderTrigger: true,
+  default: 'Left',
+  choices: formatSelectOptions(TEXT_ALIGNMENT),
+  description: t('Text Alignment options.'),
+  hidden: false,
+};
+
 export default {
   metrics: dndAdhocMetricsControl,
   metric: dndAdhocMetricControl,
@@ -744,4 +756,5 @@ export default {
   dropdown_bg_scheme,
   dd_option_text,
   dd_text_color,
+  text_alignment,
 };

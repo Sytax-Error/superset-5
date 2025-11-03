@@ -15,6 +15,11 @@ import {
 import upAnimationData from '../josn/up.json';
 import downAnimationData from '../josn/down.json';
 
+interface MainDivProps extends React.HTMLAttributes<HTMLDivElement> {
+  alignVertically?: 'top' | 'center' | 'bottom';
+  textAlignment?: 'left' | 'center' | 'right';
+}
+
 const Styles = styled.div<SupersetPluginChartDemoStylesProps>`
   padding: ${({ theme }: any) => theme.gridUnit * 4}px;
   border-radius: ${({ theme }: any) => theme.gridUnit * 2}px;
@@ -22,61 +27,88 @@ const Styles = styled.div<SupersetPluginChartDemoStylesProps>`
   width: ${({ width }: any) => width}px;
 `;
 
-const MainDiv = styled.div`
+const Textdiv = styled.div`
+  align-self: center;
+  display: flex;
+  background-color: lightblue;
+  height: 100%;
+  flex-direction: column;
+  border: solid 1px;
+  border-right: none;
+`;
+
+const BottomTextdiv = styled.div`
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.1);
+  // width: 60%;
+  justify-content: center;
+  height: 100%;
+  flex-direction: column;
+  border: solid 1px;
+`;
+
+const MainDiv = styled.div<MainDivProps>`
   width: 100%;
   height: 100%;
   display: flex;
-  // background:green;
+  flex-direction: ${({ alignVertically }: any) =>
+    alignVertically ? 'column' : 'row'};
+  flex-wrap: ${({ alignVertically }: any) =>
+    alignVertically ? 'nowrap' : 'wrap'};
+
   .child {
-    display:flex;
-    // background:yellow;
-    flex-direction:column;
-    justify-content: space-evenly;
-    align-self: center;
-    width: 100%;
-    height: 100%;
-  },
-  .textdiv {
-    flex-direction:column;
-    align-self: center;
-    display:flex;
-  },
+    display: flex;
+    flex-direction: column;
+
+    padding: 12px;
+  }
+
+  ,
   .textfirst {
     font-size: ${({ small }: any) => small};
-    line-break:anywhere;
-
-  },
+    line-break: anywhere;
+    color: #4a4a4a;
+  }
+  ,
   .textcenter {
     font-size: ${({ small }: any) => small};
-    line-break:anywhere;
+    line-break: anywhere;
     align-self: center;
-  },
-  .bottamdiv {
-    font-size: ${({ small }: any) => small};
-    display:flex;
-    justify-content: space-between;
-    background: rgba(0,0,0,0.1);
-    flex-direction:row;
-    flex-wrap:wrap;
-    padding-left:10px;
-    padding-right:10px;
-    margin-top:5px;
+    color: black;
+    font-style: italic;
+    text-decoration: underline;
+  }
 
-  },
+  ,
   .bottamdivleft {
-    display:flex;
-    flex: 1;    
-    flex-wrap:wrap;
-  },
-  .bottamdivright {
-    display:flex;
-    flex: 1;    
-    flex-wrap:wrap;
-    justify-content: space-between;
-    flex-direction:column;
-    align-items:flex-end;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    text-align: center;
+  }
 
-  },
+  ,
+  .sigle_component_container {
+    flex-direction: row;
+    display: flex;
+    height: 100%;
+    // border: solid 1px;
+  }
+  .text_container {
+    height: 50%;
+    align-items: center;
+    display: flex;
+    border-bottom: solid 1px;
+    padding: 8px;
+    justify-content: ${({ textAlignment }: any) => textAlignment.toLowerCase()};
+  }
+  .bottom_text_container {
+    height: 50%;
+    align-items: center;
+    display: flex;
+    padding: 8px;
+    justify-content: ${({ textAlignment }: any) => textAlignment.toLowerCase()};
+  }
 `;
 
 export default function SupersetPluginChartDemo(
@@ -88,9 +120,16 @@ export default function SupersetPluginChartDemo(
     width,
     numberFormatter,
     show_values,
-    subheader1,
-    subheader2,
-    subheader3,
+    titleText,
+    valueText,
+    titleFontSize,
+    valueFontSize,
+    valueContainerWidth,
+    subheaderContainerWidth,
+    alignVertically,
+    cardWidth,
+    subheaderFontSize,
+    textAlignment,
   } = props;
 
   //   const rootElem = createRef<HTMLDivElement>();
@@ -120,16 +159,16 @@ export default function SupersetPluginChartDemo(
   }, [width, height]);
 
   const xsmall = `${
-    Math.min(containerSize.width, containerSize.height) * 0.06
+    Math.min(containerSize.width, containerSize.height) * 0.04
   }px`;
   const small = `${
-    Math.min(containerSize.width, containerSize.height) * 0.09
+    Math.min(containerSize.width, containerSize.height) * 0.06
   }px`;
   const meadium = `${
-    Math.min(containerSize.width, containerSize.height) * 0.13
+    Math.min(containerSize.width, containerSize.height) * 0.08
   }px`;
   const large = `${
-    Math.min(containerSize.width, containerSize.height) * 0.2
+    Math.min(containerSize.width, containerSize.height) * 0.12
   }px`;
   // const resolution = dimensions.width + dimensions.height;
 
@@ -143,14 +182,10 @@ export default function SupersetPluginChartDemo(
       if (yearA === yearB) {
         return quarterB.localeCompare(quarterA);
       }
-
       return yearB.localeCompare(yearA);
     }
-
-    // Handle the case where either yearA or yearB is undefined
     return 0;
   });
-  // .slice(0, 2);
   const newData = sortedData?.map(item => {
     const newObj: any = { ...item };
     for (const key in newObj) {
@@ -170,15 +205,13 @@ export default function SupersetPluginChartDemo(
   });
   // Default two values and applying filters from dashboard with
   let dataValue;
-  // console.log('sortDatavalue', newData);
-
   if (isFilterSelectedOnDashboard) {
     dataValue = newData;
   } else {
     dataValue = newData.slice(0, 2);
   }
 
-  let isGreater = false;
+  let isGreater: any = null;
 
   const data1 = dataValue; // Assuming dataValue contains your JSON data
 
@@ -197,74 +230,104 @@ export default function SupersetPluginChartDemo(
   for (let i = 1; i < 2; i += 1) {
     const obj = data1[i];
     const objMaxValue = findMaxValue(obj);
-    if (objMaxValue > maxValue) {
-      isGreater = true;
-      // maxValue = objMaxValue; // Update maxValue
+    if (objMaxValue !== maxValue) {
+      if (objMaxValue < maxValue) {
+        isGreater = true;
+      } else {
+        isGreater = false;
+      }
     }
   }
 
   return (
     <Styles ref={containerRef} height={height} width={width}>
+      {/* <h5>{headerText}</h5> */}
       {show_values ? (
-        <MainDiv ref={containerRef}>
+        <MainDiv
+          ref={containerRef}
+          alignVertically={alignVertically}
+          textAlignment={textAlignment}
+          // titleWidth={titleWidth}
+        >
           {dataValue.map((item, index) => {
             const entries = Object.entries(item);
             const topItem1 = entries[0];
             const topItem2 = entries[1]; // First item to be centered at the top
-            const topItem3 = entries[2]; // First item to be centered at the top
 
             return (
-              <div ref={containerRef1} key={index} className="child">
+              <div
+                ref={containerRef1}
+                key={index}
+                className="child"
+                style={{
+                  width: `${cardWidth}%`,
+                }}
+              >
                 {/* Centered Top Item */}
-                {topItem1?.[1] && (
-                  <div className="textdiv">
-                    <text
-                      className="textfirst"
+                <div className="sigle_component_container">
+                  {topItem1?.[1] && (titleText || valueText) && (
+                    <Textdiv
                       style={{
-                        fontSize: small,
+                        width: `${subheaderContainerWidth}%`,
                       }}
                     >
-                      {topItem1[1]}
-                    </text>
-                    <text
-                      className="textcenter"
-                      style={{
-                        fontSize: small,
-                      }}
-                    >
-                      {subheader1}
-                    </text>
-                  </div>
-                )}
-
-                {/* Bottom Left and Right Items */}
-
-                <div className="bottamdiv">
-                  {topItem2?.[1] && (
-                    <div className="bottamdivleft">
-                      <text
-                        style={{
-                          fontSize: xsmall,
-                          flex: 1,
-                          lineBreak: 'anywhere',
-                        }}
-                      >
-                        {subheader2}: {topItem2[1]}
-                      </text>
-                    </div>
+                      {titleText && (
+                        <div className="text_container">
+                          <text
+                            className="textcenter"
+                            style={{
+                              fontSize: subheaderFontSize,
+                            }}
+                          >
+                            {titleText}
+                          </text>
+                        </div>
+                      )}
+                      {valueText && (
+                        <div className="bottom_text_container">
+                          <text
+                            className="textcenter"
+                            style={{
+                              fontSize: subheaderFontSize,
+                            }}
+                          >
+                            {valueText}
+                          </text>
+                        </div>
+                      )}
+                    </Textdiv>
                   )}
-                  {topItem3?.[1] && (
-                    <div className="bottamdivright">
-                      <text
-                        style={{
-                          fontSize: xsmall,
-                          flex: 1,
-                          lineBreak: 'anywhere',
-                        }}
-                      >
-                        {subheader3}: {topItem3[1]}
-                      </text>
-                    </div>
+
+                  {/* Bottom Left and Right Items */}
+
+                  {/* <div className="bottamdiv"> */}
+                  {topItem2?.[1] && (
+                    <BottomTextdiv
+                      style={{
+                        width: `${valueContainerWidth}%`,
+                      }}
+                    >
+                      <div className="text_container">
+                        <text
+                          className="textfirst"
+                          style={{
+                            fontSize: titleFontSize,
+                          }}
+                        >
+                          {topItem1[1]}
+                        </text>
+                      </div>
+                      <div className="bottom_text_container">
+                        <text
+                          className="textfirst"
+                          style={{
+                            fontSize: valueFontSize,
+                          }}
+                        >
+                          {topItem2[1]}
+                        </text>
+                      </div>
+                    </BottomTextdiv>
                   )}
                 </div>
               </div>
@@ -297,13 +360,23 @@ export default function SupersetPluginChartDemo(
                           {isGreater ? (
                             <Lottie
                               animationData={upAnimationData}
-                              style={{ width: 30, height: 47 }}
+                              style={{
+                                width: 30,
+                                height: 47,
+                                visibility:
+                                  isGreater == null ? 'hidden' : 'inherit',
+                              }}
                               loop
                             />
                           ) : (
                             <Lottie
                               animationData={downAnimationData}
-                              style={{ width: 30, height: 47 }}
+                              style={{
+                                width: 30,
+                                height: 47,
+                                visibility:
+                                  isGreater == null ? 'hidden' : 'inherit',
+                              }}
                               loop
                             />
                           )}
