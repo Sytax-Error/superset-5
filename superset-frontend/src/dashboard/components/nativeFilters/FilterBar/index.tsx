@@ -19,7 +19,8 @@
  */
 
 /* eslint-disable no-param-reassign */
-import {
+// eslint-disable-next-line no-restricted-syntax
+import React, {
   FC,
   memo,
   useEffect,
@@ -39,6 +40,8 @@ import {
   isNativeFilter,
   usePrevious,
   styled,
+  isFeatureEnabled,
+  FeatureFlag,
 } from '@superset-ui/core';
 import { useHistory } from 'react-router-dom';
 import { updateDataMask, clearDataMask } from 'src/dataMask/actions';
@@ -160,7 +163,6 @@ const FilterBar: FC<FiltersBarProps> = ({
     RootState,
     UserWithPermissionsAndRoles
   >(state => state.user);
-  const [onselectionfilter, setOnselectionfilter] = useState<boolean>();
   const [filtersInScope] = useSelectFiltersInScope(nativeFilterValues);
 
   const dataMaskSelectedRef = useRef(dataMaskSelected);
@@ -198,10 +200,6 @@ const FilterBar: FC<FiltersBarProps> = ({
         if (!previousFilter) {
           return;
         }
-        const isOnselectionfilterSelected =
-          currentFilter.controlValues?.onselectionfilter;
-        setOnselectionfilter(isOnselectionfilterSelected);
-
         const currentType = currentFilter.filterType;
         const currentTargets = currentFilter.targets;
         const currentDataMask = currentFilter.defaultDataMask;
@@ -280,10 +278,13 @@ const FilterBar: FC<FiltersBarProps> = ({
   );
   const isInitialized = useInitialization();
 
+  const isOnSelectionActiv = isFeatureEnabled(
+    FeatureFlag.OnSelectionFilterValues,
+  );
   const actions = useMemo(
     () =>
       // for filter onselect functionality on dashboard filter
-      onselectionfilter ? (
+      isOnSelectionActiv ? (
         <>{handleApply()}</>
       ) : (
         <ActionButtons
@@ -304,7 +305,6 @@ const FilterBar: FC<FiltersBarProps> = ({
       dataMaskSelected,
       dataMaskAppliedText,
       isApplyDisabled,
-      onselectionfilter,
     ],
   );
 

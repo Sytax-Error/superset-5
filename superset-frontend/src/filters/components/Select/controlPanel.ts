@@ -22,7 +22,7 @@ import {
   sharedControls,
 } from '@superset-ui/chart-controls';
 import { DEFAULT_FORM_DATA } from './types';
-
+// for the filter setting's options
 const {
   enableEmptyFilter,
   inverseSelection,
@@ -30,7 +30,6 @@ const {
   defaultToFirstItem,
   searchAllOptions,
   sortAscending,
-  onselectionFilter,
 } = DEFAULT_FORM_DATA;
 
 const config: ControlPanelConfig = {
@@ -80,19 +79,7 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        [
-          {
-            name: 'onselectionfilter',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Onselection filter values'),
-              default: onselectionFilter,
-              resetConfig: true,
-              affectsDataMask: true,
-              renderTrigger: true,
-            },
-          },
-        ],
+
         [
           {
             name: 'enableEmptyFilter',
