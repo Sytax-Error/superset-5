@@ -25,6 +25,7 @@ import Icons from 'src/components/Icons';
 import { LOG_ACTIONS_SELECT_DASHBOARD_TAB } from 'src/logger/LogUtils';
 import Modal from 'src/components/Modal';
 import { DROP_LEFT, DROP_RIGHT } from 'src/dashboard/util/getDropPosition';
+import { quarterNames, quarterAndYear } from 'plugins/helpingMethoads/methods';
 import { Draggable } from '../dnd/DragDroppable';
 import DragHandle from '../dnd/DragHandle';
 import DashboardComponent from '../../containers/DashboardComponent';
@@ -390,6 +391,21 @@ const Tabs = props => {
   } = props;
 
   const { children: tabIds } = tabsComponent;
+
+  const a = Object.values(nativeFilters.filters);
+  a.forEach(item => {
+    const a = item?.tabsInScope?.includes(activeKey);
+    if (a) {
+      if (
+        quarterAndYear.includes(item?.name.toLowerCase()) ||
+        quarterNames.includes(item?.name.toLowerCase())
+      ) {
+        localStorage.setItem('quarterOnTab', true);
+      } else {
+        localStorage.setItem('quarterOnTab', false);
+      }
+    }
+  });
 
   const showDropIndicators = useCallback(
     currentDropTabIndex =>

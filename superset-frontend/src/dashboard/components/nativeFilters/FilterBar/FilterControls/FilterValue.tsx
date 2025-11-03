@@ -345,29 +345,14 @@ const FilterValue: FC<FilterControlProps> = ({
   const isQuarterOnTab = localStorage.getItem('quarterOnTab');
   const setDashboardFilterSelected = useSetAtom(dashboardFilterSelected);
 
-  if (isQuarterOnTab) {
-    if (
-      isQuarterOnTab &&
-      filterState?.value !== null &&
-      filterState?.value !== undefined
-    ) {
+  if (isQuarterOnTab === 'true') {
+    if (filterState?.value !== null && filterState?.value !== undefined) {
       if (isQuarterOnTab === 'true') {
         setDashboardFilterSelected(true);
-      } else {
-        setDashboardFilterSelected(false);
       }
     }
-    if (!isQuarterOnTab) {
-      setDashboardFilterSelected(false);
-    }
-  }
-
-  if (isQuarterOnTab === 'false' || isQuarterOnTab === null) {
-    if (filterState?.value !== null && filterState?.value !== undefined) {
-      setDashboardFilterSelected(true);
-    } else {
-      setDashboardFilterSelected(false);
-    }
+  } else {
+    setDashboardFilterSelected(false);
   }
 
   // sorting the filter values for quarter years

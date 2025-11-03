@@ -499,7 +499,12 @@ export const district_data = [
   'District_Name',
 ];
 
-export const quarterNames = ['quartor', 'quarter', 'quarter_year'];
+export const quarterNames = [
+  'quartor',
+  'quarter',
+  'quarter_year',
+  'quarter name',
+];
 export const cityName = ['city_name', 'Block Name', 'localbodyname'];
 export const villageName = ['village_name', 'GP/VC', 'wardname'];
 export const quarterAndYear = [
@@ -508,4 +513,6 @@ export const quarterAndYear = [
   'finyear',
   'quarter',
   'quartor',
+  'Financial Year',
+  'financial year',
 ];
