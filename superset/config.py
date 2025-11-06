@@ -377,7 +377,7 @@ BABEL_DEFAULT_FOLDER = "superset/translations"
 # The allowed translation for your app
 LANGUAGES = {
     "en": {"flag": "in", "name": "English"},
-    "hi": {"flag": "in", "name": "Hindi"}, # Add Hindi
+    "hi": {"flag": "in", "name": "हिन्दी"}, # Add Hindi
 
     # "es": {"flag": "es", "name": "Spanish"},
     # "it": {"flag": "it", "name": "Italian"},

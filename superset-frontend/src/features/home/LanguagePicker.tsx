@@ -55,6 +55,10 @@ const StyledFlag = styled.i`
   margin-top: 2px;
 `;
 
+const LangText = styled.text`
+  margin-left: 4px;
+`;
+
 export default function LanguagePicker(props: LanguagePickerProps) {
   const { locale, languages, ...rest } = props;
   return (
@@ -63,6 +67,7 @@ export default function LanguagePicker(props: LanguagePickerProps) {
       title={
         <div className="f16">
           <StyledFlag className={`flag ${languages[locale].flag}`} />
+          <LangText>{languages[locale].name}</LangText>
         </div>
       }
       icon={<Icons.TriangleDown />}
