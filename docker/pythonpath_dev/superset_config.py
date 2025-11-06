@@ -203,9 +203,10 @@ FEATURE_FLAGS = {
   "DASHBOARD_NATIVE_FILTERS": True,
   "ALLOW_MARKDOWN_HTML": True,
   "DASHBOARD_EDIT_MODE": True,
-
   "THUMBNAILS": False,
   "THUMBNAILS_SQLA_LISTENERS": False,
+  "ON_SELCTION_FILER_VALUES": True,  # custom flag
+
 }
 # EXTRA_CSS = ["/static/assets/stylesheets/custom-styles.css"]  # Update this with the path to your custom stylesheet
 
