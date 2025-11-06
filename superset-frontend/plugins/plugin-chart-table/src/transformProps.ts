@@ -677,7 +677,6 @@ const transformProps = (
   );
 
   const startDateOffset = chartProps.rawFormData?.start_date_offset;
-  console.log('props value;', serial_num);
 
   return {
     height,

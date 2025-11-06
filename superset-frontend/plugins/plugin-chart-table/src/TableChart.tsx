@@ -1128,7 +1128,6 @@ export default function TableChart<D extends DataRecord = DataRecord>(
   }, [width, height, handleSizeChange, tableSize]);
 
   const { width: widthFromState, height: heightFromState } = tableSize;
-  console.log('serial_num: ', serial_num);
 
   return (
     <Styles>
