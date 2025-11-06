@@ -16,7 +16,8 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import {
+// eslint-disable-next-line no-restricted-syntax
+import React, {
   useCallback,
   useRef,
   ReactNode,
@@ -71,6 +72,7 @@ export interface DataTableProps<D extends object> extends TableOptions<D> {
   onColumnOrderChange: () => void;
   renderGroupingHeaders?: () => JSX.Element;
   renderTimeComparisonDropdown?: () => JSX.Element;
+  serial_num?: boolean;
 }
 
 export interface RenderHTMLCellProps extends HTMLProps<HTMLTableCellElement> {
@@ -105,6 +107,7 @@ export default typedMemo(function DataTable<D extends object>({
   onColumnOrderChange,
   renderGroupingHeaders,
   renderTimeComparisonDropdown,
+  serial_num,
   ...moreUseTableOptions
 }: DataTableProps<D>): JSX.Element {
   const tableHooks: PluginHook<D>[] = [
@@ -173,6 +176,15 @@ export default typedMemo(function DataTable<D extends object>({
     [],
   );
 
+  const updatedColumns = React.useMemo(
+    () =>
+      columns.map(col => ({
+        ...col,
+        disableSortBy: col.id === '0',
+      })),
+    [columns],
+  );
+
   const {
     getTableProps,
     getTableBodyProps,
@@ -191,7 +203,7 @@ export default typedMemo(function DataTable<D extends object>({
     state: { pageIndex, pageSize, globalFilter: filterValue, sticky = {} },
   } = useTable<D>(
     {
-      columns,
+      columns: serial_num ? updatedColumns : columns,
       data,
       initialState,
       getTableSize: defaultGetTableSize,
@@ -255,6 +267,17 @@ export default typedMemo(function DataTable<D extends object>({
     e.preventDefault();
   };
 
+  function pageValue() {
+    if (serial_num) {
+      return page.map((item, index) => ({
+        ...item,
+        values: { ...(item.values as any), 0: index + 1 },
+      }));
+    }
+    return page;
+  }
+  // Update serial number on sorted rows
+
   const renderTable = () => (
     <table {...getTableProps({ className: tableClassName })}>
       <thead>
@@ -277,8 +300,8 @@ export default typedMemo(function DataTable<D extends object>({
         })}
       </thead>
       <tbody {...getTableBodyProps()}>
-        {page && page.length > 0 ? (
-          page.map(row => {
+        {pageValue() && pageValue().length > 0 ? (
+          pageValue().map(row => {
             prepareRow(row);
             const { key: rowKey, ...rowProps } = row.getRowProps();
             return (

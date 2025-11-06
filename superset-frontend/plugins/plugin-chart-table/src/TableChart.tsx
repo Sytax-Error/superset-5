@@ -54,7 +54,12 @@ import {
   useTheme,
   CategoricalColorNamespace,
 } from '@superset-ui/core';
-import { Dropdown, Menu, Tooltip } from '@superset-ui/chart-controls';
+import {
+  Dropdown,
+  Menu,
+  Tooltip,
+  formatSelectOptions,
+} from '@superset-ui/chart-controls';
 import {
   CheckOutlined,
   InfoCircleOutlined,
@@ -78,9 +83,12 @@ import DataTable, {
 
 import Styles from './Styles';
 import { formatColumnValue } from './utils/formatValue';
-import { PAGE_SIZE_OPTIONS } from './consts';
 import { updateExternalFormData } from './DataTable/utils/externalAPIs';
 import getScrollBarSize from './DataTable/utils/getScrollBarSize';
+
+export const CUSTOM_PAGE_SIZE_OPTIONS = formatSelectOptions<number>([
+  10, 20, 50, 100, 200,
+]);
 
 type ValueRange = [number, number];
 
@@ -207,7 +215,7 @@ function SelectPageSize({
       <label htmlFor="pageSizeSelect" className="sr-only">
         {t('Select page size')}
       </label>
-      {t('Show')}{' '}
+      {t('Entries per page')}{' '}
       <select
         id="pageSizeSelect"
         className="form-control input-sm"
@@ -228,7 +236,6 @@ function SelectPageSize({
           );
         })}
       </select>{' '}
-      {t('entries per page')}
     </span>
   );
 }
@@ -270,6 +277,7 @@ export default function TableChart<D extends DataRecord = DataRecord>(
     basicColorFormatters,
     basicColorColumnFormatters,
     color_scheme,
+    serial_num,
   } = props;
 
   const linearColorScale = CategoricalColorNamespace.getScale(color_scheme);
@@ -300,7 +308,7 @@ export default function TableChart<D extends DataRecord = DataRecord>(
   // only take relevant page size options
   const pageSizeOptions = useMemo(() => {
     const getServerPagination = (n: number) => n <= rowCount;
-    return PAGE_SIZE_OPTIONS.filter(([n]) =>
+    return CUSTOM_PAGE_SIZE_OPTIONS.filter(([n]) =>
       serverPagination ? getServerPagination(n) : n <= 2 * data.length,
     ) as SizeOption[];
   }, [data.length, rowCount, serverPagination]);
@@ -899,7 +907,7 @@ export default function TableChart<D extends DataRecord = DataRecord>(
             // eslint-disable-next-line react/no-danger
             return <StyledCell {...cellProps} dangerouslySetInnerHTML={html} />;
           }
-          const a = i - 1;
+          const a = serial_num ? i - 2 : i - 1;
           let b;
           const a1 = parseFloat(`0.${row.index}`);
 
@@ -991,7 +999,11 @@ export default function TableChart<D extends DataRecord = DataRecord>(
               }}
             >
               <span data-column-name={col.id}>{label}</span>
-              <SortIcon column={col} />
+              {serial_num ? (
+                col.id !== '0' && <SortIcon column={col} />
+              ) : (
+                <SortIcon column={col} />
+              )}
             </div>
           </th>
         ),
@@ -1044,10 +1056,36 @@ export default function TableChart<D extends DataRecord = DataRecord>(
     ],
   );
 
-  const columns = useMemo(
-    () => filteredColumnsMeta.map(getColumnConfigs),
-    [filteredColumnsMeta, getColumnConfigs],
+  const sNumSample = {
+    config: {},
+    dataType: 1,
+    formatter: undefined,
+    isMetric: false,
+    isNumeric: false,
+    isPercentMetric: false,
+    key: 's_no',
+    label: 'S. No.',
+  };
+  const customizedFilteredColumnsMeta = useMemo(
+    () => [sNumSample, ...filteredColumnsMeta],
+    [filteredColumnsMeta],
   );
+
+  const customizedData = useMemo(
+    () =>
+      data.map((item, index) => ({
+        ...item,
+        s_no: index + 1,
+      })),
+    [data],
+  );
+
+  const columns = useMemo(() => {
+    if (serial_num) {
+      return customizedFilteredColumnsMeta.map(getColumnConfigs);
+    }
+    return filteredColumnsMeta.map(getColumnConfigs);
+  }, [customizedFilteredColumnsMeta, filteredColumnsMeta, getColumnConfigs]);
 
   const handleServerPaginationChange = useCallback(
     (pageNumber: number, pageSize: number) => {
@@ -1090,12 +1128,13 @@ export default function TableChart<D extends DataRecord = DataRecord>(
   }, [width, height, handleSizeChange, tableSize]);
 
   const { width: widthFromState, height: heightFromState } = tableSize;
+  console.log('serial_num: ', serial_num);
 
   return (
     <Styles>
       <DataTable<D>
         columns={columns}
-        data={data}
+        data={serial_num ? customizedData : data}
         rowCount={rowCount}
         tableClassName="table table-striped table-condensed"
         pageSize={pageSize}
@@ -1119,6 +1158,7 @@ export default function TableChart<D extends DataRecord = DataRecord>(
         renderTimeComparisonDropdown={
           isUsingTimeComparison ? renderTimeComparisonDropdown : undefined
         }
+        serial_num={serial_num}
       />
     </Styles>
   );

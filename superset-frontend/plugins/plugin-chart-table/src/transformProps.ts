@@ -469,7 +469,7 @@ const transformProps = (
     include_search: includeSearch = false,
     page_length: pageLength,
     server_pagination: serverPagination = false,
-    server_page_length: serverPageLength = 10,
+    server_page_length: serverPageLength = 200,
     order_desc: sortDesc = false,
     query_mode: queryMode,
     show_totals: showTotals,
@@ -481,6 +481,7 @@ const transformProps = (
     comparison_color_enabled: comparisonColorEnabled = false,
     comparison_color_scheme: comparisonColorScheme = ColorSchemeEnum.Green,
     comparison_type,
+    serial_num,
   } = formData;
   const isUsingTimeComparison =
     !isEmpty(time_compare) &&
@@ -676,6 +677,8 @@ const transformProps = (
   );
 
   const startDateOffset = chartProps.rawFormData?.start_date_offset;
+  console.log('props value;', serial_num);
+
   return {
     height,
     width,
@@ -712,6 +715,7 @@ const transformProps = (
     basicColorFormatters,
     startDateOffset,
     basicColorColumnFormatters,
+    serial_num: serial_num || false,
   };
 };
 

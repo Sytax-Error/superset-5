@@ -46,7 +46,7 @@ import {
 } from '@superset-ui/core';
 
 import { isEmpty } from 'lodash';
-import { PAGE_SIZE_OPTIONS } from './consts';
+// import { PAGE_SIZE_OPTIONS } from './consts';
 import { ColorSchemeEnum } from './types';
 
 function getQueryMode(controls: ControlStateMapping): QueryMode {
@@ -348,6 +348,18 @@ const config: ControlPanelConfig = {
         ],
         [
           {
+            name: 'serial_num',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show Serial Numner'),
+              renderTrigger: true,
+              default: false,
+              description: t('To add the Serial Number.'),
+            },
+          },
+        ],
+        [
+          {
             name: 'server_pagination',
             config: {
               type: 'CheckboxControl',
@@ -359,29 +371,29 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        [
-          {
-            name: 'row_limit',
-            override: {
-              default: 1000,
-              visibility: ({ controls }: ControlPanelsContainerProps) =>
-                !controls?.server_pagination?.value,
-            },
-          },
-          {
-            name: 'server_page_length',
-            config: {
-              type: 'SelectControl',
-              freeForm: true,
-              label: t('Server Page Length'),
-              default: 10,
-              choices: PAGE_SIZE_OPTIONS,
-              description: t('Rows per page, 0 means no pagination'),
-              visibility: ({ controls }: ControlPanelsContainerProps) =>
-                Boolean(controls?.server_pagination?.value),
-            },
-          },
-        ],
+        // [
+        //   {
+        //     name: 'row_limit',
+        //     override: {
+        //       default: 1000,
+        //       visibility: ({ controls }: ControlPanelsContainerProps) =>
+        //         !controls?.server_pagination?.value,
+        //     },
+        //   },
+        //   {
+        //     name: 'server_page_length',
+        //     config: {
+        //       type: 'SelectControl',
+        //       freeForm: true,
+        //       label: t('Server Page Length'),
+        //       default: 10,
+        //       choices: PAGE_SIZE_OPTIONS,
+        //       description: t('Rows per page, 0 means no pagination'),
+        //       visibility: ({ controls }: ControlPanelsContainerProps) =>
+        //         Boolean(controls?.server_pagination?.value),
+        //     },
+        //   },
+        // ],
         [
           {
             name: 'show_totals',
@@ -418,23 +430,23 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        [
-          {
-            name: 'page_length',
-            config: {
-              type: 'SelectControl',
-              freeForm: true,
-              renderTrigger: true,
-              label: t('Page length'),
-              default: null,
-              choices: PAGE_SIZE_OPTIONS,
-              description: t('Rows per page, 0 means no pagination'),
-              visibility: ({ controls }: ControlPanelsContainerProps) =>
-                !controls?.server_pagination?.value,
-            },
-          },
-          null,
-        ],
+        // [
+        //   {
+        //     name: 'page_length',
+        //     config: {
+        //       type: 'SelectControl',
+        //       freeForm: true,
+        //       renderTrigger: true,
+        //       label: t('Page length'),
+        //       default: null,
+        //       choices: PAGE_SIZE_OPTIONS,
+        //       description: t('Rows per page, 0 means no pagination'),
+        //       visibility: ({ controls }: ControlPanelsContainerProps) =>
+        //         !controls?.server_pagination?.value,
+        //     },
+        //   },
+        //   null,
+        // ],
         [
           {
             name: 'include_search',
