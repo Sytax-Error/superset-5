@@ -134,6 +134,8 @@ const config: ControlPanelConfig = {
               ...sharedControls.groupby,
               label: t('Columns'),
               description: t('Columns to group by'),
+              validators: [validateNonEmpty],
+
             },
           },
         ],

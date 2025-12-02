@@ -114,10 +114,9 @@ const StyledHeader = styled.div`
     grid-column: 2;
     grid-row: 1;
     position: sticky;
-    top: 0;
     z-index: 99;
     max-width: 100vw;
-
+    top: 125px;
     .empty-droptarget:before {
       position: absolute;
       content: '';

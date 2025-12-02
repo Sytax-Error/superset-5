@@ -60,14 +60,14 @@ const Styles = styled.div<SupersetPluginChartBignumberLineStylesProps>`
     margin-top: 0;
     margin-bottom: ${({ theme }: any) => theme.gridUnit * 3}px;
     font-size: ${({ theme, headerFontSize }: any) =>
-      theme.typography.sizes[headerFontSize]}px;
+    theme.typography.sizes[headerFontSize]}px;
     font-weight: ${({ theme, boldText }: any) =>
-      theme.typography.weights[boldText ? 'bold' : 'normal']};
+    theme.typography.weights[boldText ? 'bold' : 'normal']};
   }
 
   pre {
     height: ${({ theme, headerFontSize, height }: any) =>
-      height - theme.gridUnit * 12 - theme.typography.sizes[headerFontSize]}px;
+    height - theme.gridUnit * 12 - theme.typography.sizes[headerFontSize]}px;
   }
 `;
 const TitleDiv = styled.div<{ large: string; small: string }>`
@@ -170,22 +170,18 @@ export default function SupersetPluginChartBignumberLine(
 
   const colorScale = CategoricalColorNamespace.getScale(colorScheme);
 
-  const xsmall = `${
-    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+  const xsmall = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.01
-  }px`;
-  const small = `${
-    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+    }px`;
+  const small = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.1
-  }px`;
-  const meadium = `${
-    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+    }px`;
+  const meadium = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.15
-  }px`;
-  const large = `${
-    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+    }px`;
+  const large = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.2
-  }px`;
+    }px`;
   const receivedSequence = [
     '1st Installment',
     '2nd Installment',
@@ -226,48 +222,50 @@ export default function SupersetPluginChartBignumberLine(
   const hasFirstInstallment = data?.some(
     item => normalizePaymentType(item.payment_type) === '1st Installment',
   );
-  let sortedData;
 
-  if (hasFirstInstallment) {
-    // Sort the data based on the received sequence
-    sortedData = data.sort((a, b) => {
-      const indexA = receivedSequence.indexOf(
-        normalizePaymentType(a.payment_type),
-      );
-      const indexB = receivedSequence.indexOf(
-        normalizePaymentType(b.payment_type),
-      );
+  const handleSortedData = () => {
+    if (hasFirstInstallment) {
+      // Sort the data based on the received sequence
+      return data.sort((a, b) => {
+        const indexA = receivedSequence.indexOf(
+          normalizePaymentType(a.payment_type),
+        );
+        const indexB = receivedSequence.indexOf(
+          normalizePaymentType(b.payment_type),
+        );
 
-      // Handle cases where a payment type is not in the sequence
-      if (indexA === -1) return 1;
-      if (indexB === -1) return -1;
+        // Handle cases where a payment type is not in the sequence
+        if (indexA === -1) return 1;
+        if (indexB === -1) return -1;
 
-      return indexA - indexB;
-    });
-  } else {
-    sortedData = [...data]?.sort((a, b) => {
-      const yearA = (a?.quarter_year as string)?.split(' ')[1];
-      const yearB = (b?.quarter_year as string)?.split(' ')[1];
-      const quarterA = (a.quarter_year as string)?.split('Q')[1]?.split('(')[0];
-      const quarterB = (b?.quarter_year as string)
-        ?.split('Q')[1]
-        ?.split('(')[0];
-      if (yearA && yearB) {
-        if (yearA === yearB) {
-          return quarterB.localeCompare(quarterA);
+        return indexA - indexB;
+      });
+    } else {
+      return [...data]?.sort((a, b) => {
+        const yearA = (a?.quarter_year as string)?.split(' ')[1];
+        const yearB = (b?.quarter_year as string)?.split(' ')[1];
+        const quarterA = (a.quarter_year as string)?.split('Q')[1]?.split('(')[0];
+        const quarterB = (b?.quarter_year as string)
+          ?.split('Q')[1]
+          ?.split('(')[0];
+        if (yearA && yearB) {
+          if (yearA === yearB) {
+            return quarterB.localeCompare(quarterA);
+          }
+          return yearB.localeCompare(yearA);
         }
-        return yearB.localeCompare(yearA);
-      }
-      return 0;
-    });
+        return 0;
+      });
+    }
   }
+
 
   let dataValue: any[] = [];
 
   if (isFilterSelectedOnDashboard) {
-    dataValue = sortedData;
+    dataValue = handleSortedData();
   } else {
-    dataValue = sortedData;
+    dataValue = handleSortedData();
   }
 
   dataValue?.sort((a: any, b: any) =>
@@ -330,30 +328,37 @@ export default function SupersetPluginChartBignumberLine(
     metricsData1 = 'null'; // Fallback for unexpected cases
   }
 
-  const newData = sortedData?.map(item => {
+
+  const newData = handleSortedData()?.map(item => {
+    if (!item || typeof item !== "object") return item;
     const newObj = { ...item };
     for (const key in newObj) {
-      if (Object.hasOwnProperty.call(newObj, key)) {
-        const value = newObj[key];
-        if (value !== null) {
-          if (typeof value === 'object' && value !== null && 'c' in value) {
-            newObj[key] = (value as { c: any[] }).c[0];
-          }
-        }
-        if (value === null) {
-          newObj[key] = null;
-        }
+      const value = newObj[key];
+      if (value && typeof value === "object" && "c" in value) {
+        newObj[key] = value.c?.[0] ?? null;
+      }
+      if (value === null) {
+        newObj[key] = null;
       }
     }
     return newObj;
   });
-  const dynamicKeys = Object.keys(dataValue[0]).filter(
-    key =>
-      !columns.includes(key) &&
-      !state_data.includes(key) &&
-      !district_data.includes(key) &&
-      !quarterNames.includes(key),
-  );
+
+
+  const handleDynamic = () => {
+    if (dataValue.length !== 0) {
+      return Object.keys(dataValue[0])?.filter(
+        key =>
+          !columns.includes(key) &&
+          !state_data.includes(key) &&
+          !district_data.includes(key) &&
+          !quarterNames.includes(key),
+      );
+    }
+  }
+
+
+  const dynamicKeys = handleDynamic()
 
   const rangeMap: any = {
     last_5_years: 5,
@@ -401,7 +406,7 @@ export default function SupersetPluginChartBignumberLine(
   }
 
   const getDataValue = (data: any) => {
-    const values = dynamicKeys.map((key, index) =>
+    const values = dynamicKeys?.map((key, index) =>
       data?.map((item: any) => {
         const a = Object.keys(item);
         let b;
@@ -611,6 +616,7 @@ export default function SupersetPluginChartBignumberLine(
   useEffect(() => {
     calculateAggregation();
   }, [dataValue, metricsData]);
+
   return (
     <Styles boldText={props.boldText} height={height} width={width}>
       {errorMSG ? (
