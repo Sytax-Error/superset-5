@@ -71,4 +71,5 @@ export enum VizType {
   SupersetPluginChartsEditor = 'SupersetPluginChartsEditor',
   SupersetPluginChartDemo = 'SupersetPluginChartDemo',
   SupersetPluginMap = 'SupersetPluginMap',
+  BigNumberLineCatagory = 'SupersetPluginChartBignumberLineCatagory',
 }
