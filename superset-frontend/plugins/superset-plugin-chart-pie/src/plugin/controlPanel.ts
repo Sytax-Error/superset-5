@@ -135,7 +135,6 @@ const config: ControlPanelConfig = {
               label: t('Columns'),
               description: t('Columns to group by'),
               validators: [validateNonEmpty],
-
             },
           },
         ],

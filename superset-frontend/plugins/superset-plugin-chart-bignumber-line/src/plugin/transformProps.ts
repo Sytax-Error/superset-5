@@ -87,5 +87,6 @@ export default function transformProps(chartProps: ChartProps) {
     showOrignalValue: formData?.showOrignalValue,
     dataLabelsVerticalAlign: formData?.dataLabelsVerticalAlign,
     yearRangeSelector: formData?.yearRangeSelector,
+    selectCatagory: formData?.selectCatagory,
   };
 }

@@ -58,6 +58,23 @@ const config: ControlPanelConfig = {
         ],
         [
           {
+            name: 'select_catagory',
+            config: {
+              type: 'SelectControl',
+              label: t('Select Catagory'),
+              default: 'General',
+              choices: [
+                ['General', 'General'],
+                ['SC', 'SC'],
+                ['ST', 'ST'],
+              ],
+              renderTrigger: true,
+              description: t('options for the catagory selection.'),
+            },
+          },
+        ],
+        [
+          {
             name: 'show_orignal_value',
             config: {
               type: 'CheckboxControl',

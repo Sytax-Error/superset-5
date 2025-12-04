@@ -60,14 +60,14 @@ const Styles = styled.div<SupersetPluginChartBignumberLineStylesProps>`
     margin-top: 0;
     margin-bottom: ${({ theme }: any) => theme.gridUnit * 3}px;
     font-size: ${({ theme, headerFontSize }: any) =>
-    theme.typography.sizes[headerFontSize]}px;
+      theme.typography.sizes[headerFontSize]}px;
     font-weight: ${({ theme, boldText }: any) =>
-    theme.typography.weights[boldText ? 'bold' : 'normal']};
+      theme.typography.weights[boldText ? 'bold' : 'normal']};
   }
 
   pre {
     height: ${({ theme, headerFontSize, height }: any) =>
-    height - theme.gridUnit * 12 - theme.typography.sizes[headerFontSize]}px;
+      height - theme.gridUnit * 12 - theme.typography.sizes[headerFontSize]}px;
   }
 `;
 const TitleDiv = styled.div<{ large: string; small: string }>`
@@ -170,18 +170,22 @@ export default function SupersetPluginChartBignumberLine(
 
   const colorScale = CategoricalColorNamespace.getScale(colorScheme);
 
-  const xsmall = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+  const xsmall = `${
+    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.01
-    }px`;
-  const small = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+  }px`;
+  const small = `${
+    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.1
-    }px`;
-  const meadium = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+  }px`;
+  const meadium = `${
+    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.15
-    }px`;
-  const large = `${Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
+  }px`;
+  const large = `${
+    Math.min(showChart ? width / 2 : width, showChart ? height / 2 : height) *
     0.2
-    }px`;
+  }px`;
   const receivedSequence = [
     '1st Installment',
     '2nd Installment',
@@ -240,25 +244,23 @@ export default function SupersetPluginChartBignumberLine(
 
         return indexA - indexB;
       });
-    } else {
-      return [...data]?.sort((a, b) => {
-        const yearA = (a?.quarter_year as string)?.split(' ')[1];
-        const yearB = (b?.quarter_year as string)?.split(' ')[1];
-        const quarterA = (a.quarter_year as string)?.split('Q')[1]?.split('(')[0];
-        const quarterB = (b?.quarter_year as string)
-          ?.split('Q')[1]
-          ?.split('(')[0];
-        if (yearA && yearB) {
-          if (yearA === yearB) {
-            return quarterB.localeCompare(quarterA);
-          }
-          return yearB.localeCompare(yearA);
-        }
-        return 0;
-      });
     }
-  }
-
+    return [...data]?.sort((a, b) => {
+      const yearA = (a?.quarter_year as string)?.split(' ')[1];
+      const yearB = (b?.quarter_year as string)?.split(' ')[1];
+      const quarterA = (a.quarter_year as string)?.split('Q')[1]?.split('(')[0];
+      const quarterB = (b?.quarter_year as string)
+        ?.split('Q')[1]
+        ?.split('(')[0];
+      if (yearA && yearB) {
+        if (yearA === yearB) {
+          return quarterB.localeCompare(quarterA);
+        }
+        return yearB.localeCompare(yearA);
+      }
+      return 0;
+    });
+  };
 
   let dataValue: any[] = [];
 
@@ -328,13 +330,12 @@ export default function SupersetPluginChartBignumberLine(
     metricsData1 = 'null'; // Fallback for unexpected cases
   }
 
-
   const newData = handleSortedData()?.map(item => {
-    if (!item || typeof item !== "object") return item;
-    const newObj = { ...item };
+    if (!item || typeof item !== 'object') return item;
+    const newObj: Record<string, any> = { ...item };
     for (const key in newObj) {
       const value = newObj[key];
-      if (value && typeof value === "object" && "c" in value) {
+      if (value && typeof value === 'object' && 'c' in value) {
         newObj[key] = value.c?.[0] ?? null;
       }
       if (value === null) {
@@ -343,7 +344,6 @@ export default function SupersetPluginChartBignumberLine(
     }
     return newObj;
   });
-
 
   const handleDynamic = () => {
     if (dataValue.length !== 0) {
@@ -355,10 +355,10 @@ export default function SupersetPluginChartBignumberLine(
           !quarterNames.includes(key),
       );
     }
-  }
+    return [];
+  };
 
-
-  const dynamicKeys = handleDynamic()
+  const dynamicKeys = handleDynamic();
 
   const rangeMap: any = {
     last_5_years: 5,
