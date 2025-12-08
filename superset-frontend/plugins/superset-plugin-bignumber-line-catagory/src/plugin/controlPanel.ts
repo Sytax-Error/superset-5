@@ -1,3 +1,4 @@
+/* eslint-disable no-param-reassign */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -35,6 +36,7 @@ const config: ControlPanelConfig = {
               ...sharedControls.groupby,
               label: t('Columns'),
               description: t('Columns to group by'),
+              validators: [validateNonEmpty],
             },
           },
         ],
@@ -69,7 +71,22 @@ const config: ControlPanelConfig = {
                 ['ST', 'ST'],
               ],
               renderTrigger: true,
+              hidden: true,
               description: t('options for the catagory selection.'),
+            },
+          },
+        ],
+        [
+          {
+            name: 'show_total_value',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show Bignumber'),
+              renderTrigger: true,
+              default: true,
+              description: t(
+                'With this checkbox hide and show the Bignumber value.',
+              ),
             },
           },
         ],
@@ -84,32 +101,6 @@ const config: ControlPanelConfig = {
               description: t(
                 'With this checkbox hide and show the original value.',
               ),
-            },
-          },
-        ],
-        [
-          {
-            name: 'show_total_value',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Show Total Value'),
-              renderTrigger: true,
-              default: false,
-              description: t(
-                'With this checkbox hide and show the original value.',
-              ),
-            },
-          },
-        ],
-        [
-          {
-            name: 'show_indicator',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Show Indicator'),
-              renderTrigger: true,
-              default: true,
-              description: t('A checkbox to make indicator visibale '),
             },
           },
         ],
@@ -178,20 +169,8 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        ['color_scheme'],
         ['y_axis_format'],
-        [
-          {
-            name: 'show_valuesformate',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Show bar Values Format'),
-              renderTrigger: true,
-              default: false,
-              description: t('Show values on big number chart'),
-            },
-          },
-        ],
+        ['color_scheme'],
         ['color_picker', null],
         [
           {
@@ -212,8 +191,33 @@ const config: ControlPanelConfig = {
               type: 'CheckboxControl',
               label: t('Show Bar Chart'),
               renderTrigger: true,
-              default: true,
+              default: false,
               description: t('A checkbox to make a Mixed chart visible. '),
+              mapStateToProps: (state: any, value: any) => {
+                if (state.controls.color_scheme !== undefined) {
+                  state.controls.color_scheme.hidden = !value?.value;
+                }
+                return state;
+              },
+            },
+          },
+        ],
+        [
+          {
+            name: 'show_values',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show values'),
+              renderTrigger: true,
+              default: false,
+              description: t('Show values on big number chart'),
+              mapStateToProps: (state: any, value: any) => {
+                if (state.controls.show_values !== undefined) {
+                  state.controls.dataLabels_verticalAlign.hidden =
+                    !value?.value;
+                }
+                return state;
+              },
             },
           },
         ],
@@ -226,6 +230,7 @@ const config: ControlPanelConfig = {
               renderTrigger: true,
               default: false,
               description: t('Change the alignment of data labels'),
+              hidden: true,
             },
           },
         ],
@@ -262,18 +267,6 @@ const config: ControlPanelConfig = {
               renderTrigger: true,
               default: false,
               description: t('Whether to display the labels.'),
-            },
-          },
-        ],
-        [
-          {
-            name: 'show_values',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Show values'),
-              renderTrigger: true,
-              default: false,
-              description: t('Show values on big number chart'),
             },
           },
         ],

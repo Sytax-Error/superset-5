@@ -84,6 +84,16 @@ export const dndGroupByControl: SharedControlConfig<
       controlState.value !== null &&
       Array.isArray(controlState.value)
     ) {
+      if (state?.controls?.select_catagory !== undefined) {
+        const yearValue = controlState.value.filter((item: any) =>
+          item.toLowerCase().includes('category'),
+        );
+        if (yearValue.length !== 0) {
+          state.controls.select_catagory.hidden = false;
+        } else {
+          state.controls.select_catagory.hidden = true;
+        }
+      }
       if (state.controls.final_year !== undefined) {
         const yearValue = controlState.value.filter((item: any) =>
           item.toLowerCase().includes('year'),

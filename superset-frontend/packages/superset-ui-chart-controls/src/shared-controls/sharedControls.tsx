@@ -349,6 +349,7 @@ const color_scheme: SharedControlConfig<'ColorSchemeControl'> = {
   description: t('The color scheme for rendering chart'),
   schemes: () => categoricalSchemeRegistry.getMap(),
   mapStateToProps: state => getColorControlsProps(state),
+  hidden: true,
 };
 
 const time_shift_color: SharedControlConfig<'CheckboxControl'> = {

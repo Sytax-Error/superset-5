@@ -5,8 +5,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect, useMemo, useRef } from 'react';
 import { styled, CategoricalColorNamespace } from '@superset-ui/core';
-import { useAtomValue } from 'jotai';
-import { dashboardFilterSelected } from 'src/views/atoms';
 import { Bar, Line } from 'react-chartjs-2';
 
 import ChartDataLabels from 'chartjs-plugin-datalabels';
@@ -79,7 +77,6 @@ const TitleDiv = styled.div<{ large: string; small: string }>`
     display: flex;
     flex-direction: row;
     align-item: center;
-    // align-self: flex-start;
   }
 
   .titleText {
@@ -91,21 +88,13 @@ const TitleDiv = styled.div<{ large: string; small: string }>`
   .resultText {
     font-weight: bold;
     font-size: ${({ small }: any) => small};
-    // align-self: flex-end;
     align-self: center;
-    // line-height: 3.1;
     margin-left: 5px;
-  }
-
-  .subheaderText {
-    // font-weight: bold;
-    // font-size: ${({ small }: any) => small};
   }
 `;
 const TitleDiv1 = styled.div<{ large: string; small: string }>`
   display: flex;
   flex-direction: column;
-
   .innerDiv {
     display: flex;
     flex-direction: column;
@@ -121,11 +110,6 @@ const TitleDiv1 = styled.div<{ large: string; small: string }>`
   .resultText {
     font-weight: bold;
     font-size: ${({ small }: any) => small};
-  }
-
-  .subheaderText {
-    // font-weight: bold;
-    // font-size: ${({ small }: any) => small};
   }
 `;
 
@@ -164,12 +148,7 @@ export default function SupersetPluginBignumberLineCatagory(
 
   const { r, g, b } = colorPicker;
   const mainColor = `rgba(${r}, ${g}, ${b}, 1)`;
-  // const mainColor1 = `rgba(${r}, ${g}, ${b}, 0)`;
-
   const containerRef = useRef(null);
-
-  const isFilterSelectedOnDashboard = useAtomValue(dashboardFilterSelected);
-
   const colorScale = CategoricalColorNamespace.getScale(colorScheme);
 
   const xsmall = `${
@@ -239,7 +218,7 @@ export default function SupersetPluginBignumberLineCatagory(
 
   // Check if "First Installment" exists in the data
   const hasFirstInstallment = data?.some(
-    item => normalizePaymentType(item.payment_type) === '1st Installment',
+    item => normalizePaymentType(item?.payment_type) === '1st Installment',
   );
 
   const handleSortedData = () => {
@@ -300,13 +279,7 @@ export default function SupersetPluginBignumberLineCatagory(
     });
   };
 
-  let dataValue: any[] = [];
-
-  if (isFilterSelectedOnDashboard) {
-    dataValue = handleSortedData();
-  } else {
-    dataValue = handleSortedData();
-  }
+  const dataValue = handleSortedData();
 
   const handleDynamic = () => {
     if (dataValue?.length !== 0 && dataValue) {
@@ -609,9 +582,8 @@ export default function SupersetPluginBignumberLineCatagory(
     let maxValue = -Infinity;
     let validCount = 0; // Track count of valid numbers for AVG
 
-    dataValue.forEach(item => {
+    dataValue.forEach((item: any) => {
       const value = item[metricsData];
-
       // Skip if value is null, undefined, or NaN
       if (value == null || Number.isNaN(value)) {
         return;
@@ -687,6 +659,8 @@ export default function SupersetPluginBignumberLineCatagory(
 
   const rgbaSoft = useMemo(() => convertToRGBA(mainColor, 0.1), [mainColor]);
 
+  if (errorMSG) return ErrorMsgCard(errorMSG);
+
   return (
     <Styles
       boldText={props.boldText}
@@ -694,140 +668,132 @@ export default function SupersetPluginBignumberLineCatagory(
       width={width}
       headerFontSize="m"
     >
-      {errorMSG ? (
-        ErrorMsgCard(errorMSG)
-      ) : (
-        <>
-          <div
-            ref={containerRef}
-            style={{
-              height: '100%', // Inherit height from parent (can use a fixed or relative height)
-              width: width - 30,
-            }}
-          >
-            {demo.length > 0 && showFinyear ? (
-              <TitleDiv large={large} small={small} style={{ height: '30%' }}>
-                {showTotalValue}
-                <text className="titleText">{`(${lastcol}):${numberFormatter(lastValue)}`}</text>
-                <div className="innerDiv">
-                  <text className="titleText">Total: </text>
-                  {showTotalValue && (
-                    <text className="titleText">{numberFormatter(total)}</text>
-                  )}
-                  {showOrignalValue && (
-                    <text className="resultText">
-                      {`(${Number(total).toFixed(2)})`}
-                    </text>
-                  )}
-                </div>
-                <text
-                  style={{
-                    fontSize,
-                    fontWeight: boldText ? 'bold' : 'normal',
-                  }}
-                  className="subheaderText"
-                >
-                  {headerText}
+      <div
+        ref={containerRef}
+        style={{
+          height: '100%', // Inherit height from parent (can use a fixed or relative height)
+          width: width - 30,
+        }}
+      >
+        {demo.length > 0 && showFinyear ? (
+          <TitleDiv large={large} small={small} style={{ height: '30%' }}>
+            {showTotalValue}
+            <text className="titleText">{`(${lastcol}):${numberFormatter(lastValue)}`}</text>
+            <div className="innerDiv">
+              <text className="titleText">Total: </text>
+              {showTotalValue && (
+                <text className="titleText">{numberFormatter(total)}</text>
+              )}
+              {showOrignalValue && (
+                <text className="resultText">
+                  {`(${Number(total).toFixed(2)})`}
                 </text>
-              </TitleDiv>
+              )}
+            </div>
+            <text
+              style={{
+                fontSize,
+                fontWeight: boldText ? 'bold' : 'normal',
+              }}
+              className="subheaderText"
+            >
+              {headerText}
+            </text>
+          </TitleDiv>
+        ) : (
+          <TitleDiv1 large={large} small={small}>
+            <div className="innerDiv">
+              {showTotalValue && (
+                <text className="titleText">{numberFormatter(total)}</text>
+              )}
+              <text className="resultText">
+                {showOrignalValue ? Number(total).toFixed(2) : ''}
+              </text>
+            </div>
+            <text
+              style={{
+                fontSize,
+                fontWeight: boldText ? 'bold' : 'normal',
+              }}
+              className="subheaderText"
+            >
+              {headerText}
+            </text>
+          </TitleDiv1>
+        )}
+
+        {dataValue?.length !== 0 && showChart && (
+          <>
+            {!showMixedChart ? (
+              <div
+                style={{
+                  width: '100%',
+                  height: !showTotalValue ? '95%' : '80%',
+                  borderRadius: 8,
+                  boxSizing: 'border-box',
+                }}
+              >
+                <Line
+                  ref={chartRef}
+                  options={options}
+                  data={{
+                    labels: colValues,
+                    datasets: [
+                      {
+                        fill: true,
+                        data: metricsValues,
+                        borderColor: mainColor,
+                        backgroundColor: (context: any) => {
+                          const { ctx } = context.chart;
+                          const gradient = ctx.createLinearGradient(
+                            0,
+                            0,
+                            0,
+                            300,
+                          );
+
+                          gradient.addColorStop(0, rgbaStrong); // 70%
+                          gradient.addColorStop(1, rgbaSoft); // 10%
+                          return gradient;
+                        },
+                        pointHoverBackgroundColor: mainColor,
+                        pointHoverRadius: 8,
+                      },
+                    ],
+                  }}
+                />
+              </div>
             ) : (
-              <TitleDiv1 large={large} small={small}>
-                <div className="innerDiv">
-                  {showTotalValue && (
-                    <text className="titleText">{numberFormatter(total)}</text>
-                  )}
-                  <text className="resultText">
-                    {showOrignalValue ? Number(total).toFixed(2) : ''}
-                  </text>
-                </div>
-                <text
-                  style={{
-                    fontSize,
-                    fontWeight: boldText ? 'bold' : 'normal',
+              <div
+                style={{
+                  // backgroundColor: '#EEEDEB',
+                  width: '100%',
+                  height: '80%',
+                  borderRadius: 8,
+                  paddingTop: '10px',
+                }}
+              >
+                <Bar
+                  ref={chartRef}
+                  options={options}
+                  data={{
+                    labels: colValues,
+                    datasets: [
+                      {
+                        data: metricsValues,
+                        borderColor: borderColour[1],
+                        backgroundColor: getRandomColors(metricsValues.length),
+                        barThickness:
+                          width < 200 ? 5 : handleBarWidth(metricsValues),
+                      },
+                    ],
                   }}
-                  className="subheaderText"
-                >
-                  {headerText}
-                </text>
-              </TitleDiv1>
+                />
+              </div>
             )}
-
-            {dataValue?.length !== 0 && showChart && (
-              <>
-                {!showMixedChart ? (
-                  <div
-                    style={{
-                      width: '100%',
-                      height: !showTotalValue ? '95%' : '80%',
-                      borderRadius: 8,
-                      boxSizing: 'border-box',
-                    }}
-                  >
-                    <Line
-                      ref={chartRef}
-                      options={options}
-                      data={{
-                        labels: colValues,
-                        datasets: [
-                          {
-                            fill: true,
-                            data: metricsValues,
-                            borderColor: mainColor,
-                            backgroundColor: (context: any) => {
-                              const { ctx } = context.chart;
-                              const gradient = ctx.createLinearGradient(
-                                0,
-                                0,
-                                0,
-                                300,
-                              );
-
-                              gradient.addColorStop(0, rgbaStrong); // 70%
-                              gradient.addColorStop(1, rgbaSoft); // 10%
-                              return gradient;
-                            },
-                            pointHoverBackgroundColor: mainColor,
-                            pointHoverRadius: 8,
-                          },
-                        ],
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <div
-                    style={{
-                      // backgroundColor: '#EEEDEB',
-                      width: '100%',
-                      height: '80%',
-                      borderRadius: 8,
-                      paddingTop: '10px',
-                    }}
-                  >
-                    <Bar
-                      ref={chartRef}
-                      options={options}
-                      data={{
-                        labels: colValues,
-                        datasets: [
-                          {
-                            data: metricsValues,
-                            borderColor: borderColour[1],
-                            backgroundColor: getRandomColors(
-                              metricsValues.length,
-                            ),
-                            barThickness:
-                              width < 200 ? 5 : handleBarWidth(metricsValues),
-                          },
-                        ],
-                      }}
-                    />
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        </>
-      )}
+          </>
+        )}
+      </div>
     </Styles>
   );
 }

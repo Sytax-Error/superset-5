@@ -35,7 +35,6 @@ export default function transformProps(chartProps: ChartProps) {
     metric = 'value',
     colorPicker,
     showValues,
-    showValuesformate,
     showYaxislabels,
     showYaxisgrid,
   } = formData;
@@ -43,11 +42,9 @@ export default function transformProps(chartProps: ChartProps) {
 
   if (formData?.cols?.length > 1) {
     errorMSG = 'Please select single value for "COLUMNS" ';
-    queriesData[0].data = [];
   }
   if (formData?.metrics?.length > 1) {
     errorMSG = 'Please select single value for "METRICS" ';
-    queriesData[0].data = [];
   }
   const data = queriesData[0].data as TimeseriesDataRecord[];
 
@@ -75,12 +72,10 @@ export default function transformProps(chartProps: ChartProps) {
     showFinyear: formData?.showFinyear,
     showTotalValue: formData?.showTotalValue,
     colorScheme,
-    showIndicator: formData?.showIndicator,
     showMixedChart: formData?.showMixedChart,
     showChart: formData?.showChart,
     colorPicker,
     show_values: showValues,
-    show_valuesformate: showValuesformate,
     show_labels: formData?.showLabels,
     show_yaxislabels: showYaxislabels,
     show_yaxisgrid: showYaxisgrid,
