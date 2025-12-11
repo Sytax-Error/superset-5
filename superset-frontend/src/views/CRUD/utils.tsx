@@ -126,7 +126,7 @@ const createFetchResourceMethod =
     };
   };
 
-export const PAGE_SIZE = 5;
+export const PAGE_SIZE = 6;
 const getParams = (filters?: Filter[], selectColumns?: string[]) => {
   const params = {
     order_column: 'changed_on_delta_humanized',
@@ -378,9 +378,9 @@ export const CardContainer = styled.div<{
 
 export const CardStyles = styled.div`
   cursor: pointer;
-  flex: 1 0 300px;
-  max-width: 300px;
-  margin-right: 1em;
+  flex: 1 0 280px;
+  max-width: 280px;
+  // margin-right: 1em;
   a {
     text-decoration: none;
   }

@@ -55,6 +55,7 @@ const Styles = styled.div`
     padding-bottom: 1.5em;
     white-space: nowrap;
     overflow-x: auto;
+    grid-gap: 48px 16px;
   }
 `;
 

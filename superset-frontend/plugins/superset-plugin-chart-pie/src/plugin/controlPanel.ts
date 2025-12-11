@@ -20,18 +20,17 @@ import {
   t,
   validateNonEmpty,
   ChartDataResponseResult,
+  getCategoricalSchemeRegistry,
 } from '@superset-ui/core';
 import {
   ControlPanelConfig,
   ControlPanelsContainerProps,
-  // ControlSubSectionHeader,
   D3_FORMAT_DOCS,
   D3_FORMAT_OPTIONS,
   D3_NUMBER_FORMAT_DESCRIPTION_VALUES_TEXT,
-  // sections,
+  getColorControlsProps,
   sharedControls,
 } from '@superset-ui/chart-controls';
-// import { metricsDropdownControlPanelConfig } from '../../../helpingMethoads/customControlPanel';
 import { DEFAULT_FORM_DATA } from '../../../plugin-chart-echarts/src/Pie/types';
 
 const {
@@ -45,84 +44,9 @@ const {
   showLabels,
   roseType,
 } = DEFAULT_FORM_DATA;
+const categoricalSchemeRegistry = getCategoricalSchemeRegistry();
 const config: ControlPanelConfig = {
-  /**
-   * The control panel is split into two tabs: "Query" and
-   * "Chart Options". The controls that define the inputs to
-   * the chart data request, such as columns and metrics, usually
-   * reside within "Query", while controls that affect the visual
-   * appearance or functionality of the chart are under the
-   * "Chart Options" section.
-   *
-   * There are several predefined controls that can be used.
-   * Some examples:
-   * - groupby: columns to group by (translated to GROUP BY statement)
-   * - series: same as groupby, but single selection.
-   * - metrics: multiple metrics (translated to aggregate expression)
-   * - metric: sane as metrics, but single selection
-   * - adhoc_filters: filters (translated to WHERE or HAVING
-   *   depending on filter type)
-   * - row_limit: maximum number of rows (translated to LIMIT statement)
-   *
-   * If a control panel has both a `series` and `groupby` control, and
-   * the user has chosen `col1` as the value for the `series` control,
-   * and `col2` and `col3` as values for the `groupby` control,
-   * the resulting query will contain three `groupby` columns. This is because
-   * we considered `series` control a `groupby` query field and its value
-   * will automatically append the `groupby` field when the query is generated.
-   *
-   * It is also possible to define custom controls by importing the
-   * necessary dependencies and overriding the default parameters, which
-   * can then be placed in the `controlSetRows` section
-   * of the `Query` section instead of a predefined control.
-   *
-   * import { validateNonEmpty } from '@superset-ui/core';
-   * import {
-   *   sharedControls,
-   *   ControlConfig,
-   *   ControlPanelConfig,
-   * } from '@superset-ui/chart-controls';
-   *
-   * const myControl: ControlConfig<'SelectControl'> = {
-   *   name: 'secondary_entity',
-   *   config: {
-   *     ...sharedControls.entity,
-   *     type: 'SelectControl',
-   *     label: t('Secondary Entity'),
-   *     mapStateToProps: state => ({
-   *       sharedControls.columnChoices(state.datasource)
-   *       .columns.filter(c => c.groupby)
-   *     })
-   *     validators: [validateNonEmpty],
-   *   },
-   * }
-   *
-   * In addition to the basic drop down control, there are several predefined
-   * control types (can be set via the `type` property) that can be used. Some
-   * commonly used examples:
-   * - SelectControl: Dropdown to select single or multiple values,
-       usually columns
-   * - MetricsControl: Dropdown to select metrics, triggering a modal
-       to define Metric details
-   * - AdhocFilterControl: Control to choose filters
-   * - CheckboxControl: A checkbox for choosing true/false values
-   * - SliderControl: A slider with min/max values
-   * - TextControl: Control for text data
-   *
-   * For more control input types, check out the `incubator-superset` repo
-   * and open this file: superset-frontend/src/explore/components/controls/index.js
-   *
-   * To ensure all controls have been filled out correctly, the following
-   * validators are provided
-   * by the `@superset-ui/core/lib/validator`:
-   * - validateNonEmpty: must have at least one value
-   * - validateInteger: must be an integer value
-   * - validateNumber: must be an integer or decimal value
-   */
-
-  // For control input types, see: superset-frontend/src/explore/components/controls/index.js
   controlPanelSections: [
-    // sections.legacyTimeseriesTime,
     {
       label: t('Query'),
       expanded: true,
@@ -174,26 +98,13 @@ const config: ControlPanelConfig = {
             name: 'show_chart_filter',
             config: {
               type: 'CheckboxControl',
-              label: t('show ChartFilter'),
+              label: t('Show Chart Filter'),
               default: false,
               renderTrigger: true,
               description: t('Show metrics dropdown on chart'),
             },
           },
         ],
-        // metricsDropdownControlPanelConfig,
-        // [
-        //   {
-        //     name: 'show_values',
-        //     config: {
-        //       type: 'CheckboxControl',
-        //       label: t('Show values'),
-        //       renderTrigger: true,
-        //       default: true,
-        //       description: t('Show values on pie'),
-        //     },
-        //   },
-        // ],
         [
           {
             name: 'current_quarter',
@@ -206,24 +117,13 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        [
-          {
-            name: 'dataLabels_verticalAlign',
-            config: {
-              type: 'CheckboxControl',
-              label: t('Data labels vertical align'),
-              renderTrigger: true,
-              default: false,
-              description: t('Change the alignment of data labels'),
-            },
-          },
-        ],
+
         [
           {
             name: 'final_year',
             config: {
               type: 'CheckboxControl',
-              label: t('final year'),
+              label: t('Final Year'),
               renderTrigger: true,
               default: false,
               description: t('Show years'),
@@ -236,7 +136,7 @@ const config: ControlPanelConfig = {
             name: 'show_drilldown_header',
             config: {
               type: 'CheckboxControl',
-              label: t('drill down header'),
+              label: t('Drill Down Header'),
               renderTrigger: true,
               default: false,
               description: t('To Drill Down Header'),
@@ -249,13 +149,27 @@ const config: ControlPanelConfig = {
       label: t('Chart Options'),
       expanded: true,
       controlSetRows: [
-        ['color_scheme'],
+        [
+          {
+            name: 'color_scheme',
+            config: {
+              type: 'ColorSchemeControl',
+              label: t('Color Scheme'),
+              default: categoricalSchemeRegistry.getDefaultKey(),
+              renderTrigger: true,
+              choices: () => categoricalSchemeRegistry.keys().map(s => [s, s]),
+              description: t('The color scheme for rendering chart'),
+              schemes: () => categoricalSchemeRegistry.getMap(),
+              mapStateToProps: state => getColorControlsProps(state),
+            },
+          },
+        ],
         [
           {
             name: 'show_labels_threshold',
             config: {
               type: 'TextControl',
-              label: t('Percentage threshold'),
+              label: t('Percentage Threshold'),
               renderTrigger: true,
               isFloat: true,
               default: 5,
@@ -287,16 +201,13 @@ const config: ControlPanelConfig = {
             name: 'show_legend',
             config: {
               type: 'CheckboxControl',
-              label: t('Show legend'),
+              label: t('Show Legend'),
               renderTrigger: true,
               default: true,
               description: t('Show legend on pie'),
             },
           },
         ],
-        // eslint-disable-next-line react/jsx-key
-
-        // [<ControlSubSectionHeader>{t('Labels')}</ControlSubSectionHeader>],
 
         [
           {
@@ -309,12 +220,7 @@ const config: ControlPanelConfig = {
               choices: [
                 ['key', t('Category Name')],
                 ['value', t('Value')],
-                // ['percent', t('Percentage')],
                 ['key_value', t('Category and Value')],
-                // ['key_percent', t('Category and Percentage')],
-                // ['key_value_percent', t('Category, Value and Percentage')],
-                // ['value_percent', t('Value and Percentage')],
-                // ['template', t('Template')],
               ],
               description: t('What should be shown on the label?'),
             },
@@ -325,7 +231,7 @@ const config: ControlPanelConfig = {
             name: 'column_config',
             config: {
               type: 'ColumnConfigControl',
-              label: t('Customize columns'),
+              label: t('Customize Columns'),
               description: t('Further customize how to display each column'),
               width: 400,
               height: 320,
@@ -349,7 +255,7 @@ const config: ControlPanelConfig = {
             config: {
               type: 'SelectControl',
               freeForm: true,
-              label: t('Number format'),
+              label: t('Number Format'),
               renderTrigger: true,
               default: numberFormat,
               choices: D3_FORMAT_OPTIONS,
@@ -377,7 +283,7 @@ const config: ControlPanelConfig = {
             name: 'labels_outside',
             config: {
               type: 'CheckboxControl',
-              label: t('Put labels outside'),
+              label: t('Put Labels Outside'),
               default: labelsOutside,
               renderTrigger: true,
               description: t('Put the labels outside of the pie?'),
@@ -402,19 +308,6 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-        // [
-        //   {
-        //     name: 'show_total',
-        //     config: {
-        //       type: 'CheckboxControl',
-        //       label: t('Show Total'),
-        //       default: false,
-        //       renderTrigger: true,
-        //       description: t('Whether to display the aggregate count'),
-        //     },
-        //   },
-        // ],
-        // [<ControlSubSectionHeader>{t('Pie shape')}</ControlSubSectionHeader>],
 
         [
           {

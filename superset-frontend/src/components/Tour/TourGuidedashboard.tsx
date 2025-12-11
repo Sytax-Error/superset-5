@@ -194,7 +194,6 @@ const TourGuidedashboard: React.FC<TourGuideProps> = ({ page }) => {
       const currentUser = data.result.find(
         (user: { username: string }) => user.username === currentUsername,
       );
-      console.log('login_count data', currentUser?.login_count);
       if (currentUser) {
         if (isTourDisabled) return;
 

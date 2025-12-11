@@ -50,8 +50,6 @@ export default function transformProps(chartProps: ChartProps) {
     currencyFormat,
   );
 
-  // console.log('ssss',formData?.currentQuarter,formData?.withoutQuarter)
-
   return {
     width,
     height,

@@ -246,12 +246,19 @@ export default function ActivityTable({
   const handleMinistry = async () => {
     setDeptLoading(true);
     try {
-      const response = await fetch('http://10.194.83.68/sambhav/allMinistry', {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
+      const response = await fetch(
+        'https://pragyan.nic.in/pragyan/allMinistry',
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type',
+          },
         },
-      });
+      );
+
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -266,7 +273,7 @@ export default function ActivityTable({
   const handleDepartment = async () => {
     try {
       const response = await fetch(
-        'http://10.194.83.68/sambhav/allDepartment',
+        'https://pragyan.nic.in/pragyan/allDepartment',
         {
           method: 'GET',
           headers: {
@@ -286,7 +293,7 @@ export default function ActivityTable({
   const handleSector = async () => {
     setSectorLoading(true);
     try {
-      const response = await fetch('http://10.194.83.68/sambhav/allSector', {
+      const response = await fetch('https://pragyan.nic.in/pragyan/allSector', {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -305,7 +312,7 @@ export default function ActivityTable({
   };
   const handleKPi = () => {
     setSchemeLoading(true);
-    fetch('http://10.194.83.68/sambhav/displayDataCountInQuarterWise', {
+    fetch('https://pragyan.nic.in/pragyan/displayDataCountInQuarterWise', {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

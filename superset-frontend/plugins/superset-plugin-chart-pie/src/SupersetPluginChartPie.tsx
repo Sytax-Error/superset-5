@@ -1,8 +1,15 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable consistent-return */
 /* eslint-disable array-callback-return */
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable no-restricted-syntax */
-import React, { useRef, useEffect, useState } from 'react';
+import React, {
+  useRef,
+  useEffect,
+  useState,
+  useMemo,
+  useCallback,
+} from 'react';
 import { styled, CategoricalColorNamespace, t } from '@superset-ui/core';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
@@ -44,7 +51,6 @@ export const REFRESHING = t('Updating Chart');
 
 const LOADER_WIDTH = 200;
 const SPINNER_WIDTH = 40;
-// const HALF = 0.5;
 const MARGIN_MULTIPLIER = 3;
 
 const LoaderContainer = styled.div`
@@ -95,8 +101,6 @@ const StyledLoader = styled.div`
 `;
 
 const Styles = styled.div<SupersetPluginChartPieStylesProps>`
-  // padding: ${({ theme }: any) => theme.gridUnit * 4}px;
-  // border-radius: ${({ theme }: any) => theme.gridUnit * 2}px;
   height: ${({ height }: any) => height};
   width: ${({ width }: any) => width};
 `;
@@ -120,8 +124,6 @@ const LegendDiv = styled.div`
   justify-content: flex-end;
   overflow: hidden;
   position: relative;
-  // padding-top:5px;
-  // background-color:red;
 `;
 const LegendItemmain = styled.div`
   display: flex;
@@ -135,7 +137,6 @@ const LegendItem = styled.div`
   position: relative;
   cursor: pointer;
   &:hover {
-    // background-color: #f0f0f0; /* Light color on hover */
     opacity: 0.7; /* Adjust opacity on hover */
   }
 `;
@@ -172,19 +173,6 @@ const YearText = styled.text`
   font-weight: bold;
 `;
 
-const RightIcon = styled.div`
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-right: 10px;
-`;
-const RightIconDiv = styled.div`
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 3px;
-`;
 const ButtonDiv = styled.button`
   border-radius: 50px;
   display: flex;
@@ -206,7 +194,6 @@ const BackButton = styled.span`
   border-radius: 5px;
   cursor: pointer;
   font-size: 12px;
-  // background-color:red;
   background-color: #004594;
   color: #ffffff;
   padding: 5px;
@@ -245,11 +232,10 @@ export default function SupersetPluginChartPie(
     showLegend,
     rawFormData,
     combinedColumn,
+    drillDownUpto,
   } = props;
 
   const { addWarningToast } = useToasts();
-  // const refs: Refs = {};
-
   const [dataValue, setDataValue] = useState<any>([]);
   const [columnValue, setColumnValue] = useState([columns[0]]);
   const [selectedItems, setSelectedItems] = useState<any>([]);
@@ -301,152 +287,166 @@ export default function SupersetPluginChartPie(
       return 0;
     });
 
-    // Return the quarter string of the first (latest) item
-    return sorted.length > 0 ? sorted[0][quarterKey] : null;
+    return sorted.length ? sorted[0][quarterKey] : null;
   };
-  const handleMetrics = (childData: any) => {
-    const isMetricMatched = rawFormData?.metrics.filter((item: any) => {
+
+  const handleMetrics = useCallback(
+    (childData: any) => {
+      let updatedFormData = { ...newFormData };
+
+      const isMetricMatched = rawFormData?.metrics.filter((item: any) => {
+        if (showChartFilter) {
+          return item?.label ? item.label === childData : item === childData;
+        }
+        return false;
+      });
+
       if (showChartFilter) {
-        if (item.label !== undefined) {
-          if (item.label === childData) {
-            return item;
-          }
-        } else if (item === childData) {
-          return item;
-        }
-      }
-    });
-
-    if (showChartFilter) {
-      if (childData !== 'All Indicators') {
-        newFormData.metrics = isMetricMatched;
-      } else {
-        newFormData = { ...rawFormData, cols: [columns[0]] };
-      }
-    }
-
-    if (combinedColumn) {
-      const quarterColumn = combinedColumn;
-      const isDuplicate = newFormData.cols.some(
-        (col: any) =>
-          (typeof col === 'string' && col === quarterColumn) ||
-          (typeof col === 'object' &&
-            col?.column_name === quarterColumn?.column_name) ||
-          (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
-      );
-
-      if (!isDuplicate) {
-        newFormData.cols = [...newFormData.cols, quarterColumn];
-      }
-    }
-
-    return newFormData;
-  };
-
-  const handleManageQuarters = (updatedMatchedItems: any) => {
-    let a = updatedMatchedItems;
-    const colsLength = columns.length;
-    if (colsLength > 1 && currentQuarter && combinedColumn) {
-      const quarterKey = combinedColumn;
-
-      const isQuarterAvailable = a.every(
-        (item: any) => quarterKey in item && item[quarterKey],
-      );
-
-      if (isQuarterAvailable) {
-        const quarterToFilter =
-          currentQuarter === true
-            ? getLatestQuarter(a, quarterKey)
-            : currentQuarter;
-
-        const sortedData = [...a].sort((a, b) => {
-          const getYear = (str: string) => str?.split(' ')[1] || '';
-          const getQuarter = (str: string) =>
-            str?.split('Q')[1]?.split('(')[0] || '';
-
-          const yearA = getYear(a[quarterKey]);
-          const yearB = getYear(b[quarterKey]);
-          const quarterA = getQuarter(a[quarterKey]);
-          const quarterB = getQuarter(b[quarterKey]);
-
-          if (yearA && yearB) {
-            if (yearA === yearB) {
-              return quarterB.localeCompare(quarterA);
-            }
-            return yearB.localeCompare(yearA);
-          }
-          return 0;
-        });
-
-        if (quarterToFilter) {
-          a = sortedData.filter(item => item[quarterKey] === quarterToFilter);
+        if (childData !== 'All Indicators') {
+          updatedFormData.metrics = isMetricMatched;
         } else {
-          a = sortedData;
+          updatedFormData = { ...rawFormData, cols: [columns[0]] };
         }
       }
-    }
-    return a;
-  };
-  const handleApiCalling = (
-    newFormData: any,
-    selectedItems: any,
-    columnValue: any,
-  ) => {
-    if (newFormData?.cols !== undefined) {
+
+      if (combinedColumn) {
+        const quarterColumn = combinedColumn;
+
+        const isDuplicate = updatedFormData.cols.some((col: any) =>
+          typeof col === 'string'
+            ? col === quarterColumn
+            : col?.column_name === quarterColumn?.column_name,
+        );
+
+        if (!isDuplicate) {
+          updatedFormData.cols = [...updatedFormData.cols, quarterColumn];
+        }
+      }
+
+      return updatedFormData;
+    },
+    [rawFormData, newFormData, showChartFilter, columns, combinedColumn],
+  );
+
+  const handleManageQuarters = useCallback(
+    (updatedMatchedItems: any[]) => {
+      let result = updatedMatchedItems;
+      const colsLength = columns.length;
+
+      if (colsLength > 1 && currentQuarter && combinedColumn) {
+        const quarterKey = combinedColumn;
+
+        const isQuarterAvailable = result.every(
+          item => quarterKey in item && item[quarterKey],
+        );
+
+        if (isQuarterAvailable) {
+          const quarterToFilter =
+            currentQuarter === true
+              ? getLatestQuarter(result, quarterKey)
+              : currentQuarter;
+
+          const sortedData = [...result].sort((a, b) => {
+            const getYear = (str: string) => str?.split(' ')[1] || '';
+            const getQuarter = (str: string) =>
+              str?.split('Q')[1]?.split('(')[0] || '';
+
+            const yearA = getYear(a[quarterKey]);
+            const yearB = getYear(b[quarterKey]);
+            const quarterA = getQuarter(a[quarterKey]);
+            const quarterB = getQuarter(b[quarterKey]);
+
+            if (yearA && yearB) {
+              if (yearA === yearB) return quarterB.localeCompare(quarterA);
+              return yearB.localeCompare(yearA);
+            }
+            return 0;
+          });
+
+          result = quarterToFilter
+            ? sortedData.filter(item => item[quarterKey] === quarterToFilter)
+            : sortedData;
+        }
+      }
+
+      return result;
+    },
+    [columns.length, currentQuarter, combinedColumn, getLatestQuarter],
+  );
+
+  const processItemList = useCallback(
+    (selectedItems: any, data: any[]) => processItems(selectedItems, data),
+    [],
+  );
+
+  const manageQuarters = useCallback(
+    (arr: any[]) => handleManageQuarters(arr),
+    [],
+  );
+
+  const transformApiData = useCallback(
+    (datavalue: any[]) =>
+      datavalue.map((item: any) => {
+        const newObj = { ...item };
+
+        for (const key in newObj) {
+          if (!Object.prototype.hasOwnProperty.call(newObj, key)) continue;
+
+          const value = newObj[key];
+
+          if (value !== null && typeof value === 'object' && value?.c) {
+            newObj[key] = value.c[0];
+          } else if (value === null) {
+            newObj[key] = null;
+          }
+        }
+
+        return newObj;
+      }),
+    [],
+  );
+
+  const handleApiCalling = useCallback(
+    (newFormData: any, selectedItems: any, columnValue: any) => {
+      if (newFormData?.cols === undefined) return;
+
       if (selectedMetric !== 'All Indicators') {
         handleMetrics(selectedMetric);
       }
-      setIsLoading(true);
-      getChartDataRequest({
-        formData: newFormData,
-      })
-        .then(({ json }: any) => {
-          const datavalue = json?.result[0]?.data;
 
-          const newData = datavalue?.map((item: any) => {
-            const newObj = { ...item };
-            for (const key in newObj) {
-              if (Object.hasOwnProperty.call(newObj, key)) {
-                const value = newObj[key];
-                if (value !== null) {
-                  if (typeof value === 'object' && value?.c) {
-                    newObj[key] = value?.c[0];
-                  }
-                }
-                if (value === null) {
-                  newObj[key] = null;
-                }
-              }
-            }
-            return newObj;
-          });
+      setIsLoading(true);
+
+      getChartDataRequest({ formData: newFormData })
+        .then(({ json }: any) => {
+          const datavalue = json?.result[0]?.data ?? [];
+
+          const newData = transformApiData(datavalue);
+
+          let finalData = [];
 
           if (selectedItems.length > 0) {
-            const updated = processItems(selectedItems, newData);
+            const updated = processItemList(selectedItems, newData);
 
             const col = columnValue[columnValue.length - 1];
 
-            // updated.sort((a: any, b: any) => a[col]?.localeCompare(b[col]));
             updated.sort((a: any, b: any) =>
-              String(a[col] || '')?.localeCompare(String(b[col] || '')),
+              String(a[col] || '').localeCompare(String(b[col] || '')),
             );
-            const a = handleManageQuarters(updated);
 
-            setDataValue(a);
-            setConvertedData(a);
-            setVisibleSegments(new Array(a.length).fill(true));
+            finalData = manageQuarters(updated);
           } else {
-            newData.sort((a: any, b: any) =>
-              String(a[columns[0]] || '')?.localeCompare(
+            const sorted = [...newData].sort((a: any, b: any) =>
+              String(a[columns[0]] || '').localeCompare(
                 String(b[columns[0]] || ''),
               ),
             );
 
-            const abc = handleManageQuarters(newData);
-            setDataValue(abc);
-            setConvertedData(abc);
-            setVisibleSegments(new Array(abc.length).fill(true));
+            finalData = manageQuarters(sorted);
           }
+
+          setDataValue(finalData);
+          setConvertedData(finalData);
+          setVisibleSegments(new Array(finalData.length).fill(true));
         })
         .catch((error: string) => {
           addWarningToast(error);
@@ -454,8 +454,15 @@ export default function SupersetPluginChartPie(
         .finally(() => {
           setIsLoading(false);
         });
-    }
-  };
+    },
+    [
+      selectedMetric,
+      transformApiData,
+      processItemList,
+      manageQuarters,
+      columns,
+    ],
+  );
 
   useEffect(() => {
     if (combinedColumn) {
@@ -478,88 +485,93 @@ export default function SupersetPluginChartPie(
 
   const columnsValue = columns;
 
-  const elementClicked = (key: any, value: any) => {
-    const atLevel = columnsValue?.indexOf(key);
-    const newArr = columnsValue.slice(0, atLevel + 2);
-    setColumnValue(newArr);
-    newFormData.cols = newArr;
-
-    if (combinedColumn) {
-      const quarterColumn = combinedColumn;
-      const isDuplicate = newFormData.cols.some(
-        (col: any) =>
-          (typeof col === 'string' && col === quarterColumn) ||
-          (typeof col === 'object' &&
-            col?.column_name === quarterColumn?.column_name) ||
-          (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
-      );
-
-      if (!isDuplicate) {
-        newFormData.cols = [...newFormData.cols, quarterColumn];
-      }
-    }
-
-    if (atLevel < columnsValue.length - 1) {
-      const newItem: any = { value, key };
-      const a = [...selectedItems, newItem];
-      handleApiCalling(newFormData, a, newArr);
-      setSelectedItems(a);
-    }
-  };
-
-  const handleBack = () => {
-    if (selectedItems.length > 1) {
-      const previousSelectedIndex = selectedItems.length - 1;
-      const newArr = columnsValue.slice(0, previousSelectedIndex + 1);
-      setColumnValue(newArr);
-      newFormData.cols = newArr;
+  const buildUpdatedFormData = useCallback(
+    (cols: any[]) => {
+      let updated = { ...newFormData, cols };
 
       if (combinedColumn) {
         const quarterColumn = combinedColumn;
-        const isDuplicate = newFormData.cols.some(
+
+        const isDuplicate = updated.cols.some(
           (col: any) =>
             (typeof col === 'string' && col === quarterColumn) ||
             (typeof col === 'object' &&
-              col?.column_name === quarterColumn?.column_name) ||
-            (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
+              col?.column_name === quarterColumn?.column_name),
         );
 
         if (!isDuplicate) {
-          newFormData.cols = [...newFormData.cols, quarterColumn];
+          updated = { ...updated, cols: [...updated.cols, quarterColumn] };
         }
       }
 
-      selectedItems.pop(previousSelectedIndex);
-      setSelectedItems(selectedItems);
-      handleApiCalling(newFormData, selectedItems, newArr);
-    } else if (selectedItems.length === 1) {
+      return updated;
+    },
+    [newFormData, combinedColumn],
+  );
+
+  const elementClicked = useCallback(
+    (key: any, value: any) => {
+      const atLevel = columnsValue.indexOf(key);
+      const newArr = columnsValue.slice(0, atLevel + 2);
+
+      // Update UI column state
+      setColumnValue(newArr);
+
+      // Build safe formData (no mutation!)
+      const updatedForm = buildUpdatedFormData(newArr);
+
+      // Only proceed if not at the final drilldown level
+      if (atLevel < columnsValue.length - 1) {
+        const newItem = { value, key };
+
+        const updatedSelectedItems = [...selectedItems, newItem];
+
+        // Update selection state
+        setSelectedItems(updatedSelectedItems);
+
+        // API call
+        handleApiCalling(updatedForm, updatedSelectedItems, newArr);
+      }
+    },
+    [columnsValue, selectedItems, handleApiCalling, buildUpdatedFormData],
+  );
+
+  const handleBack = useCallback(() => {
+    const len = selectedItems.length;
+
+    // Case 1: More than one selected item → step back one level
+    if (len > 1) {
+      const newArr = columnsValue.slice(0, len); // keep one less level
+      setColumnValue(newArr);
+      const updatedForm = buildUpdatedFormData(newArr);
+      // Remove last selected drill option (IMMUTABLE)
+      const updatedSelected = selectedItems.slice(0, len - 1);
+      setSelectedItems(updatedSelected);
+      handleApiCalling(updatedForm, updatedSelected, newArr);
+      return;
+    }
+
+    // Case 2: Exactly one selected item → reset to base level
+    if (len === 1) {
       setSelectedItems([]);
       const newArr = columnsValue.slice(0, 1);
       setColumnValue(newArr);
-      newFormData = {
+      // Reset formData (IMMUTABLE)
+      let baseForm = {
         ...rawFormData,
         cols: [columns[0]],
       };
-
-      if (combinedColumn) {
-        const quarterColumn = combinedColumn;
-
-        const isDuplicate = newFormData.cols.some(
-          (col: any) =>
-            (typeof col === 'string' && col === quarterColumn) ||
-            (typeof col === 'object' &&
-              col?.column_name === quarterColumn?.column_name) ||
-            (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
-        );
-
-        if (!isDuplicate) {
-          newFormData.cols = [...newFormData.cols, quarterColumn];
-        }
-      }
-
-      handleApiCalling(newFormData, [], newArr);
+      baseForm = buildUpdatedFormData(baseForm.cols);
+      handleApiCalling(baseForm, [], newArr);
     }
-  };
+  }, [
+    selectedItems,
+    columnsValue,
+    rawFormData,
+    columns,
+    buildUpdatedFormData,
+    handleApiCalling,
+  ]);
 
   const getSelectedMatricValue = (childData: any) => {
     setSelectedMetric(childData);
@@ -601,10 +613,8 @@ export default function SupersetPluginChartPie(
         return null;
       })
       .filter(Boolean); // remove null/undefined
-
     // Get all keys from first row of data
     const allKeys = Object.keys(dataValue[0]);
-
     // Filter keys that are in metric labels
     const dynamicKeys = allKeys.filter(
       key =>
@@ -614,26 +624,31 @@ export default function SupersetPluginChartPie(
     setDynamicKeys(dynamicKeys);
   }, [dataValue, rawFormData]);
 
-  const handleColorMapedState = (convertedData: any[]) => {
-    const stateColorMap: Record<string, string> = {};
-    convertedData?.forEach((entry: any, index: number) => {
-      const labelKey = Object.keys(entry).find(
-        key =>
-          (typeof entry[key] === 'string' && entry[key].trim() !== '') ||
-          typeof entry[key] === 'number',
-      );
-      const labelValue = labelKey ? entry[labelKey] : '';
+  const handleColorMapedState = useCallback(
+    (convertedData: any[]) => {
+      const stateColorMap: Record<string, string> = {};
+      convertedData?.forEach((entry: any, index: number) => {
+        const labelKeys = Object.keys(entry).filter(key => {
+          const value = entry[key];
+          return typeof value === 'string' && value.trim() !== '';
+        });
+        const combinedColumn = labelKeys.map(key => entry[key]).join(' ');
 
-      if (labelValue !== undefined && labelValue !== null) {
-        stateColorMap[labelValue.toString()] =
-          colorScale.colors[index % colorScale.colors.length];
-      }
-    });
+        if (combinedColumn !== undefined && combinedColumn !== null) {
+          stateColorMap[combinedColumn.toString()] =
+            colorScale.colors[index % colorScale.colors.length];
+        }
+      });
 
-    return stateColorMap; // not an array
-  };
+      return stateColorMap; // not an array
+    },
+    [colorScale],
+  );
 
-  const colorMapedWithStates = handleColorMapedState(convertedData);
+  const colorMapedWithStates = useMemo(
+    () => handleColorMapedState(convertedData),
+    [convertedData],
+  );
 
   useEffect(() => {
     if (dynamicKeys) {
@@ -642,33 +657,27 @@ export default function SupersetPluginChartPie(
       if (
         Array.isArray(dynamicKeys) &&
         quarterValue?.length &&
-        columns.length > 1
+        columns.length > 1 &&
+        combinedColumn
       ) {
         const filteredKeys = dynamicKeys.filter(key => key !== quarterValue[0]);
-        a = [...filteredKeys, quarterValue[0]];
+        a = [...filteredKeys, combinedColumn];
       }
       const dynamicDatasetsForBar1 = a?.map((key: any) => ({
         label: key,
         data: convertedData?.map((item: any) => {
-          const a = Object.keys(item);
-
-          let b;
-          a?.map(item1 => {
-            if (item1 === key) {
-              b = item[key];
-            }
-          });
-          return b;
+          const matched = Object.keys(item).find(k => k === key);
+          return item[matched ?? ''] ?? 0;
         }),
         borderWidth: 0,
         backgroundColor: convertedData?.map((item: any) => {
-          const labelKey = Object.keys(item).find(
-            key =>
-              (typeof item[key] === 'string' && item[key]?.trim() !== '') ||
-              typeof item[key] === 'number',
-          );
-          const labelValue = item[labelKey ?? ''];
-          return colorMapedWithStates[labelValue?.toString()] || '#ccc'; // fallback color
+          const labelKeys = Object.keys(item).filter(key => {
+            const value = item[key];
+            return typeof value === 'string' && value.trim() !== '';
+          });
+          const combinedColumn = labelKeys.map(key => item[key]).join(' ');
+
+          return colorMapedWithStates[combinedColumn?.toString()] || '#ccc'; // fallback color
         }),
       }));
       setDefaultBarDataset(dynamicDatasetsForBar1);
@@ -681,11 +690,7 @@ export default function SupersetPluginChartPie(
     baseFontSize = 12,
   ): number {
     const minDimension = Math.min(width, height);
-
-    // You can tune this scaling factor as per your UI
     const scaleFactor = minDimension / 300; // 300 is an arbitrary baseline
-
-    // Clamp the font size to avoid it going too small or too large
     const fontSize = Math.max(
       8,
       Math.min(baseFontSize * scaleFactor, baseFontSize),
@@ -695,24 +700,134 @@ export default function SupersetPluginChartPie(
   }
   const fontSize = getResponsiveFontSize(width, height);
 
-  const handleChartOptions = (chartData: any): EChartsOption => {
-    if (
-      !chartData ||
-      !Array.isArray(chartData.labels) ||
-      !Array.isArray(chartData.datasets) ||
-      chartData.datasets.length === 0
-    ) {
-      return {};
-    }
+  const columnLastIndex = columnValue.length - 1;
+  const lastStatFound = columnValue[columnLastIndex]?.toLowerCase();
 
-    const series = chartData.datasets.map((dataset: any) => {
-      const pieData = chartData.labels.map((label: string, i: number) => ({
-        name: label,
-        value: dataset.data[i] ?? 0,
-        itemStyle: {
-          color: dataset.backgroundColor?.[i] || undefined, // Add this line
-        },
-      }));
+  let isBarClickable: any = false;
+  if (drillDownUpto === 'Default value') {
+    if (columns[columns.length - 1] === lastStatFound) {
+      isBarClickable = true;
+    }
+  } else if (drillDownUpto === lastStatFound) {
+    isBarClickable = true;
+  }
+
+  const eventHandlers = useMemo(
+    () => ({
+      click: (params: any) => {
+        const label = params.data.name;
+        const { value } = params;
+
+        if (!label || value == null || value === 0) return;
+
+        dataValue?.forEach((item: any) => {
+          columns?.forEach((col: string) => {
+            const combinedLabel = combinedColumn
+              ? `${item[col]} ${item[combinedColumn]}`
+              : item[col];
+
+            if (combinedLabel === label && !isBarClickable) {
+              elementClicked(col, item[col]);
+            }
+          });
+        });
+      },
+    }),
+    [dataValue, columns, combinedColumn, isBarClickable, elementClicked],
+  );
+
+  const years = useMemo(() => {
+    if (!dataValue) return [];
+
+    return dataValue.map((item: any) => {
+      const regex = /\d{4}-\d{2}/;
+      const match = item?.quarter_year?.match(regex);
+      return match ? match[0] : null;
+    });
+  }, [dataValue]);
+
+  const uniqueYears = [...new Set(years?.filter((year: any) => year !== null))];
+
+  const handleString = (string: string) => {
+    const underscorRemove = removeUnderscor(string);
+    return convertStringFormate(underscorRemove);
+  };
+
+  const selectedItemLastIndex = selectedItems.length;
+
+  const lastColumnstringFomation = handleString(
+    columnValue[selectedItemLastIndex],
+  );
+
+  const chartData = useMemo(() => {
+    if (!convertedData) return { labels: [], datasets: [] };
+
+    return {
+      labels: convertedData.map((item: any) => {
+        const primaryKey = rawFormData?.cols?.[0];
+        const primaryLabel =
+          primaryKey && item[primaryKey] !== undefined ? item[primaryKey] : '';
+
+        const fallbackKey = Object.keys(item).find(
+          key =>
+            (typeof item[key] === 'string' && item[key].trim() !== '') ||
+            typeof item[key] === 'number',
+        );
+        const fallbackLabel = fallbackKey ? item[fallbackKey] : '';
+
+        const combinedValue =
+          combinedColumn && item[combinedColumn] ? item[combinedColumn] : '';
+
+        if (
+          combinedValue &&
+          fallbackLabel &&
+          combinedValue.toString().toLowerCase() !==
+            fallbackLabel.toString().toLowerCase()
+        ) {
+          return `${fallbackLabel} ${combinedValue}`;
+        }
+
+        return primaryLabel || fallbackLabel || '';
+      }),
+      datasets: defaultBarDataset,
+    };
+  }, [convertedData, rawFormData, combinedColumn, defaultBarDataset]);
+
+  const filteredDataForChart = useMemo(() => {
+    if (!chartData) return { labels: [], datasets: [] };
+
+    return {
+      labels:
+        chartData.labels?.filter(
+          (_: any, index: any) => visibleSegments[index],
+        ) || [],
+      datasets:
+        chartData.datasets?.map((dataset: any) => ({
+          ...dataset,
+          data:
+            dataset.data?.filter(
+              (_: any, index: any) => visibleSegments[index],
+            ) || [],
+          backgroundColor:
+            dataset.backgroundColor?.filter(
+              (_: any, index: any) => visibleSegments[index],
+            ) || [],
+        })) || [],
+    };
+  }, [chartData, visibleSegments]);
+
+  const chartOptions: EChartsOption = useMemo(() => {
+    if (!filteredDataForChart || filteredDataForChart.datasets.length === 0)
+      return {};
+
+    const series = filteredDataForChart.datasets.map((dataset: any) => {
+      const pieData = filteredDataForChart.labels.map(
+        (label: string, i: number) => ({
+          name: label,
+          value: dataset.data[i] ?? 0,
+          itemStyle: { color: dataset.backgroundColor?.[i] },
+        }),
+      );
 
       return {
         name: dataset.label,
@@ -735,7 +850,6 @@ export default function SupersetPluginChartPie(
           color: '#000000',
           formatter: (params: any) => {
             const { name, value } = params;
-
             const formatted = numberFormatter(value);
             switch (labelType) {
               case EchartsPieLabelType.Key:
@@ -748,12 +862,7 @@ export default function SupersetPluginChartPie(
             }
           },
         },
-        emphasis: {
-          label: {
-            show: !!showLabels,
-            fontWeight: 'bold',
-          },
-        },
+        emphasis: { label: { show: !!showLabels, fontWeight: 'bold' } },
         data: pieData,
       };
     });
@@ -771,99 +880,25 @@ export default function SupersetPluginChartPie(
               return formattedValue;
             case 'key_value':
             default:
-              return `${name}: ${formattedValue} `;
+              return `${name}: ${formattedValue}`;
           }
         },
       },
-      legend: {
-        show: false,
-      },
+      legend: { show: false },
       series,
     };
-  };
-  const eventHandlers = {
-    click: (params: any) => {
-      const label = params.data.name;
-      const { value } = params;
-
-      if (!label || value == null || value === 0) return;
-
-      dataValue?.forEach((item: any) => {
-        columns?.forEach((col: string) => {
-          if (item[col] === label) {
-            elementClicked(col, label);
-          }
-        });
-      });
-    },
-  };
-
-  const years = dataValue?.map((item: any) => {
-    const regex = /\d{4}-\d{2}/;
-    const match = item?.quarter_year?.match(regex);
-    return match ? match[0] : null;
-  });
-  const uniqueYears = [...new Set(years?.filter((year: any) => year !== null))];
-
-  const selectedItemLastIndex = selectedItems.length;
-  const removeUnderscorText = removeUnderscor(
-    columnValue[selectedItemLastIndex],
-  );
-  const lastColumnstringFomation = convertStringFormate(removeUnderscorText);
-
-  const chartData = {
-    labels: convertedData?.map((item: any) => {
-      // 1. Primary label: from cols[0] (if available)
-      const primaryKey = rawFormData?.cols?.[0];
-      const primaryLabel =
-        primaryKey && item[primaryKey] !== undefined ? item[primaryKey] : '';
-
-      // 2. Fallback: first string or number key
-      const fallbackKey = Object.keys(item).find(
-        key =>
-          (typeof item[key] === 'string' && item[key].trim() !== '') ||
-          typeof item[key] === 'number',
-      );
-      const fallbackLabel = fallbackKey ? item[fallbackKey] : '';
-
-      // 3. Optional combination label (e.g. FinYear, district)
-      const combinedValue =
-        combinedColumn && item[combinedColumn] ? item[combinedColumn] : '';
-
-      // 4. Return combined label if both are non-empty and different
-      if (
-        combinedValue &&
-        fallbackLabel &&
-        combinedValue.toString().toLowerCase() !==
-          fallbackLabel.toString().toLowerCase()
-      ) {
-        return `${fallbackLabel} ${combinedValue}`;
-      }
-
-      // 5. Fallback logic
-      return primaryLabel || fallbackLabel || '';
-    }),
-    datasets: defaultBarDataset,
-  };
-
-  const filteredDataForChart = {
-    labels:
-      chartData.labels?.filter(
-        (_: any, index: any) => visibleSegments[index],
-      ) || [],
-    datasets:
-      chartData.datasets?.map((dataset: any) => ({
-        ...dataset,
-        data:
-          dataset.data?.filter(
-            (_: any, index: any) => visibleSegments[index],
-          ) || [],
-        backgroundColor:
-          dataset.backgroundColor?.filter(
-            (_: any, index: any) => visibleSegments[index],
-          ) || [],
-      })) || [],
-  };
+  }, [
+    filteredDataForChart,
+    donut,
+    innerRadius,
+    outerRadius,
+    roseType,
+    labelsOutside,
+    labelLine,
+    showLabels,
+    fontSize,
+    labelType,
+  ]);
 
   const scrollLeft = () => {
     const container = document.querySelector('.legend-scroll');
@@ -898,180 +933,190 @@ export default function SupersetPluginChartPie(
   };
 
   return (
-    <Styles
-      ref={customDivRef}
-      // ref={divRef}
-      // boldText={props.boldText}
-      height={height}
-      width={width}
-    >
-      {defaultBarDataset && dataValue.length > 0 && !isLoading ? (
-        <div>
-          <Header>
-            <LeftContainer style={{ width: '80%' }}>
-              {columnValue.length > 1 && (
-                <BackButton style={{ fontSize }} onClick={() => handleBack()}>
-                  {'< Back'}
+    <Styles ref={customDivRef} height={height} width={width}>
+      <div>
+        <Header>
+          <LeftContainer style={{ display: 'flex', flexDirection: 'row' }}>
+            {columnValue.length > 1 && (
+              <BackButton style={{ fontSize }} onClick={() => handleBack()}>
+                Back to
+                <BackButton
+                  style={{
+                    fontWeight: 'bold',
+                    fontSize,
+                  }}
+                >
+                  {handleString(columnValue[columnValue.length - 2])}
                 </BackButton>
-              )}
-              {finalYear === true ? (
-                <YearText>
-                  {uniqueYears?.map((year, index) => (
-                    <span style={{ marginRight: 4 }} key={index}>
-                      {year}
-                    </span>
-                  ))}
-                </YearText>
-              ) : null}
+              </BackButton>
+            )}
+            {finalYear === true ? (
+              <YearText>
+                {uniqueYears?.map((year, index) => (
+                  <span style={{ marginRight: 4 }} key={index}>
+                    {year}
+                  </span>
+                ))}
+              </YearText>
+            ) : null}
 
-              {showDrilldownHeader ? (
-                <>
-                  {selectedItems?.length > 0 ? (
-                    <ValueScroll className="legend-scroll">
-                      {selectedItems?.map((item: any, i: any) => {
-                        const underscorRemove = removeUnderscor(item.key);
-                        const fomatedText =
-                          convertStringFormate(underscorRemove);
-                        return (
-                          <div
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              marginRight: 10,
-                            }}
+            {showDrilldownHeader ? (
+              <>
+                {selectedItems?.length > 0 ? (
+                  <ValueScroll className="legend-scroll">
+                    {selectedItems?.map((item: any, i: any) => {
+                      const fomatedText = handleString(item.key);
+                      return (
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            marginRight: 10,
+                          }}
+                          key={i}
+                        >
+                          <ValueText
                             key={i}
+                            style={{ fontSize, marginRight: 5 }}
                           >
-                            <ValueText
-                              key={i}
-                              style={{ fontSize, marginRight: 5 }}
-                            >
-                              {fomatedText}:
-                            </ValueText>
-                            <ValueText1 style={{ fontSize }}>
-                              {item.value}
-                            </ValueText1>
-                            <ValueText1
-                              style={{
-                                fontSize,
-                                margin:
-                                  selectedItems.length - 1 !== i ? '0 10px' : 0,
-                              }}
-                            >
-                              {selectedItems.length - 1 !== i ? ' > ' : null}
-                            </ValueText1>
-                          </div>
-                        );
-                      })}
-                      <ValueText1 style={{ margin: '0 10px', fontSize }}>
-                        {'>'}
-                      </ValueText1>
-                      <ValueText1 style={{ fontWeight: 'bold', fontSize }}>
-                        {lastColumnstringFomation}
-                      </ValueText1>
-                      {/* </SelectedValueText> */}
-                      {/* </ValueDiv> */}
-                    </ValueScroll>
-                  ) : (
-                    <ValueText style={{ fontWeight: 'bold', fontSize }}>
+                            {fomatedText}:
+                          </ValueText>
+                          <ValueText1 style={{ fontSize }}>
+                            {item.value}
+                          </ValueText1>
+                          <ValueText1
+                            style={{
+                              fontSize,
+                              margin:
+                                selectedItems.length - 1 !== i ? '0 10px' : 0,
+                            }}
+                          >
+                            {selectedItems.length - 1 !== i ? ' > ' : null}
+                          </ValueText1>
+                        </div>
+                      );
+                    })}
+                    <ValueText1 style={{ margin: '0 10px', fontSize }}>
+                      {'>'}
+                    </ValueText1>
+                    <ValueText1
+                      style={{
+                        fontWeight: 'bold',
+                        fontSize,
+                        textDecoration: 'underline',
+                      }}
+                    >
                       {lastColumnstringFomation}
-                    </ValueText>
-                  )}
-                </>
-              ) : (
+                    </ValueText1>
+                  </ValueScroll>
+                ) : (
+                  <ValueText
+                    style={{
+                      fontWeight: 'bold',
+                      fontSize,
+                    }}
+                  >
+                    {lastColumnstringFomation}
+                  </ValueText>
+                )}
+              </>
+            ) : (
+              <ValueScroll className="legend-scroll">
                 <ValueText style={{ fontWeight: 'bold', fontSize }}>
                   {lastColumnstringFomation}
                 </ValueText>
-              )}
-            </LeftContainer>
-            <RightIcon>
-              {columnValue?.length > 1 && (
-                <RightIconDiv>
-                  <ButtonDiv style={{ fontSize }} onClick={scrollLeft}>
-                    &lt;
-                  </ButtonDiv>
-                  <ButtonDiv style={{ fontSize }} onClick={scrollRight}>
-                    &gt;
-                  </ButtonDiv>
-                </RightIconDiv>
-              )}
-            </RightIcon>
-          </Header>
+              </ValueScroll>
+            )}
+          </LeftContainer>
+        </Header>
 
-          {showChartFilter && convertedData.length > 0 && defaultBarDataset && (
+        {showChartFilter && convertedData.length > 0 && defaultBarDataset && (
+          <div style={{ maxWidth: '30%' }}>
             <MetricsDropdown
               formData={rawFormData}
               showChartFilter={showChartFilter}
               getSelectedMatricValue={getSelectedMatricValue}
               selectedMetricValue={selectedMetric}
             />
+          </div>
+        )}
+        <div
+          style={{
+            width,
+            height: height - 60,
+          }}
+        >
+          {!isLoading ? (
+            <>
+              {showLegend && !isLoading && (
+                <LegendDiv>
+                  <ValueScroll className="legend-scroll">
+                    <LegendItemmain>
+                      {chartData?.labels?.map((label: any, index: any) => (
+                        <LegendItem
+                          key={index}
+                          onClick={() => handleLegendToggle(index)}
+                        >
+                          <LegendColor
+                            style={{
+                              backgroundColor: visibleSegments[index]
+                                ? colorMapedWithStates[label]
+                                : '#D3D3D3',
+                            }}
+                          />
+                          <span
+                            style={{
+                              marginRight: 5,
+                              marginLeft: 5,
+                              cursor: 'pointer',
+                              color: visibleSegments[index] ? '#000' : 'gray',
+                              fontSize,
+                            }}
+                          >
+                            {label}
+                          </span>
+                        </LegendItem>
+                      ))}
+                    </LegendItemmain>
+                  </ValueScroll>
+                  <ButtonDiv style={{ fontSize }} onClick={scrollLeft}>
+                    &lt;
+                  </ButtonDiv>
+                  <ButtonDiv style={{ fontSize }} onClick={scrollRight}>
+                    &gt;
+                  </ButtonDiv>
+                  <ButtonDiv style={{ fontSize }} onClick={showAllLegends}>
+                    All
+                  </ButtonDiv>
+                  <ButtonDiv
+                    style={{ marginRight: 10, fontSize }}
+                    onClick={hideAllLegends}
+                  >
+                    Ivn
+                  </ButtonDiv>
+                </LegendDiv>
+              )}
+              {convertedData.length !== 0 && (
+                <Echart
+                  refs={localRefs}
+                  height={height - 80}
+                  width={width}
+                  echartOptions={chartOptions}
+                  selectedValues={selectedItems} // or your selected values
+                  eventHandlers={eventHandlers}
+                />
+              )}
+            </>
+          ) : (
+            <LoaderContainer>
+              <StyledLoader>
+                <img alt={ALT_LOADING} src={LOADING_GIF} />
+                <div>{REFRESHING}</div>
+              </StyledLoader>
+            </LoaderContainer>
           )}
-
-          {showLegend && !isLoading && (
-            <LegendDiv>
-              <ValueScroll className="legend-scroll">
-                <LegendItemmain>
-                  {chartData?.labels?.map((label: any, index: any) => (
-                    <LegendItem
-                      key={index}
-                      onClick={() => handleLegendToggle(index)}
-                    >
-                      <LegendColor
-                        style={{
-                          backgroundColor: visibleSegments[index]
-                            ? colorMapedWithStates[label]
-                            : '#D3D3D3',
-                        }}
-                      />
-                      <span
-                        style={{
-                          marginRight: 5,
-                          marginLeft: 5,
-                          cursor: 'pointer',
-                          color: visibleSegments[index] ? '#000' : 'gray',
-                          fontSize,
-                        }}
-                      >
-                        {label}
-                      </span>
-                    </LegendItem>
-                  ))}
-                </LegendItemmain>
-              </ValueScroll>
-              <ButtonDiv style={{ fontSize }} onClick={scrollLeft}>
-                &lt;
-              </ButtonDiv>
-              <ButtonDiv style={{ fontSize }} onClick={scrollRight}>
-                &gt;
-              </ButtonDiv>
-              <ButtonDiv style={{ fontSize }} onClick={showAllLegends}>
-                All
-              </ButtonDiv>
-              <ButtonDiv
-                style={{ marginRight: 10, fontSize }}
-                onClick={hideAllLegends}
-              >
-                Ivn
-              </ButtonDiv>
-            </LegendDiv>
-          )}
-
-          <Echart
-            refs={localRefs}
-            height={height - 50}
-            width={width}
-            echartOptions={handleChartOptions(filteredDataForChart)}
-            selectedValues={selectedItems} // or your selected values
-            eventHandlers={eventHandlers}
-          />
         </div>
-      ) : (
-        <LoaderContainer>
-          <StyledLoader>
-            <img alt={ALT_LOADING} src={LOADING_GIF} />
-            <div>{REFRESHING}</div>
-          </StyledLoader>
-        </LoaderContainer>
-      )}
+      </div>
     </Styles>
   );
 }

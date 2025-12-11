@@ -37,7 +37,7 @@ import withToasts from 'src/components/MessageToasts/withToasts';
 import VizTypeGallery, {
   MAX_ADVISABLE_VIZ_GALLERY_WIDTH,
 } from 'src/explore/components/controls/VizTypeControl/VizTypeGallery';
-import { findPermission } from 'src/utils/findPermission';
+// import { findPermission } from 'src/utils/findPermission';
 import { UserWithPermissionsAndRoles } from 'src/types/bootstrapTypes';
 import getBootstrapData from 'src/utils/getBootstrapData';
 import {
@@ -54,7 +54,6 @@ export type ChartCreationState = {
   datasource?: { label: string; value: string };
   datasetName?: string | string[] | null;
   vizType: string | null;
-  canCreateDataset: boolean;
 };
 
 const ESTIMATED_NAV_HEIGHT = 56;
@@ -195,11 +194,11 @@ export class ChartCreation extends PureComponent<
     super(props);
     this.state = {
       vizType: null,
-      canCreateDataset: findPermission(
-        'can_write',
-        'Dataset',
-        props.user.roles,
-      ),
+      // canCreateDataset: findPermission(
+      //   'can_write',
+      //   'Dataset',
+      //   props.user.roles,
+      // ),
     };
 
     this.changeDatasource = this.changeDatasource.bind(this);
@@ -293,37 +292,46 @@ export class ChartCreation extends PureComponent<
 
   render() {
     const isButtonDisabled = this.isBtnDisabled();
-    const VIEW_INSTRUCTIONS_TEXT = t('view instructions');
-    const datasetHelpText = this.state.canCreateDataset ? (
+    // const VIEW_INSTRUCTIONS_TEXT = t('view instructions');
+
+    const datasetHelpText = (
       <span data-test="dataset-write">
         <Link to="/dataset/add/" data-test="add-chart-new-dataset">
           {t('Add a dataset')}
         </Link>{' '}
-        {t('or')}{' '}
-        <a
-          href="https://superset.apache.org/docs/creating-charts-dashboards/creating-your-first-dashboard/#registering-a-new-table"
-          rel="noopener noreferrer"
-          target="_blank"
-          data-test="add-chart-new-dataset-instructions"
-        >
-          {`${VIEW_INSTRUCTIONS_TEXT} `}
-          <i className="fa fa-external-link" />
-        </a>
-        .
-      </span>
-    ) : (
-      <span data-test="no-dataset-write">
-        <a
-          href="https://superset.apache.org/docs/creating-charts-dashboards/creating-your-first-dashboard/#registering-a-new-table"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {`${VIEW_INSTRUCTIONS_TEXT} `}
-          <i className="fa fa-external-link" />
-        </a>
-        .
       </span>
     );
+
+    // const datasetHelpText = this.state.canCreateDataset ? (
+    //   <span data-test="dataset-write">
+    //     <Link to="/dataset/add/" data-test="add-chart-new-dataset">
+    //       {t('Add a dataset')}
+    //     </Link>{' '}
+    //     {t('or')}{' '}
+    //     <a
+    //       href="https://superset.apache.org/docs/creating-charts-dashboards/creating-your-first-dashboard/#registering-a-new-table"
+    //       rel="noopener noreferrer"
+    //       target="_blank"
+    //       data-test="add-chart-new-dataset-instructions"
+    //     >
+    //       {`${VIEW_INSTRUCTIONS_TEXT} `}
+    //       <i className="fa fa-external-link" />
+    //     </a>
+    //     .
+    //   </span>
+    // ) : (
+    //   <span data-test="no-dataset-write">
+    //     <a
+    //       href="https://superset.apache.org/docs/creating-charts-dashboards/creating-your-first-dashboard/#registering-a-new-table"
+    //       rel="noopener noreferrer"
+    //       target="_blank"
+    //     >
+    //       {`${VIEW_INSTRUCTIONS_TEXT} `}
+    //       <i className="fa fa-external-link" />
+    //     </a>
+    //     .
+    //   </span>
+    // );
 
     return (
       <StyledContainer>

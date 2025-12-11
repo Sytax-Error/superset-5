@@ -33,7 +33,9 @@ const Card = ({ padded, ...props }: CardProps) => (
       // 'border-radius': `${theme.gridUnit}px`,
       // border: `1px solid ${theme.colors.grayscale.light2}`,
       '.antd5-card-body': {
-        padding: padded ? theme.gridUnit * 4 : theme.gridUnit,
+        padding: padded
+          ? `${theme.gridUnit * 8}px ${theme.gridUnit * 4}px`
+          : theme.gridUnit,
       },
     })}
   />
