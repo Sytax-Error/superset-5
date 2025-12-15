@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -29,6 +30,7 @@ import {
   CardStyles,
   getEditedObjects,
 } from 'src/views/CRUD/utils';
+import { useDashboardCounts } from 'src/hooks/useDashboardCounts';
 import { Chart } from 'src/types/Chart';
 import Icons from 'src/components/Icons';
 import LOADING_GIF from 'src/assets/images/loading.gif';
@@ -189,10 +191,7 @@ export default function ActivityTable({
 }: ActivityProps) {
   const [editedCards, setEditedCards] = useState<ActivityData[]>();
   const [isFetchingEditedCards, setIsFetchingEditedCards] = useState(false);
-  const [dashboardCount, setDashboardCount] = useState(0);
   const [chartCount, setChartCount] = useState(0);
-  const [publishedCount, setPublishedCount] = useState(0);
-  const [draftCount, setDraftCount] = useState(0);
   const [MinistryCount, setMinistryCount] = useState(0);
   const [DepartmentCount, setDepartmentCount] = useState(0);
   const [SectorCount, setSectorCount] = useState(0);
@@ -202,7 +201,6 @@ export default function ActivityTable({
   const [sectorLoading, setSectorLoading] = useState(false);
   const [deptLoading, setDeptLoading] = useState(false);
   const [schemeLoading, setSchemeLoading] = useState(false);
-  const [pDashboardsLoading, settPashboardsLoading] = useState(false);
   const [tChartsLoading, setTChartsLoading] = useState(false);
 
   const getEditedCards = () => {
@@ -211,27 +209,6 @@ export default function ActivityTable({
       setEditedCards([...r.editedChart, ...r.editedDash]);
       setIsFetchingEditedCards(false);
     });
-  };
-  const handleDashboardCount = async () => {
-    settPashboardsLoading(true);
-    const { json = {} } = await SupersetClient.get({
-      endpoint: `/api/v1/dashboard/`,
-    });
-    setDashboardCount(json?.count);
-    const results = json?.result || [];
-    let published = 0;
-    let draft = 0;
-    results.forEach((item: { status: any }) => {
-      const status = item?.status;
-      if (status === 'published') {
-        published += 1;
-      } else if (status === 'draft') {
-        draft += 1;
-      }
-    });
-    setPublishedCount(published);
-    setDraftCount(draft);
-    settPashboardsLoading(false);
   };
 
   const handleCharCount = async () => {
@@ -252,9 +229,6 @@ export default function ActivityTable({
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*',
-            'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-            'Access-Control-Allow-Headers': 'Content-Type',
           },
         },
       );
@@ -350,14 +324,16 @@ export default function ActivityTable({
         setSchemeLoading(false);
       })
       .catch(() => {
+        setSchemeLoading(false);
         settotalKpiCount(0);
         settotalSchemeCount(0);
       });
   };
   // '7193bd'
   // 1px solid #678fb757 !important
+  const { counts, loading, fetchCounts } = useDashboardCounts();
   useEffect(() => {
-    handleDashboardCount();
+    fetchCounts();
     handleCharCount();
     handleMinistry();
     handleDepartment();
@@ -684,7 +660,7 @@ export default function ActivityTable({
                   }}
                 >
                   <div style={{ alignSelf: 'center' }}>
-                    {pDashboardsLoading ? (
+                    {loading.all ? (
                       renderLoader()
                     ) : (
                       <h4
@@ -695,7 +671,7 @@ export default function ActivityTable({
                           color: '#0859ad', // Adjust to center vertically without cutting
                         }}
                       >
-                        {dashboardCount}
+                        {counts?.all}
                       </h4>
                     )}
                     <p style={{ fontSize: '18px' }}>Total Dashboards</p>
@@ -720,7 +696,7 @@ export default function ActivityTable({
                   }}
                 >
                   <div style={{ alignSelf: 'center' }}>
-                    {pDashboardsLoading ? (
+                    {loading.published ? (
                       renderLoader()
                     ) : (
                       <h4
@@ -731,7 +707,7 @@ export default function ActivityTable({
                           color: '#0859ad', // Adjust to center vertically without cutting
                         }}
                       >
-                        {publishedCount}
+                        {counts?.published}
                       </h4>
                     )}
                     <p style={{ fontSize: '18px' }}>Published Dashboards</p>
@@ -755,7 +731,7 @@ export default function ActivityTable({
                   }}
                 >
                   <div style={{ alignSelf: 'center' }}>
-                    {pDashboardsLoading ? (
+                    {loading.draft ? (
                       renderLoader()
                     ) : (
                       <h4
@@ -766,7 +742,7 @@ export default function ActivityTable({
                           color: '#0859ad', // Adjust to center vertically without cutting
                         }}
                       >
-                        {draftCount}
+                        {counts?.draft}
                       </h4>
                     )}
 
