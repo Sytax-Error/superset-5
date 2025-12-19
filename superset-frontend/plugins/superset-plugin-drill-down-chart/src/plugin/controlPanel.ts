@@ -3,7 +3,10 @@ import {
   ControlPanelConfig,
   sharedControls,
 } from '@superset-ui/chart-controls';
-import { drillDownControls } from '../../../helpingMethoads/customControls';
+import {
+  drillDownControls,
+  drillDownCustomChart,
+} from '../../../helpingMethoads/customControls';
 
 const config: ControlPanelConfig = {
   controlPanelSections: [
@@ -88,6 +91,9 @@ const config: ControlPanelConfig = {
 
         ['color_scheme'],
         ['y_axis_format'],
+        drillDownCustomChart.showXAxisLabels,
+        drillDownCustomChart.showYAxisLabels,
+        drillDownCustomChart.showXAxisGrid,
       ],
     },
   ],

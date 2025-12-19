@@ -29,8 +29,8 @@ const config: ControlPanelConfig = {
             name: 'metrics',
             config: {
               ...sharedControls.metrics,
+              validators: [validateNonEmpty],
             },
-            validators: [validateNonEmpty],
           },
         ],
         drillDownControls.customizeColumns,

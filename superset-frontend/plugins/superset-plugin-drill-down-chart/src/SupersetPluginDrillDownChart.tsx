@@ -200,6 +200,9 @@ export default function SupersetPluginDrillDownChart(
     showDrilldownHeader,
     rawFormData,
     combinedColumn,
+    showYaxisLabels,
+    showXAxisLabels,
+    showYaxisGrid,
   } = props;
   const { addWarningToast } = useToasts();
   const containerRef = useRef<any>(null);
@@ -791,25 +794,27 @@ export default function SupersetPluginDrillDownChart(
         barSize={barThickness}
         barCategoryGap={30}
       >
+        {/* manage grid */}
         <CartesianGrid
           strokeDasharray="3 3"
-          vertical={isLabelVertical}
-          horizontal={!isLabelVertical}
+          vertical={showYaxisGrid && isLabelVertical}
+          horizontal={showYaxisGrid && !isLabelVertical}
         />
 
         <XAxis
-          tick={{ fill: '#333', fontSize: 12 }}
+          tick={showXAxisLabels && { fill: '#333', fontSize: 12 }}
           type={!isLabelVertical ? 'category' : 'number'}
           dataKey={!isLabelVertical && lastColumnValue}
           domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
           allowDecimals={false}
           tickCount={5}
+          orientation={axisLabel === 'Vertical' ? 'top' : 'bottom'}
         />
         <YAxis
           type={isLabelVertical ? 'category' : 'number'}
           dataKey={isLabelVertical && lastColumnValue}
           width={100}
-          tick={{ fill: '#333', fontSize: 12 }}
+          tick={showYaxisLabels && { fill: '#333', fontSize: 12 }}
           domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
         />
         <Tooltip content={<CustomTooltip />} cursor={false} />

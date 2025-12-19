@@ -147,6 +147,45 @@ const drillDownControls = {
   ],
 };
 
+const drillDownCustomChart = {
+  showXAxisLabels: [
+    {
+      name: 'show_xAxis_labels',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Show X-axis Labels'),
+        renderTrigger: true,
+        default: true,
+        description: t('Whether to display the labels.'),
+      },
+    },
+  ],
+  showYAxisLabels: [
+    {
+      name: 'show_yaxis_labels',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Show Y-axis Labels'),
+        renderTrigger: true,
+        default: true,
+        description: t('Whether to display the labels.'),
+      },
+    },
+  ],
+  showXAxisGrid: [
+    {
+      name: 'show_yaxis_grid',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Show y-axis Grid'),
+        renderTrigger: true,
+        default: true,
+        description: t('Whether to display the labels.'),
+      },
+    },
+  ],
+};
+
 const tableControls = {
   colorScaleType: [
     {
@@ -180,4 +219,4 @@ const tableControls = {
   ],
 };
 
-export { drillDownControls, tableControls };
+export { drillDownControls, tableControls, drillDownCustomChart };

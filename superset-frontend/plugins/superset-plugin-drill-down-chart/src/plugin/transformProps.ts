@@ -48,5 +48,8 @@ export default function transformProps(chartProps: ChartProps) {
       formData?.combinedColumn !== 'None'
         ? formData?.combinedColumn
         : undefined,
+    showXAxisLabels: formData?.showXAxisLabels,
+    showYaxisGrid: formData?.showYaxisGrid,
+    showYaxisLabels: formData?.showYaxisLabels,
   };
 }

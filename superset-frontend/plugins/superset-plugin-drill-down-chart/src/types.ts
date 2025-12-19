@@ -58,5 +58,8 @@ export type SupersetPluginDrillDownChartProps =
       rawFormData: any;
       withoutQuarter: any;
       combinedColumn: any;
+      showYaxisLabels: boolean;
+      showXAxisLabels: boolean;
+      showYaxisGrid: boolean;
       // add typing here for the props you pass in from transformProps.ts!
     };
