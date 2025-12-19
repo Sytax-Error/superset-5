@@ -34,6 +34,7 @@ const config: ControlPanelConfig = {
         ],
         drillDownControls.customizeColumns,
         ['adhoc_filters'],
+
         [
           {
             name: 'row_limit',
@@ -49,10 +50,23 @@ const config: ControlPanelConfig = {
         ],
         [
           {
+            name: 'current_quarter',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Current Quarter'),
+              renderTrigger: false,
+              default: false,
+              description: t('Show values on bars'),
+              hidden: true,
+            },
+          },
+        ],
+        [
+          {
             name: 'show_values',
             config: {
               type: 'CheckboxControl',
-              label: t('Show values'),
+              label: t('Show labels'),
               renderTrigger: true,
               default: false,
               description: t('Show values on bars'),

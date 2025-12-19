@@ -17,7 +17,7 @@ const drillDownControls = {
       name: 'column_config',
       config: {
         type: 'ColumnConfigControl',
-        label: t('Customize columns'),
+        label: t('Customize Columns'),
         description: t('Further customize how to display each column'),
         width: 400,
         height: 500,
@@ -75,7 +75,7 @@ const drillDownControls = {
       name: 'showChartFilter',
       config: {
         type: 'CheckboxControl',
-        label: t('show metrics dropdown'),
+        label: t('Metrics Dropdown'),
         default: false,
         renderTrigger: true,
         description: t('Show metrics dropdown on chart'),
@@ -88,7 +88,7 @@ const drillDownControls = {
       name: 'show_values',
       config: {
         type: 'CheckboxControl',
-        label: t('Show values'),
+        label: t('Show Values'),
         renderTrigger: true,
         default: false,
         description: t('Show values on bars'),
@@ -100,7 +100,7 @@ const drillDownControls = {
       name: 'dataLabels_verticalAlign',
       config: {
         type: 'CheckboxControl',
-        label: t('Data labels vertical align'),
+        label: t('Vertical Labels '),
         renderTrigger: true,
         default: false,
         description: t('Change the alignment of data labels'),
@@ -125,7 +125,7 @@ const drillDownControls = {
       name: 'final_year',
       config: {
         type: 'CheckboxControl',
-        label: t('final year'),
+        label: t('Final Year'),
         renderTrigger: true,
         default: false,
         description: t('Show years'),
@@ -138,10 +138,10 @@ const drillDownControls = {
       name: 'show_drilldown_header',
       config: {
         type: 'CheckboxControl',
-        label: t('drill down header'),
+        label: t('Drilldown Header'),
         renderTrigger: true,
         default: false,
-        description: t('To Drill Down Header'),
+        description: t('To Drilldown Header'),
       },
     },
   ],
@@ -159,9 +159,21 @@ const tableControls = {
       name: 'show_pagination',
       config: {
         type: 'CheckboxControl',
-        label: t('show pagination'),
+        label: t('Show Pagination'),
         renderTrigger: true,
         default: false,
+        description: t('Show pagination on table.'),
+      },
+    },
+  ],
+  drillDownEnable: [
+    {
+      name: 'drill_down_enable',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Drilldown Enable'),
+        renderTrigger: true,
+        default: true,
         description: t('Show pagination on table.'),
       },
     },
