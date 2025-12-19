@@ -29,14 +29,15 @@ const config: ControlPanelConfig = {
             name: 'metrics',
             config: {
               ...sharedControls.metrics,
-
-              validators: [validateNonEmpty],
             },
+            validators: [validateNonEmpty],
           },
         ],
         drillDownControls.customizeColumns,
 
         ['adhoc_filters'],
+        tableControls.drillDownEnable,
+        drillDownControls.drillDownHeader,
         tableControls.showPagination,
         tableControls.colorScaleType,
 

@@ -44,10 +44,12 @@ export type SupersetPluginHierarchyTableProps =
       columns: any;
       colorScheme: any;
       numberFormatter: any;
-      currentQuarter: any;
+      currentQuarter: boolean;
       formData: any;
-      showChartFilter: any;
-      showPagination: any;
+      showChartFilter: boolean;
+      showPagination: boolean;
       colorScaleType: any;
+      drillDownEnable: boolean;
+      showDrilldownHeader: boolean;
       // add typing here for the props you pass in from transformProps.ts!
     };

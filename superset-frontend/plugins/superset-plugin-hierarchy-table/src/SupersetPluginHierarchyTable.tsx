@@ -16,12 +16,11 @@ import {
   SupersetPluginHierarchyTableStylesProps,
 } from './types';
 import {
+  convertStringFormate,
   quarterAndYear,
+  removeUnderscor,
   stringFormationForTableHeader,
 } from '../../helpingMethoads/methods';
-import backIcon from './images/back_icon.png';
-import downIcon from './images/down_icon.png';
-import upIcon from './images/up_icon.png';
 import leftArrow from './images/left-arrow.png';
 import rightArrow from './images/right-arrow.png';
 import leftArrowD from './images/left-arrow-deactivated.png';
@@ -38,9 +37,8 @@ export const ALT_LOADING = t('Loading');
 export const REFRESHING = t('Updating Chart');
 
 const LOADER_WIDTH = 200;
-const SPINNER_WIDTH = 50;
-const HALF = 0.5;
-const MARGIN_MULTIPLIER = 3;
+const SPINNER_WIDTH = 30;
+
 interface PorgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
   value: number;
   maxValue: number;
@@ -50,40 +48,32 @@ interface BarValueProps {
   value: number;
   background?: any; // optional, if you still need it
 }
+
+interface LeftContainerProps {
+  right: boolean;
+  show: boolean;
+}
+interface SearchBoxContainerProps {
+  right: boolean;
+}
+
 const LoaderContainer = styled.div`
-  ${({ theme }: any) => `
-  padding: ${theme.gridUnit * 8}px
-    ${theme.gridUnit * 6}px;
-  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  `}
 `;
 
 const StyledLoader = styled.div`
-  ${({ theme }: any) => `
-    max-width: 50%;
-    width: ${LOADER_WIDTH}px;
-    img {
-      width: ${SPINNER_WIDTH}px;
-      margin-left: ${(LOADER_WIDTH - SPINNER_WIDTH) * HALF}px;
-    }
-    div {
-      width: 100%;
-      margin-top: ${theme.gridUnit * MARGIN_MULTIPLIER}px;
-      text-align: center;
-      font-weight: ${theme.typography.weights.normal};
-      font-size: ${theme.typography.sizes.l}px;
-      color: ${theme.colors.grayscale.light1};
-    }
-  `}
+  max-width: 50%;
+  width: ${LOADER_WIDTH}px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  img {
+    width: ${SPINNER_WIDTH}px;
+  }
 `;
 
 const Table = styled.table`
@@ -167,15 +157,12 @@ const DataContainer = styled.div`
   height: 90%;
 `;
 
-const SearchBoxContainer = styled.div`
-  height: 30%;
-`;
-
 const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 6% 0 0;
+  padding: 0 5% 0 0;
+  margin-bottom: 8px;
 `;
 
 const FirstWarningLine = styled.text`
@@ -248,7 +235,7 @@ const VerticalLine = styled.div`
 
 const SearchBox = styled.div`
   padding: 8px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid #ccc;
   width: 100%;
   display: flex;
@@ -256,7 +243,6 @@ const SearchBox = styled.div`
   gap: 0.5em;
   align-items: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  margin-bottom: 10px;
 `;
 
 const PaginationText = styled.text<{ disable: boolean }>`
@@ -287,6 +273,79 @@ const PaginationValues = styled.text<{ active: boolean }>`
   font-weight: 500;
 `;
 
+const BackButton = styled.div`
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  background-color: #004594;
+  padding: 10px 14px;
+  border: 1px solid #bebebe;
+  color: #ffffff;
+  font-weight: 500;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+`;
+
+const ValueDiv = styled.div`
+  align-items: center;
+  margin-top: 6px;
+`;
+
+const SelectedValueText = styled.text`
+  align-items: center;
+  display: flex;
+  font-size: 13px;
+  color: #000;
+`;
+
+const ValueText = styled.text`
+  color: #000;
+  font-weight: 500;
+  font-size: 12px;
+  align-self: center;
+`;
+const ValueText1 = styled.text`
+  color: #000;
+  font-weight: 500;
+  font-size: 12px;
+  align-self: center;
+`;
+const OuterHeaderDiv = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const InnerHeaderDiv = styled.div`
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+`;
+const Line = styled.div`
+  border: solid 1px;
+  opacity: 0.5;
+`;
+
+const LeftContainer = styled.div<LeftContainerProps>`
+  border: solid 1px;
+  border-radius: 4px;
+  padding: ${({ right }: LeftContainerProps) =>
+    `${right ? `10px 5px` : `0px 5px`}`};
+  visibility: ${({ show }: LeftContainerProps) =>
+    `${show ? `inherit` : `hidden`}`};
+`;
+
+const SearchBoxContainer = styled.div<SearchBoxContainerProps>`
+  margin-right: ${({ right }: SearchBoxContainerProps) => `${right ? 0 : 8}`}px;
+`;
+
+const RightContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+`;
+
 export default function SupersetPluginHierarchyTable(
   props: SupersetPluginHierarchyTableProps,
 ) {
@@ -301,6 +360,8 @@ export default function SupersetPluginHierarchyTable(
     showChartFilter,
     showPagination,
     colorScaleType,
+    drillDownEnable,
+    showDrilldownHeader,
   } = props;
   const { addWarningToast } = useToasts();
   const [dataValue, setDataValue] = useState<any>([]);
@@ -309,7 +370,6 @@ export default function SupersetPluginHierarchyTable(
   const [convertedData, setConvertedData] = useState<any | null>([]);
   const colorScale = CategoricalColorNamespace.getScale(colorScheme);
   const [isLoading, setIsLoading] = useState(true);
-  const [isDownArrowclicked, setIsDownArrowclicked] = useState(false);
   const [currentPageNumber, setCurrentPageNumber] = useState(1);
   const [query, setQuery] = useState('');
   // Pagination code
@@ -488,35 +548,35 @@ export default function SupersetPluginHierarchyTable(
     }
   };
 
-  const handleAllDrillDown = () => {
-    setIsDownArrowclicked(true);
-    setCurrentPageNumber(1);
-    setSelectedItems([]);
-    setColumnValue(columns);
-    newFormData = {
-      ...formData,
-      groupby: columns,
-    };
-    if (quarterYearValue.length)
-      newFormData.groupby = [...newFormData.groupby, quarterYearValue[0]];
+  //
 
-    handleApiCalling(newFormData, [], columns);
-  };
+  useEffect(() => {
+    if (drillDownEnable) {
+      setCurrentPageNumber(1);
+      setSelectedItems([]);
+      setColumnValue(columns[0]);
+      newFormData = {
+        ...formData,
+        groupby: columns[0],
+      };
+      if (quarterYearValue.length)
+        newFormData.groupby = [...newFormData.groupby, quarterYearValue[0]];
 
-  const handleCollaps = () => {
-    setCurrentPageNumber(1);
-    setIsDownArrowclicked(false);
-    setSelectedItems([]);
-    setColumnValue(columns[0]);
-    newFormData = {
-      ...formData,
-      groupby: columns[0],
-    };
-    if (quarterYearValue.length)
-      newFormData.groupby = [...newFormData.groupby, quarterYearValue[0]];
+      handleApiCalling(newFormData, [], columns[0]);
+    } else {
+      setCurrentPageNumber(1);
+      setSelectedItems([]);
+      setColumnValue(columns);
+      newFormData = {
+        ...formData,
+        groupby: columns,
+      };
+      if (quarterYearValue.length)
+        newFormData.groupby = [...newFormData.groupby, quarterYearValue[0]];
 
-    handleApiCalling(newFormData, [], columns[0]);
-  };
+      handleApiCalling(newFormData, [], columns);
+    }
+  }, [drillDownEnable]);
 
   const remider: number = length % TOTAL_VALUES_PER_PAGE;
   let numberOfPages: any = length / TOTAL_VALUES_PER_PAGE;
@@ -705,6 +765,16 @@ export default function SupersetPluginHierarchyTable(
     return '#fff';
   };
 
+  const handleStringFormation = (string: string) => {
+    const removeUnderscorString = removeUnderscor(string);
+    return convertStringFormate(removeUnderscorString);
+  };
+
+  const selectedItemLastIndex = selectedItems.length;
+  const lastColumnstringFomation = handleStringFormation(
+    columnValue[selectedItemLastIndex],
+  );
+
   return (
     <Styles
       boldText={props.boldText}
@@ -715,75 +785,93 @@ export default function SupersetPluginHierarchyTable(
       {!isLoading ? (
         <>
           <HeaderContainer>
-            <SearchBoxContainer>
-              {!showPagination && (
-                <SearchBox>
-                  <img
-                    src={searchLogo}
-                    alt="looking-glass"
-                    height={16}
-                    width={16}
-                  />
-                  <input
-                    type="text"
-                    placeholder="Search..."
-                    value={query}
-                    onChange={handleSearch}
-                    style={{
-                      width: '100%',
-                      border: 'none',
-                      zIndex: '1',
-                      outline: 'none',
-                      fontSize: '14px',
-                    }}
-                  />
-                  {query && (
+            <LeftContainer
+              right={selectedItems.length === 0}
+              show={showDrilldownHeader}
+            >
+              {showDrilldownHeader && (
+                <>
+                  {selectedItems.length > 0 ? (
+                    <ValueDiv>
+                      <SelectedValueText>
+                        {selectedItems.map((item: any, i: any) => {
+                          const fomatedText = handleStringFormation(item.key);
+                          return (
+                            <OuterHeaderDiv>
+                              <InnerHeaderDiv>
+                                <ValueText1>{item.value}</ValueText1>
+                                <Line
+                                  style={{ border: 'solid 1px', opacity: 0.5 }}
+                                />
+                                <ValueText key={i}>{fomatedText}</ValueText>
+                              </InnerHeaderDiv>
+                              <ValueText1
+                                style={{
+                                  margin:
+                                    selectedItems.length - 1 !== i ? '10px' : 0,
+                                }}
+                              >
+                                {selectedItems.length - 1 !== i ? ' > ' : null}
+                              </ValueText1>
+                            </OuterHeaderDiv>
+                          );
+                        })}
+                        <ValueText1 style={{ margin: '0 10px' }}>
+                          {'>'}
+                        </ValueText1>
+                        <ValueText1 style={{ fontWeight: 'bold' }}>
+                          {lastColumnstringFomation}
+                        </ValueText1>
+                      </SelectedValueText>
+                    </ValueDiv>
+                  ) : (
+                    <ValueText>
+                      {handleStringFormation(columnsValue[0])}
+                    </ValueText>
+                  )}
+                </>
+              )}
+            </LeftContainer>
+            <RightContainer>
+              <SearchBoxContainer right={selectedItems.length === 0}>
+                {!showPagination && (
+                  <SearchBox>
                     <img
-                      src={closeLogo}
+                      src={searchLogo}
                       alt="looking-glass"
                       height={16}
                       width={16}
-                      onClick={() => setQuery('')}
                     />
-                  )}
-                </SearchBox>
-              )}
-            </SearchBoxContainer>
-
-            {selectedItems.length > 0 ? (
-              <div className="pointer" onClick={() => handleBack()}>
-                <img height="36px" width="36px" src={backIcon} alt="down" />
-              </div>
-            ) : (
-              <>
-                {columns.length > 1 && (
-                  <>
-                    {isDownArrowclicked ? (
-                      <div className="pointer" onClick={() => handleCollaps()}>
-                        <img
-                          height="36px"
-                          width="36px"
-                          src={upIcon}
-                          alt="down"
-                        />
-                      </div>
-                    ) : (
-                      <div
-                        className="pointer"
-                        onClick={() => handleAllDrillDown()}
-                      >
-                        <img
-                          height="36px"
-                          width="36px"
-                          src={downIcon}
-                          alt="down"
-                        />
-                      </div>
+                    <input
+                      type="text"
+                      placeholder="Search..."
+                      value={query}
+                      onChange={handleSearch}
+                      style={{
+                        width: '100%',
+                        border: 'none',
+                        zIndex: '1',
+                        outline: 'none',
+                        fontSize: '14px',
+                      }}
+                    />
+                    {query && (
+                      <img
+                        src={closeLogo}
+                        alt="looking-glass"
+                        height={16}
+                        width={16}
+                        onClick={() => setQuery('')}
+                      />
                     )}
-                  </>
+                  </SearchBox>
                 )}
-              </>
-            )}
+              </SearchBoxContainer>
+
+              {selectedItems.length > 0 && (
+                <BackButton onClick={() => handleBack()}>Back</BackButton>
+              )}
+            </RightContainer>
           </HeaderContainer>
 
           {filteredData?.length > 0 ? (
@@ -1008,7 +1096,9 @@ export default function SupersetPluginHierarchyTable(
         <LoaderContainer>
           <StyledLoader>
             <img alt={ALT_LOADING} src={LOADING_GIF} />
-            <div>{REFRESHING}</div>
+            <text style={{ marginTop: '10px', color: '#004594' }}>
+              {REFRESHING}
+            </text>
           </StyledLoader>
         </LoaderContainer>
       )}

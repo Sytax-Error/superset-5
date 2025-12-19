@@ -27,6 +27,9 @@ export default function transformProps(chartProps: ChartProps) {
     yAxisFormat,
     currencyFormat,
   );
+
+  console.log('form data: ', formData?.drillDownEnable);
+
   return {
     width,
     height,
@@ -48,5 +51,6 @@ export default function transformProps(chartProps: ChartProps) {
     showDrilldownHeader: formData?.showDrilldownHeader,
     showPagination: formData?.showPagination,
     colorScaleType: formData?.colorScaleType,
+    drillDownEnable: formData?.drillDownEnable,
   };
 }
