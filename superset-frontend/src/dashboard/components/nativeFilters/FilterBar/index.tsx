@@ -159,6 +159,10 @@ const FilterBar: FC<FiltersBarProps> = ({
   const canEdit = useSelector<RootState, boolean>(
     ({ dashboardInfo }) => dashboardInfo.dash_edit_perm,
   );
+  const isOnSelectionActiv = isFeatureEnabled(
+    FeatureFlag.OnSelectionFilterValues,
+  );
+
   const user: UserWithPermissionsAndRoles = useSelector<
     RootState,
     UserWithPermissionsAndRoles
@@ -167,6 +171,11 @@ const FilterBar: FC<FiltersBarProps> = ({
 
   const dataMaskSelectedRef = useRef(dataMaskSelected);
   dataMaskSelectedRef.current = dataMaskSelected;
+  // Create a stable debounced function
+  const debouncedUpdateDataMask = debounce((dispatch, filterId, dataMask) => {
+    dispatch(updateDataMask(filterId, dataMask));
+  }, 800); // 200ms delay, adjust as needed
+
   const handleFilterSelectionChange = useCallback(
     (
       filter: Pick<Filter, 'id'> & Partial<Filter>,
@@ -187,9 +196,13 @@ const FilterBar: FC<FiltersBarProps> = ({
           ...(getInitialDataMask(filter.id) as DataMaskWithId),
           ...dataMask,
         };
+        if (isOnSelectionActiv) {
+          // For normal onSelection, dispatch is debounced
+          debouncedUpdateDataMask(dispatch, filter.id, dataMask);
+        }
       });
     },
-    [dispatch, setDataMaskSelected],
+    [dispatch, setDataMaskSelected, isOnSelectionActiv],
   );
 
   useEffect(() => {
@@ -278,15 +291,10 @@ const FilterBar: FC<FiltersBarProps> = ({
   );
   const isInitialized = useInitialization();
 
-  const isOnSelectionActiv = isFeatureEnabled(
-    FeatureFlag.OnSelectionFilterValues,
-  );
   const actions = useMemo(
     () =>
       // for filter onselect functionality on dashboard filter
-      isOnSelectionActiv ? (
-        <>{handleApply()}</>
-      ) : (
+      !isOnSelectionActiv && (
         <ActionButtons
           filterBarOrientation={orientation}
           width={verticalConfig?.width}
@@ -305,6 +313,7 @@ const FilterBar: FC<FiltersBarProps> = ({
       dataMaskSelected,
       dataMaskAppliedText,
       isApplyDisabled,
+      isOnSelectionActiv,
     ],
   );
 

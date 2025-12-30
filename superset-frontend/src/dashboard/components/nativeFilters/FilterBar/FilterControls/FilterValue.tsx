@@ -42,6 +42,7 @@ import {
   ClientErrorObject,
   getClientErrorObject,
   css,
+  DataRecordValue,
 } from '@superset-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
 import { isEqual, isEqualWith } from 'lodash';
@@ -59,7 +60,6 @@ import ErrorAlert from 'src/components/ErrorMessage/ErrorAlert';
 import { dashboardFilterSelected } from 'src/views/atoms';
 import { filtersQuarterSorting } from 'plugins/helpingMethoads/methods';
 import { Input } from 'src/components/Input';
-import { useToasts } from 'src/components/MessageToasts/withToasts';
 import { useSetAtom } from 'jotai';
 import { useFilterOutlined } from '../useFilterOutlined';
 import { useFilterDependencies } from './state';
@@ -82,6 +82,11 @@ export interface FilterCardStyleProps {
   Display: any;
 }
 
+interface FilterState {
+  value: DataRecordValue[]; // or (DataRecordValue | null)[]
+  label: string;
+  validateStatus: string | undefined; // or whatever type validateStatus has
+}
 const queriesDataPlaceholder = [{ data: [{}] }];
 const behaviors = [Behavior.NativeFilter];
 
@@ -142,7 +147,6 @@ const FilterValue: FC<FilterControlProps> = ({
   const { outlinedFilterId, lastUpdated } = useFilterOutlined();
 
   // Nicsi code
-  const { addWarningToast } = useToasts();
   const [dataLength, setDataLength] = useState<any>(0);
   const [userInput, setUserInput] = useState<any>();
   //
@@ -308,13 +312,30 @@ const FilterValue: FC<FilterControlProps> = ({
     ],
   );
 
-  const filterState = useMemo(
-    () => ({
-      ...filter.dataMask?.filterState,
-      validateStatus,
-    }),
-    [filter.dataMask?.filterState, validateStatus],
-  );
+  const filterState = useMemo(() => {
+    // 1️⃣ Prefer applied dataMask (chart)
+    if (filter.dataMask?.filterState?.value !== undefined) {
+      return {
+        ...filter.dataMask.filterState,
+        validateStatus,
+      };
+    }
+
+    // 2️⃣ Fallback to defaultDataMask (initial UI load)
+    if (filter.defaultDataMask?.filterState?.value !== undefined) {
+      return {
+        ...filter.defaultDataMask.filterState,
+        validateStatus,
+      };
+    }
+
+    // 3️⃣ Empty state if nothing
+    return undefined;
+  }, [
+    filter.dataMask?.filterState?.value,
+    filter.defaultDataMask?.filterState?.value,
+    validateStatus,
+  ]);
 
   const displaySettings = useMemo(
     () => ({
@@ -360,53 +381,66 @@ const FilterValue: FC<FilterControlProps> = ({
   if (isQuarterSelected) {
     filtersQuarterSorting(state[0]?.data);
   }
-  const [updatedFilterState, setUpdatedFilterState] = useState<any>({
+  const [updatedFilterState, setUpdatedFilterState] = useState<FilterState>({
     value: [],
     label: '',
-    validateStatus: undefined,
+    validateStatus,
   });
 
-  const handleInputChange = (e: any) => {
-    setUserInput(e.target.value);
-  };
-  const handleStateData = () => {
-    if (userInput) {
-      if (userInput <= dataLength) {
-        const result = state[0]?.data.slice(0, userInput);
-        const columnsName = state[0]?.colnames[0];
-        const result1 = {
-          value: result.map(item => item[columnsName]),
-          label: result.map(item => item[columnsName]).join(', '),
-          validateStatus: undefined,
-        };
-        setUpdatedFilterState(result1);
-        setState(prevData =>
-          prevData.map(item => ({
-            ...item,
-            data: result,
-          })),
-        );
-      } else {
-        addWarningToast(
-          t('you have only %(count)s results.', { count: dataLength }),
-        );
+  const resetFilter = () => {
+    setState(stateDataCopy);
 
-        setUserInput(null);
-      }
-    } else {
-      setState(stateDataCopy);
-      setUpdatedFilterState(filterState);
-    }
+    setUpdatedFilterState({
+      value: [],
+      label: '',
+      validateStatus: undefined,
+    });
   };
+
+  const handleInputChange = (e: any) => {
+    const { value } = e.target;
+
+    setUserInput(value);
+
+    // 🔥 CLEAR CASE (CRITICAL)
+    if (value === '') {
+      resetFilter();
+      return;
+    }
+
+    const count = Number(value);
+
+    if (count > dataLength || count <= 0) {
+      return;
+    }
+
+    const original = stateDataCopy[0];
+    const sliced = original.data.slice(0, count);
+    const col = original.colnames[0];
+
+    setState([
+      {
+        ...original,
+        data: sliced,
+      },
+    ]);
+
+    // 🔥 NEW OBJECT EVERY TIME
+    setUpdatedFilterState({
+      value: [...sliced.map(item => item[col])],
+      label: sliced.map(item => item[col]).join(', '),
+      validateStatus: undefined,
+    });
+  };
+
+  const hasSort = formData?.sortAscending != null;
 
   useEffect(() => {
-    if (formData?.sortAscending !== undefined) {
-      setIsSortEnable('none');
-    } else {
+    setIsSortEnable(hasSort ? 'none' : 'relative');
+    if (!hasSort) {
       setUserInput(null);
-      setIsSortEnable('relative');
     }
-  }, [formData]);
+  }, [hasSort]);
 
   return (
     <StyledDiv data-test="form-item-value">
@@ -415,22 +449,20 @@ const FilterValue: FC<FilterControlProps> = ({
       ) : (
         <>
           {/* // nicsi_custom_code starts taking input from the user nth values they want to see on the chart. */}
-          {formData?.sortMetric !== undefined &&
-            formData?.sortMetric !== null && (
-              <Input
-                onChange={e => handleInputChange(e)}
-                onBlur={handleStateData}
-                placeholder={t('Enter nth no.')}
-                value={userInput}
-                allowClear
-                css={css`
-                  width: auto;
-                  max-width: 100%;
-                  box-shadow: none;
-                  margin-bottom: 4px;
-                `}
-              />
-            )}
+          {hasSort && (
+            <Input
+              onChange={handleInputChange}
+              placeholder={t('Enter nth no.')}
+              value={userInput}
+              allowClear
+              css={css`
+                width: auto;
+                max-width: 100%;
+                box-shadow: none;
+                margin-bottom: 4px;
+              `}
+            />
+          )}
           {/* // nicsi_custom_code ends */}
           <FilterCardStyle Display={isSortEnable}>
             <SuperChart
@@ -445,7 +477,7 @@ const FilterValue: FC<FilterControlProps> = ({
               queriesData={hasDataSource ? state : queriesDataPlaceholder}
               chartType={filterType}
               behaviors={behaviors}
-              filterState={updatedFilterState}
+              filterState={hasSort ? updatedFilterState : filterState}
               ownState={filter.dataMask?.ownState}
               enableNoResults={metadata?.enableNoResults}
               isRefreshing={isRefreshing}
