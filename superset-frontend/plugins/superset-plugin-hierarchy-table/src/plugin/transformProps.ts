@@ -28,8 +28,6 @@ export default function transformProps(chartProps: ChartProps) {
     currencyFormat,
   );
 
-  console.log('form data: ', formData?.drillDownEnable);
-
   return {
     width,
     height,
@@ -52,5 +50,6 @@ export default function transformProps(chartProps: ChartProps) {
     showPagination: formData?.showPagination,
     colorScaleType: formData?.colorScaleType,
     drillDownEnable: formData?.drillDownEnable,
+    rawFormData: chartProps?.rawFormData,
   };
 }

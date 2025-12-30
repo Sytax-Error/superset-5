@@ -45,7 +45,7 @@ export type SupersetPluginHierarchyTableProps =
       colorScheme: any;
       numberFormatter: any;
       currentQuarter: boolean;
-      formData: any;
+      rawFormData: any;
       showChartFilter: boolean;
       showPagination: boolean;
       colorScaleType: any;

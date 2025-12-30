@@ -356,12 +356,12 @@ export default function SupersetPluginHierarchyTable(
     colorScheme,
     numberFormatter,
     currentQuarter,
-    formData,
     showChartFilter,
     showPagination,
     colorScaleType,
     drillDownEnable,
     showDrilldownHeader,
+    rawFormData,
   } = props;
   const { addWarningToast } = useToasts();
   const [dataValue, setDataValue] = useState<any>([]);
@@ -378,7 +378,7 @@ export default function SupersetPluginHierarchyTable(
   const { length } = dataValue;
 
   let newFormData = {
-    ...formData,
+    ...rawFormData,
     groupby: [columns[0]],
   };
   const quarterYearValue = columns.filter((item: any) =>
@@ -538,7 +538,7 @@ export default function SupersetPluginHierarchyTable(
       const newArr = columnsValue.slice(0, 1);
       setColumnValue(newArr);
       newFormData = {
-        ...formData,
+        ...rawFormData,
         groupby: [columns[0]],
       };
       if (quarterYearValue.length)
@@ -556,7 +556,7 @@ export default function SupersetPluginHierarchyTable(
       setSelectedItems([]);
       setColumnValue(columns[0]);
       newFormData = {
-        ...formData,
+        ...rawFormData,
         groupby: columns[0],
       };
       if (quarterYearValue.length)
@@ -568,7 +568,7 @@ export default function SupersetPluginHierarchyTable(
       setSelectedItems([]);
       setColumnValue(columns);
       newFormData = {
-        ...formData,
+        ...rawFormData,
         groupby: columns,
       };
       if (quarterYearValue.length)
@@ -671,7 +671,7 @@ export default function SupersetPluginHierarchyTable(
   );
 
   const getMetricsLabel = (childData: any) => {
-    const matchedMetrics = formData.metrics
+    const matchedMetrics = rawFormData.metrics
       .filter((item: any) => {
         if (item.label !== undefined) {
           return item.label === childData;
@@ -684,7 +684,7 @@ export default function SupersetPluginHierarchyTable(
   };
 
   const getMetricsIndex = (childData: any) => {
-    const index = formData.metrics.findIndex((item: any) => {
+    const index = rawFormData.metrics.findIndex((item: any) => {
       if (item.label !== undefined) {
         return item.label === childData;
       }
@@ -881,7 +881,7 @@ export default function SupersetPluginHierarchyTable(
                   <thead>
                     <tr style={{ border: '1px solid gray' }}>
                       {Object.keys(filteredData[0])?.map(key => {
-                        const columnConfig = formData.columnConfig?.[key];
+                        const columnConfig = rawFormData.columnConfig?.[key];
                         const textAlign =
                           columnConfig?.horizontalAlign || 'left'; // Default to 'left'
 
@@ -933,7 +933,7 @@ export default function SupersetPluginHierarchyTable(
                             : '#ffffff';
 
                           // Get column configuration
-                          const columnConfig = formData.columnConfig?.[key];
+                          const columnConfig = rawFormData.columnConfig?.[key];
                           const numberFormat =
                             columnConfig?.d3NumberFormat || '';
                           const textAlign =
