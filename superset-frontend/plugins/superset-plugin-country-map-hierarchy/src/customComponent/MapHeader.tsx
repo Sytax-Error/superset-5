@@ -11,7 +11,7 @@ const BackButton = styled.div`
   background-color: #004594;
   padding: 5px;
   border: 1px solid #bebebe;
-  z-index: 99;
+  z-index: 1;
   transition: background-color 0.3s ease;
   &:hover {
     color: #ffffff; /* Light color on hover */
@@ -90,19 +90,22 @@ const MapHeader: React.FC<MapHeaderProps> = ({
       )}
 
       <ButtonContainer>
-        <BackButton
-          style={getButtonStyle(isValueSelected)}
-          onClick={() => isValueSelected && handleBack()}
-        >
-          Back
-        </BackButton>
-
-        <BackButton
-          style={getButtonStyle(!isDefaultZoom || isDragged)}
-          onClick={() => (!isDefaultZoom || isDragged) && resetMapPosition()}
-        >
-          Recenter
-        </BackButton>
+        {isValueSelected && (
+          <BackButton
+            style={getButtonStyle(isValueSelected)}
+            onClick={() => isValueSelected && handleBack()}
+          >
+            Back
+          </BackButton>
+        )}
+        {(!isDefaultZoom || isDragged) && (
+          <BackButton
+            style={getButtonStyle(!isDefaultZoom || isDragged)}
+            onClick={() => (!isDefaultZoom || isDragged) && resetMapPosition()}
+          >
+            Recenter
+          </BackButton>
+        )}
       </ButtonContainer>
     </Header>
   );
