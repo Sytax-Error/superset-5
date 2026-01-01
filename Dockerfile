@@ -262,18 +262,17 @@ RUN uv pip install .[postgres]
 USER superset
 CMD ["/app/docker/entrypoints/docker-ci.sh"]
 
-
-
 FROM python:3.12-slim
 
 WORKDIR /app
 
+# Install dependencies ONCE
 COPY docker/api/requirements.txt .
-RUN pip install --upgrade pip && \ 
+RUN pip install --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
+# Copy app code
 COPY docker/api/autoapi.py .
-
 EXPOSE 8081
 
 CMD ["python", "autoapi.py"]
