@@ -22,8 +22,8 @@
 # unique random secure passwords and SECRET_KEY.
 # -----------------------------------------------------------------------
 x-superset-user: &superset-user root
-x-superset-volumes: &superset-volumes
-  # /app/pythonpath_docker will be appended to the PYTHONPATH in the final container
+x-superset-volumes:
+  &superset-volumes # /app/pythonpath_docker will be appended to the PYTHONPATH in the final container
   - ./docker:/app/docker
   - ./superset:/app/superset
   - ./superset-frontend:/app/superset-frontend
@@ -94,8 +94,8 @@ services:
       - "host.docker.internal:host-gateway"
     user: *superset-user
     depends_on:
-      superset-init:
-        condition: service_completed_successfully
+      - db
+      - redis
     volumes: *superset-volumes
     environment:
       CYPRESS_CONFIG: "${CYPRESS_CONFIG:-}"
@@ -134,29 +134,29 @@ services:
       - REDIS_PORT=6379
       - REDIS_SSL=false
 
-  superset-init:
-    build:
-      <<: *common-build
-    container_name: superset_init
-    command: ["/app/docker/docker-init.sh"]
-    env_file:
-      - path: docker/.env # default
-        required: true
-      - path: docker/.env-local # optional override
-        required: false
-    depends_on:
-      db:
-        condition: service_started
-      redis:
-        condition: service_started
-    user: *superset-user
-    volumes: *superset-volumes
-    environment:
-      CYPRESS_CONFIG: "${CYPRESS_CONFIG:-}"
-      SUPERSET_LOAD_EXAMPLES: "${SUPERSET_LOAD_EXAMPLES:-yes}"
-      SUPERSET_LOG_LEVEL: "${SUPERSET_LOG_LEVEL:-info}"
-    healthcheck:
-      disable: true
+  # superset-init:
+  #   build:
+  #     <<: *common-build
+  #   container_name: superset_init
+  #   command: ["/app/docker/docker-init.sh"]
+  #   env_file:
+  #     - path: docker/.env # default
+  #       required: true
+  #     - path: docker/.env-local # optional override
+  #       required: false
+  #   depends_on:
+  #     db:
+  #       condition: service_started
+  #     redis:
+  #       condition: service_started
+  #   user: *superset-user
+  #   volumes: *superset-volumes
+  #   environment:
+  #     CYPRESS_CONFIG: "${CYPRESS_CONFIG:-}"
+  #     SUPERSET_LOAD_EXAMPLES: "${SUPERSET_LOAD_EXAMPLES:-no}"
+  #     SUPERSET_LOG_LEVEL: "${SUPERSET_LOG_LEVEL:-info}"
+  #   healthcheck:
+  #     disable: true
 
   superset-node:
     build:
@@ -177,7 +177,7 @@ services:
       # configuring the dev-server to use the host.docker.internal to connect to the backend
       superset: "http://host.docker.internal:8088"
     ports:
-      - "127.0.0.1:9000:9000"  # exposing the dynamic webpack dev server
+      - "127.0.0.1:9000:9000" # exposing the dynamic webpack dev server
     container_name: superset_node
     command: ["/app/docker/docker-frontend.sh"]
     env_file:
@@ -203,14 +203,20 @@ services:
       SUPERSET_LOG_LEVEL: "${SUPERSET_LOG_LEVEL:-info}"
     restart: unless-stopped
     depends_on:
-      superset-init:
-        condition: service_completed_successfully
+      - db
+      - redis
+      # superset-init:
+      #   condition: service_completed_successfully
     user: *superset-user
     volumes: *superset-volumes
     extra_hosts:
       - "host.docker.internal:host-gateway"
     healthcheck:
-      test: ["CMD-SHELL", "celery -A superset.tasks.celery_app:app inspect ping -d celery@$$HOSTNAME"]
+      test:
+        [
+          "CMD-SHELL",
+          "celery -A superset.tasks.celery_app:app inspect ping -d celery@$$HOSTNAME",
+        ]
     # Bump memory limit if processing selenium / thumbnails on superset-worker
     # mem_limit: 2038m
     # mem_reservation: 128M
@@ -258,25 +264,23 @@ services:
       SUPERSET_LOG_LEVEL: "${SUPERSET_LOG_LEVEL:-info}"
     network_mode: host
     depends_on:
-      superset-init:
-        condition: service_completed_successfully
+      - db
+      - redis
     user: *superset-user
     volumes: *superset-volumes
     healthcheck:
-      test: ["CMD-SHELL", "celery inspect ping -A superset.tasks.celery_app:app -d celery@$$HOSTNAME"]
+      test:
+        [
+          "CMD-SHELL",
+          "celery inspect ping -A superset.tasks.celery_app:app -d celery@$$HOSTNAME",
+        ]
 
   api-service:
-    image: python:3.12
+    build:
+      context:
+      dockerfile: Dockerfile
     container_name: superset_api
     restart: unless-stopped
-    volumes:
-      - ./docker/api/autoapi.py:/docker/api/autoapi.py
-      - ./docker/api/requirements.txt:/docker/api/requirements.txt
-    working_dir: /docker/api
-    command: >
-      sh -c "pip install --upgrade pip &&
-             pip install --no-cache-dir -r requirements.txt &&
-             python autoapi.py"
     ports:
       - "8081:8081"
     depends_on:
