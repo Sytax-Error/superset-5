@@ -3029,7 +3029,7 @@
                     "properties": {
                         "dt_code": "003",
                         "name": "Leh",
-                        "stname": "LADAKH",
+                        "st_nm": "Ladakh",
                         "st_code": "38",
                         "year": "2011_c"
                     }
@@ -3047,7 +3047,7 @@
                     "properties": {
                         "dt_code": "004",
                         "name": "Kargil",
-                        "stname": "LADAKH",
+                        "st_nm": "Ladakh",
                         "st_code": "38",
                         "year": "2011_c"
                     }

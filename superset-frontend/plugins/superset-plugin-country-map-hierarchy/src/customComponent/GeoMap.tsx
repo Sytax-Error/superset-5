@@ -6,6 +6,7 @@ import { ComposableMap, Geographies } from 'react-simple-maps';
 import { styled } from '@superset-ui/core';
 import MapAnnotation from './MapComponent/MapAnnotation';
 import MapGeography from './MapComponent/MapGeography';
+import { resolveKey } from '../geoKey';
 
 interface ContainerProps {
   translate: any;
@@ -100,7 +101,8 @@ const GeoMap = forwardRef<HTMLDivElement, GeoMapProps>(
             geographies.map((geo: any) => {
               const { name } = geo.properties;
               const centroid = geoCentroid(geo);
-              const current = dataLookup[name?.toLowerCase()];
+              const canonicalKey = resolveKey(name);
+              const current = dataLookup[canonicalKey];
               const value =
                 metricKey && current ? current[metricKey] : undefined;
               const fillColor =

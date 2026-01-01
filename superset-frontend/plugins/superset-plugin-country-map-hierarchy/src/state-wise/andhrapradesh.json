@@ -10235,7 +10235,7 @@
                     "properties": {
                         "dt_code": "542",
                         "name": "Srikakulam",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10263,7 +10263,7 @@
                     "properties": {
                         "dt_code": "543",
                         "name": "Vizianagaram",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10300,7 +10300,7 @@
                     "properties": {
                         "dt_code": "544",
                         "name": "Visakhapatnam",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10389,7 +10389,7 @@
                     "properties": {
                         "dt_code": "547",
                         "name": "Krishna",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10425,7 +10425,7 @@
                     "properties": {
                         "dt_code": "548",
                         "name": "Guntur",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10492,7 +10492,7 @@
                     "properties": {
                         "dt_code": "545",
                         "name": "East Godavari",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10540,7 +10540,7 @@
                     "properties": {
                         "dt_code": "549",
                         "name": "Prakasam",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10571,7 +10571,7 @@
                     "properties": {
                         "dt_code": "552",
                         "name": "Kurnool",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10599,7 +10599,7 @@
                     "properties": {
                         "dt_code": "553",
                         "name": "Anantapur",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10635,7 +10635,7 @@
                     "properties": {
                         "dt_code": "550",
                         "name": "S.P.S. Nellore",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10662,7 +10662,7 @@
                     "properties": {
                         "dt_code": "546",
                         "name": "West Godavari",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10717,7 +10717,7 @@
                     "properties": {
                         "dt_code": "551",
                         "name": "Y.S.R.",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }
@@ -10757,7 +10757,7 @@
                     "properties": {
                         "dt_code": "554",
                         "name": "Chittoor",
-                        "stname": "ANDHRA PRADESH",
+                        "st_nm": "Andhra Pradesh",
                         "st_code": "37",
                         "year": "2011_c"
                     }

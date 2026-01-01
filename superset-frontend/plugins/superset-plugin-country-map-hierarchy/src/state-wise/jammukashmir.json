@@ -7286,7 +7286,7 @@
                     "properties": {
                         "dt_code": "001",
                         "name": "Kupwara",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7317,7 +7317,7 @@
                     "properties": {
                         "dt_code": "009",
                         "name": "Bandipore",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7348,7 +7348,7 @@
                     "properties": {
                         "dt_code": "008",
                         "name": "Baramula",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7378,7 +7378,7 @@
                     "properties": {
                         "dt_code": "011",
                         "name": "Ganderbal",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7424,7 +7424,7 @@
                     "properties": {
                         "dt_code": "014",
                         "name": "Anantnag",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7449,7 +7449,7 @@
                     "properties": {
                         "dt_code": "018",
                         "name": "Kishtwar",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7482,7 +7482,7 @@
                     "properties": {
                         "dt_code": "010",
                         "name": "Srinagar",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7507,7 +7507,7 @@
                     "properties": {
                         "dt_code": "002",
                         "name": "Badgam",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7539,7 +7539,7 @@
                     "properties": {
                         "dt_code": "012",
                         "name": "Pulwama",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7572,7 +7572,7 @@
                     "properties": {
                         "dt_code": "005",
                         "name": "Punch",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7596,7 +7596,7 @@
                     "properties": {
                         "dt_code": "013",
                         "name": "Shupiyan",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7632,7 +7632,7 @@
                     "properties": {
                         "dt_code": "015",
                         "name": "Kulgam",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7670,7 +7670,7 @@
                     "properties": {
                         "dt_code": "006",
                         "name": "Rajouri",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7702,7 +7702,7 @@
                     "properties": {
                         "dt_code": "017",
                         "name": "Ramban",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7742,7 +7742,7 @@
                     "properties": {
                         "dt_code": "020",
                         "name": "Reasi",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7770,7 +7770,7 @@
                     "properties": {
                         "dt_code": "016",
                         "name": "Doda",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7809,7 +7809,7 @@
                     "properties": {
                         "dt_code": "021",
                         "name": "Jammu",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7834,7 +7834,7 @@
                     "properties": {
                         "dt_code": "007",
                         "name": "Kathua",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7883,7 +7883,7 @@
                     "properties": {
                         "dt_code": "019",
                         "name": "Udhampur",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7917,7 +7917,7 @@
                     "properties": {
                         "dt_code": "022",
                         "name": "Samba",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7944,7 +7944,7 @@
                     "properties": {
                         "dt_code": "992",
                         "name": "Muzaffarabad",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }
@@ -7968,7 +7968,7 @@
                     "properties": {
                         "dt_code": "991",
                         "name": "Mirpur",
-                        "stname": "JAMMU AND KASHMIR",
+                        "st_nm": "Jammu and Kashmir",
                         "st_code": "01",
                         "year": "2011_c"
                     }

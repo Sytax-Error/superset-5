@@ -36,16 +36,16 @@ import {
 import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
 import MetricsDropdown from '../../helpingMethoads/metricsDropdownNew';
 
-import INDIA_TOPO_JSON from './india.topo.json';
+import INDIA_TOPO_JSON from './india_with_st_code.topo.json';
 import NORTH_EAST from './northEastRegion.json';
-import andamannicobar from './state-wise/andamannicobar.json';
+import andamanandnicobar from './state-wise/andamannicobar.json';
 import andhrapradesh from './state-wise/andhrapradesh.json';
 import arunachalpradesh from './state-wise/arunachalpradesh.json';
 import assam from './state-wise/assam.json';
 import bihar from './state-wise/bihar.json';
 import chandigarh from './state-wise/chandigarh.json';
 import chhattisgarh from './state-wise/chhattisgarh.json';
-import dadranagarhaveli from './state-wise/dadranagarhaveli.json';
+import dadranagarhavelianddamananddiu from './state-wise/dadranagarhaveli.json';
 import delhi from './state-wise/delhi.json';
 import goa from './state-wise/goa.json';
 import gujarat from './state-wise/gujarat.json';
@@ -79,6 +79,7 @@ import MapHeader from './customComponent/MapHeader';
 import MapLegend from './customComponent/MapLegend';
 import GeoMap from './customComponent/GeoMap';
 import Loader from './customComponent/Loader';
+import { resolveKey } from './geoKey';
 
 const Styles = styled.div<SupersetPluginCountryMapHierarchyStylesProps>`
   border-radius: ${({ theme }: any) => theme.gridUnit * 2}px;
@@ -116,14 +117,14 @@ const GeoMapContainerRef = styled.div`
 `;
 
 const districtFiles: any = {
-  andamannicobar,
+  andamanandnicobar, // previously andamannicobar → fix typo
   andhrapradesh,
   arunachalpradesh,
   assam,
   bihar,
   chandigarh,
   chhattisgarh,
-  dadranagarhaveli,
+  dadranagarhavelianddamananddiu, // rename properly
   delhi,
   goa,
   gujarat,
@@ -193,7 +194,7 @@ export default function SupersetPluginCountryMapHierarchy(
   const [isStateSelected, setIsStateSelected] = useState(false);
   const [projectionConfig, setProjectionConfig] = useState<ProjectionConfig>({
     center: [94, 27],
-    scale: Math.min(width, height) * 1.8,
+    scale: Math.min(width, height) * 1.6,
   });
   const [zoom, setZoom] = useState(1); // scale multiplier
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
@@ -204,7 +205,7 @@ export default function SupersetPluginCountryMapHierarchy(
   const initialProjectionsRef = useRef<{
     [mapName: string]: ProjectionConfig;
   }>({
-    India: { center: [82.5, 22], scale: Math.min(width, height) * 1.8 },
+    India: { center: [82.5, 22], scale: Math.min(width, height) * 1.6 },
   });
 
   useEffect(() => {
@@ -331,10 +332,10 @@ export default function SupersetPluginCountryMapHierarchy(
       setProjectionConfig(initialProjectionsRef.current.India);
     } else if (mapOptions === 'North East Region') {
       setGeoData(NORTH_EAST);
-      setZoom(1.8);
+      setZoom(1.6);
       setProjectionConfig({
         center: [113, 19],
-        scale: Math.min(width, height) * 1.8,
+        scale: Math.min(width, height) * 1.6,
       });
     }
   };
@@ -380,80 +381,74 @@ export default function SupersetPluginCountryMapHierarchy(
   };
 
   const handleClick = (geo: any) => {
-    const result = geo?.properties?.name?.replace(/\s+/g, '')?.toLowerCase();
-    const districtGeoData = districtFiles[result];
+    const stateName = geo?.properties?.name;
+    const canonicalKey = resolveKey(stateName); // USE UNIVERSAL RESOLVER
+    const districtGeoData = districtFiles[canonicalKey];
     // Update the projection configuration
     dataValue.forEach((item: any) => {
       const key = Object.keys(item);
       key.forEach(val => {
-        columnValue?.forEach((value: any) => {
-          const abc = item[value];
-          const b = geo?.properties?.name;
-          if (abc?.toLowerCase() === b?.toLowerCase()) {
-            const itemValue1 = item[val];
-            if (typeof itemValue1 === 'string') {
-              const value = item[val]?.replace(/\s+/g, '').toLowerCase();
-              if (result === value) {
-                elementClicked(val, item[val]);
-                setGeoData(districtGeoData);
-                setIsStateSelected(true);
+        const itemKey = resolveKey(item[val]);
+        if (canonicalKey === itemKey) {
+          const itemValue1 = item[val];
+          if (typeof itemValue1 === 'string') {
+            if (canonicalKey === itemKey) {
+              elementClicked(val, item[val]);
+              setGeoData(districtGeoData);
+              setIsStateSelected(true);
 
-                // ---- GET DISTRICT GEOJSON FEATURES ----
-                const objectKey = Object.keys(districtGeoData.objects)[0];
-                const districtFeature = topojson.feature(
-                  districtGeoData,
-                  districtGeoData.objects[objectKey],
-                );
+              // ---- GET DISTRICT GEOJSON FEATURES ----
+              const objectKey = Object.keys(districtGeoData?.objects)[0];
+              const districtFeature = topojson.feature(
+                districtGeoData,
+                districtGeoData.objects[objectKey],
+              );
 
-                // ---- FIND DISTRICT CENTER USING BOUNDS ----
-                const bounds = geoBounds(districtFeature);
-                const centerLon = (bounds[0][0] + bounds[1][0]) / 2;
-                const centerLat = (bounds[0][1] + bounds[1][1]) / 2;
+              // ---- FIND DISTRICT CENTER USING BOUNDS ----
+              const bounds = geoBounds(districtFeature);
+              const centerLon = (bounds[0][0] + bounds[1][0]) / 2;
+              const centerLat = (bounds[0][1] + bounds[1][1]) / 2;
 
-                // size
-                const districtWidthDeg = Math.abs(bounds[1][0] - bounds[0][0]);
-                const districtHeightDeg = Math.abs(bounds[1][1] - bounds[0][1]);
+              // size
+              const districtWidthDeg = Math.abs(bounds[1][0] - bounds[0][0]);
+              const districtHeightDeg = Math.abs(bounds[1][1] - bounds[0][1]);
 
-                const maxDistrictDeg = Math.max(
-                  districtWidthDeg,
-                  districtHeightDeg,
-                );
+              const maxDistrictDeg = Math.max(
+                districtWidthDeg,
+                districtHeightDeg,
+              );
 
-                let districtScale; // default
-                if (maxDistrictDeg < 1)
-                  districtScale = 12000; // very small districts
-                else if (maxDistrictDeg < 2) districtScale = 9000;
-                else if (maxDistrictDeg < 3) districtScale = 7000;
-                else if (maxDistrictDeg < 4) districtScale = 6000;
-                else if (maxDistrictDeg < 6) districtScale = 4000;
-                else if (maxDistrictDeg < 8) districtScale = 3000;
-                else districtScale = 2000;
+              let districtScale; // default
+              if (maxDistrictDeg < 1)
+                districtScale = 12000; // very small districts
+              else if (maxDistrictDeg < 2) districtScale = 9000;
+              else if (maxDistrictDeg < 3) districtScale = 7000;
+              else if (maxDistrictDeg < 4) districtScale = 6000;
+              else if (maxDistrictDeg < 6) districtScale = 4000;
+              else if (maxDistrictDeg < 8) districtScale = 3000;
+              else districtScale = 2000;
 
-                const newCenter: [number, number] = [centerLon, centerLat];
-                // ---- APPLY NEW CENTER + SCALE ----
-                const stateProjection: ProjectionConfig = {
-                  center: newCenter,
-                  scale: districtScale,
-                };
-                setProjectionConfig(stateProjection);
+              const newCenter: [number, number] = [centerLon, centerLat];
+              // ---- APPLY NEW CENTER + SCALE ----
+              const stateProjection: ProjectionConfig = {
+                center: newCenter,
+                scale: districtScale,
+              };
+              setProjectionConfig(stateProjection);
 
-                // ---- SAVE INITIAL PROJECTION FOR THIS STATE ----
-                const stateName = geo?.properties?.name
-                  ?.replace(/\s+/g, '')
-                  ?.toLowerCase();
-                initialProjectionsRef.current[stateName] = stateProjection;
+              // ---- SAVE INITIAL PROJECTION FOR THIS STATE ----
+              initialProjectionsRef.current[canonicalKey] = stateProjection;
 
-                // Mark that a state is selected
-                setIsStateSelected(true);
-                setCurrentStateName(stateName); // track the current state
-                // ---- RESET MAP DRAG + ZOOM SO DISTRICT IS CENTERED ON SCREEN ----
-                setTranslate({ x: 0, y: 0 });
-                setStartDrag({ x: 0, y: 0 });
-                setZoom(1);
-              }
+              // Mark that a state is selected
+              setIsStateSelected(true);
+              setCurrentStateName(canonicalKey);
+              // ---- RESET MAP DRAG + ZOOM SO DISTRICT IS CENTERED ON SCREEN ----
+              setTranslate({ x: 0, y: 0 });
+              setStartDrag({ x: 0, y: 0 });
+              setZoom(1);
             }
           }
-        });
+        }
       });
     });
   };
@@ -550,20 +545,26 @@ export default function SupersetPluginCountryMapHierarchy(
   const fontSize = Math.max(8, Math.floor(width * 0.012)); // Adjust font size
   const legendRight = Math.floor(width * 0.03); // 5% from right
   const legendBottom = Math.floor(height * 0.05); // 5% from bottom
+  const key = useMemo(() => columnValue[columnValue.length - 1], [columnValue]);
 
   const dataLookup = useMemo(() => {
     const map: Record<string, any> = {};
-    const key = columnValue[columnValue.length - 1]; // last drilled column
+
     dataValue.forEach((item: { [x: string]: any }) => {
       const val = item[key];
-      if (val) map[val.toLowerCase()] = item;
+      if (!val) return;
+
+      const canonicalKey = resolveKey(val);
+      map[canonicalKey] = item;
     });
+
     return map;
   }, [dataValue, columnValue]);
 
   const handleMouseEnter = (geo: any) => {
     const stateName = geo?.properties?.name;
-    const match = dataLookup[stateName?.toLowerCase()];
+    const canonicalKey = resolveKey(stateName);
+    const match = dataLookup[canonicalKey];
 
     const tooltipObject = match ?? {
       [columnValue?.[0] || 'name']: stateName,
