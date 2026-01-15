@@ -1,6 +1,7 @@
 import { t, GenericDataType } from '@superset-ui/core';
 import { isEmpty } from 'lodash';
 import { sharedControls } from '@superset-ui/chart-controls';
+import { legendSection } from '../plugin-chart-echarts/src/controls';
 
 const generateComparisonColumns = (colname: string) => [
   `${t('Main')} ${colname}`,
@@ -8,6 +9,15 @@ const generateComparisonColumns = (colname: string) => [
   `△ ${colname}`,
   `% ${colname}`,
 ];
+
+export const defaultXAxis = {
+  xAxisLabelRotation: 0,
+};
+export enum OrientationType {
+  Vertical = 'vertical',
+  Horizontal = 'horizontal',
+}
+
 const generateComparisonColumnTypes = (count: number) =>
   Array(count).fill(GenericDataType.Numeric);
 
@@ -75,10 +85,10 @@ const drillDownControls = {
       name: 'showChartFilter',
       config: {
         type: 'CheckboxControl',
-        label: t('Metrics Dropdown'),
+        label: t('Show Chart Filter'),
         default: false,
         renderTrigger: true,
-        description: t('Show metrics dropdown on chart'),
+        description: t('Show Chart Filter on chart'),
         hidden: true,
       },
     },
@@ -148,6 +158,90 @@ const drillDownControls = {
 };
 
 const drillDownCustomChart = {
+  orientation: [
+    {
+      name: 'orientation',
+      config: {
+        type: 'RadioButtonControl',
+        renderTrigger: true,
+        label: t('Bar orientation'),
+        default: OrientationType.Vertical,
+        options: [
+          [OrientationType.Vertical, t('Vertical')],
+          [OrientationType.Horizontal, t('Horizontal')],
+        ],
+        description: t('Orientation of bar chart'),
+      },
+    },
+  ],
+  xAxisLabelRotationControl: [
+    {
+      name: 'xAxisLabelRotation',
+      config: {
+        type: 'SelectControl',
+        freeForm: true, // allow custom input
+        clearable: false,
+        label: t('Rotate X-axis label'),
+        choices: [
+          [0, '0°'],
+          [45, '45°'],
+          [90, '90°'],
+        ],
+        default: defaultXAxis.xAxisLabelRotation,
+        renderTrigger: true,
+        description: t('Input field supports custom rotation. e.g. 30 for 30°'),
+      },
+    },
+  ],
+  legendSection,
+  showSingleColor: [
+    {
+      name: 'show_single_color',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Show Single Color'),
+        renderTrigger: true,
+        default: false,
+        description: t('Show values on bars'),
+      },
+    },
+  ],
+  hidedrillDownHeader: [
+    {
+      name: 'hide_drilldown_header',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Hide Drilldown Header'),
+        renderTrigger: true,
+        default: false,
+        description: t('To Hide Drilldown Header'),
+      },
+    },
+  ],
+  showValues: [
+    {
+      name: 'show_values',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Show Values'),
+        renderTrigger: true,
+        default: false,
+        description: t('Show values on bars'),
+      },
+    },
+  ],
+  valuesVerticalAlign: [
+    {
+      name: 'dataLabels_verticalAlign',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Vertical Labels '),
+        renderTrigger: true,
+        default: false,
+        description: t('Change the alignment of data labels'),
+      },
+    },
+  ],
   showXAxisLabels: [
     {
       name: 'show_xAxis_labels',

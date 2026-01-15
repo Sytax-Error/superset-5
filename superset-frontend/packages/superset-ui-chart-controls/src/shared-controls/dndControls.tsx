@@ -85,8 +85,9 @@ export const dndGroupByControl: SharedControlConfig<
       Array.isArray(controlState.value)
     ) {
       if (state?.controls?.select_catagory !== undefined) {
-        const yearValue = controlState.value.filter((item: any) =>
-          item.toLowerCase().includes('category'),
+        const yearValue = controlState.value.filter(
+          (item: any) =>
+            typeof item === 'string' && item.toLowerCase().includes('category'),
         );
         if (yearValue.length !== 0) {
           state.controls.select_catagory.hidden = false;
@@ -95,8 +96,9 @@ export const dndGroupByControl: SharedControlConfig<
         }
       }
       if (state.controls.final_year !== undefined) {
-        const yearValue = controlState.value.filter((item: any) =>
-          item.toLowerCase().includes('year'),
+        const yearValue = controlState.value.filter(
+          (item: any) =>
+            typeof item === 'string' && item.toLowerCase().includes('year'),
         );
         if (yearValue.length !== 0) {
           state.controls.final_year.hidden = false;
@@ -104,8 +106,9 @@ export const dndGroupByControl: SharedControlConfig<
           state.controls.final_year.hidden = true;
         }
       }
-      const quarterValue = controlState.value.filter((item: any) =>
-        item.toLowerCase().includes('quart'),
+      const quarterValue = controlState.value.filter(
+        (item: any) =>
+          typeof item === 'string' && item.toLowerCase().includes('quart'),
       );
 
       if (state.controls.year_range_selector !== undefined) {
@@ -240,6 +243,7 @@ export const dndAdhocMetricsControl: SharedControlConfig<
         state.controls.showChartFilter.hidden = false;
       } else {
         state.controls.showChartFilter.hidden = true;
+        state.controls.showChartFilter.value = false;
       }
     }
     return {

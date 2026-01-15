@@ -16,7 +16,8 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { useMemo, ReactNode } from 'react';
+// eslint-disable-next-line no-restricted-syntax
+import React, { useMemo, ReactNode } from 'react';
 
 import {
   css,

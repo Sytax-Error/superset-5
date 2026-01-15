@@ -8,6 +8,18 @@ import {
   drillDownCustomChart,
 } from '../../../helpingMethoads/customControls';
 
+import {
+  createXAxisSortControl,
+  xAxisSortAscControl,
+  xAxisSortSeriesControl,
+  xAxisSortSeriesAscendingControl,
+} from '../../../helpingMethoads/xAxisSortControl';
+
+export enum OrientationType {
+  Vertical = 'vertical',
+  Horizontal = 'horizontal',
+}
+
 const config: ControlPanelConfig = {
   controlPanelSections: [
     {
@@ -33,7 +45,10 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-
+        [createXAxisSortControl()],
+        [xAxisSortAscControl()],
+        [xAxisSortSeriesControl],
+        [xAxisSortSeriesAscendingControl],
         ['adhoc_filters'],
         [...Object.values(drillDownControls).flat()],
       ],
@@ -42,6 +57,8 @@ const config: ControlPanelConfig = {
       label: t('Hello Controls!'),
       expanded: true,
       controlSetRows: [
+        drillDownCustomChart.orientation,
+
         [
           {
             name: 'header_text',
@@ -91,6 +108,12 @@ const config: ControlPanelConfig = {
 
         ['color_scheme'],
         ['y_axis_format'],
+        drillDownCustomChart.hidedrillDownHeader,
+        drillDownCustomChart.showSingleColor,
+        ...drillDownCustomChart.legendSection,
+        drillDownCustomChart.xAxisLabelRotationControl,
+        drillDownCustomChart.showValues,
+        drillDownCustomChart.valuesVerticalAlign,
         drillDownCustomChart.showXAxisLabels,
         drillDownCustomChart.showYAxisLabels,
         drillDownCustomChart.showXAxisGrid,

@@ -61,5 +61,17 @@ export type SupersetPluginDrillDownChartProps =
       showYaxisLabels: boolean;
       showXAxisLabels: boolean;
       showYaxisGrid: boolean;
+      showSingleColor: boolean;
+      showLegend: any;
+      hideDrilldownHeader: any;
+      legendOrientation: any;
+      legendType: any;
+      legendMargin: any;
+      orientation: any;
+      x_axis_sort_series_ascending: any;
+      x_axis_sort_series: any;
+      xAxisLabelRotation: any;
+      xAxisSortAsc: any;
+      xAxisSort: any;
       // add typing here for the props you pass in from transformProps.ts!
     };

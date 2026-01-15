@@ -1,10 +1,31 @@
 // maped the color with matics values
 
+import { CategoricalColorScale, getColumnLabel } from '@superset-ui/core';
+import { extractGroupbyLabel } from 'plugins/plugin-chart-echarts/src/utils/series';
+
 export const url = {
   LOCAL_HOST_L: 'http://10.25.53.164:8088/',
   LOCAL_HOST_R: 'http://10.25.53.161:8088/',
   SERVER_HOST: 'http://10.194.83.67/',
   LOCAL_HOST: 'http://localhost:8088/',
+};
+
+export const getFnColor = (
+  columnValue: string | any[],
+  datum: any,
+  sliceId: number | undefined,
+  colorFn: CategoricalColorScale,
+) => {
+  const col = [columnValue[columnValue.length - 1]];
+  const groupbyLabels = col?.map(getColumnLabel);
+
+  const name = extractGroupbyLabel({
+    datum,
+    groupby: groupbyLabels,
+  });
+  const fnColorValue = colorFn(name, sliceId);
+
+  return { fnColorValue, name };
 };
 
 export const getMapedColors = (linearColorScale: any, matricsValues: any) => {

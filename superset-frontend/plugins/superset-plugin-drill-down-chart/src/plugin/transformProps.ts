@@ -23,6 +23,15 @@ export default function transformProps(chartProps: ChartProps) {
     currencyFormat,
   );
 
+  const firstQuery = queriesData?.[0];
+
+  const columns =
+    Array.isArray(formData?.cols) && formData.cols.length > 0
+      ? formData.cols
+      : 'data' in firstQuery && Array.isArray(firstQuery.data)
+        ? Object.keys(firstQuery.data[0] ?? {})
+        : [];
+
   return {
     width,
     height,
@@ -30,7 +39,7 @@ export default function transformProps(chartProps: ChartProps) {
     boldText,
     headerFontSize,
     headerText,
-    columns: formData?.cols,
+    columns,
     metrics: formData?.metrics,
     saveMetrics: datasource?.metrics,
     formData,
@@ -51,5 +60,17 @@ export default function transformProps(chartProps: ChartProps) {
     showXAxisLabels: formData?.showXAxisLabels,
     showYaxisGrid: formData?.showYaxisGrid,
     showYaxisLabels: formData?.showYaxisLabels,
+    hideDrilldownHeader: formData?.hideDrilldownHeader,
+    x_axis_sort_series_ascending: formData?.x_axis_sort_series_ascending,
+    x_axis_sort_series: formData?.x_axis_sort_series,
+    xAxisLabelRotation: formData?.xAxisLabelRotation,
+    xAxisSortAsc: formData?.xAxisSortAsc,
+    xAxisSort: formData?.xAxisSort,
+    // legendOrientation: formData?.legendOrientation,
+    showLegend: formData?.showLegend,
+    legendType: formData?.legendType,
+    legendMargin: formData?.legendMargin,
+    showSingleColor: formData?.showSingleColor,
+    orientation: formData?.orientation,
   };
 }
