@@ -35,12 +35,18 @@ interface SupersetPluginChartPieCustomizeProps {
 export enum EchartsPieLabelType {
   Key = 'key',
   Value = 'value',
+  Percent = 'percent',
   KeyValue = 'key_value',
+  KeyPercent = 'key_percent',
+  KeyValuePercent = 'key_value_percent',
+  ValuePercent = 'value_percent',
 }
 
 export type SupersetPluginChartPieQueryFormData = QueryFormData &
   SupersetPluginChartPieStylesProps &
   SupersetPluginChartPieCustomizeProps;
+
+export type HandlerFunction = (...args: unknown[]) => void;
 
 export type SupersetPluginChartPieProps = SupersetPluginChartPieStylesProps &
   SupersetPluginChartPieCustomizeProps & {
@@ -81,6 +87,7 @@ export type SupersetPluginChartPieProps = SupersetPluginChartPieStylesProps &
     dateFormat: 'smart_date';
     roseType: null;
     combinedColumn: any;
+    getLabelValue: HandlerFunction;
 
     // add typing here for the props you pass in from transformProps.ts!
   };

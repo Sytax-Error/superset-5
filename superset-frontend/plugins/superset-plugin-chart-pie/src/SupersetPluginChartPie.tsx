@@ -10,7 +10,7 @@ import React, {
   useMemo,
   useCallback,
 } from 'react';
-import { styled, CategoricalColorNamespace, t } from '@superset-ui/core';
+import { CategoricalColorNamespace, styled, t } from '@superset-ui/core';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
 import {
@@ -24,6 +24,7 @@ import {
 import MetricsDropdown from 'plugins/helpingMethoads/metricsDropdownNew';
 import {
   convertStringFormate,
+  getFnColor,
   quarterAndYear,
   removeUnderscor,
 } from 'plugins/helpingMethoads/methods';
@@ -32,10 +33,17 @@ import Echart from '../../plugin-chart-echarts/src/components/Echart';
 import LOADING_GIF from '../../../src/assets/images/loading.gif';
 import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
 import {
-  EchartsPieLabelType,
   SupersetPluginChartPieProps,
   SupersetPluginChartPieStylesProps,
 } from './types';
+import {
+  processItems,
+  getLatestQuarter,
+  getManageQuarters,
+  getCalculatedMetrics,
+  transformApiData,
+  handleDuplicate,
+} from '../../helpingMethoads/drillDownMethoads';
 
 ChartJS.register(
   Title,
@@ -233,7 +241,12 @@ export default function SupersetPluginChartPie(
     rawFormData,
     combinedColumn,
     drillDownUpto,
+    getLabelValue,
+    formData,
   } = props;
+
+  const { sliceId, labelColors } = formData;
+  const colorFn = CategoricalColorNamespace.getScale(colorScheme as string);
 
   const { addWarningToast } = useToasts();
   const [dataValue, setDataValue] = useState<any>([]);
@@ -246,132 +259,71 @@ export default function SupersetPluginChartPie(
   const [selectedMetric, setSelectedMetric] = useState('All Indicators');
   const [visibleSegments, setVisibleSegments] = useState<boolean[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-
   let newFormData = { ...rawFormData, cols: [columns[0]] };
 
   const quarterValue = columns.filter((item: any) =>
     quarterAndYear.includes(item),
   );
 
-  const processItems = (selectedItems: any, dataValue: any) =>
-    dataValue
-      .filter((item: any) =>
-        selectedItems.every(({ key, value }: any) => item[key] === value),
-      )
-      .map((item: any) => {
-        const newItem = { ...item };
-        selectedItems.forEach(({ key }: any) => {
-          delete newItem[key]; // remove the keys that are already drilled into
-        });
-        return newItem;
-      });
+  // const processItems = (selectedItems: any, dataValue: any) =>
+  //   dataValue
+  //     .filter((item: any) =>
+  //       selectedItems.every(({ key, value }: any) => item[key] === value),
+  //     )
+  //     .map((item: any) => {
+  //       const newItem = { ...item };
+  //       selectedItems.forEach(({ key }: any) => {
+  //         delete newItem[key]; // remove the keys that are already drilled into
+  //       });
+  //       return newItem;
+  //     });
 
-  const getLatestQuarter = (data: any[], quarterKey: string) => {
-    // Sort quarters by year descending, quarter descending
-    const sorted = [...data].sort((a, b) => {
-      const getYear = (str: string) => str?.split(' ')[1] || '';
-      const getQuarter = (str: string) =>
-        str?.split('Q')[1]?.split('(')[0] || '';
+  // const getLatestQuarter = (data: any[], quarterKey: string) => {
+  //   // Sort quarters by year descending, quarter descending
+  //   const sorted = [...data].sort((a, b) => {
+  //     const getYear = (str: string) => str?.split(' ')[1] || '';
+  //     const getQuarter = (str: string) =>
+  //       str?.split('Q')[1]?.split('(')[0] || '';
 
-      const yearA = getYear(a[quarterKey]);
-      const yearB = getYear(b[quarterKey]);
-      const quarterA = getQuarter(a[quarterKey]);
-      const quarterB = getQuarter(b[quarterKey]);
+  //     const yearA = getYear(a[quarterKey]);
+  //     const yearB = getYear(b[quarterKey]);
+  //     const quarterA = getQuarter(a[quarterKey]);
+  //     const quarterB = getQuarter(b[quarterKey]);
 
-      if (yearA && yearB) {
-        if (yearA === yearB) {
-          return quarterB.localeCompare(quarterA);
-        }
-        return yearB.localeCompare(yearA);
-      }
-      return 0;
-    });
+  //     if (yearA && yearB) {
+  //       if (yearA === yearB) {
+  //         return quarterB.localeCompare(quarterA);
+  //       }
+  //       return yearB.localeCompare(yearA);
+  //     }
+  //     return 0;
+  //   });
 
-    return sorted.length ? sorted[0][quarterKey] : null;
-  };
-
-  const handleMetrics = useCallback(
-    (childData: any) => {
-      let updatedFormData = { ...newFormData };
-
-      const isMetricMatched = rawFormData?.metrics.filter((item: any) => {
-        if (showChartFilter) {
-          return item?.label ? item.label === childData : item === childData;
-        }
-        return false;
-      });
-
-      if (showChartFilter) {
-        if (childData !== 'All Indicators') {
-          updatedFormData.metrics = isMetricMatched;
-        } else {
-          updatedFormData = { ...rawFormData, cols: [columns[0]] };
-        }
-      }
-
-      if (combinedColumn) {
-        const quarterColumn = combinedColumn;
-
-        const isDuplicate = updatedFormData.cols.some((col: any) =>
-          typeof col === 'string'
-            ? col === quarterColumn
-            : col?.column_name === quarterColumn?.column_name,
-        );
-
-        if (!isDuplicate) {
-          updatedFormData.cols = [...updatedFormData.cols, quarterColumn];
-        }
-      }
-
-      return updatedFormData;
-    },
-    [rawFormData, newFormData, showChartFilter, columns, combinedColumn],
-  );
+  //   return sorted.length ? sorted[0][quarterKey] : null;
+  // };
 
   const handleManageQuarters = useCallback(
-    (updatedMatchedItems: any[]) => {
-      let result = updatedMatchedItems;
-      const colsLength = columns.length;
-
-      if (colsLength > 1 && currentQuarter && combinedColumn) {
-        const quarterKey = combinedColumn;
-
-        const isQuarterAvailable = result.every(
-          item => quarterKey in item && item[quarterKey],
-        );
-
-        if (isQuarterAvailable) {
-          const quarterToFilter =
-            currentQuarter === true
-              ? getLatestQuarter(result, quarterKey)
-              : currentQuarter;
-
-          const sortedData = [...result].sort((a, b) => {
-            const getYear = (str: string) => str?.split(' ')[1] || '';
-            const getQuarter = (str: string) =>
-              str?.split('Q')[1]?.split('(')[0] || '';
-
-            const yearA = getYear(a[quarterKey]);
-            const yearB = getYear(b[quarterKey]);
-            const quarterA = getQuarter(a[quarterKey]);
-            const quarterB = getQuarter(b[quarterKey]);
-
-            if (yearA && yearB) {
-              if (yearA === yearB) return quarterB.localeCompare(quarterA);
-              return yearB.localeCompare(yearA);
-            }
-            return 0;
-          });
-
-          result = quarterToFilter
-            ? sortedData.filter(item => item[quarterKey] === quarterToFilter)
-            : sortedData;
-        }
-      }
-
-      return result;
-    },
+    (updatedMatchedItems: any[]) =>
+      getManageQuarters(
+        updatedMatchedItems,
+        columns,
+        currentQuarter,
+        combinedColumn,
+      ),
     [columns.length, currentQuarter, combinedColumn, getLatestQuarter],
+  );
+
+  const handleMetrics = useCallback(
+    (childData: any) =>
+      getCalculatedMetrics(
+        newFormData,
+        rawFormData,
+        showChartFilter,
+        childData,
+        columns,
+        combinedColumn,
+      ),
+    [rawFormData, newFormData, showChartFilter, columns, combinedColumn],
   );
 
   const processItemList = useCallback(
@@ -384,27 +336,27 @@ export default function SupersetPluginChartPie(
     [],
   );
 
-  const transformApiData = useCallback(
-    (datavalue: any[]) =>
-      datavalue.map((item: any) => {
-        const newObj = { ...item };
+  // const transformApiData = useCallback(
+  //   (datavalue: any[]) =>
+  //     datavalue.map((item: any) => {
+  //       const newObj = { ...item };
 
-        for (const key in newObj) {
-          if (!Object.prototype.hasOwnProperty.call(newObj, key)) continue;
+  //       for (const key in newObj) {
+  //         if (!Object.prototype.hasOwnProperty.call(newObj, key)) continue;
 
-          const value = newObj[key];
+  //         const value = newObj[key];
 
-          if (value !== null && typeof value === 'object' && value?.c) {
-            newObj[key] = value.c[0];
-          } else if (value === null) {
-            newObj[key] = null;
-          }
-        }
+  //         if (value !== null && typeof value === 'object' && value?.c) {
+  //           newObj[key] = value.c[0];
+  //         } else if (value === null) {
+  //           newObj[key] = null;
+  //         }
+  //       }
 
-        return newObj;
-      }),
-    [],
-  );
+  //       return newObj;
+  //     }),
+  //   [],
+  // );
 
   const handleApiCalling = useCallback(
     (newFormData: any, selectedItems: any, columnValue: any) => {
@@ -466,17 +418,10 @@ export default function SupersetPluginChartPie(
 
   useEffect(() => {
     if (combinedColumn) {
-      const quarterColumn = combinedColumn;
-      const isDuplicate = newFormData.cols.some(
-        (col: any) =>
-          (typeof col === 'string' && col === quarterColumn) ||
-          (typeof col === 'object' &&
-            col?.column_name === quarterColumn?.column_name) ||
-          (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
-      );
+      const isDuplicate = handleDuplicate(combinedColumn, newFormData);
 
       if (!isDuplicate) {
-        newFormData.cols = [...newFormData.cols, quarterColumn];
+        newFormData.cols = [...newFormData.cols, combinedColumn];
       }
     }
 
@@ -490,17 +435,10 @@ export default function SupersetPluginChartPie(
       let updated = { ...newFormData, cols };
 
       if (combinedColumn) {
-        const quarterColumn = combinedColumn;
-
-        const isDuplicate = updated.cols.some(
-          (col: any) =>
-            (typeof col === 'string' && col === quarterColumn) ||
-            (typeof col === 'object' &&
-              col?.column_name === quarterColumn?.column_name),
-        );
+        const isDuplicate = handleDuplicate(combinedColumn, newFormData);
 
         if (!isDuplicate) {
-          updated = { ...updated, cols: [...updated.cols, quarterColumn] };
+          updated = { ...updated, cols: [...updated.cols, combinedColumn] };
         }
       }
 
@@ -582,13 +520,7 @@ export default function SupersetPluginChartPie(
 
     if (combinedColumn) {
       const quarterColumn = combinedColumn;
-      const isDuplicate = newFormData.cols.some(
-        (col: any) =>
-          (typeof col === 'string' && col === quarterColumn) ||
-          (typeof col === 'object' &&
-            col?.column_name === quarterColumn?.column_name) ||
-          (typeof quarterColumn === 'string' && col === quarterColumn), // if quarterColumn is string
-      );
+      const isDuplicate = handleDuplicate(quarterColumn, newFormData);
 
       if (!isDuplicate) {
         newFormData.cols = [...newFormData.cols, quarterColumn];
@@ -625,29 +557,37 @@ export default function SupersetPluginChartPie(
   }, [dataValue, rawFormData]);
 
   const handleColorMapedState = useCallback(
-    (convertedData: any[]) => {
+    (convertedData: any[], columnValue) => {
       const stateColorMap: Record<string, string> = {};
-      convertedData?.forEach((entry: any, index: number) => {
-        const labelKeys = Object.keys(entry).filter(key => {
-          const value = entry[key];
+
+      convertedData?.forEach((datum: any, index: number) => {
+        const { fnColorValue } = getFnColor(
+          columnValue,
+          datum,
+          sliceId,
+          colorFn,
+        );
+
+        const labelKeys = Object.keys(datum).filter(key => {
+          const value = datum[key];
           return typeof value === 'string' && value.trim() !== '';
         });
-        const combinedColumn = labelKeys.map(key => entry[key]).join(' ');
+        const combinedColumn = labelKeys.map(key => datum[key]).join(' ');
 
         if (combinedColumn !== undefined && combinedColumn !== null) {
           stateColorMap[combinedColumn.toString()] =
-            colorScale.colors[index % colorScale.colors.length];
+            fnColorValue || colorScale.colors[index % colorScale.colors.length];
         }
       });
 
       return stateColorMap; // not an array
     },
-    [colorScale],
+    [labelColors, colorScale],
   );
 
   const colorMapedWithStates = useMemo(
-    () => handleColorMapedState(convertedData),
-    [convertedData],
+    () => handleColorMapedState(convertedData, columnValue),
+    [convertedData, labelColors, columnValue],
   );
 
   useEffect(() => {
@@ -848,19 +788,8 @@ export default function SupersetPluginChartPie(
           fontSize,
           fontWeight: '500',
           color: '#000000',
-          formatter: (params: any) => {
-            const { name, value } = params;
-            const formatted = numberFormatter(value);
-            switch (labelType) {
-              case EchartsPieLabelType.Key:
-                return name;
-              case EchartsPieLabelType.Value:
-                return formatted;
-              case EchartsPieLabelType.KeyValue:
-              default:
-                return `${name}: ${formatted}`;
-            }
-          },
+          formatter: (params: any) =>
+            String(getLabelValue(params, numberFormatter)),
         },
         emphasis: { label: { show: !!showLabels, fontWeight: 'bold' } },
         data: pieData,
@@ -870,19 +799,8 @@ export default function SupersetPluginChartPie(
     return {
       tooltip: {
         trigger: 'item',
-        formatter: (params: any) => {
-          const { name, value } = params;
-          const formattedValue = numberFormatter(value);
-          switch (labelType) {
-            case 'key':
-              return name;
-            case 'value':
-              return formattedValue;
-            case 'key_value':
-            default:
-              return `${name}: ${formattedValue}`;
-          }
-        },
+        formatter: (params: any) =>
+          String(getLabelValue(params, numberFormatter)),
       },
       legend: { show: false },
       series,

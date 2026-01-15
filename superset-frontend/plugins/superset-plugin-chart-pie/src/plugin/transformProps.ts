@@ -1,16 +1,17 @@
 import { ChartProps, getValueFormatter } from '@superset-ui/core';
+import type { CallbackDataParams } from 'echarts/types/src/util/types';
+import { parseParams } from '../../../plugin-chart-echarts/src/Pie/transformProps';
+import { EchartsPieLabelType } from '../types';
 
+export const convertInteger = (value: string | number) => {
+  if (typeof value !== 'number') return parseInt(value, 10) || 0;
+  return value;
+};
 export default function transformProps(chartProps: ChartProps) {
-  const {
-    width,
-    height,
-    formData,
-    queriesData,
-    datasource,
-    rawFormData,
+  const { width, height, formData, queriesData, datasource, rawFormData } =
+    chartProps;
+  const { data = [] } = queriesData[0];
 
-    // datasource: { currencyFormats = {}, columnFormats = {} },
-  } = chartProps;
   const { columnFormats = {}, currencyFormats = {} } = datasource;
 
   const {
@@ -18,7 +19,7 @@ export default function transformProps(chartProps: ChartProps) {
     headerFontSize,
     headerText,
     colorScheme,
-    yAxisFormat,
+    numberFormat,
     labelType,
     outerRadius,
     showLabels,
@@ -35,20 +36,42 @@ export default function transformProps(chartProps: ChartProps) {
     roseType,
     column_config: columnConfig = {},
     labelLine,
-    metric = 'value',
+    metric = '',
   } = formData;
-  const { data = [] } = queriesData[0];
-  // const percentFormatter = getNumberFormatter(NumberFormats.PERCENT_2_POINT);
   const minShowLabelAngle = (showLabelsThreshold || 0) * 3.6;
-  // const refs: Refs = {};
 
   const numberFormatter = getValueFormatter(
     metric,
     currencyFormats,
     columnFormats,
-    yAxisFormat,
+    numberFormat,
     currencyFormat,
   );
+
+  const getLabelValue = (params: CallbackDataParams) => {
+    const [name, formattedValue, formattedPercent] = parseParams({
+      params,
+      numberFormatter,
+    }); // const percentFormatter = getNumberFormatter(NumberFormats.PERCENT_2_POINT);
+    switch (labelType) {
+      case EchartsPieLabelType.Key:
+        return name;
+      case EchartsPieLabelType.Value:
+        return formattedValue;
+      case EchartsPieLabelType.Percent:
+        return formattedPercent;
+      case EchartsPieLabelType.KeyValue:
+        return `${name}: ${formattedValue}`;
+      case EchartsPieLabelType.KeyValuePercent:
+        return `${name}: ${formattedValue} (${formattedPercent})`;
+      case EchartsPieLabelType.KeyPercent:
+        return `${name}: ${formattedPercent}`;
+      case EchartsPieLabelType.ValuePercent:
+        return `${formattedValue} (${formattedPercent})`;
+      default:
+        return name;
+    }
+  };
 
   return {
     width,
@@ -91,5 +114,6 @@ export default function transformProps(chartProps: ChartProps) {
       formData?.combinedColumn !== 'None'
         ? formData?.combinedColumn
         : undefined,
+    getLabelValue,
   };
 }
