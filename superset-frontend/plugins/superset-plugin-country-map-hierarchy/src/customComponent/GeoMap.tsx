@@ -44,6 +44,7 @@ interface GeoMapProps {
   width: number;
   height: number;
   projectionConfig: any;
+  formData: any;
   getTextColor: (color: string) => string;
   getResponsiveFontSize: (
     geo: any,
@@ -55,6 +56,27 @@ interface GeoMapProps {
   onMouseLeave: () => void;
   handleClick: (geo: any) => void;
 }
+
+const toTransparentColor = (color: string, alpha = 0.5) => {
+  if (!color) return `rgba(0,0,0,${alpha})`;
+
+  const temp = document.createElement('div');
+  temp.style.color = color;
+  document.body.appendChild(temp);
+
+  const computed = getComputedStyle(temp).color;
+  document.body.removeChild(temp);
+
+  // rgb(...) or rgba(...)
+  const match = computed.match(/\d+/g);
+  if (!match || match.length < 3) {
+    return `rgba(0,0,0,${alpha})`;
+  }
+
+  const [r, g, b] = match.map(Number);
+
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
 
 const GeoMap = forwardRef<HTMLDivElement, GeoMapProps>(
   (
@@ -73,6 +95,7 @@ const GeoMap = forwardRef<HTMLDivElement, GeoMapProps>(
       projectionConfig,
       width,
       height,
+      formData,
       getTextColor,
       getResponsiveFontSize,
       handleMouseEnter,
@@ -107,14 +130,15 @@ const GeoMap = forwardRef<HTMLDivElement, GeoMapProps>(
                 metricKey && current ? current[metricKey] : undefined;
               const fillColor =
                 value != null ? linearColorScale(value) : DEFAULT_COLOR;
-              const transparentColor = fillColor?.replace(')', ', 0.5)');
+              const a = formData.labelColors?.[name];
+              const transparentColor = toTransparentColor(fillColor, 0.5);
               const size = getResponsiveFontSize(geo, zoom, name?.length, path);
 
               return (
                 <React.Fragment key={geo.rsmKey}>
                   <MapGeography
                     geo={geo}
-                    fillColor={fillColor}
+                    fillColor={a || fillColor}
                     handleMouseEnter={handleMouseEnter}
                     onMouseLeave={onMouseLeave}
                     isStateSelected={isStateSelected}
@@ -128,7 +152,7 @@ const GeoMap = forwardRef<HTMLDivElement, GeoMapProps>(
                   {centroid && showValue && (
                     <MapAnnotation
                       centroid={centroid}
-                      fillColor={fillColor}
+                      fillColor={a || fillColor}
                       size={size}
                       name={name}
                       showValue={showValue}

@@ -21,7 +21,6 @@ import {
 
 import { geoBounds } from 'd3-geo';
 import * as topojson from 'topojson-client';
-import { rgb } from 'd3-color';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
 import {
   SupersetPluginCountryMapHierarchyProps,
@@ -173,6 +172,7 @@ export default function SupersetPluginCountryMapHierarchy(
     showValue,
     numberFormatter,
     rawFormData,
+    formData,
   } = props;
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -522,12 +522,24 @@ export default function SupersetPluginCountryMapHierarchy(
   }, [dataValue, metricKey, linearColorScheme]);
 
   const getTextColor = (bgColor: string) => {
-    const rgbValue = rgb(bgColor);
-    const brightness =
-      (rgbValue.r * 299 + rgbValue.g * 587 + rgbValue.b * 114) / 1000;
-    if (brightness === 0) {
-      return '#000000';
-    }
+    if (!bgColor) return '#000000';
+
+    // Create a dummy element to let browser parse the color
+    const temp = document.createElement('div');
+    temp.style.color = bgColor;
+    document.body.appendChild(temp);
+
+    const computedColor = getComputedStyle(temp).color;
+    document.body.removeChild(temp);
+
+    // computedColor will always be in rgb(...) format now
+    const match = computedColor.match(/\d+/g);
+    if (!match) return '#000000';
+
+    const [r, g, b] = match.map(Number);
+
+    const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+
     return brightness < 125 ? '#ffffff' : '#000000';
   };
 
@@ -789,6 +801,7 @@ export default function SupersetPluginCountryMapHierarchy(
                 onMouseLeave={onMouseLeave}
                 handleClick={handleClick}
                 projectionConfig={projectionConfig}
+                formData={formData}
               />
             </GeoMapContainerRef>
           </GeoMapContainer>

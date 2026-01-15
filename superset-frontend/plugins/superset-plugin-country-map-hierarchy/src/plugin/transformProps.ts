@@ -13,7 +13,7 @@ export default function transformProps(chartProps: ChartProps) {
     linearColorScheme,
     yAxisFormat,
     currencyFormat,
-    metric = 'value',
+    metric,
   } = formData;
   const { data = [] } = queriesData[0];
 
@@ -24,8 +24,6 @@ export default function transformProps(chartProps: ChartProps) {
     yAxisFormat,
     currencyFormat,
   );
-
-  // console.log('formData via TransformProps.ts', formData);
 
   return {
     width,
