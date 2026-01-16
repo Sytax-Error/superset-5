@@ -413,8 +413,6 @@ function SupersetPluginDrillDownChart(
     showXAxisLabels,
     showYaxisGrid,
     hideDrilldownHeader,
-    x_axis_sort_series_ascending,
-    x_axis_sort_series,
     xAxisLabelRotation,
     xAxisSortAsc,
     xAxisSort,
@@ -459,12 +457,13 @@ function SupersetPluginDrillDownChart(
     const metrics = rawFormData?.metrics ?? [];
     const cols = rawFormData?.cols ?? [];
     if (!data || data.length < 2) return data;
-    if (!xAxisSort && !x_axis_sort_series) return data;
+    if (!rawFormData?.xAxisSort && !rawFormData?.x_axis_sort_series)
+      return data;
 
     // ---------------- MULTI METRIC ----------------
     if (metrics.length >= 2) {
-      const sortType = x_axis_sort_series; // 'name' | 'sum' | 'min' | 'max' | 'avg'
-      const asc = x_axis_sort_series_ascending;
+      const sortType = rawFormData?.x_axis_sort_series; // 'name' | 'sum' | 'min' | 'max' | 'avg'
+      const asc = rawFormData?.x_axis_sort_series_ascending;
 
       // Use first column as category key
       const categoryKey = cols?.[0] ?? xAxisSort;
@@ -976,7 +975,11 @@ function SupersetPluginDrillDownChart(
     });
 
   const xAxisRotation =
-    typeof xAxisLabelRotation === 'number' ? xAxisLabelRotation : 0;
+    typeof xAxisLabelRotation === 'number'
+      ? !showXAxisLabels
+        ? 0
+        : xAxisLabelRotation
+      : 0;
 
   const CustomLegend = () => {
     if (!showLegend || !showSingleColor) return null;
