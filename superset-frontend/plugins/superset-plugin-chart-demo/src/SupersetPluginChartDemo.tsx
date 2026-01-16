@@ -2,8 +2,8 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable eqeqeq */
 // eslint-disable-next-line no-restricted-syntax
-import React, { useEffect, useRef, useState } from 'react';
-import { styled } from '@superset-ui/core';
+import React, { useRef } from 'react';
+import { styled, t } from '@superset-ui/core';
 import { useAtomValue } from 'jotai';
 import { dashboardFilterSelected } from 'src/views/atoms';
 import Lottie from 'lottie-react';
@@ -14,17 +14,86 @@ import {
 
 import upAnimationData from '../josn/up.json';
 import downAnimationData from '../josn/down.json';
+import LOADING_GIF from '../../../src/assets/images/loading.gif';
+
+export const ALT_LOADING = t('Loading');
+export const REFRESHING = t('Updating Chart');
 
 interface MainDivProps extends React.HTMLAttributes<HTMLDivElement> {
   alignVertically?: 'top' | 'center' | 'bottom';
   textAlignment?: 'left' | 'center' | 'right';
 }
+const LOADER_WIDTH = 200;
+const SPINNER_WIDTH = 40;
+const MARGIN_MULTIPLIER = 3;
 
+const LoaderContainer = styled.div`
+  ${({ theme }: any) => `
+    padding: ${theme.gridUnit * 8}px ${theme.gridUnit * 6}px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 10;
+  `}
+`;
+
+const StyledLoader = styled.div`
+  ${({ theme }: any) => `
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: ${LOADER_WIDTH}px;
+    margin: 0 auto;
+    img {
+      width: ${SPINNER_WIDTH}px;
+    }
+    div {
+      width: 100%;
+      margin-top: ${theme.gridUnit * MARGIN_MULTIPLIER}px;
+      text-align: center;
+      font-weight: ${theme.typography.weights.normal};
+      font-size: ${theme.typography.sizes.l}px;
+      color: ${theme.colors.grayscale.light1};
+    }
+
+    @media (max-width: 400px) {
+      max-width: 100%;
+      img {
+        width: 30px;
+      }
+    }
+  `}
+`;
+const WaringContainer = styled.div`
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  position:;
+  width: auto;
+  height: inherit;
+`;
+const WaringTextValues = styled.text`
+  font-size: 15px;
+  font-weight: 600;
+`;
+
+const WaringText = styled.text`
+  font-size: 12px;
+`;
 const Styles = styled.div<SupersetPluginChartDemoStylesProps>`
+  position: relative;
   padding: ${({ theme }: any) => theme.gridUnit * 4}px;
   border-radius: ${({ theme }: any) => theme.gridUnit * 2}px;
   height: ${({ height }: any) => height}px;
   width: ${({ width }: any) => width}px;
+  overflow: hidden; /* 🔥 important */
 `;
 
 const Textdiv = styled.div`
@@ -55,6 +124,7 @@ const MainDiv = styled.div<MainDivProps>`
     alignVertically ? 'column' : 'row'};
   flex-wrap: ${({ alignVertically }: any) =>
     alignVertically ? 'nowrap' : 'wrap'};
+  overflow: hidden; /* 🔥 important */
 
   .child {
     display: flex;
@@ -132,301 +202,294 @@ export default function SupersetPluginChartDemo(
     textAlignment,
   } = props;
 
-  //   const rootElem = createRef<HTMLDivElement>();
-
-  const containerRef = useRef<any>(null);
-  const containerRef1 = useRef<any>(null);
-
-  const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const isFilterSelectedOnDashboard = useAtomValue(dashboardFilterSelected);
 
-  useEffect(() => {
-    const updateContainerSize = () => {
-      if (containerRef.current) {
-        const { width, height } = containerRef.current.getBoundingClientRect();
-        setContainerSize({ width, height });
-      }
-    };
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-    // Update container size on mount and window resize
-    updateContainerSize();
-    window.addEventListener('resize', updateContainerSize);
-
-    // Cleanup event listener on component unmount
-    return () => {
-      window.removeEventListener('resize', updateContainerSize);
+  const fontSizes = React.useMemo(() => {
+    const base = Math.min(width, height);
+    return {
+      xsmall: `${base * 0.04}px`,
+      small: `${base * 0.06}px`,
+      medium: `${base * 0.08}px`,
+      large: `${base * 0.12}px`,
     };
   }, [width, height]);
 
-  const xsmall = `${
-    Math.min(containerSize.width, containerSize.height) * 0.04
-  }px`;
-  const small = `${
-    Math.min(containerSize.width, containerSize.height) * 0.06
-  }px`;
-  const meadium = `${
-    Math.min(containerSize.width, containerSize.height) * 0.08
-  }px`;
-  const large = `${
-    Math.min(containerSize.width, containerSize.height) * 0.12
-  }px`;
-  // const resolution = dimensions.width + dimensions.height;
+  const sortedData = React.useMemo(() => {
+    if (!Array.isArray(data)) return [];
 
-  const sortedData = [...data]?.sort((a: any, b: any) => {
-    const yearA = a?.quarter_year?.split(' ')[1];
-    const yearB = b?.quarter_year?.split(' ')[1];
-    const quarterA = a?.quarter_year?.split('Q')[1].split('(')[0];
-    const quarterB = b?.quarter_year?.split('Q')[1].split('(')[0];
+    return [...data].sort((a: any, b: any) => {
+      const yearA = a?.quarter_year?.split(' ')[1];
+      const yearB = b?.quarter_year?.split(' ')[1];
+      const quarterA = a?.quarter_year?.split('Q')[1]?.split('(')[0];
+      const quarterB = b?.quarter_year?.split('Q')[1]?.split('(')[0];
 
-    if (yearA && yearB) {
-      if (yearA === yearB) {
-        return quarterB.localeCompare(quarterA);
-      }
-      return yearB.localeCompare(yearA);
-    }
-    return 0;
-  });
-  const newData = sortedData?.map(item => {
-    const newObj: any = { ...item };
-    for (const key in newObj) {
-      if (Object.hasOwnProperty.call(newObj, key)) {
-        const value = newObj[key];
-        if (value !== null) {
-          if (typeof value === 'object' && value?.c) {
-            newObj[key] = value?.c[0];
-          }
+      if (yearA && yearB) {
+        if (yearA === yearB) {
+          return quarterB.localeCompare(quarterA);
         }
-        if (value === null) {
-          newObj[key] = null;
-        }
+        return yearB.localeCompare(yearA);
       }
-    }
-    return newObj;
-  });
-  // Default two values and applying filters from dashboard with
-  let dataValue;
-  if (isFilterSelectedOnDashboard) {
-    dataValue = newData;
-  } else {
-    dataValue = newData.slice(0, 2);
-  }
+      return 0;
+    });
+  }, [data]);
+  const newData = React.useMemo(
+    () =>
+      sortedData.map(item =>
+        Object.fromEntries(
+          Object.entries(item).map(([key, value]: any) => {
+            if (value && typeof value === 'object' && Array.isArray(value.c)) {
+              return [key, value.c[0]];
+            }
+            return [key, value ?? null];
+          }),
+        ),
+      ),
+    [sortedData],
+  );
 
-  let isGreater: any = null;
+  const dataValue = React.useMemo(() => {
+    if (!newData.length) return [];
+    return isFilterSelectedOnDashboard ? newData : newData.slice(0, 2);
+  }, [newData, isFilterSelectedOnDashboard]);
 
-  const data1 = dataValue; // Assuming dataValue contains your JSON data
+  const isGreater = React.useMemo(() => {
+    if (dataValue.length < 2) return null;
 
-  function findMaxValue(obj: any) {
-    let maxValue = -Infinity;
-    for (const key in obj) {
-      if (typeof obj[key] === 'number' && obj[key] > maxValue) {
-        maxValue = obj[key];
-      }
-    }
-    return maxValue;
-  }
+    const getMax = (obj: any) =>
+      Math.max(
+        ...(Object.values(obj).filter(v => typeof v === 'number') as number[]),
+      );
 
-  const maxValue = findMaxValue(data1[0]);
+    const first = getMax(dataValue[0]);
+    const second = getMax(dataValue[1]);
 
-  for (let i = 1; i < 2; i += 1) {
-    const obj = data1[i];
-    const objMaxValue = findMaxValue(obj);
-    if (objMaxValue !== maxValue) {
-      if (objMaxValue < maxValue) {
-        isGreater = true;
-      } else {
-        isGreater = false;
-      }
-    }
-  }
+    if (first === second) return null;
+    return second < first;
+  }, [dataValue]);
+  const isLoading = dataValue?.length === 0;
 
   return (
     <Styles ref={containerRef} height={height} width={width}>
-      {/* <h5>{headerText}</h5> */}
-      {show_values ? (
-        <MainDiv
-          ref={containerRef}
-          alignVertically={alignVertically}
-          textAlignment={textAlignment}
-          // titleWidth={titleWidth}
-        >
-          {dataValue.map((item, index) => {
-            const entries = Object.entries(item);
-            const topItem1 = entries[0];
-            const topItem2 = entries[1]; // First item to be centered at the top
-
-            return (
-              <div
-                ref={containerRef1}
-                key={index}
-                className="child"
-                style={{
-                  width: `${cardWidth}%`,
-                }}
-              >
-                {/* Centered Top Item */}
-                <div className="sigle_component_container">
-                  {topItem1?.[1] && (titleText || valueText) && (
-                    <Textdiv
-                      style={{
-                        width: `${subheaderContainerWidth}%`,
-                      }}
-                    >
-                      {titleText && (
-                        <div className="text_container">
-                          <text
-                            className="textcenter"
-                            style={{
-                              fontSize: subheaderFontSize,
-                            }}
-                          >
-                            {titleText}
-                          </text>
-                        </div>
-                      )}
-                      {valueText && (
-                        <div className="bottom_text_container">
-                          <text
-                            className="textcenter"
-                            style={{
-                              fontSize: subheaderFontSize,
-                            }}
-                          >
-                            {valueText}
-                          </text>
-                        </div>
-                      )}
-                    </Textdiv>
-                  )}
-
-                  {/* Bottom Left and Right Items */}
-
-                  {/* <div className="bottamdiv"> */}
-                  {topItem2?.[1] && (
-                    <BottomTextdiv
-                      style={{
-                        width: `${valueContainerWidth}%`,
-                      }}
-                    >
-                      <div className="text_container">
-                        <text
-                          className="textfirst"
-                          style={{
-                            fontSize: titleFontSize,
-                          }}
-                        >
-                          {topItem1[1]}
-                        </text>
-                      </div>
-                      <div className="bottom_text_container">
-                        <text
-                          className="textfirst"
-                          style={{
-                            fontSize: valueFontSize,
-                          }}
-                        >
-                          {topItem2[1]}
-                        </text>
-                      </div>
-                    </BottomTextdiv>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </MainDiv>
-      ) : (
-        <div
-          style={{
-            width: containerSize.width - 30,
-            height: containerSize.height - 30,
-            overflowY: 'auto',
-          }}
-        >
-          {dataValue.map((item, index) => {
-            const rev = Object.values(item);
-            return rev.map((value, i) => (
-              <>
-                <div
-                  key={i}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                  }}
+      {!isLoading ? (
+        <>
+          {dataValue.length > 0 ? (
+            <>
+              {show_values ? (
+                <MainDiv
+                  alignVertically={alignVertically}
+                  textAlignment={textAlignment}
                 >
-                  {typeof value === 'number' ? (
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      {index === 0 && dataValue.length !== 1 && (
-                        <>
-                          {isGreater ? (
-                            <Lottie
-                              animationData={upAnimationData}
-                              style={{
-                                width: 30,
-                                height: 47,
-                                visibility:
-                                  isGreater == null ? 'hidden' : 'inherit',
-                              }}
-                              loop
-                            />
-                          ) : (
-                            <Lottie
-                              animationData={downAnimationData}
-                              style={{
-                                width: 30,
-                                height: 47,
-                                visibility:
-                                  isGreater == null ? 'hidden' : 'inherit',
-                              }}
-                              loop
-                            />
-                          )}
-                        </>
-                      )}
-                      <text
+                  {dataValue?.map((item, index) => {
+                    const entries = Object.entries(item);
+                    const topItem1 = entries[0];
+                    const topItem2 = entries[1]; // First item to be centered at the top
+
+                    return (
+                      <div
+                        key={index}
+                        className="child"
                         style={{
-                          fontSize:
-                            index == 0 && dataValue.length !== 1
-                              ? large
-                              : meadium,
-                          marginLeft:
-                            index === 0 && dataValue.length !== 1 ? 10 : 40,
+                          width: `${cardWidth}%`,
                         }}
                       >
-                        {numberFormatter(value)}
-                      </text>
-                    </div>
-                  ) : (
-                    <div
-                      style={{
-                        paddingBottom:
-                          index == 0 && value !== null ? xsmall : 0,
-                      }}
-                    >
-                      {value === null ? (
-                        <text
+                        {/* Centered Top Item */}
+                        <div className="sigle_component_container">
+                          {topItem1?.[1] && (titleText || valueText) && (
+                            <Textdiv
+                              style={{
+                                width: `${subheaderContainerWidth}%`,
+                              }}
+                            >
+                              {titleText && (
+                                <div className="text_container">
+                                  <span
+                                    className="textcenter"
+                                    style={{
+                                      fontSize: subheaderFontSize,
+                                    }}
+                                  >
+                                    {titleText}
+                                  </span>
+                                </div>
+                              )}
+                              {valueText && (
+                                <div className="bottom_text_container">
+                                  <span
+                                    className="textcenter"
+                                    style={{
+                                      fontSize: subheaderFontSize,
+                                    }}
+                                  >
+                                    {valueText}
+                                  </span>
+                                </div>
+                              )}
+                            </Textdiv>
+                          )}
+
+                          {/* Bottom Left and Right Items */}
+
+                          {/* <div className="bottamdiv"> */}
+                          {topItem2?.[1] && (
+                            <BottomTextdiv
+                              style={{
+                                width: `${valueContainerWidth}%`,
+                              }}
+                            >
+                              <div className="text_container">
+                                <span
+                                  className="textfirst"
+                                  style={{
+                                    fontSize: titleFontSize,
+                                  }}
+                                >
+                                  {topItem1[1]}
+                                </span>
+                              </div>
+                              <div className="bottom_text_container">
+                                <span
+                                  className="textfirst"
+                                  style={{
+                                    fontSize: valueFontSize,
+                                  }}
+                                >
+                                  {topItem2[1]}
+                                </span>
+                              </div>
+                            </BottomTextdiv>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </MainDiv>
+              ) : (
+                <div
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    overflowY: 'auto',
+                    overflowX: 'hidden',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  {dataValue?.map((item, index) => {
+                    const rev = Object.values(item);
+                    return rev.map((value, i) => (
+                      <>
+                        <div
+                          key={i}
                           style={{
-                            fontWeight: 'bold',
-                            fontSize: meadium,
-                            marginLeft: 40,
+                            display: 'flex',
+                            flexDirection: 'row',
                           }}
                         >
-                          N/A
-                          <text style={{ fontSize: xsmall }}>
-                            (Data Not Available)
-                          </text>
-                        </text>
-                      ) : (
-                        <text style={{ fontSize: small, marginLeft: 40 }}>
-                          {value}
-                        </text>
-                      )}
-                    </div>
-                  )}
+                          {typeof value === 'number' ? (
+                            <div
+                              style={{ display: 'flex', alignItems: 'center' }}
+                            >
+                              {index === 0 && dataValue.length !== 1 && (
+                                <>
+                                  {isGreater ? (
+                                    <Lottie
+                                      animationData={upAnimationData}
+                                      style={{
+                                        width: 30,
+                                        height: 47,
+                                        visibility:
+                                          isGreater == null
+                                            ? 'hidden'
+                                            : 'inherit',
+                                      }}
+                                      loop
+                                    />
+                                  ) : (
+                                    <Lottie
+                                      animationData={downAnimationData}
+                                      style={{
+                                        width: 30,
+                                        height: 47,
+                                        visibility:
+                                          isGreater == null
+                                            ? 'hidden'
+                                            : 'inherit',
+                                      }}
+                                      loop
+                                    />
+                                  )}
+                                </>
+                              )}
+                              <span
+                                style={{
+                                  fontSize:
+                                    index == 0 && dataValue?.length !== 1
+                                      ? fontSizes.large
+                                      : fontSizes.medium,
+                                  marginLeft:
+                                    index === 0 && dataValue?.length !== 1
+                                      ? 10
+                                      : 40,
+                                }}
+                              >
+                                {numberFormatter(value)}
+                              </span>
+                            </div>
+                          ) : (
+                            <div
+                              style={{
+                                paddingBottom:
+                                  index == 0 && value !== null
+                                    ? fontSizes.xsmall
+                                    : 0,
+                              }}
+                            >
+                              {value === null ? (
+                                <span
+                                  style={{
+                                    fontWeight: 'bold',
+                                    fontSize: fontSizes.medium,
+                                    marginLeft: 40,
+                                  }}
+                                >
+                                  N/A
+                                  <span style={{ fontSize: fontSizes.xsmall }}>
+                                    (Data Not Available)
+                                  </span>
+                                </span>
+                              ) : (
+                                <span
+                                  style={{
+                                    fontSize: fontSizes.small,
+                                    marginLeft: 40,
+                                  }}
+                                >
+                                  {value}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    ));
+                  })}
                 </div>
-              </>
-            ));
-          })}
-        </div>
+              )}
+            </>
+          ) : (
+            <WaringContainer>
+              <WaringText>There is no data for selected.</WaringText>
+            </WaringContainer>
+          )}
+        </>
+      ) : (
+        <LoaderContainer>
+          <StyledLoader>
+            <img alt={ALT_LOADING} src={LOADING_GIF} />
+            <div>{REFRESHING}</div>
+          </StyledLoader>
+        </LoaderContainer>
       )}
     </Styles>
   );
