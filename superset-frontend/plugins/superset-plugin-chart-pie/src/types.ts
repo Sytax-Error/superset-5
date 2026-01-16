@@ -79,6 +79,7 @@ export type SupersetPluginChartPieProps = SupersetPluginChartPieStylesProps &
     // legendOrientation: LegendOrientation.Top;
     // legendType: LegendType.Scroll;
     outerRadius: 70;
+    showHeader: any;
     refs: any;
     innerRadius: 30;
     showLabels: true;

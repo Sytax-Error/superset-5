@@ -130,7 +130,18 @@ const config: ControlPanelConfig = {
             },
           },
         ],
-
+        [
+          {
+            name: 'show_header',
+            config: {
+              type: 'CheckboxControl',
+              label: t('Show Header'),
+              renderTrigger: true,
+              default: true,
+              description: t('To Hide Drilldown Header'),
+            },
+          },
+        ],
         [
           {
             name: 'show_drilldown_header',

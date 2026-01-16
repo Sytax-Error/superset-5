@@ -28,7 +28,7 @@ import {
   quarterAndYear,
   removeUnderscor,
 } from 'plugins/helpingMethoads/methods';
-import { EChartsOption } from 'echarts/types/dist/shared';
+import { EChartsOption, PieSeriesOption } from 'echarts/types/dist/shared';
 import Echart from '../../plugin-chart-echarts/src/components/Echart';
 import LOADING_GIF from '../../../src/assets/images/loading.gif';
 import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
@@ -107,7 +107,22 @@ const StyledLoader = styled.div`
     }
   `}
 `;
+const WaringContainer = styled.div`
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  position:;
+  width: auto;
+  height: inherit;
+`;
+const WaringTextValues = styled.text`
+  font-size: 15px;
+  font-weight: 600;
+`;
 
+const WaringText = styled.text`
+  font-size: 12px;
+`;
 const Styles = styled.div<SupersetPluginChartPieStylesProps>`
   height: ${({ height }: any) => height};
   width: ${({ width }: any) => width};
@@ -142,11 +157,6 @@ const LegendItem = styled.div`
   display: flex;
   align-items: center;
   white-space: nowrap;
-  position: relative;
-  cursor: pointer;
-  &:hover {
-    opacity: 0.7; /* Adjust opacity on hover */
-  }
 `;
 const LegendColor = styled.div`
   display: flex;
@@ -162,9 +172,19 @@ const LegendColor = styled.div`
 `;
 const ValueScroll = styled.div`
   display: flex;
-  overflow-x: hidden;
+  overflow-x: auto; /* IMPORTANT: must be auto, not hidden */
+  overflow-y: hidden;
   white-space: nowrap;
   align-content: center;
+  scroll-behavior: smooth;
+
+  /*  Hide scrollbar (Chrome, Edge, Safari) */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*  Hide scrollbar (Firefox) */
+  scrollbar-width: none;
 `;
 const ValueText = styled.text`
   color: #000;
@@ -196,22 +216,35 @@ const ButtonDiv = styled.button`
     opacity: 0.7; /* Adjust opacity on hover */
   }
 `;
-const BackButton = styled.span`
-  color: 'blue';
+interface BackButtonProps {
+  font?: number;
+  isActive?: boolean;
+}
+
+const BackButton = styled.div<BackButtonProps>`
+  font-size:${(props: BackButtonProps) => props.font}px;
+  margin-right: 4px;
+  background-color: ${(props: BackButtonProps) => (props.isActive ? '#004594' : '#eceef2')};
+  color: ${(props: BackButtonProps) => (props.isActive ? '#fff' : '#002E66')};
+  cursor: ${(props: BackButtonProps) => (props.isActive ? 'pointer' : 'default')};
   padding-right: 10px;
   border-radius: 5px;
-  cursor: pointer;
-  font-size: 12px;
-  background-color: #004594;
-  color: #ffffff;
-  padding: 5px;
-  margin-right: 5px;
-  margin-bottom: 5px;
+  padding:4px 10px;
+  border: 1px solid #bebebe;
+  z-index: 1;
   transition: background-color 0.3s ease;
   &:hover {
     color: #ffffff; /* Light color on hover */
     opacity: 0.7; /* Adjust opacity on hover */
-  }
+
+`;
+
+const RightIcon = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  overflow: visible; /* 🔥 important */
+  min-width: 0;
 `;
 
 export default function SupersetPluginChartPie(
@@ -240,6 +273,7 @@ export default function SupersetPluginChartPie(
     showLegend,
     rawFormData,
     combinedColumn,
+    showHeader,
     drillDownUpto,
     getLabelValue,
     formData,
@@ -264,43 +298,6 @@ export default function SupersetPluginChartPie(
   const quarterValue = columns.filter((item: any) =>
     quarterAndYear.includes(item),
   );
-
-  // const processItems = (selectedItems: any, dataValue: any) =>
-  //   dataValue
-  //     .filter((item: any) =>
-  //       selectedItems.every(({ key, value }: any) => item[key] === value),
-  //     )
-  //     .map((item: any) => {
-  //       const newItem = { ...item };
-  //       selectedItems.forEach(({ key }: any) => {
-  //         delete newItem[key]; // remove the keys that are already drilled into
-  //       });
-  //       return newItem;
-  //     });
-
-  // const getLatestQuarter = (data: any[], quarterKey: string) => {
-  //   // Sort quarters by year descending, quarter descending
-  //   const sorted = [...data].sort((a, b) => {
-  //     const getYear = (str: string) => str?.split(' ')[1] || '';
-  //     const getQuarter = (str: string) =>
-  //       str?.split('Q')[1]?.split('(')[0] || '';
-
-  //     const yearA = getYear(a[quarterKey]);
-  //     const yearB = getYear(b[quarterKey]);
-  //     const quarterA = getQuarter(a[quarterKey]);
-  //     const quarterB = getQuarter(b[quarterKey]);
-
-  //     if (yearA && yearB) {
-  //       if (yearA === yearB) {
-  //         return quarterB.localeCompare(quarterA);
-  //       }
-  //       return yearB.localeCompare(yearA);
-  //     }
-  //     return 0;
-  //   });
-
-  //   return sorted.length ? sorted[0][quarterKey] : null;
-  // };
 
   const handleManageQuarters = useCallback(
     (updatedMatchedItems: any[]) =>
@@ -335,28 +332,6 @@ export default function SupersetPluginChartPie(
     (arr: any[]) => handleManageQuarters(arr),
     [],
   );
-
-  // const transformApiData = useCallback(
-  //   (datavalue: any[]) =>
-  //     datavalue.map((item: any) => {
-  //       const newObj = { ...item };
-
-  //       for (const key in newObj) {
-  //         if (!Object.prototype.hasOwnProperty.call(newObj, key)) continue;
-
-  //         const value = newObj[key];
-
-  //         if (value !== null && typeof value === 'object' && value?.c) {
-  //           newObj[key] = value.c[0];
-  //         } else if (value === null) {
-  //           newObj[key] = null;
-  //         }
-  //       }
-
-  //       return newObj;
-  //     }),
-  //   [],
-  // );
 
   const handleApiCalling = useCallback(
     (newFormData: any, selectedItems: any, columnValue: any) => {
@@ -698,6 +673,20 @@ export default function SupersetPluginChartPie(
   const lastColumnstringFomation = handleString(
     columnValue[selectedItemLastIndex],
   );
+  const selectedDataset = useMemo(() => {
+    if (!defaultBarDataset?.length) return [];
+
+    // No filter → show first metric only
+    if (!showChartFilter || selectedMetric === 'All Indicators') {
+      return [defaultBarDataset[0]];
+    }
+
+    const matched = defaultBarDataset.find(
+      (ds: any) => ds.label === selectedMetric,
+    );
+
+    return matched ? [matched] : [];
+  }, [defaultBarDataset, selectedMetric, showChartFilter]);
 
   const chartData = useMemo(() => {
     if (!convertedData) return { labels: [], datasets: [] };
@@ -729,9 +718,15 @@ export default function SupersetPluginChartPie(
 
         return primaryLabel || fallbackLabel || '';
       }),
-      datasets: defaultBarDataset,
+      datasets: selectedDataset,
     };
-  }, [convertedData, rawFormData, combinedColumn, defaultBarDataset]);
+  }, [
+    convertedData,
+    rawFormData,
+    combinedColumn,
+    defaultBarDataset,
+    selectedDataset,
+  ]);
 
   const filteredDataForChart = useMemo(() => {
     if (!chartData) return { labels: [], datasets: [] };
@@ -760,41 +755,43 @@ export default function SupersetPluginChartPie(
     if (!filteredDataForChart || filteredDataForChart.datasets.length === 0)
       return {};
 
-    const series = filteredDataForChart.datasets.map((dataset: any) => {
-      const pieData = filteredDataForChart.labels.map(
-        (label: string, i: number) => ({
-          name: label,
-          value: dataset.data[i] ?? 0,
-          itemStyle: { color: dataset.backgroundColor?.[i] },
-        }),
-      );
+    const series: PieSeriesOption[] = filteredDataForChart.datasets.map(
+      (dataset: any) => {
+        const pieData = filteredDataForChart.labels.map(
+          (label: string, i: number) => ({
+            name: label,
+            value: dataset.data[i] ?? 0,
+            itemStyle: { color: dataset.backgroundColor?.[i] },
+          }),
+        );
 
-      return {
-        name: dataset.label,
-        type: 'pie',
-        radius: [`${donut ? innerRadius : 0}%`, `${outerRadius}%`],
-        animation: false,
-        roseType: roseType || undefined,
-        avoidLabelOverlap: true,
-        center: ['50%', '50%'],
-        minShowLabelAngle: minShowLabelAngle ?? 0,
-        labelLine:
-          labelsOutside && labelLine ? { show: true } : { show: false },
-        label: {
-          show: !!showLabels,
-          position: labelsOutside ? 'outer' : 'inner',
-          alignTo: labelsOutside ? 'none' : undefined,
-          bleedMargin: labelsOutside ? 5 : undefined,
-          fontSize,
-          fontWeight: '500',
-          color: '#000000',
-          formatter: (params: any) =>
-            String(getLabelValue(params, numberFormatter)),
-        },
-        emphasis: { label: { show: !!showLabels, fontWeight: 'bold' } },
-        data: pieData,
-      };
-    });
+        return {
+          name: dataset.label,
+          type: 'pie',
+          radius: [`${donut ? innerRadius : 0}%`, `${outerRadius}%`],
+          animation: false,
+          roseType: roseType || undefined,
+          avoidLabelOverlap: true,
+          center: ['50%', '50%'],
+          minShowLabelAngle: minShowLabelAngle ?? 0,
+          labelLine:
+            labelsOutside && labelLine ? { show: true } : { show: false },
+          label: {
+            show: !!showLabels,
+            position: labelsOutside ? 'outer' : 'inner',
+            alignTo: labelsOutside ? 'none' : undefined,
+            bleedMargin: labelsOutside ? 5 : undefined,
+            fontSize,
+            fontWeight: 500,
+            color: '#000000',
+            formatter: (params: any) =>
+              String(getLabelValue(params, numberFormatter)),
+          },
+          emphasis: { label: { show: !!showLabels, fontWeight: 'bold' } },
+          data: pieData,
+        };
+      },
+    );
 
     return {
       tooltip: {
@@ -817,15 +814,17 @@ export default function SupersetPluginChartPie(
     fontSize,
     labelType,
   ]);
+  const legendRef = useRef<HTMLDivElement | null>(null);
 
-  const scrollLeft = () => {
-    const container = document.querySelector('.legend-scroll');
-    container?.scrollBy({ left: -100, behavior: 'smooth' });
-  };
+  const SCROLL_STEP = 120; // px (≈ one legend item)
 
-  const scrollRight = () => {
-    const container = document.querySelector('.legend-scroll');
-    container?.scrollBy({ left: 100, behavior: 'smooth' });
+  const scrollLegend = (direction: -1 | 1) => {
+    if (!legendRef.current) return;
+
+    legendRef.current.scrollBy({
+      left: direction * SCROLL_STEP,
+      behavior: 'smooth',
+    });
   };
 
   const handleLegendToggle = (index: any) => {
@@ -849,25 +848,12 @@ export default function SupersetPluginChartPie(
   const localRefs = {
     divRef: customDivRef,
   };
-
-  return (
-    <Styles ref={customDivRef} height={height} width={width}>
-      <div>
-        <Header>
-          <LeftContainer style={{ display: 'flex', flexDirection: 'row' }}>
-            {columnValue.length > 1 && (
-              <BackButton style={{ fontSize }} onClick={() => handleBack()}>
-                Back to
-                <BackButton
-                  style={{
-                    fontWeight: 'bold',
-                    fontSize,
-                  }}
-                >
-                  {handleString(columnValue[columnValue.length - 2])}
-                </BackButton>
-              </BackButton>
-            )}
+  const isValueSelected = selectedItems[0];
+  const renderHeader = () => (
+    <Header>
+      <LeftContainer style={{ display: 'flex', flexDirection: 'row' }}>
+        {showHeader && (
+          <>
             {finalYear === true ? (
               <YearText>
                 {uniqueYears?.map((year, index) => (
@@ -945,32 +931,61 @@ export default function SupersetPluginChartPie(
                 </ValueText>
               </ValueScroll>
             )}
-          </LeftContainer>
-        </Header>
-
-        {showChartFilter && convertedData.length > 0 && defaultBarDataset && (
-          <div style={{ maxWidth: '30%' }}>
-            <MetricsDropdown
-              formData={rawFormData}
-              showChartFilter={showChartFilter}
-              getSelectedMatricValue={getSelectedMatricValue}
-              selectedMetricValue={selectedMetric}
-            />
-          </div>
+          </>
         )}
+      </LeftContainer>
+      <RightIcon>
+        {selectedItems.length !== 0 ? (
+          <BackButton
+            isActive={isValueSelected}
+            font={fontSize}
+            onClick={handleBack}
+          >
+            Back
+          </BackButton>
+        ) : null}
+      </RightIcon>
+    </Header>
+  );
+
+  return (
+    <Styles ref={customDivRef} height={height} width={width}>
+      <div>
+        {renderHeader()}
+        {showChartFilter &&
+          showHeader &&
+          convertedData.length > 0 &&
+          defaultBarDataset && (
+            <div style={{ maxWidth: '30%' }}>
+              <MetricsDropdown
+                formData={rawFormData}
+                showChartFilter={showChartFilter}
+                getSelectedMatricValue={getSelectedMatricValue}
+                selectedMetricValue={selectedMetric}
+              />
+            </div>
+          )}
         <div
           style={{
             width,
-            height: height - 60,
+            height: showChartFilter ? height - 80 : height - 60,
           }}
         >
           {!isLoading ? (
             <>
               {showLegend && !isLoading && (
                 <LegendDiv>
-                  <ValueScroll className="legend-scroll">
+                  <ValueScroll
+                    className="legend-scroll"
+                    ref={legendRef}
+                    style={{
+                      overflowX: 'auto',
+                      overflowY: 'hidden',
+                      scrollBehavior: 'smooth',
+                    }}
+                  >
                     <LegendItemmain>
-                      {chartData?.labels?.map((label: any, index: any) => (
+                      {chartData.labels.map((label: any, index: any) => (
                         <LegendItem
                           key={index}
                           onClick={() => handleLegendToggle(index)}
@@ -984,11 +999,11 @@ export default function SupersetPluginChartPie(
                           />
                           <span
                             style={{
-                              marginRight: 5,
-                              marginLeft: 5,
+                              margin: '0 5px',
                               cursor: 'pointer',
                               color: visibleSegments[index] ? '#000' : 'gray',
                               fontSize,
+                              whiteSpace: 'nowrap',
                             }}
                           >
                             {label}
@@ -997,10 +1012,16 @@ export default function SupersetPluginChartPie(
                       ))}
                     </LegendItemmain>
                   </ValueScroll>
-                  <ButtonDiv style={{ fontSize }} onClick={scrollLeft}>
+                  <ButtonDiv
+                    style={{ fontSize }}
+                    onClick={() => scrollLegend(-1)}
+                  >
                     &lt;
                   </ButtonDiv>
-                  <ButtonDiv style={{ fontSize }} onClick={scrollRight}>
+                  <ButtonDiv
+                    style={{ fontSize }}
+                    onClick={() => scrollLegend(1)}
+                  >
                     &gt;
                   </ButtonDiv>
                   <ButtonDiv style={{ fontSize }} onClick={showAllLegends}>
@@ -1014,15 +1035,19 @@ export default function SupersetPluginChartPie(
                   </ButtonDiv>
                 </LegendDiv>
               )}
-              {convertedData.length !== 0 && (
+              {convertedData?.length > 0 ? (
                 <Echart
                   refs={localRefs}
-                  height={height - 80}
+                  height={showChartFilter ? height - 120 : height - 80}
                   width={width}
                   echartOptions={chartOptions}
                   selectedValues={selectedItems} // or your selected values
                   eventHandlers={eventHandlers}
                 />
+              ) : (
+                <WaringContainer>
+                  <WaringText>There is no data for selected.</WaringText>
+                </WaringContainer>
               )}
             </>
           ) : (

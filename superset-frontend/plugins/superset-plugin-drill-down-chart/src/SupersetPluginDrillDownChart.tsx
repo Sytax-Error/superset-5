@@ -975,11 +975,7 @@ function SupersetPluginDrillDownChart(
     });
 
   const xAxisRotation =
-    typeof xAxisLabelRotation === 'number'
-      ? !showXAxisLabels
-        ? 0
-        : xAxisLabelRotation
-      : 0;
+    typeof xAxisLabelRotation === 'number' ? xAxisLabelRotation : 0;
 
   const CustomLegend = () => {
     if (!showLegend || !showSingleColor) return null;

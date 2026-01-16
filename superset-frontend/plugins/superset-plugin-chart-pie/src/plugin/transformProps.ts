@@ -10,8 +10,6 @@ export const convertInteger = (value: string | number) => {
 export default function transformProps(chartProps: ChartProps) {
   const { width, height, formData, queriesData, datasource, rawFormData } =
     chartProps;
-  const { data = [] } = queriesData[0];
-
   const { columnFormats = {}, currencyFormats = {} } = datasource;
 
   const {
@@ -19,7 +17,7 @@ export default function transformProps(chartProps: ChartProps) {
     headerFontSize,
     headerText,
     colorScheme,
-    numberFormat,
+    yAxisFormat,
     labelType,
     outerRadius,
     showLabels,
@@ -36,8 +34,10 @@ export default function transformProps(chartProps: ChartProps) {
     roseType,
     column_config: columnConfig = {},
     labelLine,
-    metric = '',
+    numberFormat,
+    metric = 'value',
   } = formData;
+  const { data = [] } = queriesData[0];
   const minShowLabelAngle = (showLabelsThreshold || 0) * 3.6;
 
   const numberFormatter = getValueFormatter(
@@ -46,6 +46,7 @@ export default function transformProps(chartProps: ChartProps) {
     columnFormats,
     numberFormat,
     currencyFormat,
+    yAxisFormat,
   );
 
   const getLabelValue = (params: CallbackDataParams) => {
@@ -108,6 +109,7 @@ export default function transformProps(chartProps: ChartProps) {
     finalYear: formData?.finalYear,
     showChartFilter: formData?.showChartFilter,
     drillDownUpto: formData?.drillDownUpto,
+    showHeader: formData?.showHeader,
     showDrilldownHeader: formData?.showDrilldownHeader,
     rawFormData,
     combinedColumn:
