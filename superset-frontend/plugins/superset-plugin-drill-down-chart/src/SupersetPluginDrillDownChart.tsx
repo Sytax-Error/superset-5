@@ -913,6 +913,7 @@ function SupersetPluginDrillDownChart(
       <Bar
         name={convertStringFormate(removeUnderscor(keyValue))}
         dataKey={keyValue}
+        fill={showSingleColor ? metricColor : undefined}
         label={
           show_values
             ? dataLabelsVerticalAlign
