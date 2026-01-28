@@ -618,6 +618,33 @@ const chart_option: SharedControlConfig<'SelectControl'> = {
   validators: [validateNonEmpty],
 };
 
+const headerControls: SharedControlConfig<'TextControl'> = {
+  type: 'TextControl',
+  label: t('Header Text'),
+  description: t('Header text per chart'),
+  renderTrigger: true,
+  freeForm: true,
+  mapStateToProps: (state: any, chartSelection: any) => {
+    // Ensure chartSelection is always an array
+    const charts = Array.isArray(chartSelection) ? chartSelection : [];
+
+    const dynamicControls = charts.reduce(
+      (acc, chart) => {
+        acc[chart] = {
+          type: 'TextControl',
+          label: `${chart} Header`,
+          default: chart === 'AreaChart' ? 'Multi Chart' : chart,
+          renderTrigger: true,
+        };
+        return acc;
+      },
+      {} as Record<string, any>,
+    );
+
+    return { dynamicControls };
+  },
+};
+
 const x_axis_label_rotation: SharedControlConfig<'SelectControl'> = {
   type: 'SelectControl',
   freeForm: true,
@@ -757,4 +784,5 @@ export default {
   dd_option_text,
   dd_text_color,
   text_alignment,
+  headerControls,
 };

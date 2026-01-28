@@ -1,14 +1,7 @@
 import { t, GenericDataType } from '@superset-ui/core';
-import { isEmpty } from 'lodash';
+import { DEFAULT_CONFIG_FORM_LAYOUT } from 'src/explore/components/controls/ColumnConfigControl/constants';
 import { sharedControls } from '@superset-ui/chart-controls';
 import { legendSection } from '../plugin-chart-echarts/src/controls';
-
-const generateComparisonColumns = (colname: string) => [
-  `${t('Main')} ${colname}`,
-  `# ${colname}`,
-  `△ ${colname}`,
-  `% ${colname}`,
-];
 
 export const defaultXAxis = {
   xAxisLabelRotation: 0,
@@ -18,53 +11,70 @@ export enum OrientationType {
   Horizontal = 'horizontal',
 }
 
-const generateComparisonColumnTypes = (count: number) =>
-  Array(count).fill(GenericDataType.Numeric);
-
 const drillDownControls = {
   customizeColumns: [
     {
       name: 'column_config',
       config: {
         type: 'ColumnConfigControl',
-        label: t('Customize Columns'),
-        description: t('Further customize how to display each column'),
+        label: t('Customize Metrics'),
+        description: t('Further customize each Metrics'),
         width: 400,
         height: 500,
         renderTrigger: true,
+        // Override the default layout here so the change only applies to this control
+        configFormLayout: {
+          ...DEFAULT_CONFIG_FORM_LAYOUT,
+          [GenericDataType.Numeric]: [
+            {
+              tab: t('Metrics Number formatting'),
+              children: [['d3NumberFormat']],
+            },
+          ],
+        },
         shouldMapStateToProps() {
           return true;
         },
-        mapStateToProps(explore: any, _: any, chart: any) {
-          const timeComparisonStatus = !isEmpty(
-            explore?.controls?.time_compare?.value,
-          );
+        mapStateToProps(_state: any, chart: any) {
+          const response = chart?.queriesResponse?.[0] ?? {};
+          const colnames: string[] = response.colnames ?? [];
+          const coltypes: GenericDataType[] = response.coltypes ?? [];
 
-          const { colnames: _colnames, coltypes: _coltypes } =
-            chart?.queriesResponse?.[0] ?? {};
-          let colnames: string[] = _colnames || [];
-          let coltypes: GenericDataType[] = _coltypes || [];
+          const { colnames: filteredColnames, coltypes: filteredColtypes } =
+            colnames.reduce(
+              (
+                acc: { colnames: string[]; coltypes: GenericDataType[] },
+                name: string,
+                idx: number,
+              ) => {
+                if (coltypes[idx] === GenericDataType.Numeric) {
+                  acc.colnames.push(name);
+                  acc.coltypes.push(coltypes[idx]);
+                }
+                return acc;
+              },
+              { colnames: [] as string[], coltypes: [] as GenericDataType[] },
+            );
 
-          if (timeComparisonStatus) {
-            const updatedColnames: string[] = [];
-            const updatedColtypes: GenericDataType[] = [];
-            colnames.forEach((colname, index) => {
-              if (coltypes[index] === GenericDataType.Numeric) {
-                updatedColnames.push(...generateComparisonColumns(colname));
-                updatedColtypes.push(...generateComparisonColumnTypes(4));
-              } else {
-                updatedColnames.push(colname);
-                updatedColtypes.push(coltypes[index]);
-              }
-            });
-
-            colnames = updatedColnames;
-            coltypes = updatedColtypes;
-          }
           return {
-            columnsPropsObject: { colnames, coltypes },
+            columnsPropsObject: {
+              colnames: filteredColnames,
+              coltypes: filteredColtypes,
+            },
           };
         },
+      },
+    },
+  ],
+  HidecustomnumberFormatter: [
+    {
+      name: 'disable_customize_colums',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Disable Customize Colums'),
+        renderTrigger: true,
+        default: true,
+        description: t('A checkbox to make the '),
       },
     },
   ],

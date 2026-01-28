@@ -29,19 +29,21 @@ const Styles = styled.div`
   width: ${({ width }: any) => width}px;
   background-color: ${(props: any) => props.color};
 `;
-
-const HeaderText = styled.text<{
+interface HeaderTextProps {
   fontSize: number;
   bold: boolean;
   headerFontColor: string;
   underLine: boolean;
   italic: boolean;
-}>`
-  font-size: ${(fontSize: any) => fontSize}px;
-  font-weight: ${(bold: any) => (bold ? 'bold' : 'none')};
-  color: ${(headerFontColor: any) => headerFontColor};
-  text-decoration: ${(underLine: any) => (underLine ? 'underline' : 'none')};
-  font-style: ${(italic: any) => (italic ? 'italic' : 'none')};
+}
+
+const HeaderText = styled.text<HeaderTextProps>`
+  font-size: ${(props: HeaderTextProps) => props.fontSize}px;
+  font-weight: ${(props: HeaderTextProps) => (props.bold ? 'bold' : 'none')};
+  color: ${(props: HeaderTextProps) => props.headerFontColor};
+  text-decoration: ${(props: HeaderTextProps) =>
+    props.underLine ? 'underline' : 'none'};
+  font-style: ${(props: HeaderTextProps) => (props.italic ? 'italic' : 'none')};
 `;
 
 const HeaderContainer = styled.div`
@@ -61,16 +63,22 @@ const FirstWarningLine = styled.text`
   font-size: 14px;
 `;
 
-const DropDownText = styled.text<{ fontSize: number; textColor: string }>`
+interface DropDownTextProps {
+  fontSize: number;
+  textColor: string;
+}
+const DropDownText = styled.text<DropDownTextProps>`
   margin-left: 10px;
   font-weight: bold;
-  font-size: ${(fontSize: any) => fontSize}px;
+  font-size: ${(props: DropDownTextProps) => props.fontSize}px;
   display: block;
   height: 20px;
-  color: ${(textColor: any) => textColor};
+  color: ${(props: DropDownTextProps) => props.textColor};
 `;
-
-const DrioDownContainer = styled.div<{ bgColor: string }>`
+interface DrioDownContainerProps {
+  bgColor: string;
+}
+const DrioDownContainer = styled.div<DrioDownContainerProps>`
   display: flex;
   margin-bottom: 10px;
   border: solid 1px #cdcdcd;
@@ -81,7 +89,7 @@ const DrioDownContainer = styled.div<{ bgColor: string }>`
   box-shadow:
     rgba(67, 71, 85, 0.27) 0px 0px 0.25em,
     rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
-  background-color: ${(bgColor: any) => bgColor};
+  background-color: ${(props: DrioDownContainerProps) => props.bgColor};
   margin-left: 5px;
 `;
 export const DTTM_ALIAS = '__timestamp';
@@ -150,7 +158,7 @@ export default function SupersetPluginChartsEditor(
         color: '#000',
       },
     },
-    is3D: pieChart3D,
+    is3D: item === 'PieChart' && pieChart3D,
     pieHole: item === 'DonutChart' ? donutInnerRadius / 10 : 0,
     hAxis: {
       title: xAxisLabel ? columns[columns.length - 1] : null,
@@ -299,16 +307,6 @@ export default function SupersetPluginChartsEditor(
     [getCrossFilterDataMask, setDataMask],
   );
 
-  const updatedChartOption = useMemo(
-    () =>
-      chartOption?.filter((item: any) => {
-        if (pieChart3D) {
-          return item !== 'DonutChart';
-        }
-        return true;
-      }),
-    [chartOption, pieChart3D],
-  );
   const handleMetrics = useCallback(
     (childData: any) => {
       const isMetricMatched = queriesData?.metrics.filter((item: any) => {
@@ -572,7 +570,7 @@ export default function SupersetPluginChartsEditor(
               {/* {console.log('transformedAa', transformedAa)} */}
               {transformedAa ? (
                 <>
-                  {updatedChartOption.map((item: any, i: any) => (
+                  {chartOption.map((item: any, i: any) => (
                     <div
                       style={{
                         border: 'solid 1px #cdcdcd',

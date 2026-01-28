@@ -79,10 +79,6 @@ const WaringContainer = styled.div`
   width: auto;
   height: inherit;
 `;
-const WaringTextValues = styled.text`
-  font-size: 15px;
-  font-weight: 600;
-`;
 
 const WaringText = styled.text`
   font-size: 12px;

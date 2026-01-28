@@ -285,7 +285,7 @@ const config: ControlPanelConfig = {
 
           {
             name: 'dd_text_color',
-            config: sharedControls.dropdown_color_scheme,
+            config: sharedControls.dd_text_color,
           },
         ],
         [
