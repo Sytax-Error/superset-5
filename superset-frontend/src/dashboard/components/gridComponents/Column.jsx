@@ -104,6 +104,7 @@ const ColumnStyles = styled.div`
         z-index: ${EMPTY_CONTAINER_Z_INDEX};
         width: 100%;
         height: 100%;
+        display: inline;
       }
     }
   `}

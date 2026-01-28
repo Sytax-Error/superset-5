@@ -1,3 +1,4 @@
+/* eslint-disable import/extensions */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable import/no-extraneous-dependencies */
@@ -49,10 +50,10 @@ import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Chatbot from 'react-chatbot-kit';
 import '../../node_modules/bootstrap/dist/css/bootstrap.min.css';
 import IConfig from 'react-chatbot-kit/build/src/interfaces/IConfig';
+import Lottie from 'lottie-react';
 
 import './App.css';
 import './main.css';
-import { Player } from '@lottiefiles/react-lottie-player';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -72,6 +73,7 @@ import ActionProvider from './ActionProvider';
 import MessageParser from './MessageParser';
 import { RootContextProviders } from './RootContextProviders';
 import Config from './Config';
+import Animation from './Animation.json';
 
 ChartJS.register(
   CategoryScale,
@@ -146,15 +148,15 @@ export function RenderChatBotView() {
     <div className="floating-chatbot">
       {!isOpen && (
         <div onClick={toggleChatbot}>
-          <Player
-            src="https://lottie.host/e35cb32b-52ce-4e14-b8f2-b8dc5e969ead/20KN8Rh4TO.json"
+          <Lottie
+            animationData={Animation}
+            loop
+            autoplay
             className="player"
             style={{
               height: '80px',
               width: '80px',
             }}
-            autoplay
-            loop
           />
         </div>
       )}
