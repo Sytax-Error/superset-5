@@ -72,5 +72,6 @@ export default function transformProps(chartProps: ChartProps) {
     legendMargin: formData?.legendMargin,
     showSingleColor: formData?.showSingleColor,
     orientation: formData?.orientation,
+    resetYAxisFormatter: formData?.disableCustomizeColums,
   };
 }
