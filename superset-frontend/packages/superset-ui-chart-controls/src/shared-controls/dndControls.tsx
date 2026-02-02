@@ -146,7 +146,9 @@ export const dndGroupByControl: SharedControlConfig<
         // console.log('column value selected:', a);
         if (controlState.value.length !== 0) {
           state.controls.drill_down_upto.hidden = false;
-          state.controls.drill_down_upto.choices = controlState.value;
+          const a = ['None'];
+          const b = [...controlState.value, ...a];
+          state.controls.drill_down_upto.choices = b;
         } else {
           state.controls.drill_down_upto.hidden = true;
         }

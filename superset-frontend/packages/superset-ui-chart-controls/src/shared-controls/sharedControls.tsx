@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-expressions */
 /* eslint-disable no-param-reassign */
 /* eslint-disable camelcase */
 /**
@@ -377,6 +378,7 @@ const show_empty_columns: SharedControlConfig<'CheckboxControl'> = {
   label: t('Show empty columns'),
   default: true,
   description: t('Show empty columns'),
+  hidden: false,
 };
 
 const temporal_columns_lookup: SharedControlConfig<'HiddenControl'> = {
@@ -468,68 +470,142 @@ const handleStateControls = (state: any, value: any) => {
 
   if (valueLength === 1) {
     const VALUE = value.value[0];
+
     if (VALUE === 'PieChart' || VALUE === 'DonutChart') {
-      state.controls.legend_options.hidden = true;
-      state.controls.x_axis_label_rotation.hidden = true;
-      state.controls.xAxis_label.hidden = true;
-      state.controls.background_color_scheme.hidden = true;
+      state.controls?.legend_options?.hidden !== undefined &&
+        (state.controls.legend_options.hidden = true);
+
+      state.controls?.x_axis_label_rotation?.hidden !== undefined &&
+        (state.controls.x_axis_label_rotation.hidden = true);
+
+      state.controls?.xAxis_label?.hidden !== undefined &&
+        (state.controls.xAxis_label.hidden = true);
+
+      state.controls?.background_color_scheme?.hidden !== undefined &&
+        (state.controls.background_color_scheme.hidden = true);
+
       if (VALUE === 'DonutChart') {
-        state.controls.Pie_chart_3d.hidden = true;
-        state.controls.donut_inner_radius.hidden = false;
+        state.controls?.Pie_chart_3d?.hidden !== undefined &&
+          (state.controls.Pie_chart_3d.hidden = true);
+
+        state.controls?.donut_inner_radius?.hidden !== undefined &&
+          (state.controls.donut_inner_radius.hidden = false);
       } else {
-        state.controls.Pie_chart_3d.hidden = false;
-        state.controls.donut_inner_radius.hidden = true;
+        state.controls?.Pie_chart_3d?.hidden !== undefined &&
+          (state.controls.Pie_chart_3d.hidden = false);
+
+        state.controls?.donut_inner_radius?.hidden !== undefined &&
+          (state.controls.donut_inner_radius.hidden = true);
       }
     } else {
-      state.controls.legend_options.hidden = false;
-      state.controls.x_axis_label_rotation.hidden = false;
-      state.controls.xAxis_label.hidden = false;
-      state.controls.background_color_scheme.hidden = false;
-      state.controls.Pie_chart_3d.hidden = true;
-      state.controls.donut_inner_radius.hidden = true;
+      state.controls?.legend_options?.hidden !== undefined &&
+        (state.controls.legend_options.hidden = false);
+
+      state.controls?.x_axis_label_rotation?.hidden !== undefined &&
+        (state.controls.x_axis_label_rotation.hidden = false);
+
+      state.controls?.xAxis_label?.hidden !== undefined &&
+        (state.controls.xAxis_label.hidden = false);
+
+      state.controls?.background_color_scheme?.hidden !== undefined &&
+        (state.controls.background_color_scheme.hidden = false);
+
+      state.controls?.Pie_chart_3d?.hidden !== undefined &&
+        (state.controls.Pie_chart_3d.hidden = true);
+
+      state.controls?.donut_inner_radius?.hidden !== undefined &&
+        (state.controls.donut_inner_radius.hidden = true);
     }
   } else if (valueLength === 2) {
     if (bothInclude) {
-      state.controls.legend_options.hidden = true;
-      state.controls.x_axis_label_rotation.hidden = true;
-      state.controls.xAxis_label.hidden = true;
-      state.controls.background_color_scheme.hidden = true;
-      state.controls.Pie_chart_3d.hidden = false;
-      state.controls.donut_inner_radius.hidden = false;
+      state.controls?.legend_options?.hidden !== undefined &&
+        (state.controls.legend_options.hidden = true);
+
+      state.controls?.x_axis_label_rotation?.hidden !== undefined &&
+        (state.controls.x_axis_label_rotation.hidden = true);
+
+      state.controls?.xAxis_label?.hidden !== undefined &&
+        (state.controls.xAxis_label.hidden = true);
+
+      state.controls?.background_color_scheme?.hidden !== undefined &&
+        (state.controls.background_color_scheme.hidden = true);
+
+      state.controls?.Pie_chart_3d?.hidden !== undefined &&
+        (state.controls.Pie_chart_3d.hidden = false);
+
+      state.controls?.donut_inner_radius?.hidden !== undefined &&
+        (state.controls.donut_inner_radius.hidden = false);
     } else {
       if (isDonutInclude) {
-        state.controls.Pie_chart_3d.hidden = true;
-        state.controls.donut_inner_radius.hidden = false;
+        state.controls?.Pie_chart_3d?.hidden !== undefined &&
+          (state.controls.Pie_chart_3d.hidden = true);
+
+        state.controls?.donut_inner_radius?.hidden !== undefined &&
+          (state.controls.donut_inner_radius.hidden = false);
       } else if (isPieInclude) {
-        state.controls.Pie_chart_3d.hidden = false;
-        state.controls.donut_inner_radius.hidden = true;
+        state.controls?.Pie_chart_3d?.hidden !== undefined &&
+          (state.controls.Pie_chart_3d.hidden = false);
+
+        state.controls?.donut_inner_radius?.hidden !== undefined &&
+          (state.controls.donut_inner_radius.hidden = true);
       } else {
-        state.controls.Pie_chart_3d.hidden = true;
-        state.controls.donut_inner_radius.hidden = true;
+        state.controls?.Pie_chart_3d?.hidden !== undefined &&
+          (state.controls.Pie_chart_3d.hidden = true);
+
+        state.controls?.donut_inner_radius?.hidden !== undefined &&
+          (state.controls.donut_inner_radius.hidden = true);
       }
-      state.controls.legend_options.hidden = false;
-      state.controls.x_axis_label_rotation.hidden = false;
-      state.controls.xAxis_label.hidden = false;
-      state.controls.background_color_scheme.hidden = false;
+
+      state.controls?.legend_options?.hidden !== undefined &&
+        (state.controls.legend_options.hidden = false);
+
+      state.controls?.x_axis_label_rotation?.hidden !== undefined &&
+        (state.controls.x_axis_label_rotation.hidden = false);
+
+      state.controls?.xAxis_label?.hidden !== undefined &&
+        (state.controls.xAxis_label.hidden = false);
+
+      state.controls?.background_color_scheme?.hidden !== undefined &&
+        (state.controls.background_color_scheme.hidden = false);
     }
   } else {
     if (isDonutInclude && isPieInclude) {
-      state.controls.Pie_chart_3d.hidden = false;
-      state.controls.donut_inner_radius.hidden = false;
+      state.controls?.Pie_chart_3d?.hidden !== undefined &&
+        (state.controls.Pie_chart_3d.hidden = false);
+
+      state.controls?.donut_inner_radius?.hidden !== undefined &&
+        (state.controls.donut_inner_radius.hidden = false);
     } else if (isDonutInclude) {
-      state.controls.Pie_chart_3d.hidden = true;
-      state.controls.donut_inner_radius.hidden = false;
+      state.controls?.Pie_chart_3d?.hidden !== undefined &&
+        (state.controls.Pie_chart_3d.hidden = true);
+
+      state.controls?.donut_inner_radius?.hidden !== undefined &&
+        (state.controls.donut_inner_radius.hidden = false);
     } else if (isPieInclude) {
-      state.controls.Pie_chart_3d.hidden = false;
-      state.controls.donut_inner_radius.hidden = true;
+      state.controls?.Pie_chart_3d?.hidden !== undefined &&
+        (state.controls.Pie_chart_3d.hidden = false);
+
+      state.controls?.donut_inner_radius?.hidden !== undefined &&
+        (state.controls.donut_inner_radius.hidden = true);
     } else {
-      state.controls.Pie_chart_3d.hidden = true;
-      state.controls.donut_inner_radius.hidden = true;
+      state.controls?.Pie_chart_3d?.hidden !== undefined &&
+        (state.controls.Pie_chart_3d.hidden = true);
+
+      state.controls?.donut_inner_radius?.hidden !== undefined &&
+        (state.controls.donut_inner_radius.hidden = true);
     }
-    state.controls.legend_options.hidden = false;
-    state.controls.x_axis_label_rotation.hidden = false;
-    state.controls.xAxis_label.hidden = false;
-    state.controls.background_color_scheme.hidden = false;
+
+    state.controls?.legend_options?.hidden !== undefined &&
+      (state.controls.legend_options.hidden = false);
+
+    state.controls?.x_axis_label_rotation?.hidden !== undefined &&
+      (state.controls.x_axis_label_rotation.hidden = false);
+
+    state.controls?.xAxis_label?.hidden !== undefined &&
+      (state.controls.xAxis_label.hidden = false);
+
+    state.controls?.background_color_scheme?.hidden !== undefined &&
+      (state.controls.background_color_scheme.hidden = false);
   }
 };
 
@@ -590,6 +666,7 @@ const Color_Options: SharedControlConfig<'SelectControl'> = {
   default: 'Color Gradient',
   choices: formatSelectOptions(COLOR_TYPE),
   description: t('Identify the map'),
+  hidden: false,
 };
 
 const Map_Options: SharedControlConfig<'SelectControl'> = {
