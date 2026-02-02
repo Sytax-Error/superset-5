@@ -61,6 +61,7 @@ export type SupersetPluginChartsEditorProps =
       fontSize: any;
       colorScheme: any;
       xAxisLabel: string;
+      xAxisTitle: any;
       xAxisLabelRotation: any;
       pieChart3D: any;
       donutInnerRadius: any;

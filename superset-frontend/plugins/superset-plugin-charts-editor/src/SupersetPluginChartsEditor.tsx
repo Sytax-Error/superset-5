@@ -133,6 +133,7 @@ export default function SupersetPluginChartsEditor(
     filters,
     timeGrain,
     numberFormatter,
+    xAxisTitle,
   } = props;
 
   const headerFontColor = `rgba(${headerColorScheme.r}, ${headerColorScheme.g}, ${headerColorScheme.b}, ${headerColorScheme.a})`;
@@ -150,46 +151,56 @@ export default function SupersetPluginChartsEditor(
     groupby: [columns[0]],
   });
 
-  const handleOptions: any = (item: any) => ({
-    annotations: {
-      alwaysOutside: !!showValue,
-      textStyle: {
-        fontSize: 14,
-        color: '#000',
+  const handleOptions: any = (item: any) => {
+    const baseOptions = {
+      hAxis: {
+        title: xAxisLabel ? xAxisTitle || columns[columns.length - 1] : null,
+        // title: xAxisLabel ? xAxisTitle || columns[columns.length - 1] : null,
+        slantedText: xAxisLabelRotation !== 'none',
+        slantedTextAngle: xAxisLabelRotation,
+        textStyle: { fontSize: 12, color: '#000' },
       },
-    },
-    is3D: item === 'PieChart' && pieChart3D,
-    pieHole: item === 'DonutChart' ? donutInnerRadius / 10 : 0,
-    hAxis: {
-      title: xAxisLabel ? columns[columns.length - 1] : null,
-      slantedText: xAxisLabelRotation !== 'none',
-      slantedTextAngle: xAxisLabelRotation,
-      textStyle: {
-        fontSize: 12,
-        color: '#000',
+      legend: { position: legendOptions },
+      colors: colorScale.colors,
+      backgroundColor: {
+        fill: rgbaToHex(
+          backgroundColorScheme.r,
+          backgroundColorScheme.g,
+          backgroundColorScheme.b,
+        ),
       },
-    },
-    legend: {
-      position: legendOptions,
-    },
-    colors: colorScale.colors,
-    backgroundColor: {
-      fill: rgbaToHex(
-        backgroundColorScheme.r,
-        backgroundColorScheme.g,
-        backgroundColorScheme.b,
-      ),
-    },
-    chartArea: {
-      width: '85%',
-      height: '70%',
-      backgroundColor: rgbaToHex(
-        chartColorScheme.r,
-        chartColorScheme.g,
-        chartColorScheme.b,
-      ),
-    },
-  });
+      chartArea: {
+        width: '85%',
+        height: '70%',
+        backgroundColor: rgbaToHex(
+          chartColorScheme.r,
+          chartColorScheme.g,
+          chartColorScheme.b,
+        ),
+      },
+    };
+
+    if (item === 'PieChart' || item === 'DonutChart') {
+      return {
+        ...baseOptions,
+        is3D: pieChart3D,
+        pieHole: item === 'DonutChart' ? donutInnerRadius / 10 : 0,
+        pieSliceText: !showValue && 'none', // <-- This line is key
+        tooltip: {
+          isHtml: false,
+          textStyle: { fontSize: 12 },
+        },
+      };
+    }
+
+    return {
+      ...baseOptions,
+      annotations: {
+        alwaysOutside: !!showValue,
+        textStyle: { fontSize: 14, color: '#000' },
+      },
+    };
+  };
 
   // ********************* Cross Filters *********************
   const isActiveFilterValue = useCallback(

@@ -52,6 +52,7 @@ export default function transformProps(chartProps: ChartProps) {
     chartOption: formData?.chartOption,
     colorScheme: formData?.colorScheme,
     xAxisLabel: formData?.xAxisLabel,
+    xAxisTitle: formData?.xAxisTitle,
     xAxisLabelRotation: formData?.xAxisLabelRotation,
     pieChart3D: formData?.pieChart3D,
     donutInnerRadius: formData?.donutInnerRadius,
@@ -74,7 +75,7 @@ export default function transformProps(chartProps: ChartProps) {
     queriesData: chartProps?.rawFormData,
     setDataMask,
     onChangeFilter,
-    filters: filterState.filters,
+    filters: filterState?.filters,
     timeGrain,
   };
 }

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-expressions */
 /* eslint-disable no-param-reassign */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
@@ -74,18 +75,37 @@ const config: ControlPanelConfig = {
               description: t('Show metrics dropdown on chart'),
               mapStateToProps: (state: any, value?: any) => {
                 if (value.value) {
-                  state.controls.dropdown_bg_scheme.hidden = false;
-                  state.controls.dd_option_text.hidden = false;
-                  state.controls.dd_option_font.hidden = false;
-                  state.controls.dd_column_width.hidden = false;
-                  state.controls.dd_metrics_width.hidden = false;
+                  state.controls?.dropdown_bg_scheme?.hidden !== undefined &&
+                    (state.controls.dropdown_bg_scheme.hidden = false);
+
+                  state.controls?.dd_option_text?.hidden !== undefined &&
+                    (state.controls.dd_option_text.hidden = false);
+
+                  state.controls?.dd_option_font?.hidden !== undefined &&
+                    (state.controls.dd_option_font.hidden = false);
+
+                  state.controls?.dd_column_width?.hidden !== undefined &&
+                    (state.controls.dd_column_width.hidden = false);
+
+                  state.controls?.dd_metrics_width?.hidden !== undefined &&
+                    (state.controls.dd_metrics_width.hidden = false);
                 } else {
-                  state.controls.dropdown_bg_scheme.hidden = true;
-                  state.controls.dd_option_text.hidden = true;
-                  state.controls.dd_option_font.hidden = true;
-                  state.controls.dd_column_width.hidden = true;
-                  state.controls.dd_metrics_width.hidden = true;
+                  state.controls?.dropdown_bg_scheme?.hidden !== undefined &&
+                    (state.controls.dropdown_bg_scheme.hidden = true);
+
+                  state.controls?.dd_option_text?.hidden !== undefined &&
+                    (state.controls.dd_option_text.hidden = true);
+
+                  state.controls?.dd_option_font?.hidden !== undefined &&
+                    (state.controls.dd_option_font.hidden = true);
+
+                  state.controls?.dd_column_width?.hidden !== undefined &&
+                    (state.controls.dd_column_width.hidden = true);
+
+                  state.controls?.dd_metrics_width?.hidden !== undefined &&
+                    (state.controls.dd_metrics_width.hidden = true);
                 }
+
                 return state;
               },
             },
@@ -122,10 +142,21 @@ const config: ControlPanelConfig = {
 
         [
           {
+            name: 'x_axis_title',
+            config: {
+              type: 'TextControl',
+              label: t('X Axis Title'),
+              default: '',
+              description: t('Custom X axis title'),
+            },
+          },
+        ],
+        [
+          {
             name: 'xAxis_label',
             config: {
               type: 'CheckboxControl',
-              label: t('xAxis Title'),
+              label: t('xAxis title show'),
               renderTrigger: true,
               default: false,
               description: t('Show x-axis label on chart.'),
@@ -372,6 +403,11 @@ const config: ControlPanelConfig = {
       ],
     },
   ],
+  controlOverrides: {
+    y_axis_format: {
+      label: t('Number format'),
+    },
+  },
 };
 
 export default config;
