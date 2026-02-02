@@ -20,16 +20,7 @@ import MetricsDropdown from 'plugins/helpingMethoads/metricsDropdownNew';
 import LOADING_GIF from 'src/assets/images/loading.gif';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
 
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from 'recharts';
+import { Bar, Cell } from 'recharts';
 import { SupersetPluginDrillDownChartProps } from './types';
 import {
   removeUnderscor,
@@ -460,10 +451,6 @@ function SupersetPluginDrillDownChart(
   const [isLoading, setIsLoading] = useState(true);
   const legendRef = useRef<HTMLDivElement | null>(null);
 
-  // SAFE
-  // const firstColumn = columns[0];
-  // let baseFormData = { ...rawFormData, cols: [firstColumn] };
-
   const firstColumn = columns[0];
 
   const baseFormData = useMemo(() => {
@@ -675,14 +662,6 @@ function SupersetPluginDrillDownChart(
     ],
   );
   useEffect(() => {
-    // if (combinedColumn) {
-    //   const isDuplicate = handleDuplicate(combinedColumn, baseFormData);
-
-    //   if (!isDuplicate) {
-    //     baseFormData.cols = [...baseFormData?.cols, combinedColumn];
-    //   }
-    // }
-
     handleApiCalling(baseFormData, selectedItems, columnValue);
   }, [currentQuarter, showChartFilter]);
 
@@ -773,15 +752,6 @@ function SupersetPluginDrillDownChart(
   }, []);
 
   useEffect(() => {
-    // newFormData = { ...rawFormData, cols: [firstColumn] };
-    // if (combinedColumn) {
-    //   const quarterColumn = combinedColumn;
-    //   const isDuplicate = handleDuplicate(quarterColumn, newFormData);
-
-    //   if (!isDuplicate) {
-    //     newFormData.cols = [...newFormData.cols, quarterColumn];
-    //   }
-    // }
     setSelectedItems([]);
     setColumnValue([firstColumn]);
     handleApiCalling(baseFormData, [], [firstColumn]);
@@ -941,10 +911,12 @@ function SupersetPluginDrillDownChart(
       if (!active || !payload || !payload.length) return null;
       const quarterYear = payload[0]?.payload?.quarterYear;
       const displayLabel = `${label}${quarterYear ? ` - ${quarterYear}` : ''}`;
+      const underscorRemove = removeUnderscor(lastColumnValue);
+      const fomatedText = convertStringFormate(underscorRemove);
       return (
         <TooltipContainer>
           <TooltipCol>
-            {lastColumnValue}: {displayLabel}
+            {fomatedText}:{displayLabel}
           </TooltipCol>
 
           {payload.map((entry: any, index: number) => {
@@ -998,12 +970,6 @@ function SupersetPluginDrillDownChart(
   const barComponent = useCallback(
     (keyValue, metricIndex) => {
       if (!visibleMetrics[metricIndex]) return null; // hide bar if legend inactive
-
-      // const columnConfig = formData.columnConfig?.[keyValue];
-      // const numberFormat = columnConfig?.d3NumberFormat || '';
-      // const abc = getNumberFormatter(numberFormat);
-      // const metricColor =
-      //   colorScale?.colors[metricIndex % colorScale?.colors.length];
       const metricColor =
         colorScale?.colors[metricIndex % colorScale?.colors.length];
       const valueFormatter = getValueFormatter(keyValue);
@@ -1021,8 +987,6 @@ function SupersetPluginDrillDownChart(
                     position: indexAxis === 'x' ? 'right' : 'top',
                     fill: '#000',
                     fontSize,
-                    // formatter: (value: number) =>
-                    //   `${numberFormat ? abc(value) : numberFormatter(value)}`,
                     formatter: (value: number) => valueFormatter(value), // ✅ updated
                   }
               : false
@@ -1138,6 +1102,8 @@ function SupersetPluginDrillDownChart(
     hideAllLegends,
   ]);
   const isValueSelected = selectedItems[0];
+  const underscorRemove = removeUnderscor(combinedColumn);
+  const combinedLabel = convertStringFormate(underscorRemove);
 
   const renderHeader = () => (
     <Header>
@@ -1185,9 +1151,7 @@ function SupersetPluginDrillDownChart(
                       {combinedColumn && (
                         <>
                           {' with '}
-                          {removeUnderscor(
-                            convertStringFormate(combinedColumn),
-                          )}
+                          {combinedLabel}
                         </>
                       )}
                     </ValueText1>
@@ -1199,7 +1163,7 @@ function SupersetPluginDrillDownChart(
                   {combinedColumn && (
                     <>
                       {' with '}
-                      {removeUnderscor(convertStringFormate(combinedColumn))}
+                      {combinedLabel}
                     </>
                   )}
                 </ValueText>
@@ -1211,7 +1175,7 @@ function SupersetPluginDrillDownChart(
               {combinedColumn && (
                 <>
                   {' with '}
-                  {removeUnderscor(convertStringFormate(combinedColumn))}
+                  {combinedLabel}
                 </>
               )}
             </ValueText>
@@ -1231,92 +1195,6 @@ function SupersetPluginDrillDownChart(
       </RightIcon>
     </Header>
   );
-  // const MemoizedBarChart = React.memo(
-  //   ({
-  //     data,
-  //     margin,
-  //     axisLabel,
-  //     isLabelVertical,
-  //     barThickness,
-  //     onBarClick,
-  //     metricBars,
-  //     CustomTooltip,
-  //     xAxisRotation,
-  //     fontSize,
-  //     lastColumnValue,
-  //     numberFormatter,
-  //     showXAxisLabels,
-  //     showYaxisLabels,
-  //     showYaxisGrid,
-  //   }: any) => (
-  //     <ResponsiveContainer>
-  //       <BarChart
-  //         layout={axisLabel.toLowerCase() as 'horizontal' | 'vertical'}
-  //         data={data}
-  //         onClick={onBarClick}
-  //         maxBarSize={BAR_MAX_WIDTH}
-  //         barSize={barThickness}
-  //         barCategoryGap={0}
-  //         margin={margin}
-  //       >
-  //         {/* manage grid */}
-  //         <CartesianGrid
-  //           strokeDasharray="3 3"
-  //           vertical={showYaxisGrid && isLabelVertical}
-  //           horizontal={showYaxisGrid && !isLabelVertical}
-  //         />
-
-  //         <XAxis
-  //           tick={showXAxisLabels && { fill: '#333', fontSize }}
-  //           angle={-xAxisRotation}
-  //           interval={
-  //             xAxisRotation === 90 || xAxisRotation === 45
-  //               ? 0
-  //               : 'preserveStartEnd'
-  //           } // show all labels
-  //           textAnchor={xAxisRotation === 0 ? 'middle' : 'end'} // proper alignment
-  //           tickMargin={12}
-  //           minTickGap={0} // no extra gap
-  //           allowDataOverflow // first/last bar fully visible
-  //           padding={{ left: 0, right: 0 }}
-  //           type={!isLabelVertical ? 'category' : 'number'}
-  //           dataKey={!isLabelVertical ? lastColumnValue : undefined}
-  //           domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
-  //           allowDecimals={false}
-  //           tickFormatter={(value: number) =>
-  //             isLabelVertical ? numberFormatter(value) : value
-  //           }
-  //           tickCount={5}
-  //           orientation={axisLabel === 'vertical' ? 'top' : 'bottom'}
-  //         />
-  //         <YAxis
-  //           type={isLabelVertical ? 'category' : 'number'}
-  //           dataKey={isLabelVertical ? lastColumnValue : undefined}
-  //           width={
-  //             axisLabel === 'horizontal'
-  //               ? showYaxisLabels
-  //                 ? 50
-  //                 : 0
-  //               : showYaxisLabels
-  //                 ? 100
-  //                 : 0
-  //           }
-  //           tickFormatter={(value: number) =>
-  //             isLabelVertical ? value : numberFormatter(value)
-  //           }
-  //           tick={showYaxisLabels && { fill: '#333', fontSize }}
-  //           domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.12)]}
-  //           tickCount={6}
-  //           allowDecimals={false}
-  //         />
-  //         <Tooltip content={<CustomTooltip />} cursor={false} />
-
-  //         {metricBars}
-  //         {combinedColumn && barComponent(combinedColumn, 0)}
-  //       </BarChart>
-  //     </ResponsiveContainer>
-  //   ),
-  // );
 
   // ---- ECHARTS STYLE LAYOUT CALC ----
 

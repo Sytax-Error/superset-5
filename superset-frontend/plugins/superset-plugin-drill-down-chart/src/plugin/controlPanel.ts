@@ -90,6 +90,7 @@ const config: ControlPanelConfig = {
               type: 'SelectControl',
               label: t('Font Size'),
               default: 'xl',
+              hidden: false,
               choices: [
                 // [value, label]
                 ['xxs', 'xx-small'],
