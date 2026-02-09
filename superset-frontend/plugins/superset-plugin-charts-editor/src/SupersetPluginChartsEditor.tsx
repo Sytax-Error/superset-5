@@ -12,7 +12,6 @@ import {
   CategoricalColorNamespace,
   getTimeFormatterForGranularity,
   ensureIsArray,
-  getNumberFormatter,
 } from '@superset-ui/core';
 import { useToasts } from 'src/components/MessageToasts/withToasts';
 import { Chart, ReactGoogleChartEvent } from 'react-google-charts';
@@ -27,23 +26,22 @@ const Styles = styled.div`
   border-radius: ${({ theme }: any) => theme.gridUnit * 2}px;
   height: ${({ height }: any) => height}px;
   width: ${({ width }: any) => width}px;
-  background-color: ${(props: any) => props.color};
+  background-color: ${({ color }: any) => color};
 `;
-interface HeaderTextProps {
+
+const HeaderText = styled.text<{
   fontSize: number;
   bold: boolean;
   headerFontColor: string;
   underLine: boolean;
   italic: boolean;
-}
-
-const HeaderText = styled.text<HeaderTextProps>`
-  font-size: ${(props: HeaderTextProps) => props.fontSize}px;
-  font-weight: ${(props: HeaderTextProps) => (props.bold ? 'bold' : 'none')};
-  color: ${(props: HeaderTextProps) => props.headerFontColor};
-  text-decoration: ${(props: HeaderTextProps) =>
-    props.underLine ? 'underline' : 'none'};
-  font-style: ${(props: HeaderTextProps) => (props.italic ? 'italic' : 'none')};
+}>`
+  font-size: ${({ fontSize }: any) => fontSize}px;
+  font-weight: ${({ bold }: any) => (bold ? 'bold' : 'normal')};
+  color: ${({ headerFontColor }: any) => headerFontColor};
+  text-decoration: ${({ underLine }: any) =>
+    underLine ? 'underline' : 'none'};
+  font-style: ${({ italic }: any) => (italic ? 'italic' : 'normal')};
 `;
 
 const HeaderContainer = styled.div`
@@ -63,22 +61,16 @@ const FirstWarningLine = styled.text`
   font-size: 14px;
 `;
 
-interface DropDownTextProps {
-  fontSize: number;
-  textColor: string;
-}
-const DropDownText = styled.text<DropDownTextProps>`
+const DropDownText = styled.text<{ fontSize: number; textColor: string }>`
   margin-left: 10px;
   font-weight: bold;
-  font-size: ${(props: DropDownTextProps) => props.fontSize}px;
+  font-size: ${({ fontSize }: any) => fontSize}px;
   display: block;
   height: 20px;
-  color: ${(props: DropDownTextProps) => props.textColor};
+  color: ${({ textColor }: any) => textColor};
 `;
-interface DrioDownContainerProps {
-  bgColor: string;
-}
-const DrioDownContainer = styled.div<DrioDownContainerProps>`
+
+const DrioDownContainer = styled.div<{ bgColor: string }>`
   display: flex;
   margin-bottom: 10px;
   border: solid 1px #cdcdcd;
@@ -89,7 +81,7 @@ const DrioDownContainer = styled.div<DrioDownContainerProps>`
   box-shadow:
     rgba(67, 71, 85, 0.27) 0px 0px 0.25em,
     rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
-  background-color: ${(props: DrioDownContainerProps) => props.bgColor};
+  background-color: ${({ bgColor }: any) => bgColor};
   margin-left: 5px;
 `;
 export const DTTM_ALIAS = '__timestamp';
@@ -112,6 +104,7 @@ export default function SupersetPluginChartsEditor(
     fontSize,
     colorScheme,
     xAxisLabel,
+    xAxisTitle,
     xAxisLabelRotation,
     pieChart3D,
     donutInnerRadius,
@@ -133,7 +126,6 @@ export default function SupersetPluginChartsEditor(
     filters,
     timeGrain,
     numberFormatter,
-    xAxisTitle,
   } = props;
 
   const headerFontColor = `rgba(${headerColorScheme.r}, ${headerColorScheme.g}, ${headerColorScheme.b}, ${headerColorScheme.a})`;
@@ -318,6 +310,16 @@ export default function SupersetPluginChartsEditor(
     [getCrossFilterDataMask, setDataMask],
   );
 
+  const updatedChartOption = useMemo(
+    () =>
+      chartOption?.filter((item: any) => {
+        if (pieChart3D) {
+          return item !== 'DonutChart';
+        }
+        return true;
+      }),
+    [chartOption, pieChart3D],
+  );
   const handleMetrics = useCallback(
     (childData: any) => {
       const isMetricMatched = queriesData?.metrics.filter((item: any) => {
@@ -357,49 +359,51 @@ export default function SupersetPluginChartsEditor(
     setSelectedColumn(childData);
     setNewFormDataValue(handleColumns(childData));
   };
-
   const handleConvertedData = (convertedData: any[]) => {
     if (!convertedData?.length) return;
 
-    const filteredData = convertedData.filter(obj =>
-      Object.values(obj).every(value => value !== null && value !== undefined),
-    );
+    // const headers = Object.keys(convertedData[0]);
 
-    const headers = Object.keys(filteredData[0]);
+    const dimensionCol = selectedColumn;
 
-    const chartColumns = headers.flatMap(key => {
-      if (columns.includes(key)) {
-        return [key]; // domain (label)
-      }
-      return [
-        key, // value
-        { role: 'tooltip', type: 'string' },
-        ...(showValue ? [{ role: 'annotation' }] : []),
-      ];
-    });
+    const metricCol =
+      typeof selectedMetric === 'string'
+        ? selectedMetric
+        : selectedMetric?.label || selectedMetric?.metric_name;
 
-    const chartData = filteredData.map(row =>
-      headers.flatMap(key => {
-        const columnConfig = formData.columnConfig?.[key];
-        const numberFormat = columnConfig?.d3NumberFormat || '';
-        if (columns.includes(key)) {
-          return [row[key]];
+    if (!dimensionCol || !metricCol) {
+      setTransformedAa(null);
+      return;
+    }
+
+    const chartColumns = [
+      dimensionCol,
+      metricCol,
+      { type: 'string', role: 'tooltip' },
+      ...(showValue ? [{ type: 'string', role: 'annotation' }] : []),
+    ];
+
+    const chartData = convertedData
+      .map(row => {
+        const dimValue = row[dimensionCol];
+        const metricValue = row[metricCol];
+
+        if (dimValue === undefined || metricValue === undefined) {
+          return null;
         }
-        const value = row[key];
-        let text = '';
-        if (numberFormat) {
-          const a = getNumberFormatter(numberFormat);
-          text = a(value);
-        } else {
-          text = numberFormatter(value);
-        }
+
+        const formattedMetric = numberFormatter(metricValue);
+
+        const tooltipText = `${dimensionCol}: ${dimValue}\n${metricCol}: ${formattedMetric}`;
+
         return [
-          value,
-          `${key}: ${text}`, // tooltip
-          ...(showValue ? [String(text)] : []), // annotation
+          String(dimValue),
+          metricValue,
+          tooltipText,
+          ...(showValue ? [String(formattedMetric)] : []),
         ];
-      }),
-    );
+      })
+      .filter(Boolean);
 
     setTransformedAa([chartColumns, ...chartData]);
   };
@@ -569,7 +573,7 @@ export default function SupersetPluginChartsEditor(
             width: width - 30,
             height: height - 100,
             flexDirection: 'row',
-            display: chartOption.length === 1 ? 'block' : 'flex',
+            display: 'flex',
             flexWrap: 'wrap',
             marginLeft: '8px',
           }}
@@ -581,7 +585,7 @@ export default function SupersetPluginChartsEditor(
               {/* {console.log('transformedAa', transformedAa)} */}
               {transformedAa ? (
                 <>
-                  {chartOption.map((item: any, i: any) => (
+                  {updatedChartOption.map((item: any, i: any) => (
                     <div
                       style={{
                         border: 'solid 1px #cdcdcd',
