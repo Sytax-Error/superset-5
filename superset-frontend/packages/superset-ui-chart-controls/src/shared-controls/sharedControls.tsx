@@ -378,7 +378,6 @@ const show_empty_columns: SharedControlConfig<'CheckboxControl'> = {
   label: t('Show empty columns'),
   default: true,
   description: t('Show empty columns'),
-  hidden: false,
 };
 
 const temporal_columns_lookup: SharedControlConfig<'HiddenControl'> = {
@@ -666,7 +665,6 @@ const Color_Options: SharedControlConfig<'SelectControl'> = {
   default: 'Color Gradient',
   choices: formatSelectOptions(COLOR_TYPE),
   description: t('Identify the map'),
-  hidden: false,
 };
 
 const Map_Options: SharedControlConfig<'SelectControl'> = {

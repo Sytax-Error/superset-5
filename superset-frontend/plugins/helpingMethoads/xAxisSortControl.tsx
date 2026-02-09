@@ -38,7 +38,6 @@ export const createXAxisSortControl = () => ({
     description: t('Sort bars by column or metric'),
     clearable: true,
     multiple: false,
-    hidden: false,
     visibility: xAxisSortVisibility, // ✅ ADD THIS
 
     shouldMapStateToProps: () => true,
@@ -96,14 +95,6 @@ export const xAxisSortAscControl = () => ({
     description: t('Whether to sort ascending or descending on the base Axis.'),
     visibility: ({ controls }: { controls: ControlStateMapping }) =>
       Boolean(controls?.xAxisSort?.value),
-    // visibility: xAxisSortVisibility, // ✅ ADD THIS
-
-    // visibility: ({ controls }: any) => {
-    //   const hasSortKey = Boolean(controls?.xAxisSort?.value);
-    //   const hasCols = (controls?.cols?.value || []).length > 0;
-    //   return hasSortKey && hasCols;
-    // },
-    hidden: false,
   },
 });
 export const xAxisMultiSortVisibility = ({
@@ -121,7 +112,7 @@ export const xAxisSortSeriesControl = {
   config: {
     type: 'SelectControl',
     freeForm: false,
-    hidden: false,
+
     label: (state: ControlPanelState) =>
       state.form_data?.orientation === 'horizontal'
         ? t('Y-Axis Sort By')
@@ -172,6 +163,5 @@ export const xAxisSortSeriesAscendingControl = {
       controls?.x_axis_sort_series?.value !== undefined &&
       xAxisMultiSortVisibility({ controls }),
     xAxisSortVisibility,
-    hidden: false,
   },
 };

@@ -35,11 +35,11 @@ const drillDownControls = {
         shouldMapStateToProps() {
           return true;
         },
-        mapStateToProps(_state: any, chart: any) {
-          const response = chart?.queriesResponse?.[0] ?? {};
-          const colnames: string[] = response.colnames ?? [];
-          const coltypes: GenericDataType[] = response.coltypes ?? [];
-
+        mapStateToProps(explore: any, _: any, chart: any) {
+          const { colnames: _colnames, coltypes: _coltypes } =
+            chart?.queriesResponse?.[0] ?? {};
+          const colnames: string[] = _colnames || [];
+          const coltypes: GenericDataType[] = _coltypes || [];
           const { colnames: filteredColnames, coltypes: filteredColtypes } =
             colnames.reduce(
               (
@@ -62,11 +62,21 @@ const drillDownControls = {
               coltypes: filteredColtypes,
             },
           };
+          // mapStateToProps(explore: any, _: any, chart: any) {
+          //   const { colnames: _colnames, coltypes: _coltypes } =
+          //     chart?.queriesResponse?.[0] ?? {};
+          //   const colnames: string[] = _colnames || [];
+          //   const coltypes: GenericDataType[] = _coltypes || [];
+          //   console.log('>>>>>>', colnames, coltypes);
+          //   return {
+          //     columnsPropsObject: { colnames, coltypes },
+          //   };
+          // },
         },
       },
-      hidden: false,
     },
   ],
+
   HidecustomnumberFormatter: [
     {
       name: 'disable_customize_colums',
@@ -76,7 +86,6 @@ const drillDownControls = {
         renderTrigger: true,
         default: true,
         description: t('A checkbox to make the '),
-        hidden: false,
       },
     },
   ],
@@ -114,7 +123,6 @@ const drillDownControls = {
         renderTrigger: true,
         default: false,
         description: t('Show values on bars'),
-        hidden: false,
       },
     },
   ],
@@ -127,7 +135,6 @@ const drillDownControls = {
         renderTrigger: true,
         default: false,
         description: t('Change the alignment of data labels'),
-        hidden: false,
       },
     },
   ],
@@ -166,7 +173,6 @@ const drillDownControls = {
         renderTrigger: true,
         default: false,
         description: t('To Drilldown Header'),
-        hidden: false,
       },
     },
   ],
@@ -186,7 +192,6 @@ const drillDownCustomChart = {
           [OrientationType.Horizontal, t('Horizontal')],
         ],
         description: t('Orientation of bar chart'),
-        hidden: false,
       },
     },
   ],
@@ -206,7 +211,6 @@ const drillDownCustomChart = {
         default: defaultXAxis.xAxisLabelRotation,
         renderTrigger: true,
         description: t('Input field supports custom rotation. e.g. 30 for 30°'),
-        hidden: false,
       },
     },
   ],
@@ -220,7 +224,6 @@ const drillDownCustomChart = {
         renderTrigger: true,
         default: false,
         description: t('Show values on bars'),
-        hidden: false,
       },
     },
   ],
@@ -233,7 +236,6 @@ const drillDownCustomChart = {
         renderTrigger: true,
         default: false,
         description: t('To Hide Drilldown Header'),
-        hidden: false,
       },
     },
   ],
@@ -246,7 +248,6 @@ const drillDownCustomChart = {
         renderTrigger: true,
         default: false,
         description: t('Show values on bars'),
-        hidden: false,
       },
     },
   ],
@@ -259,7 +260,6 @@ const drillDownCustomChart = {
         renderTrigger: true,
         default: false,
         description: t('Change the alignment of data labels'),
-        hidden: false,
       },
     },
   ],
@@ -272,7 +272,6 @@ const drillDownCustomChart = {
         renderTrigger: true,
         default: true,
         description: t('Whether to display the labels.'),
-        hidden: false,
       },
     },
   ],
@@ -285,7 +284,6 @@ const drillDownCustomChart = {
         renderTrigger: true,
         default: true,
         description: t('Whether to display the labels.'),
-        hidden: false,
       },
     },
   ],
@@ -298,7 +296,6 @@ const drillDownCustomChart = {
         renderTrigger: true,
         default: true,
         description: t('Whether to display the labels.'),
-        hidden: false,
       },
     },
   ],
@@ -320,7 +317,6 @@ const tableControls = {
         renderTrigger: true,
         default: false,
         description: t('Show pagination on table.'),
-        hidden: false,
       },
     },
   ],
@@ -333,7 +329,6 @@ const tableControls = {
         renderTrigger: true,
         default: true,
         description: t('Show pagination on table.'),
-        hidden: false,
       },
     },
   ],
