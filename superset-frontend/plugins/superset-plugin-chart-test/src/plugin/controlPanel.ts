@@ -26,7 +26,6 @@ import {
   tableControls,
 } from '../../../helpingMethoads/customControls';
 const config: ControlPanelConfig = {
-  // For control input types, see: superset-frontend/src/explore/components/controls/index.js
   controlPanelSections: [
     {
       label: t('Query'),
@@ -54,12 +53,10 @@ const config: ControlPanelConfig = {
         drillDownControls.customizeColumns,
 
         ['adhoc_filters'],
-        tableControls.drillDownEnable,
+        // tableControls.drillDownEnable,
         drillDownControls.drillDownHeader,
         tableControls.showPagination,
         tableControls.colorScaleType,
-
-        // [...Object.values(tableControls).flat()],
       ],
     },
     {

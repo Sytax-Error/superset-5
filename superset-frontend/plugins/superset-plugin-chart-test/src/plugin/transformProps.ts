@@ -46,14 +46,13 @@ export default function transformProps(chartProps: ChartProps) {
     currencyFormat,
   );
 
-  // console.log('formData via TransformProps.ts', chartProps);
   const { data = [] } = queriesData[0];
+  const databaseName = chartProps.datasource?.database?.name;
 
   return {
     width,
     height,
-    data, // 🔥 prevent heavy payload
-    // and now your control data, manipulated as needed, and passed through as props!
+    data,
     boldText,
     headerFontSize,
     headerText,
@@ -63,15 +62,13 @@ export default function transformProps(chartProps: ChartProps) {
     metrics: formData?.metrics,
     colorScheme,
     numberFormatter,
-    currentQuarter: formData?.currentQuarter,
     show_values: formData?.showValues,
     dataLabelsVerticalAlign: formData?.dataLabelsVerticalAlign,
     finalYear: formData?.finalYear,
-    showChartFilter: formData?.showChartFilter,
     drillDownUpto: formData?.drillDownUpto,
     showDrilldownHeader: formData?.showDrilldownHeader,
     showPagination: formData?.showPagination,
     colorScaleType: formData?.colorScaleType,
-    drillDownEnable: formData?.drillDownEnable,
+    loaderLabel: databaseName,
   };
 }
