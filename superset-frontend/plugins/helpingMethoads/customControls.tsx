@@ -232,7 +232,7 @@ const drillDownCustomChart = {
       name: 'hide_drilldown_header',
       config: {
         type: 'CheckboxControl',
-        label: t('Hide Drilldown Header'),
+        label: t('Hide Header'),
         renderTrigger: true,
         default: false,
         description: t('To Hide Drilldown Header'),

@@ -47,7 +47,9 @@ export default function transformProps(chartProps: ChartProps) {
   );
 
   const { data = [] } = queriesData[0];
-  const databaseName = chartProps.datasource?.database?.name;
+  const { datasource } = chartProps;
+
+  const databaseName = (datasource as any)?.database?.name;
 
   return {
     width,
