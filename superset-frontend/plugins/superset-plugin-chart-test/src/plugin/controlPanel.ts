@@ -25,6 +25,7 @@ import {
   drillDownControls,
   tableControls,
 } from '../../../helpingMethoads/customControls';
+
 const config: ControlPanelConfig = {
   controlPanelSections: [
     {

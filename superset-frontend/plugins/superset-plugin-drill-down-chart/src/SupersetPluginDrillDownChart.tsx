@@ -29,12 +29,8 @@ import {
 } from '../../helpingMethoads/methods';
 import { getChartDataRequest } from '../../../src/components/Chart/chartAction';
 import {
-  processItems,
   getLatestQuarter,
   getManageQuarters,
-  getCalculatedMetrics,
-  transformApiData,
-  handleDuplicate,
 } from '../../helpingMethoads/drillDownMethoads';
 import MemoizedBarChart from './components/MemoizedBarChart';
 
@@ -186,7 +182,7 @@ interface HeaderTextProps {
 
 const HeaderText = styled.text<HeaderTextProps>`
   font-size: ${({ headerFontSize }: HeaderTextProps) =>
-    headerFontSize ? `${fontSizeMapping[headerFontSize]}px` : '14px'};
+    headerFontSize ? `${headerFontSize}px` : '14px'};
   font-weight: ${({ boldText }: HeaderTextProps) =>
     boldText ? 'bold' : 'normal'};
 `;
@@ -416,7 +412,6 @@ function SupersetPluginDrillDownChart(
     dataLabelsVerticalAlign,
     currentQuarter,
     finalYear,
-    formData,
     showChartFilter,
     drillDownUpto,
     showDrilldownHeader,
@@ -434,39 +429,67 @@ function SupersetPluginDrillDownChart(
     orientation,
     showSingleColor,
     resetYAxisFormatter,
+    loaderLabel,
+    data,
   } = props;
-  const { addWarningToast } = useToasts();
-  const colorFn = CategoricalColorNamespace.getScale(colorScheme as string);
-  const containerRef = useRef<any>(null);
-  const [dataValue, setDataValue] = useState<any>([]);
-  const [columnValue, setColumnValue] = useState<string[]>([]);
+  const [columnValue, setColumnValue] = useState([rawFormData.cols[0]]);
   const [selectedItems, setSelectedItems] = useState<any>([]);
   const [convertedData, setConvertedData] = useState<any | null>([]);
-
+  const { addWarningToast } = useToasts();
+  const [isLoading, setIsLoading] = useState(false);
   const colorScale = CategoricalColorNamespace.getScale(colorScheme);
+  const isInitialLoad = useRef(true);
+  const colorFn = CategoricalColorNamespace.getScale(colorScheme as string);
   const [indexAxis, setIndexAxis] = useState<'x' | 'y'>('x'); // Default value 'y'
   const axisLabel = indexAxis === 'x' ? 'vertical' : 'horizontal';
   const [visibleMetrics, setVisibleMetrics] = useState<boolean[]>([]);
   const [selectedMetric, setSelectedMetric] = useState('All Indicators');
-  const [isLoading, setIsLoading] = useState(true);
   const legendRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<any>(null);
 
-  const firstColumn = columns[0];
+  type DrillStep = {
+    groupby: string[];
+    selectedItems: any[];
+    data: any[];
+  };
+  const drillHistory = useRef<DrillStep[]>([]);
 
-  const baseFormData = useMemo(() => {
-    let fd = { ...rawFormData, cols: [firstColumn] };
-
-    if (combinedColumn && !handleDuplicate(combinedColumn, fd)) {
-      fd = { ...fd, cols: [...fd.cols, combinedColumn] };
+  // Calculation start from here
+  const columnsValue = rawFormData?.cols.filter((item: any) => item);
+  useEffect(() => {
+    if (orientation === 'horizontal') {
+      setIndexAxis('x'); // horizontal bars
+    } else {
+      setIndexAxis('y'); // vertical bars (default)
     }
+  }, [orientation]);
 
-    return fd;
-  }, [rawFormData, firstColumn, combinedColumn]);
-  const fontSize = useMemo(() => {
-    const minDimension = Math.min(width, height);
-    const scaleFactor = minDimension / 300;
-    return Math.max(8, Math.min(baseFontSize * scaleFactor, baseFontSize));
-  }, [width, height]);
+  const processItems = (selectedItems: any, datavalue: any) => {
+    const lastItem = selectedItems[selectedItems.length - 1];
+    const updatedMatchedItems = datavalue
+      .filter((item: any) => item[lastItem.key] === lastItem.value)
+      .map((item: any) => {
+        const newItem = { ...item };
+        return newItem;
+      });
+
+    return updatedMatchedItems;
+  };
+  const handleManageQuarters = useCallback(
+    (updatedMatchedItems: any[]) =>
+      getManageQuarters(
+        updatedMatchedItems,
+        columns,
+        currentQuarter,
+        combinedColumn,
+      ),
+    [columns.length, currentQuarter, combinedColumn, getLatestQuarter],
+  );
+
+  const manageQuarters = useCallback(
+    (arr: any[]) => handleManageQuarters(arr),
+    [],
+  );
 
   const sortData = useCallback(
     (data: any[], rawFormData: any) => {
@@ -561,221 +584,58 @@ function SupersetPluginDrillDownChart(
     [xAxisSort, xAxisSortAsc],
   );
 
-  const handleManageQuarters = useCallback(
-    (updatedMatchedItems: any[]) =>
-      getManageQuarters(
-        updatedMatchedItems,
-        columns,
-        currentQuarter,
-        combinedColumn,
-      ),
-    [columns.length, currentQuarter, combinedColumn, getLatestQuarter],
-  );
-
-  const handleMetrics = useCallback(
-    (childData: any) =>
-      getCalculatedMetrics(
-        baseFormData,
-        rawFormData,
-        showChartFilter,
-        childData,
-        columns,
-        combinedColumn,
-      ),
-    [rawFormData, baseFormData, showChartFilter, columns, combinedColumn],
-  );
-
-  const calculatedMetrics = useMemo(
-    () => handleMetrics(selectedMetric),
-    [handleMetrics, selectedMetric],
-  );
-
-  const processItemList = useCallback(
-    (selectedItems: any, data: any[]) => processItems(selectedItems, data),
-    [],
-  );
-
-  const manageQuarters = useCallback(
-    (arr: any[]) => handleManageQuarters(arr),
-    [],
-  );
-
-  const handleApiCalling = useCallback(
-    (baseFormData: any, selectedItems: any, columnValue: any) => {
-      if (baseFormData?.cols !== undefined) {
-        if (selectedMetric !== 'All Indicators') {
-          handleMetrics(selectedMetric);
-        }
-        setIsLoading(true);
-
-        getChartDataRequest({
-          formData: baseFormData,
-        })
-          .then(({ json }: any) => {
-            const datavalue = json?.result[0]?.data;
-
-            const newData = transformApiData(datavalue);
-
-            let finalData = [];
-
-            if (selectedItems.length > 0) {
-              const updated = processItemList(selectedItems, newData);
-
-              const col = columnValue[columnValue.length - 1];
-
-              updated.sort((a: any, b: any) =>
-                String(a[col] || '').localeCompare(String(b[col] || '')),
-              );
-
-              finalData = manageQuarters(updated);
-            } else {
-              newData.sort((a: any, b: any) =>
-                String(a[firstColumn] || '')?.localeCompare(
-                  String(b[firstColumn] || ''),
-                ),
-              );
-
-              finalData = manageQuarters(newData);
+  const dataHandling = (data: any[], selectedItems: string | any[]) => {
+    if (data?.length) {
+      const newData = data?.map((item: any) => {
+        const newObj = { ...item };
+        for (const key in newObj) {
+          if (Object.hasOwnProperty.call(newObj, key)) {
+            const value = newObj[key];
+            if (value !== null) {
+              if (typeof value === 'object' && value?.c) {
+                newObj[key] = value?.c[0];
+              }
             }
-            const sorted = sortData(finalData, rawFormData);
-
-            setDataValue(sorted);
-            setConvertedData(sorted);
-          })
-          .catch((error: Response) => {
-            addWarningToast(JSON.stringify(error));
-          })
-          .finally(() => {
-            setIsLoading(false);
-          });
-      }
-    },
-    [
-      addWarningToast,
-      firstColumn,
-      rawFormData,
-      sortData,
-      processItemList,
-      manageQuarters,
-      selectedMetric,
-      handleMetrics,
-    ],
-  );
-  useEffect(() => {
-    handleApiCalling(baseFormData, selectedItems, columnValue);
-  }, [currentQuarter, showChartFilter]);
-
-  const columnsValue = columns;
-
-  const buildUpdatedFormData = useCallback(
-    (cols: any[]) => {
-      let updated = { ...baseFormData, cols };
-
-      if (combinedColumn) {
-        const isDuplicate = handleDuplicate(combinedColumn, baseFormData);
-
-        if (!isDuplicate) {
-          updated = { ...updated, cols: [...updated.cols, combinedColumn] };
+            if (value === null) {
+              newObj[key] = null;
+            }
+          }
         }
+        return newObj;
+      });
+
+      if (selectedItems.length > 0) {
+        const updatedMatchedItems = processItems(selectedItems, newData);
+        const selectedItemLastIndex = selectedItems.length;
+        const currentColumn = columnsValue[selectedItemLastIndex];
+        updatedMatchedItems.sort((a: any, b: any) =>
+          a[currentColumn]?.localeCompare(b[currentColumn]),
+        );
+        const finalData = manageQuarters(updatedMatchedItems);
+
+        setConvertedData(finalData);
+      } else {
+        newData.sort((a: any, b: any) =>
+          a[columns[0]].trim()?.localeCompare(b[columns[0]].trim()),
+        );
+        const finalData = manageQuarters(newData);
+        const sorted = sortData(finalData, rawFormData);
+
+        setConvertedData(sorted);
       }
-
-      return updated;
-    },
-    [baseFormData, combinedColumn],
-  );
-
-  const elementClicked = useCallback(
-    (key: any, value: any) => {
-      const atLevel = columnsValue.indexOf(key);
-      const newArr = columnsValue.slice(0, atLevel + 2);
-
-      // Update UI column state
-      setColumnValue(newArr);
-
-      // Build safe formData (no mutation!)
-      const updatedForm = buildUpdatedFormData(newArr);
-
-      // Only proceed if not at the final drilldown level
-      if (atLevel < columnsValue.length - 1) {
-        const newItem = { value, key };
-
-        const updatedSelectedItems = [...selectedItems, newItem];
-
-        // Update selection state
-        setSelectedItems(updatedSelectedItems);
-
-        // API call
-        handleApiCalling(updatedForm, updatedSelectedItems, newArr);
-      }
-    },
-    [columnsValue, selectedItems, handleApiCalling, buildUpdatedFormData],
-  );
-
-  const handleBack = useCallback(() => {
-    const len = selectedItems.length;
-    // Case 1: More than one selected item → step back one level
-    if (len > 1) {
-      const newArr = columnsValue.slice(0, len); // keep one less level
-      setColumnValue(newArr);
-      const updatedForm = buildUpdatedFormData(newArr);
-      // Remove last selected drill option (IMMUTABLE)
-      const updatedSelected = selectedItems.slice(0, len - 1);
-      setSelectedItems(updatedSelected);
-      handleApiCalling(updatedForm, updatedSelected, newArr);
-      return;
     }
+  };
 
-    // Case 2: Exactly one selected item → reset to base level
-    if (len === 1) {
-      setSelectedItems([]);
-      const newArr = columnsValue.slice(0, 1);
-      setColumnValue(newArr);
-      // Reset formData (IMMUTABLE)
-      let baseForm = {
-        ...rawFormData,
-        cols: [firstColumn],
-      };
-      baseForm = buildUpdatedFormData(baseForm.cols);
-      handleApiCalling(baseForm, [], newArr);
-    }
-  }, [
-    selectedItems,
-    columnsValue,
-    rawFormData,
-    columns,
-    buildUpdatedFormData,
-    handleApiCalling,
-  ]);
+  /* ---------- Extract unique years ---------- */
+  const uniqueYears = useMemo(() => {
+    const regex = /\d{4}-\d{2}/;
 
-  const getSelectedMatricValue = useCallback((childData: any) => {
-    setSelectedMetric(childData);
-  }, []);
+    const years = convertedData
+      ?.map((item: any) => item?.quarter_year?.match(regex)?.[0])
+      .filter(Boolean);
 
-  useEffect(() => {
-    setSelectedItems([]);
-    setColumnValue([firstColumn]);
-    handleApiCalling(baseFormData, [], [firstColumn]);
-  }, [selectedMetric]);
-
-  /* ---------- Last column & click logic ---------- */
-  const { lastColumnValue, isBarClickable } = useMemo(() => {
-    const lastIndex = columnValue.length - 1;
-    const lastValue = columnValue[lastIndex];
-    const lastStat = lastValue?.toLowerCase();
-
-    let clickable = false;
-
-    if (drillDownUpto === 'Default value') {
-      clickable = columns[columns.length - 1] === lastStat;
-    } else {
-      clickable = drillDownUpto === lastStat;
-    }
-
-    return {
-      lastColumnValue: lastValue,
-      isBarClickable: clickable,
-    };
-  }, [columnValue, columns, drillDownUpto]);
+    return [...new Set(years)];
+  }, [convertedData]);
 
   /* ---------- Selected column formatting ---------- */
   const lastColumnstringFomation = useMemo(() => {
@@ -784,69 +644,82 @@ function SupersetPluginDrillDownChart(
     return convertStringFormate(text);
   }, [selectedItems.length, columnValue]);
 
-  /* ---------- Bar sizing constants ---------- */
+  const isValueSelected = selectedItems[0];
+  const underscorRemove = removeUnderscor(combinedColumn);
+  const combinedLabel = convertStringFormate(underscorRemove);
 
-  const handleBarWidth = useCallback(
-    (data: any[]) => {
-      const length = data?.length || 1;
+  const fontSize = useMemo(() => {
+    const minDimension = Math.min(width, height);
+    const scaleFactor = minDimension / 300;
+    return Math.max(8, Math.min(baseFontSize * scaleFactor, baseFontSize));
+  }, [width, height]);
 
-      return length * (BAR_MAX_WIDTH + BAR_GAP) > width
-        ? BAR_MAX_WIDTH
-        : Math.max(
-            BAR_MIN_WIDTH,
-            Math.floor((width - (length - 1) * BAR_GAP) / length),
-          );
-    },
-    [width],
-  );
+  const getSelectedMatricValue = useCallback((childData: any) => {
+    setSelectedMetric(childData);
+  }, []);
 
-  const { chartWidth, barThickness } = useMemo(() => {
-    const barThickness = dataValue.length < 10 ? 30 : handleBarWidth(dataValue);
-    const chartWidth = dataValue.length * (barThickness + BAR_GAP);
-    return { chartWidth, barThickness };
-  }, [dataValue.length, handleBarWidth]);
+  const getCalculatedMetrics = (
+    newFormData: any,
+    rawFormData: { metrics: any[] },
+    showChartFilter: any,
+    childData: string,
+    combinedColumn: any,
+  ) => {
+    let updatedFormData: any = { ...rawFormData };
 
-  const isLabelVertical = indexAxis === 'x';
-
-  /* ---------- Extract unique years ---------- */
-  const uniqueYears = useMemo(() => {
-    const regex = /\d{4}-\d{2}/;
-
-    const years = dataValue
-      ?.map((item: any) => item?.quarter_year?.match(regex)?.[0])
-      .filter(Boolean);
-
-    return [...new Set(years)];
-  }, [dataValue]);
-
-  const handleBarClick = useCallback(
-    (e: any) => {
-      if (e?.activeLabel) {
-        elementClicked(lastColumnValue, e.activeLabel);
+    const isMetricMatched = rawFormData?.metrics.filter((item: any) => {
+      if (showChartFilter) {
+        return item?.label ? item.label === childData : item === childData;
       }
-    },
-    [elementClicked, lastColumnValue],
+      return false;
+    });
+
+    if (showChartFilter) {
+      if (childData !== 'All Indicators') {
+        updatedFormData.metrics = isMetricMatched;
+      } else {
+        updatedFormData = { ...rawFormData, cols: newFormData };
+      }
+    }
+
+    if (combinedColumn) {
+      const quarterColumn = combinedColumn;
+
+      const isDuplicate = updatedFormData?.cols?.some((col: any) =>
+        typeof col === 'string'
+          ? col === quarterColumn
+          : col?.column_name === quarterColumn?.column_name,
+      );
+
+      if (!isDuplicate) {
+        updatedFormData.cols = [...updatedFormData.cols, quarterColumn];
+      }
+    }
+
+    return updatedFormData;
+  };
+
+  const handleMetrics = useCallback(
+    (childData: any) =>
+      getCalculatedMetrics(
+        drillHistory.current[drillHistory.current.length - 1]?.groupby ?? [],
+        rawFormData,
+        showChartFilter,
+        childData,
+        combinedColumn,
+      ),
+    [
+      rawFormData,
+      showChartFilter,
+      columns,
+      combinedColumn,
+      drillHistory.current,
+    ],
   );
 
-  const verticalBarLabel = useCallback(
-    ({ x, y, width, value }: any) => {
-      const centerX = x + width / 2;
-      const centerY = y - 30;
-
-      return (
-        <text
-          x={centerX}
-          y={centerY}
-          textAnchor="middle"
-          transform={`rotate(-90, ${centerX}, ${centerY})`}
-          fontSize={fontSize}
-          fill="#000"
-        >
-          {numberFormatter(value)}
-        </text>
-      );
-    },
-    [fontSize, numberFormatter],
+  const calculatedMetrics = useMemo(
+    () => handleMetrics(selectedMetric),
+    [handleMetrics, selectedMetric],
   );
 
   const handleLegendToggle = useCallback((index: number) => {
@@ -856,8 +729,6 @@ function SupersetPluginDrillDownChart(
       return newState;
     });
   }, []);
-
-  // const legendRef = useRef<HTMLDivElement | null>(null);
 
   const scrollLegend = useCallback((direction: -1 | 1) => {
     const el = legendRef.current;
@@ -879,159 +750,251 @@ function SupersetPluginDrillDownChart(
   );
 
   useEffect(() => {
-    if (orientation === 'horizontal') {
-      setIndexAxis('x'); // horizontal bars
-    } else {
-      setIndexAxis('y'); // vertical bars (default)
-    }
-  }, [orientation]);
-
-  useEffect(() => {
     const metrics = calculatedMetrics?.metrics ?? [];
     setVisibleMetrics(metrics.map(() => true)); // all visible initially
   }, [selectedMetric, rawFormData]);
 
-  const getValueFormatter = useCallback(
-    (keyValue: string) => {
-      if (!keyValue) return numberFormatter;
+  const getDrillFormData = (
+    baseFormData: any,
+    groupby: string[],
+    selectedItems: any[],
+  ) => {
+    const updatedGroupby = [...groupby];
 
-      // If reset is active → use global numberFormatter
-      if (resetYAxisFormatter) return numberFormatter;
+    if (combinedColumn && combinedColumn !== 'None') {
+      updatedGroupby.push(combinedColumn);
+    }
 
-      const columnConfig = formData.columnConfig?.[keyValue];
-      const format = columnConfig?.d3NumberFormat;
+    return {
+      ...baseFormData,
+      viz_type: baseFormData.viz_type,
+      groupby: updatedGroupby,
+      adhoc_filters: selectedItems.map(
+        (item: { selectedKey: any; selectedValue: any }) => ({
+          clause: 'WHERE',
+          subject: item.selectedKey,
+          operator: '==',
+          comparator: item.selectedValue,
+          expressionType: 'SIMPLE',
+        }),
+      ),
+    };
+  };
 
-      return format ? getNumberFormatter(format) : numberFormatter;
-    },
-    [formData.columnConfig, numberFormatter, resetYAxisFormatter],
-  );
+  const handleDrilling = (
+    updatedColumnArr: any,
+    updatedSelectedItems: any[],
+  ) => {
+    if (selectedMetric !== 'All Indicators') {
+      handleMetrics(selectedMetric);
+    }
 
-  const CustomTooltip = useCallback(
-    ({ active, payload, label }: any) => {
-      if (!active || !payload || !payload.length) return null;
-      const quarterYear = payload[0]?.payload?.quarterYear;
-      const displayLabel = `${label}${quarterYear ? ` - ${quarterYear}` : ''}`;
-      const underscorRemove = removeUnderscor(lastColumnValue);
-      const fomatedText = convertStringFormate(underscorRemove);
-      return (
-        <TooltipContainer>
-          <TooltipCol>
-            {fomatedText}:{displayLabel}
-          </TooltipCol>
+    const drillFormData = getDrillFormData(
+      rawFormData,
+      updatedColumnArr,
+      updatedSelectedItems,
+    );
 
-          {payload.map((entry: any, index: number) => {
-            const isNumber = typeof entry.value === 'number';
-            const key = entry.dataKey || entry.name;
-            const valueFormatter = getValueFormatter(key);
-            return (
-              <TooltipMetricRow key={`tooltip-item-${index}`}>
-                <TooltipMetricKeyContainer>
-                  {showSingleColor && (
-                    <TooltipLegend entryColor={entry.color} />
-                  )}
-                  <TooltipMetricKey>{entry.name}</TooltipMetricKey>
-                </TooltipMetricKeyContainer>
+    setIsLoading(true);
 
-                <TooltipMetricValue>
-                  {isNumber ? valueFormatter(entry.value) : entry.value}
-                </TooltipMetricValue>
-              </TooltipMetricRow>
-            );
-          })}
-        </TooltipContainer>
-      );
-    },
-    [lastColumnValue, showSingleColor, numberFormatter],
-  );
+    getChartDataRequest({ formData: drillFormData })
+      .then(({ json }: any) => {
+        const datavalue = json?.result[0]?.data;
 
-  const cellColorMap = useMemo(() => {
-    const map: Record<string, string[]> = {};
-
-    convertedData.forEach((datum: any) => {
-      Object.keys(datum).forEach(key => {
-        const { fnColorValue, name } = getFnColor(
-          columnValue,
-          datum,
-          formData.sliceId,
-          colorFn,
-        );
-
-        if (!map[key]) map[key] = [];
-        map[key].push(
-          fnColorValue ||
-            colorScale.getColor(name, formData.sliceId, colorScheme),
-        );
+        drillHistory.current.push({
+          groupby: updatedColumnArr,
+          selectedItems: updatedSelectedItems,
+          data: datavalue,
+        });
+        dataHandling(datavalue, updatedSelectedItems);
+      })
+      .catch((error: Error) => {
+        addWarningToast(JSON.stringify(error));
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
-    });
+  };
 
-    return map;
-  }, [convertedData, columnValue, formData.sliceId, colorScheme]);
+  const elementClicked = (selectedKey: string, selectedValue: any) => {
+    const levelIndex = columnsValue.indexOf(selectedKey);
+    if (levelIndex === -1) return;
+    const updatedColumnArr = columnsValue.slice(0, levelIndex + 2);
+    const updatedSelectedItems = [
+      ...selectedItems.slice(0, levelIndex),
+      { selectedKey, selectedValue },
+    ];
 
-  const barComponent = useCallback(
-    (keyValue, metricIndex) => {
-      if (!visibleMetrics[metricIndex]) return null; // hide bar if legend inactive
-      const metricColor =
-        colorScale?.colors[metricIndex % colorScale?.colors.length];
-      const valueFormatter = getValueFormatter(keyValue);
+    if (combinedColumn && combinedColumn !== 'None') {
+      updatedColumnArr.push(combinedColumn);
+    }
 
-      return (
-        <Bar
-          name={convertStringFormate(removeUnderscor(keyValue))}
-          dataKey={keyValue}
-          fill={showSingleColor ? metricColor : undefined}
-          label={
-            show_values
-              ? dataLabelsVerticalAlign && axisLabel === 'horizontal'
-                ? verticalBarLabel
-                : {
-                    position: indexAxis === 'x' ? 'right' : 'top',
-                    fill: '#000',
-                    fontSize,
-                    formatter: (value: number) => valueFormatter(value), // ✅ updated
-                  }
-              : false
-          }
-          stroke={BAR_BORDER_COLOR}
-          strokeWidth={1}
-          isAnimationActive={convertedData.length < 30}
-        >
-          {convertedData.map((datum: any, index: number) => (
-            <Cell
-              key={`cell-${index}`}
-              fill={
-                showSingleColor ? metricColor : cellColorMap[keyValue]?.[index]
-              }
-            />
-          ))}
-        </Bar>
-      );
-    },
-    [
-      visibleMetrics,
-      showSingleColor,
-      convertedData.length,
-      fontSize,
-      numberFormatter,
-    ],
+    setColumnValue(updatedColumnArr);
+    setSelectedItems(updatedSelectedItems);
+    handleDrilling(updatedColumnArr, updatedSelectedItems);
+  };
+
+  const handleBack = () => {
+    if (drillHistory.current.length <= 1) return;
+
+    drillHistory.current.pop();
+    const previous = drillHistory.current[drillHistory.current.length - 1];
+    setColumnValue(previous.groupby);
+    setSelectedItems(previous.selectedItems);
+    dataHandling(previous.data, previous.selectedItems);
+  };
+
+  useEffect(() => {
+    if (isInitialLoad.current) {
+      dataHandling(data, selectedItems);
+      isInitialLoad.current = false;
+
+      const groupby = [rawFormData.cols[0]];
+
+      if (combinedColumn && combinedColumn !== 'None') {
+        groupby.push(combinedColumn);
+      }
+      setColumnValue(groupby);
+
+      drillHistory.current = [
+        {
+          groupby,
+          selectedItems: [],
+          data,
+        },
+      ];
+    }
+  }, [data, combinedColumn]);
+
+  /* ---------- Last column & click logic ---------- */
+  const { lastColumnValue, isBarClickable } = useMemo(() => {
+    if (
+      combinedColumn &&
+      combinedColumn !== 'None' &&
+      columnValue[columnValue.length - 1] === combinedColumn
+    ) {
+      columnValue.pop();
+    }
+    const lastIndex = columnValue.length - 1;
+    const lastValue = columnValue[lastIndex];
+    const lastStat = lastValue?.toLowerCase();
+    let clickable = false;
+
+    if (drillDownUpto === 'Default value') {
+      clickable = columns[columns.length - 1] === lastStat;
+    } else {
+      clickable = drillDownUpto === lastStat;
+    }
+
+    return {
+      lastColumnValue: lastValue,
+      isBarClickable: clickable,
+    };
+  }, [columnValue, columns, drillDownUpto]);
+
+  const axisCategoryColumn = useMemo(() => {
+    // selectedItems length defines drill depth
+    const depth = selectedItems.length;
+
+    // initial level → first column
+    if (depth === 0) {
+      return rawFormData.cols[0];
+    }
+
+    // drill levels → use columnsValue (not columnValue)
+    return columnsValue[depth];
+  }, [selectedItems.length, columnsValue, rawFormData.cols]);
+
+  const renderHeader = () => (
+    <Header>
+      {hideDrilldownHeader ? null : (
+        <LeftContainer showBorder={showDrilldownHeader && !hideDrilldownHeader}>
+          {finalYear ? (
+            <YearText>
+              {uniqueYears?.map((year, index) => (
+                <span style={{ marginRight: 4 }} key={index}>
+                  {year}
+                </span>
+              ))}
+            </YearText>
+          ) : null}
+
+          {showDrilldownHeader ? (
+            <>
+              {selectedItems.length > 0 ? (
+                <ValueDiv>
+                  <SelectedValueText>
+                    {selectedItems.map((item: any, i: any) => {
+                      const underscorRemove = removeUnderscor(item.selectedKey);
+                      const fomatedText = convertStringFormate(underscorRemove);
+                      return (
+                        <OuterHeaderDiv>
+                          <InnerHeaderDiv>
+                            <ValueText1>{item.selectedValue}</ValueText1>
+                            <Line />
+                            <ValueText key={i}>{fomatedText}</ValueText>
+                          </InnerHeaderDiv>
+                          <ValueText1
+                            style={{
+                              margin:
+                                selectedItems.length - 1 !== i ? '10px' : 0,
+                            }}
+                          >
+                            {selectedItems.length - 1 !== i ? ' > ' : null}
+                          </ValueText1>
+                        </OuterHeaderDiv>
+                      );
+                    })}
+                    <ValueText1 style={{ margin: '0 10px' }}>{'>'}</ValueText1>
+                    <ValueText1 style={{ fontWeight: 'bold' }}>
+                      {lastColumnstringFomation}
+                      {combinedColumn && (
+                        <>
+                          {' with '}
+                          {combinedLabel}
+                        </>
+                      )}
+                    </ValueText1>
+                  </SelectedValueText>
+                </ValueDiv>
+              ) : (
+                <ValueText style={{ fontWeight: 'bold' }}>
+                  {lastColumnstringFomation}
+                  {combinedColumn && (
+                    <>
+                      {' with '}
+                      {combinedLabel}
+                    </>
+                  )}
+                </ValueText>
+              )}
+            </>
+          ) : (
+            <ValueText style={{ fontWeight: 'bold' }}>
+              {lastColumnstringFomation}
+              {combinedColumn && (
+                <>
+                  {' with '}
+                  {combinedLabel}
+                </>
+              )}
+            </ValueText>
+          )}
+        </LeftContainer>
+      )}
+      <RightIcon>
+        {selectedItems.length !== 0 ? (
+          <BackButton
+            isActive={isValueSelected}
+            font={fontSize}
+            onClick={handleBack}
+          >
+            Back
+          </BackButton>
+        ) : null}
+      </RightIcon>
+    </Header>
   );
-
-  const metricBars = useMemo(() => {
-    const metrics = calculatedMetrics?.metrics ?? [];
-
-    return metrics.map((item: any, index: number) => {
-      const keyValue = typeof item === 'string' ? item : item.label;
-      return barComponent(keyValue, index);
-    });
-  }, [
-    selectedMetric,
-    handleMetrics,
-    barComponent,
-    visibleMetrics,
-    convertedData.length,
-  ]);
-
-  const xAxisRotation =
-    typeof xAxisLabelRotation === 'number' ? xAxisLabelRotation : 0;
 
   const CustomLegend = useMemo(() => {
     if (!showLegend || !showSingleColor) return null;
@@ -1101,101 +1064,154 @@ function SupersetPluginDrillDownChart(
     showAllLegends,
     hideAllLegends,
   ]);
-  const isValueSelected = selectedItems[0];
-  const underscorRemove = removeUnderscor(combinedColumn);
-  const combinedLabel = convertStringFormate(underscorRemove);
 
-  const renderHeader = () => (
-    <Header>
-      {hideDrilldownHeader ? null : (
-        <LeftContainer showBorder={showDrilldownHeader && !hideDrilldownHeader}>
-          {finalYear ? (
-            <YearText>
-              {uniqueYears?.map((year, index) => (
-                <span style={{ marginRight: 4 }} key={index}>
-                  {year}
-                </span>
-              ))}
-            </YearText>
-          ) : null}
+  const getValueFormatter = useCallback(
+    (keyValue: string) => {
+      if (!keyValue) return numberFormatter;
 
-          {showDrilldownHeader ? (
-            <>
-              {selectedItems.length > 0 ? (
-                <ValueDiv>
-                  <SelectedValueText>
-                    {selectedItems.map((item: any, i: any) => {
-                      const underscorRemove = removeUnderscor(item.key);
-                      const fomatedText = convertStringFormate(underscorRemove);
-                      return (
-                        <OuterHeaderDiv>
-                          <InnerHeaderDiv>
-                            <ValueText1>{item.value}</ValueText1>
-                            <Line />
-                            <ValueText key={i}>{fomatedText}</ValueText>
-                          </InnerHeaderDiv>
-                          <ValueText1
-                            style={{
-                              margin:
-                                selectedItems.length - 1 !== i ? '10px' : 0,
-                            }}
-                          >
-                            {selectedItems.length - 1 !== i ? ' > ' : null}
-                          </ValueText1>
-                        </OuterHeaderDiv>
-                      );
-                    })}
-                    <ValueText1 style={{ margin: '0 10px' }}>{'>'}</ValueText1>
-                    <ValueText1 style={{ fontWeight: 'bold' }}>
-                      {lastColumnstringFomation}
-                      {combinedColumn && (
-                        <>
-                          {' with '}
-                          {combinedLabel}
-                        </>
-                      )}
-                    </ValueText1>
-                  </SelectedValueText>
-                </ValueDiv>
-              ) : (
-                <ValueText style={{ fontWeight: 'bold' }}>
-                  {lastColumnstringFomation}
-                  {combinedColumn && (
-                    <>
-                      {' with '}
-                      {combinedLabel}
-                    </>
-                  )}
-                </ValueText>
-              )}
-            </>
-          ) : (
-            <ValueText style={{ fontWeight: 'bold' }}>
-              {lastColumnstringFomation}
-              {combinedColumn && (
-                <>
-                  {' with '}
-                  {combinedLabel}
-                </>
-              )}
-            </ValueText>
-          )}
-        </LeftContainer>
-      )}
-      <RightIcon>
-        {selectedItems.length !== 0 ? (
-          <BackButton
-            isActive={isValueSelected}
-            font={fontSize}
-            onClick={handleBack}
-          >
-            Back
-          </BackButton>
-        ) : null}
-      </RightIcon>
-    </Header>
+      // If reset is active → use global numberFormatter
+      if (resetYAxisFormatter) return numberFormatter;
+
+      const columnConfig = rawFormData.columnConfig?.[keyValue];
+      const format = columnConfig?.d3NumberFormat;
+
+      return format ? getNumberFormatter(format) : numberFormatter;
+    },
+    [rawFormData.columnConfig, numberFormatter, resetYAxisFormatter],
   );
 
+  const CustomTooltip = useCallback(
+    ({ active, payload, label }: any) => {
+      if (!active || !payload || !payload.length) return null;
+      const quarterYear = payload[0]?.payload?.quarterYear;
+      const displayLabel = `${label}${quarterYear ? ` - ${quarterYear}` : ''}`;
+      const underscorRemove = removeUnderscor(lastColumnValue);
+      const fomatedText = convertStringFormate(underscorRemove);
+      return (
+        <TooltipContainer>
+          <TooltipCol>
+            {fomatedText}:{displayLabel}
+          </TooltipCol>
+
+          {payload.map((entry: any, index: number) => {
+            const isNumber = typeof entry.value === 'number';
+            const key = entry.dataKey || entry.name;
+            const valueFormatter = getValueFormatter(key);
+            return (
+              <TooltipMetricRow key={`tooltip-item-${index}`}>
+                <TooltipMetricKeyContainer>
+                  {showSingleColor && (
+                    <TooltipLegend entryColor={entry.color} />
+                  )}
+                  <TooltipMetricKey>{entry.name}</TooltipMetricKey>
+                </TooltipMetricKeyContainer>
+
+                <TooltipMetricValue>
+                  {isNumber ? valueFormatter(entry.value) : entry.value}
+                </TooltipMetricValue>
+              </TooltipMetricRow>
+            );
+          })}
+        </TooltipContainer>
+      );
+    },
+    [lastColumnValue, showSingleColor, numberFormatter],
+  );
+
+  const verticalBarLabel = useCallback(
+    ({ x, y, width, value }: any) => {
+      const centerX = x + width / 2;
+      const centerY = y - 30;
+
+      return (
+        <text
+          x={centerX}
+          y={centerY}
+          textAnchor="middle"
+          transform={`rotate(-90, ${centerX}, ${centerY})`}
+          fontSize={fontSize}
+          fill="#000"
+        >
+          {numberFormatter(value)}
+        </text>
+      );
+    },
+    [fontSize, numberFormatter],
+  );
+
+  const cellColorMap = useMemo(() => {
+    const map: Record<string, string[]> = {};
+
+    convertedData.forEach((datum: any) => {
+      Object.keys(datum).forEach(key => {
+        const { fnColorValue, name } = getFnColor(
+          columnValue,
+          datum,
+          rawFormData.sliceId,
+          colorFn,
+        );
+
+        if (!map[key]) map[key] = [];
+        map[key].push(
+          fnColorValue ||
+            colorScale.getColor(name, rawFormData.sliceId, colorScheme),
+        );
+      });
+    });
+
+    return map;
+  }, [convertedData, columnValue, rawFormData.sliceId, colorScheme]);
+
+  const barComponent = useCallback(
+    (keyValue, metricIndex) => {
+      if (!visibleMetrics[metricIndex]) return null; // hide bar if legend inactive
+      const metricColor =
+        colorScale?.colors[metricIndex % colorScale?.colors.length];
+      const valueFormatter = getValueFormatter(keyValue);
+
+      return (
+        <Bar
+          name={convertStringFormate(removeUnderscor(keyValue))}
+          dataKey={keyValue}
+          fill={showSingleColor ? metricColor : undefined}
+          label={
+            show_values
+              ? dataLabelsVerticalAlign && axisLabel === 'horizontal'
+                ? verticalBarLabel
+                : {
+                    position: indexAxis === 'x' ? 'right' : 'top',
+                    fill: '#000',
+                    fontSize,
+                    formatter: (value: number) => valueFormatter(value), // ✅ updated
+                  }
+              : false
+          }
+          stroke={BAR_BORDER_COLOR}
+          strokeWidth={1}
+          isAnimationActive={convertedData.length < 30}
+        >
+          {convertedData.map((datum: any, index: number) => (
+            <Cell
+              key={`cell-${index}`}
+              fill={
+                showSingleColor ? metricColor : cellColorMap[keyValue]?.[index]
+              }
+            />
+          ))}
+        </Bar>
+      );
+    },
+    [
+      visibleMetrics,
+      showSingleColor,
+      convertedData.length,
+      fontSize,
+      numberFormatter,
+    ],
+  );
+
+  const xAxisRotation =
+    typeof xAxisLabelRotation === 'number' ? xAxisLabelRotation : 0;
   // ---- ECHARTS STYLE LAYOUT CALC ----
 
   const { maxCategoryLabelLength, maxValueLabelLength } = React.useMemo(() => {
@@ -1231,6 +1247,54 @@ function SupersetPluginDrillDownChart(
     };
   }, [convertedData]);
 
+  /* ---------- Bar sizing constants ---------- */
+
+  const handleBarWidth = useCallback(
+    (data: any[]) => {
+      const length = data?.length || 1;
+
+      return length * (BAR_MAX_WIDTH + BAR_GAP) > width
+        ? BAR_MAX_WIDTH
+        : Math.max(
+            BAR_MIN_WIDTH,
+            Math.floor((width - (length - 1) * BAR_GAP) / length),
+          );
+    },
+    [width],
+  );
+
+  const handleBarClick = useCallback(
+    (e: any) => {
+      if (e?.activeLabel) {
+        elementClicked(lastColumnValue, e.activeLabel);
+      }
+    },
+    [elementClicked, lastColumnValue],
+  );
+
+  const metricBars = useMemo(() => {
+    const metrics = calculatedMetrics?.metrics ?? [];
+
+    return metrics.map((item: any, index: number) => {
+      const keyValue = typeof item === 'string' ? item : item.label;
+      return barComponent(keyValue, index);
+    });
+  }, [
+    selectedMetric,
+    handleMetrics,
+    barComponent,
+    visibleMetrics,
+    convertedData.length,
+  ]);
+
+  const { chartWidth, barThickness } = useMemo(() => {
+    const barThickness =
+      convertedData.length < 10 ? 30 : handleBarWidth(convertedData);
+    const chartWidth = convertedData.length * (barThickness + BAR_GAP);
+    return { chartWidth, barThickness };
+  }, [convertedData.length, handleBarWidth]);
+
+  const isLabelVertical = indexAxis === 'x';
   const charWidth = fontSize * 0.62;
   const charHeight = fontSize * 0.6;
   const isXAxisRotated = xAxisRotation === 45 || xAxisRotation === 90;
@@ -1260,7 +1324,7 @@ function SupersetPluginDrillDownChart(
 
   const margin = useMemo(
     () => ({
-      top: dataLabelsVerticalAlign ? calculatedTopHeight + 40 : 10,
+      top: dataLabelsVerticalAlign ? calculatedTopHeight + 50 : 40,
       right: 24,
       left: calculatedLeftWidth,
       bottom: isXAxisRotated ? calculatedBottomHeight : 30,
@@ -1289,7 +1353,30 @@ function SupersetPluginDrillDownChart(
     return total + 10; // padding
   }, [hasTitle, hasHeader, hasChartFilter]);
 
-  const chartDrawableHeight = Math.max(height - usedHeight, 200);
+  const { finalChartWidth, finalChartHeight, chartDrawableHeight } =
+    useMemo(() => {
+      const chartDrawableHeight = Math.max(height - usedHeight, 200);
+      const calculatedWidth = chartWidth * rawFormData?.metrics?.length + 100;
+      const finalChartWidth = !isLabelVertical
+        ? calculatedWidth < width
+          ? width
+          : calculatedWidth
+        : width - 30;
+
+      const finalChartHeight = isLabelVertical
+        ? calculatedWidth < chartDrawableHeight
+          ? chartDrawableHeight - 15
+          : calculatedWidth
+        : chartDrawableHeight;
+      return { finalChartWidth, finalChartHeight, chartDrawableHeight };
+    }, [
+      chartWidth,
+      rawFormData?.metrics?.length,
+      width,
+      isLabelVertical,
+      height,
+      usedHeight,
+    ]);
 
   return (
     <Styles ref={containerRef} height={height} width={width}>
@@ -1315,61 +1402,68 @@ function SupersetPluginDrillDownChart(
           {CustomLegend}
         </div>
       )}
-      <ChartArea
-        width={width}
-        height={chartDrawableHeight - 15}
-        isLabelVertical={isLabelVertical}
-      >
-        {!isLoading ? (
-          <>
-            {dataValue.length > 0 ? (
-              <div
-                style={{
-                  width: !isLabelVertical
-                    ? chartWidth * rawFormData?.metrics?.length + 100 < width
-                      ? width
-                      : chartWidth * rawFormData?.metrics?.length + 100
-                    : width - 30,
-                  height: isLabelVertical
-                    ? chartWidth * rawFormData?.metrics?.length + 100
-                    : chartDrawableHeight,
-                }}
-              >
-                <MemoizedBarChart
-                  data={convertedData}
-                  margin={margin}
-                  axisLabel={axisLabel.toLowerCase()}
-                  isLabelVertical={isLabelVertical}
-                  barThickness={barThickness}
-                  onBarClick={(e: any) => !isBarClickable && handleBarClick(e)}
-                  metricBars={metricBars}
-                  CustomTooltip={CustomTooltip}
-                  xAxisRotation={xAxisRotation}
-                  fontSize={fontSize}
-                  lastColumnValue={lastColumnValue}
-                  numberFormatter={numberFormatter}
-                  showXAxisLabels={showXAxisLabels}
-                  showYaxisLabels={showYaxisLabels}
-                  showYaxisGrid={showYaxisGrid}
-                  combinedColumn={combinedColumn}
-                  barComponent={barComponent}
-                />
-              </div>
-            ) : (
-              <WaringContainer>
-                <WaringText>There is no data for selected.</WaringText>
-              </WaringContainer>
-            )}
-          </>
-        ) : (
-          <LoaderContainer>
-            <StyledLoader>
-              <img alt={ALT_LOADING} src={LOADING_GIF} />
-              <div>{REFRESHING}</div>
-            </StyledLoader>
-          </LoaderContainer>
-        )}
-      </ChartArea>
+      {isLoading ? (
+        <LoaderContainer>
+          <StyledLoader>
+            <img alt={ALT_LOADING} src={LOADING_GIF} />
+            <text style={{ marginTop: '10px', color: '#004594' }}>
+              Wating on {loaderLabel}
+            </text>
+          </StyledLoader>
+        </LoaderContainer>
+      ) : (
+        <ChartArea
+          width={width}
+          height={chartDrawableHeight - 15}
+          isLabelVertical={isLabelVertical}
+        >
+          {!isLoading ? (
+            <>
+              {convertedData.length > 0 ? (
+                <div
+                  style={{
+                    width: finalChartWidth,
+                    height: finalChartHeight,
+                  }}
+                >
+                  <MemoizedBarChart
+                    data={convertedData}
+                    margin={margin}
+                    axisLabel={axisLabel.toLowerCase()}
+                    isLabelVertical={isLabelVertical}
+                    barThickness={barThickness}
+                    onBarClick={(e: any) =>
+                      !isBarClickable && handleBarClick(e)
+                    }
+                    metricBars={metricBars}
+                    CustomTooltip={CustomTooltip}
+                    xAxisRotation={xAxisRotation}
+                    fontSize={fontSize}
+                    axisCategoryColumn={axisCategoryColumn}
+                    numberFormatter={numberFormatter}
+                    showXAxisLabels={showXAxisLabels}
+                    showYaxisLabels={showYaxisLabels}
+                    showYaxisGrid={showYaxisGrid}
+                    combinedColumn={combinedColumn}
+                    barComponent={barComponent}
+                  />
+                </div>
+              ) : (
+                <WaringContainer>
+                  <WaringText>There is no data for selected.</WaringText>
+                </WaringContainer>
+              )}
+            </>
+          ) : (
+            <LoaderContainer>
+              <StyledLoader>
+                <img alt={ALT_LOADING} src={LOADING_GIF} />
+                <div>{REFRESHING}</div>
+              </StyledLoader>
+            </LoaderContainer>
+          )}
+        </ChartArea>
+      )}
     </Styles>
   );
 }

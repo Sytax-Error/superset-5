@@ -6,6 +6,7 @@ export default function transformProps(chartProps: ChartProps) {
     height,
     formData,
     queriesData,
+
     datasource: { currencyFormats = {}, columnFormats = {} },
   } = chartProps;
 
@@ -18,7 +19,6 @@ export default function transformProps(chartProps: ChartProps) {
     currencyFormat,
     metric = 'value',
   } = formData;
-  const { data = [] } = queriesData[0];
 
   const numberFormatter = getValueFormatter(
     metric,
@@ -28,6 +28,11 @@ export default function transformProps(chartProps: ChartProps) {
     currencyFormat,
   );
 
+  const { data = [] } = queriesData[0];
+  const { datasource } = chartProps;
+
+  const databaseName = (datasource as any)?.database?.name;
+
   return {
     width,
     height,
@@ -35,21 +40,19 @@ export default function transformProps(chartProps: ChartProps) {
     boldText,
     headerFontSize,
     headerText,
+    rawFormData: chartProps?.rawFormData,
+    formData,
     columns: formData?.cols,
     metrics: formData?.metrics,
-    formData,
     colorScheme,
     numberFormatter,
-    currentQuarter: formData?.currentQuarter,
     show_values: formData?.showValues,
     dataLabelsVerticalAlign: formData?.dataLabelsVerticalAlign,
     finalYear: formData?.finalYear,
-    showChartFilter: formData?.showChartFilter,
     drillDownUpto: formData?.drillDownUpto,
     showDrilldownHeader: formData?.showDrilldownHeader,
     showPagination: formData?.showPagination,
     colorScaleType: formData?.colorScaleType,
-    drillDownEnable: formData?.drillDownEnable,
-    rawFormData: chartProps?.rawFormData,
+    loaderLabel: databaseName,
   };
 }

@@ -32,6 +32,7 @@ export default function transformProps(chartProps: ChartProps) {
         ? Object.keys(firstQuery.data[0] ?? {})
         : [];
 
+  const databaseName = (datasource as any)?.database?.name;
   return {
     width,
     height,
@@ -73,5 +74,6 @@ export default function transformProps(chartProps: ChartProps) {
     showSingleColor: formData?.showSingleColor,
     orientation: formData?.orientation,
     resetYAxisFormatter: formData?.disableCustomizeColums,
+    loaderLabel: databaseName,
   };
 }

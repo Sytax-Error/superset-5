@@ -1,3 +1,4 @@
+/* eslint-disable import/no-extraneous-dependencies */
 // eslint-disable-next-line no-restricted-syntax
 import React, { memo, ReactNode } from 'react';
 import {
@@ -22,7 +23,7 @@ interface MemoizedBarChartProps {
   CustomTooltip: React.ComponentType<any>;
   xAxisRotation: number;
   fontSize: number;
-  lastColumnValue: string;
+  axisCategoryColumn: string;
   numberFormatter: (value: number) => string;
   showXAxisLabels: boolean;
   showYaxisLabels: boolean;
@@ -42,7 +43,7 @@ const MemoizedBarChart = ({
   CustomTooltip,
   xAxisRotation,
   fontSize,
-  lastColumnValue,
+  axisCategoryColumn,
   numberFormatter,
   showXAxisLabels,
   showYaxisLabels,
@@ -79,7 +80,7 @@ const MemoizedBarChart = ({
         allowDataOverflow // first/last bar fully visible
         padding={{ left: 0, right: 0 }}
         type={!isLabelVertical ? 'category' : 'number'}
-        dataKey={!isLabelVertical ? lastColumnValue : undefined}
+        dataKey={!isLabelVertical ? axisCategoryColumn : undefined}
         domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.2)]}
         allowDecimals={false}
         tickFormatter={(value: number) =>
@@ -90,11 +91,11 @@ const MemoizedBarChart = ({
       />
       <YAxis
         type={isLabelVertical ? 'category' : 'number'}
-        dataKey={isLabelVertical ? lastColumnValue : undefined}
+        dataKey={isLabelVertical ? axisCategoryColumn : undefined}
         width={
           axisLabel === 'horizontal'
             ? showYaxisLabels
-              ? 50
+              ? 20
               : 0
             : showYaxisLabels
               ? 100
@@ -104,9 +105,9 @@ const MemoizedBarChart = ({
           isLabelVertical ? String(value) : numberFormatter(value)
         }
         tick={showYaxisLabels && { fill: '#333', fontSize }}
-        domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.12)]}
-        tickCount={6}
+        domain={[0, 'dataMax']}
         allowDecimals={false}
+        tickCount={5}
       />
       <Tooltip content={<CustomTooltip />} cursor={false} />
 

@@ -1,3 +1,5 @@
+/* eslint-disable import/no-unresolved */
+/* eslint-disable no-restricted-syntax */
 /**
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -24,7 +26,7 @@ import {
   t,
 } from '@superset-ui/core';
 import { useSelector, useDispatch } from 'react-redux';
-import { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import rison from 'rison';
 import {
@@ -188,6 +190,7 @@ function DashboardList(props: DashboardListProps) {
     dashboardIds,
     addDangerToast,
   );
+  const [preparingCopy, setPreparingCopy] = useState<boolean>(false);
 
   const [dashboardToEdit, setDashboardToEdit] = useState<Dashboard | null>(
     null,
@@ -285,43 +288,48 @@ function DashboardList(props: DashboardListProps) {
     );
   }
   function handleDashboardCopy(edits: Dashboard) {
-    const metadata = JSON.parse(edits?.json_metadata || '{}');
-
-    // Step 2: Parse the position_json that contains the chart layout and positioning
-    const positionJson = JSON.parse(edits?.position_json || '{}'); // Assuming `position_json` is available in `edits`
-
-    // Step 3: Merge the positionJson into the 'position' field inside the metadata object
-    const updatedMetadata = {
-      ...metadata, // Keep existing metadata fields
-      positions: positionJson,
-    };
-
-    // Step 3: Create the payload for copying the dashboard with the updated title and metadata
-    const copyPayload = {
-      dashboard_title: `${edits?.dashboard_title} ${t('[copy]')}`, // Ensure the new copy has a distinct title
-      css: edits?.css == null ? '' : edits?.css,
-      duplicate_slices: edits?.duplicate_slices, // Copy the slices from the original dashboard
-      json_metadata: JSON.stringify(updatedMetadata), // Convert merged metadata back to JSON string
-    };
-
-    // Step 4: Send a POST request to create the new dashboard copy
-    SupersetClient.post({
-      endpoint: `/api/v1/dashboard/${edits.id}/copy/`, // Use the `/copy/` endpoint
-      headers: { 'Content-Type': 'application/json' },
-      jsonPayload: copyPayload, // Use jsonPayload for POST requests
+    setPreparingCopy(true); //  SHOW FULL PAGE LOADER
+    SupersetClient.get({
+      endpoint: `/api/v1/dashboard/${edits?.id}`,
     })
+      .then(({ json }) => {
+        const full = json?.result;
+        const metadata = JSON.parse(full?.json_metadata || '{}');
+
+        // Step 2: Parse the position_json that contains the chart layout and positioning
+        const positionJson = JSON.parse(full?.position_json || '{}'); // Assuming `position_json` is available in `edits`
+
+        // Step 3: Merge the positionJson into the 'position' field inside the metadata object
+        const updatedMetadata = {
+          ...metadata, // Keep existing metadata fields
+          positions: positionJson,
+        };
+
+        // Step 3: Create the payload for copying the dashboard with the updated title and metadata
+        const copyPayload = {
+          dashboard_title: `${full?.dashboard_title} ${t('[copy]')}`, // Ensure the new copy has a distinct title
+          css: full?.css || '',
+          duplicate_slices: full?.duplicate_slices, // Copy the slices from the original dashboard
+          json_metadata: JSON.stringify(updatedMetadata), // Convert merged metadata back to JSON string
+        };
+
+        return SupersetClient.post({
+          endpoint: `/api/v1/dashboard/${edits.id}/copy/`, // Use the `/copy/` endpoint
+          headers: { 'Content-Type': 'application/json' },
+          jsonPayload: copyPayload, // Use jsonPayload for POST requests
+        });
+      })
       .then(copyResponse => {
         // onUpdateSuccess(copyResponse) // Handle the success of the copy operation
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         onCopySuccess(copyResponse);
       })
-      .catch(() => {
+      .catch(error => {
         // onError(error);
-        createErrorHandler(errMsg =>
-          addDangerToast(
-            t('An error occurred while fetching dashboards: %s', errMsg),
-          ),
+        addDangerToast(
+          t('Sorry, there was an error Coping this dashboard: %s', error),
         );
+        setPreparingCopy(false); //  SHOW FULL PAGE LOADER
       });
     // })
     // .catch(error => {
@@ -361,9 +369,11 @@ function DashboardList(props: DashboardListProps) {
       dispatch(saveDashboardRequestSuccess(lastModifiedTime));
     }
     dispatch(saveDashboardFinished());
-    dispatch(addSuccessToast(t('New dashboard was Create successfully.')));
+    addSuccessToast(t('New dashboard was created successfully.'));
+    setPreparingCopy(false); // ✅ HIDE LOADER
     if (response.json?.result?.id) {
-      window?.location?.reload();
+      // window?.location?.reload();
+      refreshData();
     } else {
       /* empty */
     }
@@ -423,7 +433,6 @@ function DashboardList(props: DashboardListProps) {
       }),
     [dashboards, pinnedItems, favoriteStatus],
   );
-
   const columns = useMemo(
     () => [
       {
@@ -981,37 +990,39 @@ function DashboardList(props: DashboardListProps) {
                   title={t('Please confirm')}
                 />
               )}
-              <ListView<Dashboard>
-                bulkActions={bulkActions}
-                bulkSelectEnabled={bulkSelectEnabled}
-                cardSortSelectOptions={sortTypes}
-                className="dashboard-list-view"
-                columns={columns}
-                count={dashboardCount}
-                data={sortedData}
-                disableBulkSelect={toggleBulkSelect}
-                fetchData={fetchData}
-                refreshData={refreshData}
-                filters={filters}
-                initialSort={initialSort}
-                loading={loading}
-                pageSize={PAGE_SIZE}
-                addSuccessToast={addSuccessToast}
-                addDangerToast={addDangerToast}
-                showThumbnails={
-                  userKey
-                    ? userKey.thumbnails
-                    : isFeatureEnabled(FeatureFlag.Thumbnails)
-                }
-                renderCard={renderCard}
-                defaultViewMode={
-                  isFeatureEnabled(FeatureFlag.ListviewsDefaultCardView)
-                    ? 'card'
-                    : 'table'
-                }
-                enableBulkTag
-                bulkTagResourceName="dashboard"
-              />
+              {!preparingCopy && (
+                <ListView<Dashboard>
+                  bulkActions={bulkActions}
+                  bulkSelectEnabled={bulkSelectEnabled}
+                  cardSortSelectOptions={sortTypes}
+                  className="dashboard-list-view"
+                  columns={columns}
+                  count={dashboardCount}
+                  data={sortedData}
+                  disableBulkSelect={toggleBulkSelect}
+                  fetchData={fetchData}
+                  refreshData={refreshData}
+                  filters={filters}
+                  initialSort={initialSort}
+                  loading={loading}
+                  pageSize={PAGE_SIZE}
+                  addSuccessToast={addSuccessToast}
+                  addDangerToast={addDangerToast}
+                  showThumbnails={
+                    userKey
+                      ? userKey.thumbnails
+                      : isFeatureEnabled(FeatureFlag.Thumbnails)
+                  }
+                  renderCard={renderCard}
+                  defaultViewMode={
+                    isFeatureEnabled(FeatureFlag.ListviewsDefaultCardView)
+                      ? 'card'
+                      : 'table'
+                  }
+                  enableBulkTag
+                  bulkTagResourceName="dashboard"
+                />
+              )}
             </>
           );
         }}
@@ -1040,6 +1051,7 @@ function DashboardList(props: DashboardListProps) {
       />
 
       {preparingExport && <Loading />}
+      {preparingCopy && <Loading />}
     </>
   );
 }

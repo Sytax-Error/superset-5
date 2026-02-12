@@ -51,5 +51,6 @@ export type SupersetPluginHierarchyTableProps =
       colorScaleType: any;
       drillDownEnable: boolean;
       showDrilldownHeader: boolean;
+      loaderLabel: string;
       // add typing here for the props you pass in from transformProps.ts!
     };

@@ -74,5 +74,5 @@ export type SupersetPluginDrillDownChartProps =
       xAxisSortAsc: any;
       xAxisSort: any;
       resetYAxisFormatter: boolean;
-      // add typing here for the props you pass in from transformProps.ts!
+      loaderLabel: string;
     };

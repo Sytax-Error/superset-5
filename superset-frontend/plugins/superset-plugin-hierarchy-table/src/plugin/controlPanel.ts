@@ -36,12 +36,10 @@ const config: ControlPanelConfig = {
         drillDownControls.customizeColumns,
 
         ['adhoc_filters'],
-        tableControls.drillDownEnable,
+        // tableControls.drillDownEnable,
         drillDownControls.drillDownHeader,
         tableControls.showPagination,
         tableControls.colorScaleType,
-
-        // [...Object.values(tableControls).flat()],
       ],
     },
     {

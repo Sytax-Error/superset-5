@@ -87,8 +87,8 @@ import { SupersetPluginCountryMapHierarchy } from 'plugins/superset-plugin-count
 import { SupersetPluginChartsEditor } from 'plugins/superset-plugin-charts-editor/src';
 import { SupersetPluginChartDemo } from 'plugins/superset-plugin-chart-demo/src';
 import { SupersetPluginBignumberLineCatagory } from 'plugins/superset-plugin-bignumber-line-catagory/src';
-import { SupersetPluginChartTest } from 'plugins/superset-plugin-chart-test/src';
-import { SupersetPluginTestingDrilldown } from 'plugins/superset-plugin-testing-drilldown/src';
+// import { SupersetPluginChartTest } from 'plugins/superset-plugin-chart-test/src';
+// import { SupersetPluginTestingDrilldown } from 'plugins/superset-plugin-testing-drilldown/src';
 
 import TimeTableChartPlugin from '../TimeTable';
 
@@ -206,12 +206,12 @@ export default class MainPreset extends Preset {
         new SupersetPluginBignumberLineCatagory().configure({
           key: VizType.BigNumberLineCatagory,
         }),
-        new SupersetPluginChartTest().configure({
-          key: 'SupersetPluginChartTest',
-        }),
-        new SupersetPluginTestingDrilldown().configure({
-          key: 'SupersetPluginTestingDrilldown',
-        }),
+        // new SupersetPluginChartTest().configure({
+        //   key: 'SupersetPluginChartTest',
+        // }),
+        // new SupersetPluginTestingDrilldown().configure({
+        //   key: 'SupersetPluginTestingDrilldown',
+        // }),
         new CartodiagramPlugin({
           defaultLayers: [
             {

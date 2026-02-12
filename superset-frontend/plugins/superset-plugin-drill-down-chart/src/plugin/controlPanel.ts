@@ -83,26 +83,20 @@ const config: ControlPanelConfig = {
             },
           },
         ],
+
         [
           {
             name: 'header_font_size',
             config: {
-              type: 'SelectControl',
-              label: t('Font Size'),
-              default: 'xl',
-              hidden: false,
-              choices: [
-                // [value, label]
-                ['xxs', 'xx-small'],
-                ['xs', 'x-small'],
-                ['s', 'small'],
-                ['m', 'medium'],
-                ['l', 'large'],
-                ['xl', 'x-large'],
-                ['xxl', 'xx-large'],
-              ],
+              type: 'SliderControl',
+              label: t('Font size'),
+              description: t(
+                'Font size for axis labels, detail value and other text elements',
+              ),
               renderTrigger: true,
-              description: t('The size of your header font'),
+              min: 10,
+              max: 40,
+              default: 16,
             },
           },
         ],
