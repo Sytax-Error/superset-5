@@ -364,7 +364,7 @@
     "storybook": "8.1.11",
     "style-loader": "^4.0.0",
     "thread-loader": "^4.0.4",
-    "ts-jest": "^29.2.5",
+    "ts-jest": "^29.4.6",
     "ts-loader": "^9.5.1",
     "typescript": "5.1.6",
     "vm-browserify": "^1.1.2",
